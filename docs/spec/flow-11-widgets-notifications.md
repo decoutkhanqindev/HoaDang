@@ -1,0 +1,521 @@
+# Luồng 11. Widget và thông báo (F03, F05)
+
+| Mục | Nội dung |
+|---|---|
+| Màn | 11.1–11.4 ([user-flow](../design/user-flow.md) mục 11) |
+| Module | `feature:settings` (11.1); widget Android ở `androidApp` (Glance), widget iOS ở `iosApp` (WidgetKit, SwiftUI); thông báo: `ReminderManager`, `BellManager` (`core:platform`) và receiver ở `androidApp` |
+| Destination | `WidgetSettingsDestination` (11.1); 11.2–11.4 là widget và thông báo của hệ điều hành, mở app qua `LaunchTarget` (shared-architecture mục 2.3) |
+| Logic, State / Intent / Effect, test | [`features/F03-widget.md`](../features/F03-widget.md), [`features/F05-thong-bao-nhac.md`](../features/F05-thong-bao-nhac.md) |
+| Dùng chung | `AppTopBar`, `AppChip`, `AppSegmentedTabs`, `AppSliderRow`, `AppSwitchRow`, `AppTextButton`, `AppSheet`; mới ở `core:designsystem` vì dùng ở 1.6 và 11.1: `AppWidgetHowTo` (khung hướng dẫn thêm widget theo nền tảng) |
+| Dữ liệu | `BuildWidgetSnapshotUseCase`, `PlanRemindersUseCase`, `PlanBellsUseCase`; `DataStoreManager` (`WidgetPrefs`, `NotificationPrefs`), `WidgetManager`, `ReminderManager`, `BellManager` |
+| Dữ liệu mẫu | Thứ Ba 08/12/2026: 30 tháng 10 âm, ngày Bính Thìn, năm Bính Ngọ; giờ hoàng đạo Dần, Thìn, Tỵ, Thân, Dậu, Hợi; giỗ Bà nội còn 8 ngày; mai là mùng 1 tháng 11 |
+
+## Màn 11.1 Widget (`WidgetSettingsScreen`)
+
+<!-- auto:image 11.1 -->
+![11.1 Cài đặt widget](../design/screens/11.01_WidgetSettings.png)
+<!-- /auto -->
+
+<!-- auto:nav 11.1 -->
+- Loại: màn (destination trong `AppDestination`); khung 360×1060 dp, cuộn dọc.
+- Vào từ: 10.1 Cài đặt.
+- Đi tới:
+  - external "Widget trên màn hình chính Android" → 11.2 Widget Android
+  - external "Widget trên iPhone" → 11.3 Widget iPhone
+  - tap "Quay lại" → 10.1 Cài đặt
+  - tap "Cách thêm widget" → 1.6 Gợi ý widget
+<!-- /auto -->
+
+**Mục đích.** Chỉnh từng loại widget và xem trước ngay trong app (PRD F03).
+
+<!-- auto:layout 11.1 -->
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
+- **TopBar** `0,28 · 360×56`
+  - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
+    - icon `caret-left` 24 dp
+  - "Widget" · `HeadlineSmall` · `Text/Primary`
+- "CHỌN WIDGET ĐỂ CHỈNH" · `LabelMediumSemiBold` · `Text/Muted`
+- **Chip/Off** `16,118 · 160×40` · bo 14
+  - "Ngày nhỏ" · `BodyMediumMedium` · `Text/Body`
+- **Chip/On** `184,118 · 160×40` · đang chọn, bo 14
+  - "Ngày ngang" · `BodyMediumBold` · `Primary/Deep`
+- **Chip/Off** `16,166 · 160×40` · bo 14
+  - "Tháng" · `BodyMediumMedium` · `Text/Body`
+- **Chip/Off** `184,166 · 160×40` · bo 14
+  - "Đếm ngược" · `BodyMediumMedium` · `Text/Body`
+- **Widget/Wide** `30,244 · 300×150` · nhãn "Widget ngày ngang", bo 24
+  - "THỨ BA" · `Number14` · `Primary/Main`
+  - "8" · `Number80` · `Primary/Deep`
+  - "tháng 12, 2026" · `LabelLargeSemiBold` · `Text/Muted`
+  - "30 tháng 10" · `HeadlineSmall` · `Accent/Red deep`
+  - "năm Bính Ngọ · ngày Bính Thìn" · `LabelLargeMedium` · `Text/Muted`
+  - "GIỜ HOÀNG ĐẠO" · `LabelSmallSemiBold` · `Text/Muted`
+    - icon `hd-hours` 13 dp
+  - "Dần" · `LabelMediumBold` · `Primary/Deep`
+  - "Thìn" · `LabelMediumBold` · `Primary/Deep`
+  - "Tỵ" · `LabelMediumBold` · `Primary/Deep`
+  - "Thân" · `LabelMediumBold` · `Primary/Deep`
+  - "Dậu" · `LabelMediumBold` · `Primary/Deep`
+  - "Hợi" · `LabelMediumBold` · `Primary/Deep`
+- "NỀN" · `LabelMediumSemiBold` · `Text/Muted`
+- **Chip/Off** `16,462 · 99×38` · bo 14
+  - "Trong suốt" · `BodySmallMedium` · `Text/Body`
+- **Chip/On** `123,462 · 87×38` · đang chọn, bo 14
+  - "Kính mờ" · `BodySmallBold` · `Primary/Deep`
+- **Chip/Off** `218,462 · 68×38` · bo 14
+  - "Trắng" · `BodySmallMedium` · `Text/Body`
+- **Chip/Off** `16,508 · 52×38` · bo 14
+  - "Tối" · `BodySmallMedium` · `Text/Body`
+- "Độ mờ" · `BodySmall` · `Text/Muted`
+- **Slider** `78,558 · 220×26` · nhãn "Độ mờ nền"
+- "60%" · `BodySmallBold` · `Primary/Deep`
+- "Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo …" · `LabelLarge` · `Text/Muted`
+- "MÀU CHỮ" · `LabelMediumSemiBold` · `Text/Muted`
+- **GlassTabs** `16,672 · 328×50` · bo 20
+  - "Sáng" · `BodyLargeMedium` · `Text/Muted`
+  - "Tối" · `BodyLargeMedium` · `Text/Muted`
+  - "Theo máy" · `BodyLargeBold` · `Primary/Deep`
+- "CỠ CHỮ" · `LabelMediumSemiBold` · `Text/Muted`
+- **GlassTabs** `16,766 · 328×50` · bo 20
+  - "Vừa" · `BodyLargeMedium` · `Text/Muted`
+  - "Lớn" · `BodyLargeBold` · `Primary/Deep`
+  - "Rất lớn" · `BodyLargeMedium` · `Text/Muted`
+- "DÒNG THỨ HAI" · `LabelMediumSemiBold` · `Text/Muted`
+- **GlassTabs** `16,860 · 328×50` · bo 20
+  - "Giờ hoàng đạo" · `BodyLargeBold` · `Primary/Deep`
+  - "Câu mỗi ngày" · `BodyLargeMedium` · `Text/Muted`
+- **Group** `16,924 · 328×66` · bo 20
+  - **Row** `33,927 · 294×60`
+    - icon `calendar-check` 24 dp
+    - "Hiện dòng sự kiện" · `BodyLargeSemiBold` · `Text/Primary`
+    - "Giỗ, dịp lễ, mùng 1 sắp tới" · `BodySmall` · `Text/Muted`
+    - **Switch/On** `275,941 · 52×32` · nhãn "Hiện dòng sự kiện", bật, bo 16
+- **Button/Text** `105,1000 · 150×48` · → 1.6 Gợi ý widget
+  - icon `info` 18 dp
+  - "Cách thêm widget" · `BodyMediumBold` · `Primary/Main`
+<!-- /auto -->
+
+**Ghi chú bố cục và hành vi**
+
+- Màn đẩy (từ 10.1), cuộn (khung 1060); thanh trên ‹ + "Widget".
+- "CHỌN WIDGET ĐỂ CHỈNH": 4 chip (2 × 2) "Ngày nhỏ", "Ngày ngang", "Tháng", "Đếm ngược"; mở sẵn widget đang có trên màn hình chính (nhiều thì loại đầu theo thứ tự đó; chưa có thì "Ngày ngang").
+- Xem trước: widget đang chọn vẽ lại bằng Compose theo kích thước thật (Android 4 × 2 ô; iOS medium), dữ liệu hôm nay, áp ngay mọi chỉnh bên dưới.
+- "NỀN" (chỉ Android): chip "Trong suốt / Kính mờ / Trắng / Tối"; `AppSliderRow` "Độ mờ" (0–100%, hiện "60%"); câu "Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo hệ thống." Trên iOS chỉ hiện câu này (quyết định 1).
+- "MÀU CHỮ": "Sáng / Tối / Theo máy". "CỠ CHỮ": "Vừa / Lớn / Rất lớn".
+- "DÒNG THỨ HAI" (chỉ widget ngày ngang): "Giờ hoàng đạo / Câu mỗi ngày".
+- "MỐC ĐẾM NGƯỢC" (chỉ widget đếm ngược; bản vẽ chưa có, quyết định 2): danh sách chọn một: "Việc gần nhất (tự chọn)", từng ngày giỗ, từng dịp lễ đang nhắc, "Mùng 1 hoặc rằm kế tiếp".
+- `AppSwitchRow` "Hiện dòng sự kiện" · "Giỗ, dịp lễ, mùng 1 sắp tới" (không có ở widget đếm ngược).
+- Nút chữ "Cách thêm widget" → `AppSheet` chứa `AppWidgetHowTo` (cùng nội dung 1.6).
+- Mọi thay đổi ghi `WidgetPrefs.styles[loại]` ngay, rồi `BuildWidgetSnapshotUseCase` + `WidgetManager.refresh()` để widget trên màn hình chính đổi theo.
+
+<!-- auto:actions 11.1 -->
+| Phần tử | Component | Kích thước dp | Đích |
+|---|---|---|---|
+| Quay lại | IconButton | 48×48 | → 10.1 Cài đặt |
+| Ngày nhỏ | Chip/Off | 160×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Ngày ngang | Chip/On | 160×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Tháng | Chip/Off | 160×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Đếm ngược | Chip/Off | 160×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Trong suốt | Chip/Off | 99×38 (mở rộng vùng chạm lên 48) | trong màn |
+| Kính mờ | Chip/On | 87×38 (mở rộng vùng chạm lên 48) | trong màn |
+| Trắng | Chip/Off | 68×38 (mở rộng vùng chạm lên 48) | trong màn |
+| Tối | Chip/Off | 52×38 (mở rộng vùng chạm lên 48) | trong màn |
+| Độ mờ nền | Slider | 220×26 (mở rộng vùng chạm lên 48) | trong màn |
+| Hiện dòng sự kiện | Switch/On | 52×32 (mở rộng vùng chạm lên 48) | trong màn |
+| Cách thêm widget | Button/Text | 150×48 | → 1.6 Gợi ý widget |
+<!-- /auto -->
+
+<!-- auto:strings 11.1 -->
+| Key | Chữ (tiếng Việt) |
+|---|---|
+| `widget_settings_widget` | Widget |
+| `widget_settings_chon_widget_de_chinh` | CHỌN WIDGET ĐỂ CHỈNH |
+| `widget_settings_ngay_nho` | Ngày nhỏ |
+| `widget_settings_ngay_ngang` | Ngày ngang |
+| `widget_settings_thang` | Tháng |
+| `widget_settings_dem_nguoc` | Đếm ngược |
+| `widget_settings_thu_ba` | THỨ BA |
+| `widget_settings_thang_n_n` | tháng {n}, {n} (có dữ liệu) |
+| `widget_settings_n_thang_n` | {n} tháng {n} (có dữ liệu) |
+| `widget_settings_nam_binh_ngo_ngay_binh_thin` | năm Bính Ngọ · ngày Bính Thìn |
+| `widget_settings_gio_hoang_dao` | GIỜ HOÀNG ĐẠO |
+| `widget_settings_dan` | Dần |
+| `widget_settings_thin` | Thìn |
+| `widget_settings_ty` | Tỵ |
+| `widget_settings_than` | Thân |
+| `widget_settings_dau` | Dậu |
+| `widget_settings_hoi` | Hợi |
+| `widget_settings_nen` | NỀN |
+| `widget_settings_trong_suot` | Trong suốt |
+| `widget_settings_kinh_mo` | Kính mờ |
+| `widget_settings_trang` | Trắng |
+| `widget_settings_toi` | Tối |
+| `widget_settings_do_mo` | Độ mờ |
+| `widget_settings_tuy_chon_nen_chi_co_tren_android_t` | Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo hệ thống. |
+| `widget_settings_mau_chu` | MÀU CHỮ |
+| `widget_settings_sang` | Sáng |
+| `widget_settings_theo_may` | Theo máy |
+| `widget_settings_co_chu` | CỠ CHỮ |
+| `widget_settings_vua` | Vừa |
+| `widget_settings_lon` | Lớn |
+| `widget_settings_rat_lon` | Rất lớn |
+| `widget_settings_dong_thu_hai` | DÒNG THỨ HAI |
+| `widget_settings_gio_hoang_dao` | Giờ hoàng đạo |
+| `widget_settings_cau_moi_ngay` | Câu mỗi ngày |
+| `widget_settings_hien_dong_su_kien` | Hiện dòng sự kiện |
+| `widget_settings_gio_dip_le_mung_n_sap_toi` | Giỗ, dịp lễ, mùng {n} sắp tới (có dữ liệu) |
+| `widget_settings_cach_them_widget` | Cách thêm widget |
+<!-- /auto -->
+
+<!-- auto:a11y 11.1 -->
+- Nhãn trình đọc màn hình: Quay lại (nút); Ngày nhỏ (nút); Ngày ngang (nút); Tháng (nút); Đếm ngược (nút); Trong suốt (nút); Kính mờ (nút); Trắng (nút); Tối (nút); Độ mờ nền (thanh trượt); Hiện dòng sự kiện (công tắc); Cách thêm widget (nút).
+- "Ngày nhỏ" 160×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Ngày ngang" 160×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Tháng" 160×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Đếm ngược" 160×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Trong suốt" 99×38 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Kính mờ" 87×38 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Trắng" 68×38 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Tối" 52×38 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Độ mờ nền" 220×26 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Hiện dòng sự kiện" 52×32 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
+<!-- /auto -->
+
+## Màn 11.2 Widget Android (mẫu)
+
+<!-- auto:image 11.2 -->
+![11.2 Widget Android](../design/screens/11.02_AndroidWidgets.png)
+<!-- /auto -->
+
+<!-- auto:nav 11.2 -->
+- Loại: màn (destination trong `AppDestination`); khung 360×800 dp.
+- Vào từ: 11.1 Cài đặt widget.
+- Đi tới:
+  - tap "Widget ngày ngang" → 2.1 Hôm nay
+  - tap "Widget ngày" → 2.1 Hôm nay
+  - tap "Widget đếm ngược" → 4.7 Trang ngày giỗ
+  - tap "Widget tháng" → 3.1 Lịch tháng
+<!-- /auto -->
+
+Màn hình chính Android có 4 widget Glance (`androidApp`). Glance là thư viện riêng của Android, nên widget không dùng lại composable của app; màu, chữ theo token (README "Token màu", "Kiểu chữ") khai lại trong tài nguyên của widget.
+
+| Widget | Ô | Nội dung (theo bản vẽ) | Chạm |
+|---|---|---|---|
+| Ngày nhỏ | 2 × 2 | "THỨ BA · 12 · 2026", ngày dương lớn, "30/10 âm", năm can chi | `LaunchTarget.Today` |
+| Ngày ngang | 4 × 2 | Thứ, ngày âm "30 tháng 10", ngày dương lớn, "năm Bính Ngọ · ngày Bính Thìn", dòng thứ hai: "GIỜ HOÀNG ĐẠO" + 6 giờ (hoặc câu mỗi ngày), "tháng 12, 2026"; dòng sự kiện nếu bật | `LaunchTarget.Today` |
+| Tháng | 4 × 4 | "THÁNG 12 · 2026", "10–11 âm · Bính Ngọ", lưới `weeks` × 7 có số âm, dấu rằm, mùng 1, giỗ như 3.1 | `LaunchTarget.Calendar` |
+| Đếm ngược | 2 × 2 | Tên việc ("GIỖ BÀ NỘI"), số ngày lớn + "ngày nữa", "8/11 âm · Thứ Tư 16/12" | `LaunchTarget.Memorial(id)` hoặc `LaunchTarget.Festival(id)`; mốc mùng 1 / rằm: `LaunchTarget.Prayer` |
+
+<!-- auto:layout 11.2 -->
+- "6:30" · `LabelLargeSemiBold` · `Ink/On primary`
+- "NGÀY NGANG · 4×2" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Wide** `16,66 · 328×150` · nhãn "Widget ngày ngang", bo 24, → 2.1 Hôm nay
+  - "THỨ BA" · `Number14` · `Primary/Main`
+  - "8" · `Number80` · `Primary/Deep`
+  - "tháng 12, 2026" · `LabelLargeSemiBold` · `Text/Muted`
+  - "30 tháng 10" · `HeadlineSmall` · `Accent/Red deep`
+  - "năm Bính Ngọ · ngày Bính Thìn" · `LabelLargeMedium` · `Text/Muted`
+  - "GIỜ HOÀNG ĐẠO" · `LabelSmallSemiBold` · `Text/Muted`
+    - icon `hd-hours` 13 dp
+  - "Dần" · `LabelMediumBold` · `Primary/Deep`
+  - "Thìn" · `LabelMediumBold` · `Primary/Deep`
+  - "Tỵ" · `LabelMediumBold` · `Primary/Deep`
+  - "Thân" · `LabelMediumBold` · `Primary/Deep`
+  - "Dậu" · `LabelMediumBold` · `Primary/Deep`
+  - "Hợi" · `LabelMediumBold` · `Primary/Deep`
+- "NGÀY NHỎ · 2×2" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Day** `16,254 · 156×156` · nhãn "Widget ngày", bo 24, → 2.1 Hôm nay
+  - "THỨ BA" · `Number14` · `Ink/On primary`
+  - "12 · 2026" · `Number14` · `Ink/On primary`
+  - "8" · `Number72` · `Primary/Deep`
+  - "30/10 âm" · `BodySmallBold` · `Accent/Red deep`
+  - "Bính Ngọ" · `LabelLargeMedium` · `Text/Muted`
+- "ĐẾM NGƯỢC · 2×2" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Countdown** `188,254 · 156×156` · nhãn "Widget đếm ngược", bo 24, → 4.7 Trang ngày giỗ
+  - "GIỖ BÀ NỘI" · `LabelMediumBold` · `Text/Muted`
+    - icon `hd-portrait` 14 dp
+  - "8" · `Number60` · `Accent/Red deep`
+  - "ngày nữa" · `BodySmallBold` · `Accent/Red deep`
+  - "8/11 âm · Thứ Tư 16/12" · `LabelLargeMedium` · `Text/Muted`
+- "THÁNG · 4×4" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Month** `16,448 · 328×328` · nhãn "Widget tháng", bo 24, → 3.1 Lịch tháng
+  - "THÁNG 12 · 2026" · `Number16` · `Primary/Deep`
+  - "10–11 âm · Bính Ngọ" · `LabelMediumSemiBold` · `Text/Muted`
+  - "T2" · `Number12` · `Text/Muted`
+  - "T3" · `Number12` · `Text/Muted`
+  - "T4" · `Number12` · `Text/Muted`
+  - "T5" · `Number12` · `Text/Muted`
+  - "T6" · `Number12` · `Text/Muted`
+  - "T7" · `Number12` · `Text/Muted`
+  - "CN" · `Number12` · `Accent/Red`
+  - "30" · `Number16` · `Text/Muted`
+  - "22" · `CaptionMedium` · `Text/Muted`
+  - "1" · `Number16` · `Text/Primary`
+  - "23" · `CaptionMedium` · `Text/Muted`
+  - "2" · `Number16` · `Text/Primary`
+  - "24" · `CaptionMedium` · `Text/Muted`
+  - "3" · `Number16` · `Text/Primary`
+  - "25" · `CaptionMedium` · `Text/Muted`
+  - "4" · `Number16` · `Text/Primary`
+  - "26" · `CaptionMedium` · `Text/Muted`
+  - "5" · `Number16` · `Text/Primary`
+  - "27" · `CaptionMedium` · `Text/Muted`
+  - "6" · `Number16` · `Accent/Red`
+  - "28" · `CaptionMedium` · `Text/Muted`
+  - "7" · `Number16` · `Text/Primary`
+  - "29" · `CaptionMedium` · `Text/Muted`
+  - "8" · `Number16` · `Primary/Deep`
+  - "30" · `CaptionMedium` · `Primary/Deep`
+  - "9" · `Number16` · `Text/Primary`
+  - "1/11" · `CaptionBold` · `Primary/Main`
+  - "10" · `Number16` · `Text/Primary`
+  - "2" · `CaptionMedium` · `Text/Muted`
+  - "11" · `Number16` · `Text/Primary`
+  - "3" · `CaptionMedium` · `Text/Muted`
+  - "12" · `Number16` · `Text/Primary`
+  - "4" · `CaptionMedium` · `Text/Muted`
+  - "13" · `Number16` · `Accent/Red`
+  - "5" · `CaptionMedium` · `Text/Muted`
+  - "14" · `Number16` · `Text/Primary`
+  - "6" · `CaptionMedium` · `Text/Muted`
+  - "15" · `Number16` · `Text/Primary`
+  - "7" · `CaptionMedium` · `Text/Muted`
+  - "16" · `Number16` · `Text/Primary`
+  - "8" · `CaptionMedium` · `Text/Muted`
+  - "17" · `Number16` · `Text/Primary`
+  - "9" · `CaptionMedium` · `Text/Muted`
+  - "18" · `Number16` · `Text/Primary`
+  - "10" · `CaptionMedium` · `Text/Muted`
+  - "19" · `Number16` · `Text/Primary`
+  - "11" · `CaptionMedium` · `Text/Muted`
+  - "20" · `Number16` · `Accent/Red`
+  - "12" · `CaptionMedium` · `Text/Muted`
+  - "21" · `Number16` · `Text/Primary`
+  - "13" · `CaptionMedium` · `Text/Muted`
+  - "22" · `Number16` · `Text/Primary`
+  - "14" · `CaptionMedium` · `Text/Muted`
+  - "23" · `Number16` · `Text/Primary`
+  - "15" · `CaptionBold` · `Primary/Main`
+  - "24" · `Number16` · `Text/Primary`
+  - "16" · `CaptionMedium` · `Text/Muted`
+  - "25" · `Number16` · `Text/Primary`
+  - "17" · `CaptionMedium` · `Text/Muted`
+  - "26" · `Number16` · `Text/Primary`
+  - "18" · `CaptionMedium` · `Text/Muted`
+  - "27" · `Number16` · `Accent/Red`
+  - "19" · `CaptionMedium` · `Text/Muted`
+  - "28" · `Number16` · `Text/Primary`
+  - "20" · `CaptionMedium` · `Text/Muted`
+  - "29" · `Number16` · `Text/Primary`
+  - "21" · `CaptionMedium` · `Text/Muted`
+  - "30" · `Number16` · `Text/Primary`
+  - "22" · `CaptionMedium` · `Text/Muted`
+  - "31" · `Number16` · `Text/Primary`
+  - "23" · `CaptionMedium` · `Text/Muted`
+  - "1" · `Number16` · `Text/Muted`
+  - "24" · `CaptionMedium` · `Text/Muted`
+  - "2" · `Number16` · `Text/Muted`
+  - "25" · `CaptionMedium` · `Text/Muted`
+  - "3" · `Number16` · `Text/Muted`
+  - "26" · `CaptionMedium` · `Text/Muted`
+<!-- /auto -->
+
+## Màn 11.3 Widget iOS (mẫu)
+
+<!-- auto:image 11.3 -->
+![11.3 Widget iPhone](../design/screens/11.03_IosWidgets.png)
+<!-- /auto -->
+
+<!-- auto:nav 11.3 -->
+- Loại: màn (destination trong `AppDestination`); khung 360×1160 dp, cuộn dọc.
+- Vào từ: 11.1 Cài đặt widget.
+- Đi tới:
+  - tap "Widget ngày ngang" → 2.1 Hôm nay
+  - tap "Widget ngày" → 2.1 Hôm nay
+  - tap "Widget đếm ngược" → 4.7 Trang ngày giỗ
+  - tap "Widget tháng" → 3.1 Lịch tháng
+<!-- /auto -->
+
+WidgetKit bằng SwiftUI (`iosApp`, Widget Extension), đọc ảnh chụp dữ liệu JSON từ App Group (tech-design mục 11). Cùng 4 widget như Android: medium (ngày ngang), small (ngày nhỏ, đếm ngược), large (tháng); thêm widget màn hình khoá: dòng trên giờ "30/10 âm · Bính Ngọ" và ô chữ nhật "30 tháng 10 âm" + "Mai là mùng 1" (accessory). Chạm widget mở app qua `widgetURL` mang `LaunchTarget` (cùng bảng điểm vào). Timeline dựng sẵn một mục cho mỗi nửa đêm của các ngày có trong ảnh chụp.
+
+<!-- auto:layout 11.3 -->
+- "9:41" · `LabelLargeSemiBold` · `Ink/On primary`
+- "MEDIUM" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Wide** `16,66 · 328×150` · nhãn "Widget ngày ngang", bo 22, → 2.1 Hôm nay
+  - "THỨ BA" · `Number14` · `Primary/Main`
+  - "8" · `Number80` · `Primary/Deep`
+  - "tháng 12, 2026" · `LabelLargeSemiBold` · `Text/Muted`
+  - "30 tháng 10" · `HeadlineSmall` · `Accent/Red deep`
+  - "năm Bính Ngọ · ngày Bính Thìn" · `LabelLargeMedium` · `Text/Muted`
+  - "GIỜ HOÀNG ĐẠO" · `LabelSmallSemiBold` · `Text/Muted`
+    - icon `hd-hours` 13 dp
+  - "Dần" · `LabelMediumBold` · `Primary/Deep`
+  - "Thìn" · `LabelMediumBold` · `Primary/Deep`
+  - "Tỵ" · `LabelMediumBold` · `Primary/Deep`
+  - "Thân" · `LabelMediumBold` · `Primary/Deep`
+  - "Dậu" · `LabelMediumBold` · `Primary/Deep`
+  - "Hợi" · `LabelMediumBold` · `Primary/Deep`
+- "SMALL" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Day** `16,254 · 156×156` · nhãn "Widget ngày", bo 22, → 2.1 Hôm nay
+  - "THỨ BA" · `Number14` · `Ink/On primary`
+  - "12 · 2026" · `Number14` · `Ink/On primary`
+  - "8" · `Number72` · `Primary/Deep`
+  - "30/10 âm" · `BodySmallBold` · `Accent/Red deep`
+  - "Bính Ngọ" · `LabelLargeMedium` · `Text/Muted`
+- "SMALL" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Countdown** `188,254 · 156×156` · nhãn "Widget đếm ngược", bo 22, → 4.7 Trang ngày giỗ
+  - "GIỖ BÀ NỘI" · `LabelMediumBold` · `Text/Muted`
+    - icon `hd-portrait` 14 dp
+  - "8" · `Number60` · `Accent/Red deep`
+  - "ngày nữa" · `BodySmallBold` · `Accent/Red deep`
+  - "8/11 âm · Thứ Tư 16/12" · `LabelLargeMedium` · `Text/Muted`
+- "LARGE" · `LabelMediumBold` · `Ink/On primary` @0.95
+- **Widget/Month** `16,448 · 328×328` · nhãn "Widget tháng", bo 22, → 3.1 Lịch tháng
+  - "THÁNG 12 · 2026" · `Number16` · `Primary/Deep`
+  - "10–11 âm · Bính Ngọ" · `LabelMediumSemiBold` · `Text/Muted`
+  - "T2" · `Number12` · `Text/Muted`
+  - "T3" · `Number12` · `Text/Muted`
+  - "T4" · `Number12` · `Text/Muted`
+  - "T5" · `Number12` · `Text/Muted`
+  - "T6" · `Number12` · `Text/Muted`
+  - "T7" · `Number12` · `Text/Muted`
+  - "CN" · `Number12` · `Accent/Red`
+  - "30" · `Number16` · `Text/Muted`
+  - "22" · `CaptionMedium` · `Text/Muted`
+  - "1" · `Number16` · `Text/Primary`
+  - "23" · `CaptionMedium` · `Text/Muted`
+  - "2" · `Number16` · `Text/Primary`
+  - "24" · `CaptionMedium` · `Text/Muted`
+  - "3" · `Number16` · `Text/Primary`
+  - "25" · `CaptionMedium` · `Text/Muted`
+  - "4" · `Number16` · `Text/Primary`
+  - "26" · `CaptionMedium` · `Text/Muted`
+  - "5" · `Number16` · `Text/Primary`
+  - "27" · `CaptionMedium` · `Text/Muted`
+  - "6" · `Number16` · `Accent/Red`
+  - "28" · `CaptionMedium` · `Text/Muted`
+  - "7" · `Number16` · `Text/Primary`
+  - "29" · `CaptionMedium` · `Text/Muted`
+  - "8" · `Number16` · `Primary/Deep`
+  - "30" · `CaptionMedium` · `Primary/Deep`
+  - "9" · `Number16` · `Text/Primary`
+  - "1/11" · `CaptionBold` · `Primary/Main`
+  - "10" · `Number16` · `Text/Primary`
+  - "2" · `CaptionMedium` · `Text/Muted`
+  - "11" · `Number16` · `Text/Primary`
+  - "3" · `CaptionMedium` · `Text/Muted`
+  - "12" · `Number16` · `Text/Primary`
+  - "4" · `CaptionMedium` · `Text/Muted`
+  - "13" · `Number16` · `Accent/Red`
+  - "5" · `CaptionMedium` · `Text/Muted`
+  - "14" · `Number16` · `Text/Primary`
+  - "6" · `CaptionMedium` · `Text/Muted`
+  - "15" · `Number16` · `Text/Primary`
+  - "7" · `CaptionMedium` · `Text/Muted`
+  - "16" · `Number16` · `Text/Primary`
+  - "8" · `CaptionMedium` · `Text/Muted`
+  - "17" · `Number16` · `Text/Primary`
+  - "9" · `CaptionMedium` · `Text/Muted`
+  - "18" · `Number16` · `Text/Primary`
+  - "10" · `CaptionMedium` · `Text/Muted`
+  - "19" · `Number16` · `Text/Primary`
+  - "11" · `CaptionMedium` · `Text/Muted`
+  - "20" · `Number16` · `Accent/Red`
+  - "12" · `CaptionMedium` · `Text/Muted`
+  - "21" · `Number16` · `Text/Primary`
+  - "13" · `CaptionMedium` · `Text/Muted`
+  - "22" · `Number16` · `Text/Primary`
+  - "14" · `CaptionMedium` · `Text/Muted`
+  - "23" · `Number16` · `Text/Primary`
+  - "15" · `CaptionBold` · `Primary/Main`
+  - "24" · `Number16` · `Text/Primary`
+  - "16" · `CaptionMedium` · `Text/Muted`
+  - "25" · `Number16` · `Text/Primary`
+  - "17" · `CaptionMedium` · `Text/Muted`
+  - "26" · `Number16` · `Text/Primary`
+  - "18" · `CaptionMedium` · `Text/Muted`
+  - "27" · `Number16` · `Accent/Red`
+  - "19" · `CaptionMedium` · `Text/Muted`
+  - "28" · `Number16` · `Text/Primary`
+  - "20" · `CaptionMedium` · `Text/Muted`
+  - "29" · `Number16` · `Text/Primary`
+  - "21" · `CaptionMedium` · `Text/Muted`
+  - "30" · `Number16` · `Text/Primary`
+  - "22" · `CaptionMedium` · `Text/Muted`
+  - "31" · `Number16` · `Text/Primary`
+  - "23" · `CaptionMedium` · `Text/Muted`
+  - "1" · `Number16` · `Text/Muted`
+  - "24" · `CaptionMedium` · `Text/Muted`
+  - "2" · `Number16` · `Text/Muted`
+  - "25" · `CaptionMedium` · `Text/Muted`
+  - "3" · `Number16` · `Text/Muted`
+  - "26" · `CaptionMedium` · `Text/Muted`
+- "MÀN HÌNH KHOÁ · DÒNG TRÊN GIỜ VÀ Ô CHỮ NHẬT" · `LabelMediumBold` · `Ink/On primary` @0.95
+- "30/10 âm · Bính Ngọ" · `System` · `Ink/On primary`
+- "9:41" · `System` · `Ink/On primary`
+- "30 tháng 10 âm" · `System` · `Ink/On primary`
+  - icon `hd-moon-new` 15 dp
+- "Mai là mùng 1" · `System` · `Ink/On primary`
+<!-- /auto -->
+
+## Màn 11.4 Thông báo mẫu
+
+<!-- auto:image 11.4 -->
+![11.4 Thông báo mẫu](../design/screens/11.04_Notifications.png)
+<!-- /auto -->
+
+<!-- auto:nav 11.4 -->
+- Loại: màn (destination trong `AppDestination`); khung 360×800 dp.
+- Vào từ: 10.3 Cài đặt thông báo.
+- Đi tới:
+  - tap "Hoa Đăng · Thứ Ba 18:00 Mai là mùng 1 tháng 11, thứ Tư Chạm " → 5.8 Văn khấn mùng 1
+  - tap "Tụng kinh" → 8.1 Tủ kinh
+  - tap "Hoa Đăng · Thứ Tư 9:00 Còn 7 ngày tới giỗ bà nội 8/11 âm, Th" → 4.7 Trang ngày giỗ
+  - tap "Hoa Đăng · 23/1 18:00 Còn 7 ngày tới Tết ông Công ông Táo 23" → 5.2 Trang dịp lễ
+<!-- /auto -->
+
+Ba thông báo mẫu của ba ngày khác nhau (chữ do `ReminderPlanner` ghép, flow-11 bảng dưới):
+
+| Loại | Lúc | Tiêu đề | Nội dung | Nút | Chạm |
+|---|---|---|---|---|---|
+| Mùng 1 / rằm | 18:00 hôm trước (thêm 6:00 trong ngày nếu bật) | "Mai là mùng 1 tháng 11, thứ Tư" (6:00: "Hôm nay là mùng 1 tháng 11") | "Chạm để mở văn khấn mùng 1." | "Tụng kinh" (nơi hệ điều hành cho phép; PRD F05) → `LaunchTarget.Sutras` | `LaunchTarget.Prayer(văn khấn mùng 1 / rằm, ngày đó)` |
+| Giỗ | Trước N ngày lúc giờ nhắc; 18:00 hôm trước nếu bật | "Còn 7 ngày tới giỗ bà nội" / "Mai là giỗ bà nội" | "8/11 âm, Thứ Tư 16/12. Chạm để xem sắm lễ." | Không | `LaunchTarget.Memorial(id)` |
+| Dịp lễ | Trước 7 và 1 ngày, lúc 9:00 (PRD mục 8.1; bản vẽ ghi 18:00 chỉ là mẫu, flow-10 quyết định 2) | "Còn 7 ngày tới Tết ông Công ông Táo" / "Mai là Tết ông Công ông Táo" | "23 tháng Chạp, Thứ Bảy 30/1/2027." | Không | `LaunchTarget.Festival(id)` |
+| Chuông chánh niệm | Theo lịch chuông | Xem 9.11 | | "Tắt hôm nay" | `LaunchTarget.MindfulnessBell` |
+
+- Không quá 2 lời nhắc mùng 1 / rằm / dịp lễ trong một ngày, không tính chuông chánh niệm (PRD F05); trùng thì gộp, giữ cái ưu tiên cao (PRD mục 8.2: giỗ → dịp lễ → mùng 1 / rằm).
+- Kênh thông báo Android: nhắc (mùng 1 / rằm, dịp lễ, giỗ) và chuông (mỗi tiếng chuông một kênh, flow-09 mục 9.11). Tên kênh tiếng Việt, người dùng tắt từng kênh được trong cài đặt máy.
+- Tên người trong thông báo chỉ nằm trên máy (thông báo cục bộ, không qua máy chủ).
+
+<!-- auto:layout 11.4 -->
+- "6:30" · `LabelLargeSemiBold` · `Ink/On primary`
+- "18:00" · `System` · `Ink/On primary`
+- "Thứ Ba, 8 tháng 12" · `System` · `Ink/On primary` @0.9
+- **Link** "Hoa Đăng · Thứ Ba 18:00 Mai là mùng 1 tháng 11, thứ Tư Chạm để …" `32,224 · 296×70` · → 5.8 Văn khấn mùng 1
+  - **AppMark** `32,224 · 20×20` · bo 5
+  - "Hoa Đăng · Thứ Ba 18:00" · `System` · `#4A505C` (cố định)
+  - "Mai là mùng 1 tháng 11, thứ Tư" · `System` · `#171A20` (cố định)
+  - "Chạm để mở văn khấn mùng 1." · `System` · `#3D424C` (cố định)
+- "Tụng kinh" · `System` · `Primary/Main` · → 8.1 Tủ kinh
+- **Link** "Hoa Đăng · Thứ Tư 9:00 Còn 7 ngày tới giỗ bà nội 8/11 âm, Thứ T…" `32,357 · 296×70` · → 4.7 Trang ngày giỗ
+  - **AppMark** `32,357 · 20×20` · bo 5
+  - "Hoa Đăng · Thứ Tư 9:00" · `System` · `#4A505C` (cố định)
+  - "Còn 7 ngày tới giỗ bà nội" · `System` · `#171A20` (cố định)
+  - "8/11 âm, Thứ Tư 16/12. Chạm để xem sắm lễ." · `System` · `#3D424C` (cố định)
+- **Link** "Hoa Đăng · 23/1 18:00 Còn 7 ngày tới Tết ông Công ông Táo 23 th…" `32,465 · 296×70` · → 5.2 Trang dịp lễ
+  - **AppMark** `32,465 · 20×20` · bo 5
+  - "Hoa Đăng · 23/1 18:00" · `System` · `#4A505C` (cố định)
+  - "Còn 7 ngày tới Tết ông Công ông Táo" · `System` · `#171A20` (cố định)
+  - "23 tháng Chạp, Thứ Bảy 30/1/2027." · `System` · `#3D424C` (cố định)
+- "Ba thông báo mẫu, gửi vào ba ngày khác nhau" · `LabelLarge` · `Ink/On primary` @0.92
+<!-- /auto -->
+
+## Quyết định của luồng
+
+| # | Chỗ lệch / thiếu | Quyết định | Lý do |
+|---|---|---|---|
+| 1 | Nền widget trên iOS | Chỉ Android có tuỳ chọn nền; iOS hiện câu giải thích | Câu trong bản vẽ 11.1 |
+| 2 | "Widget đếm ngược chọn mốc" (user-flow 11.1) chưa vẽ | Mục "MỐC ĐẾM NGƯỢC" khi chọn chip "Đếm ngược"; mặc định "Việc gần nhất" | Theo user-flow |
+| 3 | Bản vẽ 11.4 ghi thông báo dịp lễ lúc 18:00 | Theo PRD: 9:00 | PRD mục 8.1 |
+| 4 | "Cách thêm widget" ở 11.1 dẫn tới 1.6 (bước của lần đầu mở app) | Mở sheet có cùng khung hướng dẫn (`AppWidgetHowTo`), không mở lại onboarding | Không đưa người dùng vào luồng lần đầu |

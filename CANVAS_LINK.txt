@@ -1,0 +1,5 @@
+https://claude.ai/artifact/HGA1j49kXZuyk3MiKETakj
+published: 2026-11-28 (+07), bản 9, 103 bảng vẽ (94 màn theo 12 luồng, 8 màn giao diện tối, style guide có bộ icon riêng)
+note 28/11/2026: link không đổi. Đợt chốt Compottie và thông số vật lý chỉ sửa tài liệu (tech-design, motion-spec, libs.versions.toml), không đổi màn hay style nên không publish lại canvas.
+
+note 28/11/2026 bản 9: vẽ lại theo quyết định trong docs/spec: lưới tháng cột 48 dp + dấu cờ "Ngày lễ" và chú thích (2.4, 3.1, 3.2); 4.9, 9.7, 10.7 thành sheet xác nhận ở đáy (đổi tên DeleteMemorialSheet, EndMeditationSheet, RestoreSheet); bỏ tim ở 5.2, 5.3; 10.6 file .zip + công tắc "Kèm ảnh người đã khuất", bỏ ngày sao lưu của máy; 12.3 mẫu chọn "5 giây". Link không đổi.

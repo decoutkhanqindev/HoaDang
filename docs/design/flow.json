@@ -1,0 +1,5707 @@
+{
+ "app": "Hoa Đăng: lịch âm, Lễ Việt, tu tập (Lịch bloc xanh đỏ, kính mờ, hoa sen sau kính)",
+ "generated": "build_handoff.py từ figma-reskin/x-spiritual, 2026-11-28",
+ "how_to_read": "actions = các link có thật trong thiết kế (nút/vùng bấm → màn đích). Điều hướng phải làm đúng các cạnh này. Những bước không có màn riêng (ads, hộp thoại hệ thống, camera chụp) ghi ở ads / system_steps.",
+ "start": {
+  "first_launch": "1.1 -> 1.2",
+  "returning_user": "1.1 -> 2.1"
+ },
+ "system_steps": [
+  {
+   "from": "1.5",
+   "step": "Hệ điều hành hỏi quyền thông báo (Android 13+ POST_NOTIFICATIONS, iOS requestAuthorization); cho hay từ chối đều sang 1.6"
+  },
+  {
+   "from": "2.6",
+   "step": "Bảng chia sẻ của hệ điều hành (Android Sharesheet, iOS share sheet); Lưu ảnh ghi vào thư viện ảnh"
+  },
+  {
+   "from": "2.7",
+   "step": "Như 2.6"
+  },
+  {
+   "from": "2.8",
+   "step": "Nút Bật: hỏi lại quyền thông báo, hoặc mở cài đặt thông báo của app nếu máy không cho hỏi lại"
+  },
+  {
+   "from": "6.6",
+   "step": "Mở app email, hoặc biểu mẫu trên trình duyệt"
+  },
+  {
+   "from": "9.10",
+   "step": "Android: mở màn Báo thức và lời nhắc của hệ thống (quyền SCHEDULE_EXACT_ALARM)"
+  },
+  {
+   "from": "10.3",
+   "step": "Mở cài đặt thông báo của app trong hệ điều hành"
+  },
+  {
+   "from": "10.6",
+   "step": "Xuất: bảng chia sẻ / chọn nơi lưu; Khôi phục: bộ chọn file của hệ điều hành, rồi 10.7"
+  },
+  {
+   "from": "4.4",
+   "step": "Nút Chọn ảnh: bộ chọn ảnh của hệ điều hành (Android Photo Picker, iOS PHPickerViewController), không cần quyền thư viện ảnh; chọn xong sang 4.11"
+  },
+  {
+   "from": "4.12",
+   "step": "Chọn ảnh khác: như 4.4"
+  },
+  {
+   "from": "12.6",
+   "step": "Chọn tệp trên máy: bộ chọn tệp (Android ACTION_OPEN_DOCUMENT, iOS UIDocumentPickerViewController)"
+  }
+ ],
+ "flows": [
+  {
+   "id": 1,
+   "title": "Lần đầu mở app",
+   "description": "Mở app lần đầu: Chào → Cỡ chữ → Điều quan tâm → Bật nhắc (máy hỏi quyền thông báo) → Gợi ý widget → Hôm nay. Bước nào cũng bỏ qua được, không đăng ký. Các lần sau: mở app vào thẳng Hôm nay.",
+   "screens": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6"
+   ],
+   "spec": [
+    "../spec/flow-01-onboarding.md",
+    "../features/P6-3-lan-dau-mo-app.md"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Hôm nay",
+   "description": "Tab đầu. Tờ lịch ngày (chạm số ngày để chọn ngày, vuốt để đổi ngày), thẻ Sắp tới, lối tắt tu tập, câu mỗi ngày. Chi tiết ngày là lịch vạn sự. Chia sẻ tờ lịch, câu mỗi ngày bằng ảnh. Chưa có quyền thông báo thì hiện thẻ Bật nhắc.",
+   "screens": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8"
+   ],
+   "spec": [
+    "../spec/flow-02-today.md",
+    "../features/F01-hom-nay.md"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Lịch tháng, đổi ngày",
+   "description": "Tab Lịch, phần Lịch tháng: lưới âm dương, chú thích rằm, mùng 1, giỗ, nghỉ lễ. Icon cờ mở Ngày lễ trong năm; icon mũi tên mở Đổi ngày âm dương (báo rõ ngày không tồn tại).",
+   "screens": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7"
+   ],
+   "spec": [
+    "../spec/flow-03-calendar.md",
+    "../features/F02-lich-thang-doi-ngay.md"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Ngày giỗ, sự kiện",
+   "description": "Tab Lịch, phần Ngày giỗ & sự kiện: người đã khuất sắp theo ngày giỗ gần nhất, sự kiện khác. Thêm ngày giỗ theo ngày âm (hoặc từ ngày dương), nhắc trước 7 ngày và chiều hôm trước. Xoá có hoàn tác. Ảnh người đã khuất tuỳ chọn: chọn từ thư viện ảnh của máy (không cần quyền), canh khung vòm 4:5, chưa có ảnh thì hiện đèn hoa sen; ảnh chỉ lưu trên máy và có trong file sao lưu.",
+   "screens": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12"
+   ],
+   "spec": [
+    "../spec/flow-04-memorials.md",
+    "../features/F04-nhac-gio.md"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Lễ Việt, văn khấn",
+   "description": "Tab Lễ Việt: Dịp lễ (gần nhất trước, trong 14 ngày nổi bật) và Văn khấn (tìm không dấu, yêu thích, nhóm). Trang dịp lễ có sắm lễ đánh dấu được, mâm chay / mặn, bài khấn, nhắc. Bài khấn tự điền ngày âm và tín chủ.",
+   "screens": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9"
+   ],
+   "spec": [
+    "../spec/flow-05-rites.md",
+    "../features/F06-le-viet-theo-dip.md",
+    "../features/F07-van-khan.md"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Màn đọc",
+   "description": "Màn đọc chung cho văn khấn và kinh: cỡ chữ cộng thêm vào cỡ chữ của máy, nền Sáng / Ngà / Tối, giãn dòng, giữ màn sáng, mục lục, báo sai chữ. Nhớ chỗ đang đọc.",
+   "screens": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7"
+   ],
+   "spec": [
+    "../spec/flow-06-reader.md",
+    "../features/F08-man-doc.md"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Gõ mõ, chuỗi hạt",
+   "description": "Tab Tu tập. Gõ mõ: chạm để gõ, tràng hạt 108 là tiến độ, tự gõ có nhịp, mục tiêu. Chuỗi hạt: chạm hoặc vuốt để lần một hạt (rung nhẹ), về hạt mẫu châu là tròn chuỗi (rung mạnh hơn), tạm dừng và thoát giữa chừng vẫn nhớ chỗ.",
+   "screens": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11"
+   ],
+   "spec": [
+    "../spec/flow-07-practice.md",
+    "../features/F09-go-mo-chuoi-hat.md"
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Tủ kinh",
+   "description": "Tủ kinh offline: tìm không dấu, đang đọc dở, yêu thích, danh mục Kinh nhật tụng và Chú. Trang bài có nguồn bản dịch, người duyệt, các phần; Đọc mở màn đọc chung.",
+   "screens": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4"
+   ],
+   "spec": [
+    "../spec/flow-08-sutras.md",
+    "../features/F10-tu-kinh.md"
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Thiền, chuông chánh niệm",
+   "description": "Thiền: chọn thời lượng và tiếng chuông → đếm ngược 10 giây → nền đêm, nhang cháy theo thời gian → xong. Chuông chánh niệm chỉ vào từ tab Tu tập; Android cần quyền báo thức chính xác để kêu đúng giờ.",
+   "screens": [
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7",
+    "9.8",
+    "9.9",
+    "9.10",
+    "9.11"
+   ],
+   "spec": [
+    "../spec/flow-09-meditation.md",
+    "../features/F11-thien-chuong.md"
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Cài đặt, dữ liệu",
+   "description": "Mở từ nút bánh răng trên Hôm nay. Hiển thị, thông báo, tín chủ, widget, sao lưu (khôi phục thay toàn bộ dữ liệu), nội dung, giới thiệu, quyền riêng tư.",
+   "screens": [
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.6",
+    "10.7",
+    "10.8",
+    "10.9"
+   ],
+   "spec": [
+    "../spec/flow-10-settings.md",
+    "../features/F12-cai-dat-du-lieu.md"
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Widget, thông báo",
+   "description": "Chỉnh widget có xem trước. Widget Android (2×2, 4×2, 4×4, đếm ngược) và iPhone (small, medium, large, màn hình khoá). Thông báo mẫu: chạm mở đúng bài khấn, ngày giỗ, dịp lễ; nút Tụng kinh mở tủ kinh.",
+   "screens": [
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4"
+   ],
+   "spec": [
+    "../spec/flow-11-widgets-notifications.md",
+    "../features/F03-widget.md",
+    "../features/F05-thong-bao-nhac.md"
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Bản 2 (mẫu): đọc to, âm nền",
+   "description": "Mẫu bố cục cho bản 2, chưa làm ở bản 1. Đọc to (F28) vào từ nút Đọc to trên màn đọc: câu đang đọc được tô, thanh điều khiển nổi; lặp biến 1 / 3 / 7 / 21 / 108 / không giới hạn, nghỉ giữa các biến, đếm biến, mỗi biến cộng một hạt vào chuỗi hạt nếu bật. Âm nền khi thiền: âm có sẵn (nguồn có giấy phép) hoặc tệp trên máy.",
+   "screens": [
+    "12.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6"
+   ],
+   "spec": [
+    "../spec/flow-12-v2-read-aloud.md",
+    "../features/F28-doc-to-lap-bien.md"
+   ]
+  }
+ ],
+ "screens": [
+  {
+   "id": "1.1",
+   "screen": "Splash",
+   "title": "Mở app",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.01_Splash.png",
+   "design_html": "5 - Screen HTML/01.01_Splash.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Lần đầu mở app",
+     "to_screen": "Welcome",
+     "to": "1.2"
+    },
+    {
+     "trigger": "auto",
+     "label": "Các lần sau",
+     "to_screen": "Today",
+     "to": "2.1"
+    }
+   ],
+   "entered_from": []
+  },
+  {
+   "id": "1.2",
+   "screen": "Welcome",
+   "title": "Chào",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.02_Welcome.png",
+   "design_html": "5 - Screen HTML/01.02_Welcome.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bắt đầu",
+     "to": "1.3",
+     "to_screen": "TextSize"
+    }
+   ],
+   "entered_from": [
+    "1.1"
+   ]
+  },
+  {
+   "id": "1.3",
+   "screen": "TextSize",
+   "title": "Cỡ chữ",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.03_TextSize.png",
+   "design_html": "5 - Screen HTML/01.03_TextSize.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "1.4",
+     "to_screen": "Interests"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Vừa",
+     "to": "1.3",
+     "to_screen": "TextSize"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Lớn",
+     "to": "1.3",
+     "to_screen": "TextSize"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Rất lớn",
+     "to": "1.3",
+     "to_screen": "TextSize"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "1.4",
+     "to_screen": "Interests"
+    }
+   ],
+   "entered_from": [
+    "1.2",
+    "1.3"
+   ]
+  },
+  {
+   "id": "1.4",
+   "screen": "Interests",
+   "title": "Điều quan tâm",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.04_Interests.png",
+   "design_html": "5 - Screen HTML/01.04_Interests.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "1.5",
+     "to_screen": "RemindersIntro"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch và lễ",
+     "to": "1.4",
+     "to_screen": "Interests"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "1.4",
+     "to_screen": "Interests"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cả hai",
+     "to": "1.4",
+     "to_screen": "Interests"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "1.5",
+     "to_screen": "RemindersIntro"
+    }
+   ],
+   "entered_from": [
+    "1.3",
+    "1.4"
+   ]
+  },
+  {
+   "id": "1.5",
+   "screen": "RemindersIntro",
+   "title": "Bật nhắc",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.05_RemindersIntro.png",
+   "design_html": "5 - Screen HTML/01.05_RemindersIntro.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "1.6",
+     "to_screen": "WidgetIntro"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bật nhắc",
+     "to": "1.6",
+     "to_screen": "WidgetIntro"
+    },
+    {
+     "trigger": "tap",
+     "label": "Để sau",
+     "to": "1.6",
+     "to_screen": "WidgetIntro"
+    }
+   ],
+   "entered_from": [
+    "1.4"
+   ]
+  },
+  {
+   "id": "1.6",
+   "screen": "WidgetIntro",
+   "title": "Gợi ý widget",
+   "flow": 1,
+   "flow_title": "Lần đầu mở app",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/01.06_WidgetIntro.png",
+   "design_html": "5 - Screen HTML/01.06_WidgetIntro.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "2.1",
+     "to_screen": "Today"
+    }
+   ],
+   "entered_from": [
+    "1.5",
+    "11.1"
+   ]
+  },
+  {
+   "id": "2.1",
+   "screen": "Today",
+   "title": "Hôm nay",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.01_Today.png",
+   "design_html": "5 - Screen HTML/02.01_Today.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "gesture",
+     "label": "Vuốt trái / phải",
+     "to_screen": "TodayOtherDay",
+     "to": "2.3"
+    },
+    {
+     "trigger": "gesture",
+     "label": "Cuộn xuống",
+     "to_screen": "TodayScrolled",
+     "to": "2.2"
+    },
+    {
+     "trigger": "auto",
+     "label": "Đã từ chối quyền thông báo",
+     "to_screen": "TodayNoReminder",
+     "to": "2.8"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ tờ lịch",
+     "to": "2.6",
+     "to_screen": "ShareDaySheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ngày khác",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm qua",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chi tiết ngày",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mai",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mai là mùng 1 tháng 11",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ bà nội · còn 8 ngày",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gõ mõ",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tụng kinh",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thiền",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "1.1",
+    "1.2",
+    "1.6",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.8",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.4",
+    "7.1",
+    "10.1",
+    "11.2",
+    "11.3"
+   ]
+  },
+  {
+   "id": "2.2",
+   "screen": "TodayScrolled",
+   "title": "Hôm nay · cuộn",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.02_TodayScrolled.png",
+   "design_html": "5 - Screen HTML/02.02_TodayScrolled.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Chọn ngày khác",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm qua",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chi tiết ngày",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mai",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ tờ lịch",
+     "to": "2.6",
+     "to_screen": "ShareDaySheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mai là mùng 1 tháng 11",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ bà nội · còn 8 ngày",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gõ mõ",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tụng kinh",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thiền",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ câu này",
+     "to": "2.7",
+     "to_screen": "ShareQuoteSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.7"
+   ]
+  },
+  {
+   "id": "2.3",
+   "screen": "TodayOtherDay",
+   "title": "Hôm nay · ngày khác",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.03_TodayOtherDay.png",
+   "design_html": "5 - Screen HTML/02.03_TodayOtherDay.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ tờ lịch",
+     "to": "2.6",
+     "to_screen": "ShareDaySheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ngày khác",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm qua",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chi tiết ngày",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mai",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Rằm tháng 11 · còn 15 ngày",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo sự kiện ngày này",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.8"
+   ]
+  },
+  {
+   "id": "2.4",
+   "screen": "DatePickerSheet",
+   "title": "Chọn ngày",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.04_DatePickerSheet.png",
+   "design_html": "5 - Screen HTML/02.04_DatePickerSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Theo âm lịch",
+     "to": "4.5",
+     "to_screen": "LunarDateSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Xem ngày này",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.6",
+    "2.8",
+    "5.8",
+    "5.9"
+   ]
+  },
+  {
+   "id": "2.5",
+   "screen": "DayDetail",
+   "title": "Chi tiết ngày",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    1540
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/02.05_DayDetail.png",
+   "design_html": "5 - Screen HTML/02.05_DayDetail.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ",
+     "to": "2.6",
+     "to_screen": "ShareDaySheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo sự kiện ngày này",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "2.6",
+   "screen": "ShareDaySheet",
+   "title": "Chia sẻ tờ lịch",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.06_ShareDaySheet.png",
+   "design_html": "5 - Screen HTML/02.06_ShareDaySheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ngày khác",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.5",
+    "2.8"
+   ]
+  },
+  {
+   "id": "2.7",
+   "screen": "ShareQuoteSheet",
+   "title": "Chia sẻ câu mỗi ngày",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.07_ShareQuoteSheet.png",
+   "design_html": "5 - Screen HTML/02.07_ShareQuoteSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "2.2",
+     "to_screen": "TodayScrolled"
+    }
+   ],
+   "entered_from": [
+    "2.2"
+   ]
+  },
+  {
+   "id": "2.8",
+   "screen": "TodayNoReminder",
+   "title": "Hôm nay · chưa bật nhắc",
+   "flow": 2,
+   "flow_title": "Hôm nay",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/02.08_TodayNoReminder.png",
+   "design_html": "5 - Screen HTML/02.08_TodayNoReminder.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Chia sẻ tờ lịch",
+     "to": "2.6",
+     "to_screen": "ShareDaySheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ngày khác",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm qua",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chi tiết ngày",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mai",
+     "to": "2.3",
+     "to_screen": "TodayOtherDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ẩn",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mai là mùng 1 tháng 11",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "3.1",
+   "screen": "Calendar",
+   "title": "Lịch tháng",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/03.01_Calendar.png",
+   "design_html": "5 - Screen HTML/03.01_Calendar.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày lễ trong năm",
+     "to": "3.7",
+     "to_screen": "Holidays"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi ngày âm dương",
+     "to": "3.4",
+     "to_screen": "DateConverter"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ & sự kiện",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn tháng năm",
+     "to": "3.3",
+     "to_screen": "MonthYearSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày 16/12",
+     "to": "3.2",
+     "to_screen": "CalendarMemorialDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "30 tháng 10 âm · Bính Thìn",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ bà nội · còn 8 ngày",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.4",
+    "7.1",
+    "11.2",
+    "11.3"
+   ]
+  },
+  {
+   "id": "3.2",
+   "screen": "CalendarMemorialDay",
+   "title": "Lịch · ngày có giỗ",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/03.02_CalendarMemorialDay.png",
+   "design_html": "5 - Screen HTML/03.02_CalendarMemorialDay.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày lễ trong năm",
+     "to": "3.7",
+     "to_screen": "Holidays"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi ngày âm dương",
+     "to": "3.4",
+     "to_screen": "DateConverter"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ & sự kiện",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn tháng năm",
+     "to": "3.3",
+     "to_screen": "MonthYearSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày 16/12",
+     "to": "3.2",
+     "to_screen": "CalendarMemorialDay"
+    },
+    {
+     "trigger": "tap",
+     "label": "8 tháng 11 âm · Giáp Tý",
+     "to": "2.5",
+     "to_screen": "DayDetail"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ Bà nội",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "3.3",
+   "screen": "MonthYearSheet",
+   "title": "Chọn tháng, năm",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/03.03_MonthYearSheet.png",
+   "design_html": "5 - Screen HTML/03.03_MonthYearSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Về tháng này",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    }
+   ],
+   "entered_from": [
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "3.4",
+   "screen": "DateConverter",
+   "title": "Đổi ngày dương → âm",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    860
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/03.04_DateConverter.png",
+   "design_html": "5 - Screen HTML/03.04_DateConverter.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Âm → Dương",
+     "to": "3.5",
+     "to_screen": "DateConverterLunar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo ngày giỗ vào ngày này",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo sự kiện",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    }
+   ],
+   "entered_from": [
+    "3.1",
+    "3.2",
+    "3.5",
+    "3.6"
+   ]
+  },
+  {
+   "id": "3.5",
+   "screen": "DateConverterLunar",
+   "title": "Đổi ngày âm → dương",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    860
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/03.05_DateConverterLunar.png",
+   "design_html": "5 - Screen HTML/03.05_DateConverterLunar.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Chọn ngày không có trong tháng",
+     "to_screen": "DateConverterError",
+     "to": "3.6"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dương → Âm",
+     "to": "3.4",
+     "to_screen": "DateConverter"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo ngày giỗ vào ngày này",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạo sự kiện",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    }
+   ],
+   "entered_from": [
+    "3.4",
+    "3.6"
+   ]
+  },
+  {
+   "id": "3.6",
+   "screen": "DateConverterError",
+   "title": "Đổi ngày · ngày không có",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    860
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/03.06_DateConverterError.png",
+   "design_html": "5 - Screen HTML/03.06_DateConverterError.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dương → Âm",
+     "to": "3.4",
+     "to_screen": "DateConverter"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn 29 tháng Chạp",
+     "to": "3.5",
+     "to_screen": "DateConverterLunar"
+    }
+   ],
+   "entered_from": [
+    "3.5"
+   ]
+  },
+  {
+   "id": "3.7",
+   "screen": "Holidays",
+   "title": "Ngày lễ trong năm",
+   "flow": 3,
+   "flow_title": "Lịch tháng, đổi ngày",
+   "size_dp": [
+    360,
+    1720
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/03.07_Holidays.png",
+   "design_html": "5 - Screen HTML/03.07_Holidays.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết ông Công ông Táo",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Nguyên Đán",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Nguyên Tiêu",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thanh minh, tảo mộ",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Hàn Thực",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ Tổ Hùng Vương",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Phật Đản",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Đoan Ngọ",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Vu Lan",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Trung Thu",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Hạ Nguyên",
+     "to": "5.2",
+     "to_screen": "Festival"
+    }
+   ],
+   "entered_from": [
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "4.1",
+   "screen": "Memorials",
+   "title": "Ngày giỗ và sự kiện",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.01_Memorials.png",
+   "design_html": "5 - Screen HTML/04.01_Memorials.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Chưa có ngày giỗ nào",
+     "to_screen": "MemorialsEmpty",
+     "to": "4.2"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm ngày giỗ hoặc sự kiện",
+     "to": "4.3",
+     "to_screen": "AddMemorialSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch tháng",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ Bà nội",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ Ông nội",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ Ông ngoại",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Sinh nhật mẹ (âm lịch)",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kỷ niệm ngày cưới",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "3.1",
+    "3.2",
+    "4.3",
+    "4.4",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10"
+   ]
+  },
+  {
+   "id": "4.2",
+   "screen": "MemorialsEmpty",
+   "title": "Ngày giỗ · trống",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.02_MemorialsEmpty.png",
+   "design_html": "5 - Screen HTML/04.02_MemorialsEmpty.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Thêm ngày giỗ hoặc sự kiện",
+     "to": "4.3",
+     "to_screen": "AddMemorialSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch tháng",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm ngày giỗ",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm sự kiện khác",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "4.3",
+   "screen": "AddMemorialSheet",
+   "title": "Thêm mới",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.03_AddMemorialSheet.png",
+   "design_html": "5 - Screen HTML/04.03_AddMemorialSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày giỗ",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Sự kiện",
+     "to": "4.8",
+     "to_screen": "EventForm"
+    }
+   ],
+   "entered_from": [
+    "4.1",
+    "4.2"
+   ]
+  },
+  {
+   "id": "4.4",
+   "screen": "DeceasedForm",
+   "title": "Thêm ngày giỗ",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    1000
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/04.04_DeceasedForm.png",
+   "design_html": "5 - Screen HTML/04.04_DeceasedForm.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ảnh",
+     "to": "4.11",
+     "to_screen": "PortraitCrop"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mất (âm lịch)",
+     "to": "4.5",
+     "to_screen": "LunarDateSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhắc",
+     "to": "4.6",
+     "to_screen": "ReminderSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu ngày giỗ",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    }
+   ],
+   "entered_from": [
+    "3.4",
+    "3.5",
+    "4.2",
+    "4.3",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.11",
+    "4.12"
+   ]
+  },
+  {
+   "id": "4.5",
+   "screen": "LunarDateSheet",
+   "title": "Chọn ngày âm",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.05_LunarDateSheet.png",
+   "design_html": "5 - Screen HTML/04.05_LunarDateSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    }
+   ],
+   "entered_from": [
+    "2.4",
+    "4.4",
+    "4.8",
+    "4.10"
+   ]
+  },
+  {
+   "id": "4.6",
+   "screen": "ReminderSheet",
+   "title": "Nhắc ngày giỗ",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.06_ReminderSheet.png",
+   "design_html": "5 - Screen HTML/04.06_ReminderSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    }
+   ],
+   "entered_from": [
+    "4.4",
+    "4.7",
+    "4.8",
+    "4.10"
+   ]
+  },
+  {
+   "id": "4.7",
+   "screen": "Memorial",
+   "title": "Trang ngày giỗ",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.07_Memorial.png",
+   "design_html": "5 - Screen HTML/04.07_Memorial.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Sửa",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Xoá",
+     "to": "4.9",
+     "to_screen": "DeleteMemorialSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhắc trước 7 ngày lúc 9:00 và chiều hôm trước lúc 18:00",
+     "to": "4.6",
+     "to_screen": "ReminderSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn giỗ thường",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.4",
+    "4.9",
+    "4.10",
+    "11.2",
+    "11.3",
+    "11.4"
+   ]
+  },
+  {
+   "id": "4.8",
+   "screen": "EventForm",
+   "title": "Thêm sự kiện",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.08_EventForm.png",
+   "design_html": "5 - Screen HTML/04.08_EventForm.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày",
+     "to": "4.5",
+     "to_screen": "LunarDateSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhắc",
+     "to": "4.6",
+     "to_screen": "ReminderSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu sự kiện",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    }
+   ],
+   "entered_from": [
+    "2.3",
+    "2.5",
+    "3.4",
+    "3.5",
+    "4.1",
+    "4.2",
+    "4.3"
+   ]
+  },
+  {
+   "id": "4.9",
+   "screen": "DeleteMemorialSheet",
+   "title": "Xoá ngày giỗ",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.09_DeleteMemorialSheet.png",
+   "design_html": "5 - Screen HTML/04.09_DeleteMemorialSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xoá",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Huỷ",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    }
+   ],
+   "entered_from": [
+    "4.7"
+   ]
+  },
+  {
+   "id": "4.10",
+   "screen": "DeceasedFormPhoto",
+   "title": "Thêm ngày giỗ · có ảnh",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    1000
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/04.10_DeceasedFormPhoto.png",
+   "design_html": "5 - Screen HTML/04.10_DeceasedFormPhoto.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "4.1",
+     "to_screen": "Memorials"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ảnh của Bà nội, chạm để đổi",
+     "to": "4.12",
+     "to_screen": "PortraitSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi ảnh",
+     "to": "4.12",
+     "to_screen": "PortraitSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Canh khung",
+     "to": "4.11",
+     "to_screen": "PortraitCrop"
+    },
+    {
+     "trigger": "tap",
+     "label": "Ngày mất (âm lịch)",
+     "to": "4.5",
+     "to_screen": "LunarDateSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhắc",
+     "to": "4.6",
+     "to_screen": "ReminderSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu ngày giỗ",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    }
+   ],
+   "entered_from": [
+    "4.11",
+    "4.12"
+   ]
+  },
+  {
+   "id": "4.11",
+   "screen": "PortraitCrop",
+   "title": "Canh khung ảnh",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.11_PortraitCrop.png",
+   "design_html": "5 - Screen HTML/04.11_PortraitCrop.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Huỷ",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "4.10",
+     "to_screen": "DeceasedFormPhoto"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dùng ảnh này",
+     "to": "4.10",
+     "to_screen": "DeceasedFormPhoto"
+    }
+   ],
+   "entered_from": [
+    "4.4",
+    "4.10",
+    "4.12"
+   ]
+  },
+  {
+   "id": "4.12",
+   "screen": "PortraitSheet",
+   "title": "Ảnh người đã khuất",
+   "flow": 4,
+   "flow_title": "Ngày giỗ, sự kiện",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/04.12_PortraitSheet.png",
+   "design_html": "5 - Screen HTML/04.12_PortraitSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "4.10",
+     "to_screen": "DeceasedFormPhoto"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn ảnh khác",
+     "to": "4.11",
+     "to_screen": "PortraitCrop"
+    },
+    {
+     "trigger": "tap",
+     "label": "Canh lại khung",
+     "to": "4.11",
+     "to_screen": "PortraitCrop"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gỡ ảnh",
+     "to": "4.4",
+     "to_screen": "DeceasedForm"
+    }
+   ],
+   "entered_from": [
+    "4.10"
+   ]
+  },
+  {
+   "id": "5.1",
+   "screen": "Festivals",
+   "title": "Dịp lễ",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.01_Festivals.png",
+   "design_html": "5 - Screen HTML/05.01_Festivals.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Tìm văn khấn",
+     "to": "5.5",
+     "to_screen": "PrayerSearch"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Sắm lễ",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Rằm tháng 11",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết ông Công ông Táo",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Nguyên Đán",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Nguyên Tiêu",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thanh minh, tảo mộ",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết Hàn Thực",
+     "to": "5.2",
+     "to_screen": "Festival"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "7.1"
+   ]
+  },
+  {
+   "id": "5.2",
+   "screen": "Festival",
+   "title": "Trang dịp lễ",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    1110
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/05.02_Festival.png",
+   "design_html": "5 - Screen HTML/05.02_Festival.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đánh dấu sắm lễ",
+     "to_screen": "FestivalChecked",
+     "to": "5.3"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn ông Công ông Táo",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    }
+   ],
+   "entered_from": [
+    "3.7",
+    "5.1",
+    "11.4"
+   ]
+  },
+  {
+   "id": "5.3",
+   "screen": "FestivalChecked",
+   "title": "Dịp lễ · đã đánh dấu",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.03_FestivalChecked.png",
+   "design_html": "5 - Screen HTML/05.03_FestivalChecked.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Văn khấn ông Công ông Táo",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    }
+   ],
+   "entered_from": [
+    "5.2"
+   ]
+  },
+  {
+   "id": "5.4",
+   "screen": "Prayers",
+   "title": "Văn khấn",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.04_Prayers.png",
+   "design_html": "5 - Screen HTML/05.04_Prayers.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Tìm văn khấn",
+     "to": "5.5",
+     "to_screen": "PrayerSearch"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dịp lễ",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn mùng 1",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thần Tài",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn giỗ thường",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mùng 1 và rằm",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiết lễ trong năm",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhà cửa và làm ăn",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gia đình",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thần linh trong nhà",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đi lễ chùa, đình, đền",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "5.1",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9"
+   ]
+  },
+  {
+   "id": "5.5",
+   "screen": "PrayerSearch",
+   "title": "Tìm văn khấn",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.05_PrayerSearch.png",
+   "design_html": "5 - Screen HTML/05.05_PrayerSearch.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Không có kết quả",
+     "to_screen": "PrayerSearchEmpty",
+     "to": "5.6"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn rằm",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn rằm tháng Giêng",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn rằm tháng 7",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thần Tài ngày rằm",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    }
+   ],
+   "entered_from": [
+    "5.1",
+    "5.4"
+   ]
+  },
+  {
+   "id": "5.6",
+   "screen": "PrayerSearchEmpty",
+   "title": "Tìm · không có kết quả",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.06_PrayerSearchEmpty.png",
+   "design_html": "5 - Screen HTML/05.06_PrayerSearchEmpty.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mùng 1 và rằm",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tết",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiết lễ trong năm",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giỗ",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nhà cửa và làm ăn",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gia đình",
+     "to": "5.7",
+     "to_screen": "PrayerCategory"
+    }
+   ],
+   "entered_from": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "5.7",
+   "screen": "PrayerCategory",
+   "title": "Nhóm văn khấn",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.07_PrayerCategory.png",
+   "design_html": "5 - Screen HTML/05.07_PrayerCategory.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn mùng 1 (gia tiên)",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn rằm (gia tiên)",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thổ Công mùng 1",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thần Tài mùng 1",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thổ Công ngày rằm",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn Thần Tài ngày rằm",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn cúng chúng sinh",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Văn khấn dâng sao giải hạn",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    }
+   ],
+   "entered_from": [
+    "5.4",
+    "5.6"
+   ]
+  },
+  {
+   "id": "5.8",
+   "screen": "Prayer",
+   "title": "Văn khấn mùng 1",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.08_Prayer.png",
+   "design_html": "5 - Screen HTML/05.08_Prayer.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Chưa nhập tín chủ",
+     "to_screen": "PrayerNoDevotee",
+     "to": "5.9"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi ngày",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "4.7",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.7",
+    "11.4"
+   ]
+  },
+  {
+   "id": "5.9",
+   "screen": "PrayerNoDevotee",
+   "title": "Văn khấn · chưa có tín chủ",
+   "flow": 5,
+   "flow_title": "Lễ Việt, văn khấn",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/05.09_PrayerNoDevotee.png",
+   "design_html": "5 - Screen HTML/05.09_PrayerNoDevotee.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "5.4",
+     "to_screen": "Prayers"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi ngày",
+     "to": "2.4",
+     "to_screen": "DatePickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm",
+     "to": "10.5",
+     "to_screen": "DevoteeInfo"
+    }
+   ],
+   "entered_from": [
+    "5.8"
+   ]
+  },
+  {
+   "id": "6.1",
+   "screen": "Reader",
+   "title": "Màn đọc",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.01_Reader.png",
+   "design_html": "5 - Screen HTML/06.01_Reader.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Mở lại bài đang đọc dở",
+     "to_screen": "ReaderResume",
+     "to": "6.7"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nút Đọc to (bản 2)",
+     "to_screen": "ReaderReadAloud",
+     "to": "12.1"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    }
+   ],
+   "entered_from": [
+    "6.2",
+    "6.5",
+    "6.6",
+    "6.7",
+    "8.3",
+    "12.5"
+   ]
+  },
+  {
+   "id": "6.2",
+   "screen": "ReaderSettingsSheet",
+   "title": "Cài đặt đọc",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.02_ReaderSettingsSheet.png",
+   "design_html": "5 - Screen HTML/06.02_ReaderSettingsSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Sáng",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Ngà",
+     "to": "6.3",
+     "to_screen": "ReaderIvory"
+    },
+    {
+     "trigger": "tap",
+     "label": "Aa Tối",
+     "to": "6.4",
+     "to_screen": "ReaderDark"
+    }
+   ],
+   "entered_from": [
+    "5.8",
+    "5.9",
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.7",
+    "12.1",
+    "12.4",
+    "12.5"
+   ]
+  },
+  {
+   "id": "6.3",
+   "screen": "ReaderIvory",
+   "title": "Màn đọc · nền ngà",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.03_ReaderIvory.png",
+   "design_html": "5 - Screen HTML/06.03_ReaderIvory.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    }
+   ],
+   "entered_from": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "6.4",
+   "screen": "ReaderDark",
+   "title": "Màn đọc · nền tối",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.04_ReaderDark.png",
+   "design_html": "5 - Screen HTML/06.04_ReaderDark.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    }
+   ],
+   "entered_from": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "6.5",
+   "screen": "TocSheet",
+   "title": "Mục lục",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.05_TocSheet.png",
+   "design_html": "5 - Screen HTML/06.05_TocSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "1 Niệm hương",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "2 Tán Phật",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "3 Khai kinh kệ",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "4 Phật thuyết A Di Đà Kinh",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "5 Bát Nhã Tâm Kinh đang đọc",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "6 Vãng sanh thần chú",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "7 Hồi hướng",
+     "to": "6.1",
+     "to_screen": "Reader"
+    }
+   ],
+   "entered_from": [
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.7",
+    "12.1",
+    "12.4",
+    "12.5"
+   ]
+  },
+  {
+   "id": "6.6",
+   "screen": "ReportTypoSheet",
+   "title": "Báo sai chữ",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.06_ReportTypoSheet.png",
+   "design_html": "5 - Screen HTML/06.06_ReportTypoSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Đóng",
+     "to": "6.1",
+     "to_screen": "Reader"
+    }
+   ],
+   "entered_from": [
+    "5.8",
+    "5.9",
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.7",
+    "12.1",
+    "12.4",
+    "12.5"
+   ]
+  },
+  {
+   "id": "6.7",
+   "screen": "ReaderResume",
+   "title": "Màn đọc · tiếp tục",
+   "flow": 6,
+   "flow_title": "Màn đọc",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/06.07_ReaderResume.png",
+   "design_html": "5 - Screen HTML/06.07_ReaderResume.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đọc từ đầu",
+     "to": "6.1",
+     "to_screen": "Reader"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "6.1",
+     "to_screen": "Reader"
+    }
+   ],
+   "entered_from": [
+    "6.1",
+    "7.1",
+    "8.1"
+   ]
+  },
+  {
+   "id": "7.1",
+   "screen": "Practice",
+   "title": "Tu tập",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.01_Practice.png",
+   "design_html": "5 - Screen HTML/07.01_Practice.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Chuỗi hạt",
+     "to": "7.9",
+     "to_screen": "MalaPaused"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh A Di Đà",
+     "to": "6.7",
+     "to_screen": "ReaderResume"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gõ mõ",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuỗi hạt",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tủ kinh",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thiền",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông chánh niệm",
+     "to": "9.9",
+     "to_screen": "MindfulnessBell"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hôm nay",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lịch",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lễ Việt",
+     "to": "5.1",
+     "to_screen": "Festivals"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tu tập",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.4",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "8.1",
+    "9.1",
+    "9.8",
+    "9.9"
+   ]
+  },
+  {
+   "id": "7.2",
+   "screen": "Instrument",
+   "title": "Gõ mõ",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.02_Instrument.png",
+   "design_html": "5 - Screen HTML/07.02_Instrument.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Gõ đủ mục tiêu",
+     "to_screen": "InstrumentGoalDone",
+     "to": "7.6"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn tiếng",
+     "to": "7.4",
+     "to_screen": "InstrumentPickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục tiêu",
+     "to": "7.5",
+     "to_screen": "GoalSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tự gõ",
+     "to": "7.3",
+     "to_screen": "InstrumentAuto"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "7.1",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6"
+   ]
+  },
+  {
+   "id": "7.3",
+   "screen": "InstrumentAuto",
+   "title": "Gõ mõ · tự gõ",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.03_InstrumentAuto.png",
+   "design_html": "5 - Screen HTML/07.03_InstrumentAuto.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn tiếng",
+     "to": "7.4",
+     "to_screen": "InstrumentPickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục tiêu",
+     "to": "7.5",
+     "to_screen": "GoalSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dừng tự gõ",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    }
+   ],
+   "entered_from": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "7.4",
+   "screen": "InstrumentPickerSheet",
+   "title": "Chọn tiếng pháp khí",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.04_InstrumentPickerSheet.png",
+   "design_html": "5 - Screen HTML/07.04_InstrumentPickerSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    }
+   ],
+   "entered_from": [
+    "7.2",
+    "7.3",
+    "7.6"
+   ]
+  },
+  {
+   "id": "7.5",
+   "screen": "GoalSheet",
+   "title": "Mục tiêu",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.05_GoalSheet.png",
+   "design_html": "5 - Screen HTML/07.05_GoalSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "21",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "54",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "108",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "1080",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    }
+   ],
+   "entered_from": [
+    "7.2",
+    "7.3",
+    "7.6"
+   ]
+  },
+  {
+   "id": "7.6",
+   "screen": "InstrumentGoalDone",
+   "title": "Gõ mõ · đạt mục tiêu",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.06_InstrumentGoalDone.png",
+   "design_html": "5 - Screen HTML/07.06_InstrumentGoalDone.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn tiếng",
+     "to": "7.4",
+     "to_screen": "InstrumentPickerSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục tiêu",
+     "to": "7.5",
+     "to_screen": "GoalSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Gõ tiếp",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đặt lại",
+     "to": "7.2",
+     "to_screen": "Instrument"
+    }
+   ],
+   "entered_from": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "7.7",
+   "screen": "Mala",
+   "title": "Chuỗi hạt",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.07_Mala.png",
+   "design_html": "5 - Screen HTML/07.07_Mala.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "gesture",
+     "label": "Lần tới hạt mẫu châu",
+     "to_screen": "MalaRound",
+     "to": "7.8"
+    },
+    {
+     "trigger": "auto",
+     "label": "Rời màn giữa chừng, mở lại",
+     "to_screen": "MalaPaused",
+     "to": "7.9"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt chuỗi hạt",
+     "to": "7.10",
+     "to_screen": "MalaSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạm dừng",
+     "to": "7.9",
+     "to_screen": "MalaPaused"
+    }
+   ],
+   "entered_from": [
+    "7.1",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11"
+   ]
+  },
+  {
+   "id": "7.8",
+   "screen": "MalaRound",
+   "title": "Chuỗi hạt · tròn chuỗi",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.08_MalaRound.png",
+   "design_html": "5 - Screen HTML/07.08_MalaRound.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Chạm để lần vòng tiếp",
+     "to_screen": "Mala",
+     "to": "7.7"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt chuỗi hạt",
+     "to": "7.10",
+     "to_screen": "MalaSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạm dừng",
+     "to": "7.9",
+     "to_screen": "MalaPaused"
+    }
+   ],
+   "entered_from": [
+    "7.7"
+   ]
+  },
+  {
+   "id": "7.9",
+   "screen": "MalaPaused",
+   "title": "Chuỗi hạt · tạm dừng",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.09_MalaPaused.png",
+   "design_html": "5 - Screen HTML/07.09_MalaPaused.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cài đặt chuỗi hạt",
+     "to": "7.10",
+     "to_screen": "MalaSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đổi câu niệm",
+     "to": "7.11",
+     "to_screen": "MalaPhraseSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kết thúc buổi",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "7.1",
+    "7.7",
+    "7.8"
+   ]
+  },
+  {
+   "id": "7.10",
+   "screen": "MalaSettingsSheet",
+   "title": "Cài đặt chuỗi hạt",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.10_MalaSettingsSheet.png",
+   "design_html": "5 - Screen HTML/07.10_MalaSettingsSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "18",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "27",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "54",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "108",
+     "to": "7.7",
+     "to_screen": "Mala"
+    }
+   ],
+   "entered_from": [
+    "7.7",
+    "7.8",
+    "7.9"
+   ]
+  },
+  {
+   "id": "7.11",
+   "screen": "MalaPhraseSheet",
+   "title": "Câu niệm",
+   "flow": 7,
+   "flow_title": "Gõ mõ, chuỗi hạt",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/07.11_MalaPhraseSheet.png",
+   "design_html": "5 - Screen HTML/07.11_MalaPhraseSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nam mô A Di Đà Phật",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nam mô Quán Thế Âm Bồ Tát",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nam mô Bổn Sư Thích Ca Mâu Ni Phật",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Án ma ni bát di hồng Lục tự đại minh chú",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tự nhập câu niệm Câu của riêng bạn",
+     "to": "7.7",
+     "to_screen": "Mala"
+    },
+    {
+     "trigger": "tap",
+     "label": "Không hiện câu niệm Màn chỉ còn hạt và số đếm",
+     "to": "7.7",
+     "to_screen": "Mala"
+    }
+   ],
+   "entered_from": [
+    "7.7",
+    "7.8",
+    "7.9"
+   ]
+  },
+  {
+   "id": "8.1",
+   "screen": "Sutras",
+   "title": "Tủ kinh",
+   "flow": 8,
+   "flow_title": "Tủ kinh",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/08.01_Sutras.png",
+   "design_html": "5 - Screen HTML/08.01_Sutras.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tìm kinh, chú",
+     "to": "8.4",
+     "to_screen": "SutraSearch"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh A Di Đà",
+     "to": "6.7",
+     "to_screen": "ReaderResume"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bát Nhã Tâm Kinh",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chú Đại Bi",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh A Di Đà",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh nhật tụng",
+     "to": "8.2",
+     "to_screen": "SutraList"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chú",
+     "to": "8.2",
+     "to_screen": "SutraList"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "7.1",
+    "8.2",
+    "8.4",
+    "11.4"
+   ]
+  },
+  {
+   "id": "8.2",
+   "screen": "SutraList",
+   "title": "Danh sách kinh",
+   "flow": 8,
+   "flow_title": "Tủ kinh",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/08.02_SutraList.png",
+   "design_html": "5 - Screen HTML/08.02_SutraList.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh A Di Đà",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh Phổ Môn",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh Dược Sư",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh Địa Tạng",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh Vu Lan Báo Hiếu",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bát Nhã Tâm Kinh",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh sám hối",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Phẩm Phổ Hiền, Kinh Pháp Hoa",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kinh Pháp Hoa, phẩm Dược Vương",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    }
+   ],
+   "entered_from": [
+    "8.1",
+    "8.3"
+   ]
+  },
+  {
+   "id": "8.3",
+   "screen": "Sutra",
+   "title": "Trang bài kinh",
+   "flow": 8,
+   "flow_title": "Tủ kinh",
+   "size_dp": [
+    360,
+    900
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/08.03_Sutra.png",
+   "design_html": "5 - Screen HTML/08.03_Sutra.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.2",
+     "to_screen": "SutraList"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đọc",
+     "to": "6.1",
+     "to_screen": "Reader"
+    }
+   ],
+   "entered_from": [
+    "6.1",
+    "6.3",
+    "6.4",
+    "6.7",
+    "8.1",
+    "8.2",
+    "8.4",
+    "12.1",
+    "12.4",
+    "12.5"
+   ]
+  },
+  {
+   "id": "8.4",
+   "screen": "SutraSearch",
+   "title": "Tìm kinh",
+   "flow": 8,
+   "flow_title": "Tủ kinh",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/08.04_SutraSearch.png",
+   "design_html": "5 - Screen HTML/08.04_SutraSearch.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chú Đại Bi",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nghi thức trì Chú Đại Bi",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    }
+   ],
+   "entered_from": [
+    "8.1"
+   ]
+  },
+  {
+   "id": "9.1",
+   "screen": "MeditationSetup",
+   "title": "Thiền · chuẩn bị",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.01_MeditationSetup.png",
+   "design_html": "5 - Screen HTML/09.01_MeditationSetup.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Âm nền (bản 2)",
+     "to_screen": "MeditationSoundSheet",
+     "to": "12.6"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "20 phút",
+     "to": "9.2",
+     "to_screen": "DurationSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông bắt đầu",
+     "to": "9.3",
+     "to_screen": "BellSoundSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông kết thúc",
+     "to": "9.3",
+     "to_screen": "BellSoundSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bắt đầu",
+     "to": "9.4",
+     "to_screen": "MeditationPrepare"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "7.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "12.6"
+   ]
+  },
+  {
+   "id": "9.2",
+   "screen": "DurationSheet",
+   "title": "Thời lượng",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.02_DurationSheet.png",
+   "design_html": "5 - Screen HTML/09.02_DurationSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    }
+   ],
+   "entered_from": [
+    "9.1"
+   ]
+  },
+  {
+   "id": "9.3",
+   "screen": "BellSoundSheet",
+   "title": "Tiếng chuông",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.03_BellSoundSheet.png",
+   "design_html": "5 - Screen HTML/09.03_BellSoundSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông gia đình Ấm, ngân vừa",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông chùa Trầm, ngân dài",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông nhỏ Trong, ngắn",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Khánh Vang cao",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mõ gỗ Ba tiếng mõ",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    }
+   ],
+   "entered_from": [
+    "9.1",
+    "9.9"
+   ]
+  },
+  {
+   "id": "9.4",
+   "screen": "MeditationPrepare",
+   "title": "Đếm ngược 10 giây",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.04_MeditationPrepare.png",
+   "design_html": "5 - Screen HTML/09.04_MeditationPrepare.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Hết 10 giây",
+     "to_screen": "Meditation",
+     "to": "9.5"
+    },
+    {
+     "trigger": "tap",
+     "label": "Huỷ",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Bỏ qua",
+     "to": "9.5",
+     "to_screen": "Meditation"
+    }
+   ],
+   "entered_from": [
+    "9.1"
+   ]
+  },
+  {
+   "id": "9.5",
+   "screen": "Meditation",
+   "title": "Đang thiền",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.05_Meditation.png",
+   "design_html": "5 - Screen HTML/09.05_Meditation.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Hết giờ",
+     "to_screen": "MeditationDone",
+     "to": "9.8"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kết thúc buổi thiền",
+     "to": "9.7",
+     "to_screen": "EndMeditationSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tạm dừng",
+     "to": "9.6",
+     "to_screen": "MeditationPaused"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kết thúc",
+     "to": "9.7",
+     "to_screen": "EndMeditationSheet"
+    }
+   ],
+   "entered_from": [
+    "9.4",
+    "9.6",
+    "9.7"
+   ]
+  },
+  {
+   "id": "9.6",
+   "screen": "MeditationPaused",
+   "title": "Thiền · tạm dừng",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.06_MeditationPaused.png",
+   "design_html": "5 - Screen HTML/09.06_MeditationPaused.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Kết thúc buổi thiền",
+     "to": "9.7",
+     "to_screen": "EndMeditationSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "9.5",
+     "to_screen": "Meditation"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kết thúc",
+     "to": "9.7",
+     "to_screen": "EndMeditationSheet"
+    }
+   ],
+   "entered_from": [
+    "9.5"
+   ]
+  },
+  {
+   "id": "9.7",
+   "screen": "EndMeditationSheet",
+   "title": "Kết thúc buổi thiền",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.07_EndMeditationSheet.png",
+   "design_html": "5 - Screen HTML/09.07_EndMeditationSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Tiếp tục",
+     "to": "9.5",
+     "to_screen": "Meditation"
+    },
+    {
+     "trigger": "tap",
+     "label": "Kết thúc",
+     "to": "9.8",
+     "to_screen": "MeditationDone"
+    }
+   ],
+   "entered_from": [
+    "9.5",
+    "9.6"
+   ]
+  },
+  {
+   "id": "9.8",
+   "screen": "MeditationDone",
+   "title": "Xong buổi thiền",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.08_MeditationDone.png",
+   "design_html": "5 - Screen HTML/09.08_MeditationDone.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "7.1",
+     "to_screen": "Practice"
+    }
+   ],
+   "entered_from": [
+    "9.5",
+    "9.7"
+   ]
+  },
+  {
+   "id": "9.9",
+   "screen": "MindfulnessBell",
+   "title": "Chuông chánh niệm",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.09_MindfulnessBell.png",
+   "design_html": "5 - Screen HTML/09.09_MindfulnessBell.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Tới giờ chuông",
+     "to_screen": "BellNotification",
+     "to": "9.11"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "7.1",
+     "to_screen": "Practice"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chuông có thể kêu trễ Android chưa cho phép báo thức chính x",
+     "to": "9.10",
+     "to_screen": "ExactAlarm"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tiếng chuông",
+     "to": "9.3",
+     "to_screen": "BellSoundSheet"
+    }
+   ],
+   "entered_from": [
+    "7.1",
+    "9.10",
+    "9.11"
+   ]
+  },
+  {
+   "id": "9.10",
+   "screen": "ExactAlarm",
+   "title": "Quyền báo thức chính xác",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.10_ExactAlarm.png",
+   "design_html": "5 - Screen HTML/09.10_ExactAlarm.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "9.9",
+     "to_screen": "MindfulnessBell"
+    },
+    {
+     "trigger": "tap",
+     "label": "Để sau",
+     "to": "9.9",
+     "to_screen": "MindfulnessBell"
+    }
+   ],
+   "entered_from": [
+    "9.9"
+   ]
+  },
+  {
+   "id": "9.11",
+   "screen": "BellNotification",
+   "title": "Thông báo chuông",
+   "flow": 9,
+   "flow_title": "Thiền, chuông chánh niệm",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/09.11_BellNotification.png",
+   "design_html": "5 - Screen HTML/09.11_BellNotification.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Mở chuông chánh niệm",
+     "to": "9.9",
+     "to_screen": "MindfulnessBell"
+    }
+   ],
+   "entered_from": [
+    "9.9"
+   ]
+  },
+  {
+   "id": "10.1",
+   "screen": "Settings",
+   "title": "Cài đặt",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    900
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/10.01_Settings.png",
+   "design_html": "5 - Screen HTML/10.01_Settings.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hiển thị",
+     "to": "10.2",
+     "to_screen": "DisplaySettings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thông báo",
+     "to": "10.3",
+     "to_screen": "NotificationSettings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget",
+     "to": "11.1",
+     "to_screen": "WidgetSettings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thông tin tín chủ",
+     "to": "10.5",
+     "to_screen": "DevoteeInfo"
+    },
+    {
+     "trigger": "tap",
+     "label": "Sao lưu và khôi phục",
+     "to": "10.6",
+     "to_screen": "Backup"
+    },
+    {
+     "trigger": "tap",
+     "label": "Nội dung",
+     "to": "10.8",
+     "to_screen": "ContentInfo"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giới thiệu, góp ý",
+     "to": "10.9",
+     "to_screen": "About"
+    }
+   ],
+   "entered_from": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.8",
+    "10.2",
+    "10.3",
+    "10.5",
+    "10.6",
+    "10.7",
+    "10.8",
+    "10.9",
+    "11.1"
+   ]
+  },
+  {
+   "id": "10.2",
+   "screen": "DisplaySettings",
+   "title": "Hiển thị",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/10.02_DisplaySettings.png",
+   "design_html": "5 - Screen HTML/10.02_DisplaySettings.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    }
+   ],
+   "entered_from": [
+    "10.1"
+   ]
+  },
+  {
+   "id": "10.3",
+   "screen": "NotificationSettings",
+   "title": "Cài đặt thông báo",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    900
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/10.03_NotificationSettings.png",
+   "design_html": "5 - Screen HTML/10.03_NotificationSettings.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "external",
+     "label": "Thông báo đến máy",
+     "to_screen": "Notifications",
+     "to": "11.4"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Dịp lễ trong năm",
+     "to": "10.4",
+     "to_screen": "FestivalReminders"
+    }
+   ],
+   "entered_from": [
+    "10.1",
+    "10.4"
+   ]
+  },
+  {
+   "id": "10.4",
+   "screen": "FestivalReminders",
+   "title": "Nhắc dịp lễ",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    920
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/10.04_FestivalReminders.png",
+   "design_html": "5 - Screen HTML/10.04_FestivalReminders.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.3",
+     "to_screen": "NotificationSettings"
+    }
+   ],
+   "entered_from": [
+    "10.3"
+   ]
+  },
+  {
+   "id": "10.5",
+   "screen": "DevoteeInfo",
+   "title": "Thông tin tín chủ",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/10.05_DevoteeInfo.png",
+   "design_html": "5 - Screen HTML/10.05_DevoteeInfo.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lưu",
+     "to": "10.1",
+     "to_screen": "Settings"
+    }
+   ],
+   "entered_from": [
+    "5.9",
+    "10.1"
+   ]
+  },
+  {
+   "id": "10.6",
+   "screen": "Backup",
+   "title": "Sao lưu và khôi phục",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/10.06_Backup.png",
+   "design_html": "5 - Screen HTML/10.06_Backup.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Chọn file",
+     "to": "10.7",
+     "to_screen": "RestoreSheet"
+    }
+   ],
+   "entered_from": [
+    "10.1",
+    "10.7"
+   ]
+  },
+  {
+   "id": "10.7",
+   "screen": "RestoreSheet",
+   "title": "Khôi phục từ file",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/10.07_RestoreSheet.png",
+   "design_html": "5 - Screen HTML/10.07_RestoreSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Khôi phục",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Huỷ",
+     "to": "10.6",
+     "to_screen": "Backup"
+    }
+   ],
+   "entered_from": [
+    "10.6"
+   ]
+  },
+  {
+   "id": "10.8",
+   "screen": "ContentInfo",
+   "title": "Nội dung",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    980
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/10.08_ContentInfo.png",
+   "design_html": "5 - Screen HTML/10.08_ContentInfo.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    }
+   ],
+   "entered_from": [
+    "10.1"
+   ]
+  },
+  {
+   "id": "10.9",
+   "screen": "About",
+   "title": "Giới thiệu",
+   "flow": 10,
+   "flow_title": "Cài đặt, dữ liệu",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/10.09_About.png",
+   "design_html": "5 - Screen HTML/10.09_About.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    }
+   ],
+   "entered_from": [
+    "10.1"
+   ]
+  },
+  {
+   "id": "11.1",
+   "screen": "WidgetSettings",
+   "title": "Cài đặt widget",
+   "flow": 11,
+   "flow_title": "Widget, thông báo",
+   "size_dp": [
+    360,
+    1060
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/11.01_WidgetSettings.png",
+   "design_html": "5 - Screen HTML/11.01_WidgetSettings.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "external",
+     "label": "Widget trên màn hình chính Android",
+     "to_screen": "AndroidWidgets",
+     "to": "11.2"
+    },
+    {
+     "trigger": "external",
+     "label": "Widget trên iPhone",
+     "to_screen": "IosWidgets",
+     "to": "11.3"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "10.1",
+     "to_screen": "Settings"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cách thêm widget",
+     "to": "1.6",
+     "to_screen": "WidgetIntro"
+    }
+   ],
+   "entered_from": [
+    "10.1"
+   ]
+  },
+  {
+   "id": "11.2",
+   "screen": "AndroidWidgets",
+   "title": "Widget Android",
+   "flow": 11,
+   "flow_title": "Widget, thông báo",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/11.02_AndroidWidgets.png",
+   "design_html": "5 - Screen HTML/11.02_AndroidWidgets.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Widget ngày ngang",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget ngày",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget đếm ngược",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget tháng",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    }
+   ],
+   "entered_from": [
+    "11.1"
+   ]
+  },
+  {
+   "id": "11.3",
+   "screen": "IosWidgets",
+   "title": "Widget iPhone",
+   "flow": 11,
+   "flow_title": "Widget, thông báo",
+   "size_dp": [
+    360,
+    1160
+   ],
+   "scrolls": true,
+   "design_png": "1 - Screens Reskin/11.03_IosWidgets.png",
+   "design_html": "5 - Screen HTML/11.03_IosWidgets.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Widget ngày ngang",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget ngày",
+     "to": "2.1",
+     "to_screen": "Today"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget đếm ngược",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Widget tháng",
+     "to": "3.1",
+     "to_screen": "Calendar"
+    }
+   ],
+   "entered_from": [
+    "11.1"
+   ]
+  },
+  {
+   "id": "11.4",
+   "screen": "Notifications",
+   "title": "Thông báo mẫu",
+   "flow": 11,
+   "flow_title": "Widget, thông báo",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/11.04_Notifications.png",
+   "design_html": "5 - Screen HTML/11.04_Notifications.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Hoa Đăng · Thứ Ba 18:00 Mai là mùng 1 tháng 11, thứ Tư Chạm ",
+     "to": "5.8",
+     "to_screen": "Prayer"
+    },
+    {
+     "trigger": "tap",
+     "label": "Tụng kinh",
+     "to": "8.1",
+     "to_screen": "Sutras"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hoa Đăng · Thứ Tư 9:00 Còn 7 ngày tới giỗ bà nội 8/11 âm, Th",
+     "to": "4.7",
+     "to_screen": "Memorial"
+    },
+    {
+     "trigger": "tap",
+     "label": "Hoa Đăng · 23/1 18:00 Còn 7 ngày tới Tết ông Công ông Táo 23",
+     "to": "5.2",
+     "to_screen": "Festival"
+    }
+   ],
+   "entered_from": [
+    "10.3"
+   ]
+  },
+  {
+   "id": "12.1",
+   "screen": "ReaderReadAloud",
+   "title": "Đọc to · đang đọc",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.01_ReaderReadAloud.png",
+   "design_html": "5 - Screen HTML/12.01_ReaderReadAloud.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Hết một biến, còn biến sau",
+     "to_screen": "ReaderRepeatGap",
+     "to": "12.4"
+    },
+    {
+     "trigger": "auto",
+     "label": "Đủ số biến",
+     "to_screen": "ReadAloudDone",
+     "to": "12.5"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giọng đọc và tốc độ",
+     "to": "12.2",
+     "to_screen": "VoiceSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lặp lại, 7 biến",
+     "to": "12.3",
+     "to_screen": "RepeatSheet"
+    }
+   ],
+   "entered_from": [
+    "6.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5"
+   ]
+  },
+  {
+   "id": "12.2",
+   "screen": "VoiceSheet",
+   "title": "Giọng đọc, tốc độ",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.02_VoiceSheet.png",
+   "design_html": "5 - Screen HTML/12.02_VoiceSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    }
+   ],
+   "entered_from": [
+    "12.1",
+    "12.5"
+   ]
+  },
+  {
+   "id": "12.3",
+   "screen": "RepeatSheet",
+   "title": "Lặp lại",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.03_RepeatSheet.png",
+   "design_html": "5 - Screen HTML/12.03_RepeatSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "1",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "3",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "7",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "21",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "108",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "∞",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "Không",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "2 giây",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "5 giây",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "10 giây",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    }
+   ],
+   "entered_from": [
+    "12.1",
+    "12.5"
+   ]
+  },
+  {
+   "id": "12.4",
+   "screen": "ReaderRepeatGap",
+   "title": "Đọc to · nghỉ giữa biến",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.04_ReaderRepeatGap.png",
+   "design_html": "5 - Screen HTML/12.04_ReaderRepeatGap.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "auto",
+     "label": "Hết giờ nghỉ",
+     "to_screen": "ReaderReadAloud",
+     "to": "12.1"
+    },
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đọc ngay",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    }
+   ],
+   "entered_from": [
+    "12.1"
+   ]
+  },
+  {
+   "id": "12.5",
+   "screen": "ReadAloudDone",
+   "title": "Đọc to · đủ biến",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.05_ReadAloudDone.png",
+   "design_html": "5 - Screen HTML/12.05_ReadAloudDone.html",
+   "original_png": null,
+   "overlay": false,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Quay lại",
+     "to": "8.3",
+     "to_screen": "Sutra"
+    },
+    {
+     "trigger": "tap",
+     "label": "Mục lục",
+     "to": "6.5",
+     "to_screen": "TocSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Cỡ chữ và nền đọc",
+     "to": "6.2",
+     "to_screen": "ReaderSettingsSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Thêm, báo sai chữ",
+     "to": "6.6",
+     "to_screen": "ReportTypoSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Giọng đọc và tốc độ",
+     "to": "12.2",
+     "to_screen": "VoiceSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Lặp lại, 7 biến",
+     "to": "12.3",
+     "to_screen": "RepeatSheet"
+    },
+    {
+     "trigger": "tap",
+     "label": "Đọc lại",
+     "to": "12.1",
+     "to_screen": "ReaderReadAloud"
+    },
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "6.1",
+     "to_screen": "Reader"
+    }
+   ],
+   "entered_from": [
+    "12.1"
+   ]
+  },
+  {
+   "id": "12.6",
+   "screen": "MeditationSoundSheet",
+   "title": "Âm nền khi thiền",
+   "flow": 12,
+   "flow_title": "Bản 2 (mẫu): đọc to, âm nền",
+   "size_dp": [
+    360,
+    800
+   ],
+   "scrolls": false,
+   "design_png": "1 - Screens Reskin/12.06_MeditationSoundSheet.png",
+   "design_html": "5 - Screen HTML/12.06_MeditationSoundSheet.html",
+   "original_png": null,
+   "overlay": true,
+   "paywall": null,
+   "premium_gate": null,
+   "ads": {},
+   "actions": [
+    {
+     "trigger": "tap",
+     "label": "Xong",
+     "to": "9.1",
+     "to_screen": "MeditationSetup"
+    }
+   ],
+   "entered_from": [
+    "9.1"
+   ]
+  }
+ ]
+}

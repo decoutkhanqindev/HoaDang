@@ -1,0 +1,64 @@
+# Kiến trúc
+
+Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle: import sai thì compiler chặn. Lý do và sơ đồ:
+`docs/tech-design.md` mục 3–4.
+
+## Module
+
+| Module | Chứa | Được phụ thuộc vào |
+|---|---|---|
+| `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics | Không module nào của app |
+| `core:calendar` | Âm lịch, can chi, tiết khí, bộ tính lịch vạn sự | `core:common` |
+| `core:domain` | Model nghiệp vụ, interface `XxxRepository`, `XxxUseCase`, bộ tính lịch nhắc | `core:common`, `core:calendar` |
+| `core:database` | Room 3: entity, DAO, migration | `core:common` |
+| `core:datastore` | `DataStoreManager`, `XxxPrefs` | `core:common` |
+| `core:content` | Đọc gói nội dung đóng gói và bản cập nhật, chỉ mục tìm kiếm | `core:common`, `core:calendar` |
+| `core:data` | `XxxRepositoryImpl`, mapper, dựng dữ liệu cho widget | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:calendar`, `core:common` |
+| `core:platform` | Manager phụ thuộc nền tảng (nhắc, âm thanh, rung, chia sẻ, mở cài đặt, quyền thông báo, widget) | `core:domain`, `core:common` |
+| `core:designsystem` | Theme, `AppXxx`, `AppModifiers`, icon, font | `core:common` |
+| `core:ui` | `BaseViewModel`, `LaunchedWithLifecycleEffect`, `LocalTag` / `AppTagProvider`, `NavExt` | `core:designsystem`, `core:navigation`, `core:common` |
+| `core:navigation` | `AppDestination` (sealed, mọi màn) | Không module nào của app |
+| `feature:*` | Presentation của một nhóm màn | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`, Manager của `core:datastore` / `core:platform` |
+| `shared` | `App()`, `AppNavDisplay`, `initKoin()`, framework iOS | Mọi module trên |
+| `androidApp` | `Application`, `MainActivity`, receiver, widget Glance | `shared`, `core:data`, `core:platform` |
+| `iosApp` | SwiftUI App, Widget Extension | Framework của `shared` |
+
+- `feature:*` KHÔNG phụ thuộc `core:data`, `core:database`, `core:content`, hay feature khác. Mở màn của feature khác: phát
+  Effect, Screen đẩy `AppDestination` tương ứng.
+- Thêm module mới phải hỏi user, rồi cập nhật bảng này và `docs/tech-design.md` mục 3.
+
+## Layer
+
+- `core:domain` thuần Kotlin, chỉ có `commonMain`: KHÔNG Compose, Koin, Room, DataStore, Ktor, kotlinx-serialization,
+  không `androidx.*` (trừ annotation thuần nếu thật cần).
+- `core:data` / `core:database` / `core:datastore` / `core:content`: KHÔNG Compose, không import presentation.
+- Presentation (`feature:*`, `core:ui`): dùng UseCase và Manager; KHÔNG Repository Impl, DAO, DataSource.
+- `commonMain` KHÔNG import `android.*`, `platform.*` (iOS), `java.*`. API nền tảng chỉ ở `androidMain` / `iosMain` /
+  `androidApp` / `iosApp`.
+
+## Luồng dữ liệu
+
+- Dữ liệu nghiệp vụ (âm lịch, ngày giỗ, sự kiện, nội dung, phiên tu tập): ViewModel → UseCase → Repository. Interface ở
+  `core:domain`, Impl ở `core:data`, nối ở Koin module của `core:data`.
+- Hạ tầng app-shell (cài đặt, lần đầu mở, nhắc, âm thanh, rung, chia sẻ, widget): đi qua `XxxManager`, inject thẳng nơi
+  dùng, không bọc UseCase / Repository.
+- Cài đặt không có model domain / UseCase: nơi dùng inject `DataStoreManager`, presentation map thẳng
+  `XxxPrefs.toUiModel()`.
+- Qua biên layer phải map: entity / DTO / nội dung → model domain (mapper ở `core:data`) → `XxxUiModel` (`toUiModel()` ở
+  `feature:*/presentation/model/`).
+
+## Manager
+
+- Manager = 1 class `XxxManager`, Koin `single`, tự tạo scope `SupervisorJob() + Dispatchers.IO / Default`, expose
+  `StateFlow` nóng, tự xử lý lỗi (không trả `Result`), chỉ primitive / model nhỏ qua biên (như Aodamn).
+- Khác Aodamn (KMP): Manager cần API của nền tảng thì khai `interface XxxManager` ở `commonMain`, bản cài đặt
+  `AndroidXxxManager` ở `androidMain` và `IosXxxManager` ở `iosMain`, nối trong `platformModule` của Koin. Không dùng
+  `expect` / `actual` class (Kotlin còn để Beta).
+- Signal hạ tầng mới → Manager mới, không UseCase / Repository / `object` trong `core:common`.
+- `KoinComponent` chỉ ở receiver / service / widget của `androidApp` và điểm nối Swift ↔ Kotlin của `shared`.
+
+## Lỗi
+
+- Không có exception riêng của domain. Lỗi nguồn dữ liệu xử lý ngay ở Impl / Manager trong `catch` của
+  `withContextCatching` (log cảnh báo + giá trị dự phòng có nghĩa), không trả `null` để báo lỗi.
+- UseCase một lần trả `Result<T>` (`suspendRunCatching`); UseCase theo dõi trả `Flow<T>`, không bọc `Result`.

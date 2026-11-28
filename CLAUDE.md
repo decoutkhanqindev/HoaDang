@@ -1,0 +1,107 @@
+# CLAUDE.md
+
+Hướng dẫn cho Claude Code (và dev) khi làm việc trong project này. Code mới phải theo đúng rule ở đây và trong
+`.claude/rules/`, không trôi về pattern Android / Compose / KMP chung chung. Code hiện có mâu thuẫn với rule → theo rule và
+báo lại.
+
+## Project
+
+- App lịch âm, Lễ Việt và tu tập (Phật pháp) cho người Việt, chạy Android và iOS. Dự án cá nhân.
+- Kotlin Multiplatform + Compose Multiplatform · Clean Architecture + MVI · Navigation 3 · Koin · Coroutines / Flow ·
+  Room 3 · DataStore. Pattern và quy ước lấy theo repo
+  [decoutkhanqindev/Aodamn](https://github.com/decoutkhanqindev/Aodamn); chỗ khác Aodamn vì KMP / nhiều module được
+  ghi rõ trong rule và trong `docs/tech-design.md`.
+- Package gốc `com.decoutkhanqindev.<app>` (đổi khi chốt tên app). Phiên bản thư viện: `gradle/libs.versions.toml`.
+- Tài liệu:
+  - `docs/prd.md`: yêu cầu sản phẩm;
+  - `docs/tech-design.md`: kiến trúc, module, quyết định kỹ thuật;
+  - `docs/features/<tính năng>.md`: spec từng tính năng (khung ở `docs/features/README.md`);
+  - `docs/research/`: nghiên cứu thị trường làm bằng chứng cho PRD.
+- Trạng thái: mới có bộ khởi tạo, chưa có code. Thứ tự dựng dự án: `docs/tech-design.md` mục 17.
+- Chưa có module ads.
+
+## Commands
+
+- Verify nhanh Android: `./gradlew :androidApp:compileDebugKotlin`
+- Verify nhanh iOS: `./gradlew :shared:compileKotlinIosSimulatorArm64`
+- Test một module: `./gradlew :<module>:allTests`; chạy riêng một class khi đang sửa
+- Kiểm rule: `bash tools/check-rules.sh` (phải ra 0 vi phạm)
+- Build, cài Android: `./gradlew :androidApp:assembleDebug`; iOS: mở `iosApp/` bằng Xcode
+- Build treo → `./gradlew --stop`. Báo thiếu resource dù file còn → `./gradlew --stop` rồi
+  `./gradlew clean :androidApp:assembleDebug --no-configuration-cache`
+
+## Hard rules ⚠️
+
+- **Git — KHÔNG tự chạy khi chưa được phép:** `git commit` · `git push` / `--force` · `git reset --hard` ·
+  `git rebase` · `git merge` · `git branch -D`.
+- Commit message không thêm dòng `Co-Authored-By` (hay trailer đồng tác giả nào khác).
+- Commit theo Conventional Commits: `type(scope): mô tả mệnh lệnh ngắn` (scope tuỳ chọn, thường là tên module; `feat`,
+  `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `chore`). Một commit một thay đổi hoàn chỉnh, không thêm file
+  IDE, build, secret hay artifact tạm.
+- Thêm dependency, thêm module Gradle, thêm permission (AndroidManifest, Info.plist, entitlement), hoặc xoá code /
+  resource đang dùng → hỏi trước.
+- Xong việc phải: hai lệnh verify ở trên pass + `bash tools/check-rules.sh` ra 0 vi phạm + test của module đã sửa pass.
+- **Không viết comment** (`//`, `/* */`, KDoc) trong Kotlin / Swift / Gradle, chỉ thêm khi user yêu cầu; ngoại lệ duy
+  nhất `// TODO:`. Lý do / ngữ cảnh ghi ở commit message, CHANGELOG, tài liệu.
+- Nội dung thiêng (văn khấn, kinh, chú) chỉ lấy từ gói nội dung đã duyệt; không tự viết, không tự sửa chữ.
+
+## Kiến trúc (tóm tắt)
+
+Chi tiết và bảng phụ thuộc: `.claude/rules/architecture.md`, `docs/tech-design.md` mục 3–4.
+
+- `androidApp` (điểm vào Android) · `iosApp` (Xcode) · `shared` (composition root: `App()`, `AppNavDisplay`,
+  `initKoin()`, framework iOS) · `build-logic` (convention plugin).
+- `core:common` · `core:calendar` · `core:domain` · `core:database` · `core:datastore` · `core:content` · `core:data` ·
+  `core:platform` · `core:designsystem` · `core:ui` · `core:navigation`.
+- `feature:*`: mỗi module là phần presentation (MVI) của một nhóm màn; không phụ thuộc feature khác, không phụ thuộc
+  `core:data` / `core:database` / `core:content`.
+- Dữ liệu nghiệp vụ: ViewModel → UseCase → Repository (interface ở `core:domain`, Impl ở `core:data`). Hạ tầng (cài
+  đặt, nhắc, âm thanh, widget…) đi qua `XxxManager` inject thẳng nơi dùng.
+- Code chung ở `commonMain`; API của nền tảng chỉ ở `androidMain` / `iosMain` / `androidApp` / `iosApp`.
+
+## Rule theo chủ đề (`.claude/rules/`)
+
+| File | Nạp khi | Nội dung |
+|---|---|---|
+| `architecture.md` | Luôn luôn | Module, phụ thuộc, layer, Manager, map dữ liệu |
+| `conventions.md` | Luôn luôn | Đặt tên, ngôn ngữ, cách viết code chung |
+| `presentation-mvi.md` | Sửa `feature/`, `core/ui/`, `shared/` | MVI: Screen / Content / ViewModel / State / Intent / Effect |
+| `compose-ui.md` | Sửa code Compose, `composeResources/` | Theme, component, modifier, resources, preview, trợ năng |
+| `navigation.md` | Sửa `core/navigation/`, `shared/`, `*Screen.kt` | Navigation 3 trên KMP |
+| `coroutines.md` | Sửa file `.kt` | Helper `-Catching`, dispatcher, Flow |
+| `data.md` | Sửa `core/domain`, `core/data`, `core/database`, `core/datastore`, `core/content` | Repository, Room, DataStore, gói nội dung |
+| `calendar.md` | Sửa `core/calendar/` | Âm lịch, lịch vạn sự |
+| `platform.md` | Sửa `androidMain`, `iosMain`, `androidApp`, `iosApp`, `core/platform/` | Thông báo, báo thức, widget, âm thanh |
+| `testing.md` | Sửa test | Cách test |
+| `dependencies.md` | Sửa Gradle, version catalog | Thư viện, plugin, convention plugin |
+
+Khác Aodamn: Aodamn giữ mọi rule trong CLAUDE.md. Dự án này nhiều module nên tách rule theo đường dẫn, để agent chỉ
+nạp phần liên quan tới file đang sửa.
+
+## Quy trình làm tính năng
+
+- Trước khi code một tính năng: đọc `docs/features/<tính năng>.md`. Chưa có spec thì viết spec theo khung
+  `docs/features/README.md` và chốt với user trước.
+- PRD là nguồn yêu cầu, tech-design là nguồn kiến trúc. Hai chỗ mâu thuẫn nhau, hoặc mâu thuẫn với rule → hỏi user.
+- UI làm theo design khi đã có design; số đo lấy từ design, không tự chế state / hiệu ứng ngoài design.
+- Kết quả trung gian (plan, mock, danh sách màn) để trong `plans/`.
+
+## Skills và agent
+
+- CLAUDE.md và `.claude/rules/` là chuẩn: skill / agent trong `.claude/` khác thì theo CLAUDE.md và rule. Rule mới của
+  user ghi vào CLAUDE.md hoặc đúng file rule, kèm một check trong `tools/check-rules.sh` nếu grep được; không ghi vào
+  skill.
+- Code do agent viết (Kiro, subagent, cả Claude tự viết): trước khi báo xong phải review. `/code-review` và `/simplify`
+  chạy mặc định khi có code; perf và ANR là tuỳ chọn, **chỉ chạy khi diff đụng phần liên quan**:
+
+  | Thay đổi đụng | Chạy |
+  |---|---|
+  | Mọi thay đổi có code | `/code-review` (bug logic, mức `medium`) + `/simplify` (gọn hoá) |
+  | UI Compose: recomposition, danh sách, hoạt ảnh nặng (tuỳ chọn) | skill `jetpack-compose-performance` |
+  | I/O, coroutine / luồng, việc nặng có thể nằm trên main, khởi động app, receiver / service / WorkManager, thông báo, báo thức, âm thanh, widget (tuỳ chọn) | skill `anr-audit-and-fix` |
+  | Chỉ tài liệu, chuỗi, asset | Không chạy, ghi một dòng là bỏ qua |
+
+  Sửa vi phạm rồi mới coi là xong; báo cáo ghi đã chạy bước nào và vì sao.
+- **Mặc định tự làm, không tạo agent** (agent phải đọc lại toàn bộ ngữ cảnh, tốn token). Chỉ dùng agent khi user bảo;
+  agent đang chạy cùng việc thì SendMessage tiếp.
+- Giữ CLAUDE.md dưới 200 dòng; chỉ ghi thứ code, README và tài liệu không nói.

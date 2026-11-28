@@ -1,0 +1,667 @@
+{
+ "generated": "2026-11-28",
+ "assets": [
+  {
+   "id": "hd-today",
+   "kind": "icon",
+   "desc": "Hôm nay: tờ lịch xé, mặt trời (dương lịch)",
+   "used_in": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.7",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.4",
+    "7.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-today.svg",
+    "common": "common/composeResources/drawable/ic_hd_today.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-calendar",
+   "kind": "icon",
+   "desc": "Lịch: tờ lịch tháng, trăng khuyết (âm lịch)",
+   "used_in": [
+    "1.4",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.7",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.4",
+    "7.1",
+    "10.8"
+   ],
+   "files": {
+    "src": "src/icons/hd-calendar.svg",
+    "common": "common/composeResources/drawable/ic_hd_calendar.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-rites",
+   "kind": "icon",
+   "desc": "Lễ Việt: bát hương ba nén nhang",
+   "used_in": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.7",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.4",
+    "7.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-rites.svg",
+    "common": "common/composeResources/drawable/ic_hd_rites.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-practice",
+   "kind": "icon",
+   "desc": "Tu tập: hoa sen",
+   "used_in": [
+    "1.4",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.6",
+    "2.7",
+    "2.8",
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.4",
+    "7.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-practice.svg",
+    "common": "common/composeResources/drawable/ic_hd_practice.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-mo",
+   "kind": "icon",
+   "desc": "Gõ mõ: mõ gỗ tròn có khe miệng, dùi gõ",
+   "used_in": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.6",
+    "2.7",
+    "7.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-mo.svg",
+    "common": "common/composeResources/drawable/ic_hd_mo.xml",
+    "android_widget": "android/res/drawable/ic_hd_mo.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-mo.imageset/hd-mo.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-bell",
+   "kind": "icon",
+   "desc": "Chuông đồng của chùa (chuông chánh niệm, tiếng chuông)",
+   "used_in": [
+    "5.4",
+    "7.1",
+    "7.10",
+    "9.9",
+    "10.3",
+    "12.6"
+   ],
+   "files": {
+    "src": "src/icons/hd-bell.svg",
+    "common": "common/composeResources/drawable/ic_hd_bell.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-khanh",
+   "kind": "icon",
+   "desc": "Khánh: pháp khí treo hình mây",
+   "used_in": [
+    "12.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-khanh.svg",
+    "common": "common/composeResources/drawable/ic_hd_khanh.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-mala",
+   "kind": "icon",
+   "desc": "Chuỗi hạt: vòng hạt, hạt mẫu châu và tua",
+   "used_in": [
+    "12.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-mala.svg",
+    "common": "common/composeResources/drawable/ic_hd_mala.xml",
+    "android_widget": "android/res/drawable/ic_hd_mala.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-mala.imageset/hd-mala.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-incense",
+   "kind": "icon",
+   "desc": "Nén nhang trong bát nhỏ, khói bay",
+   "used_in": [
+    "5.4"
+   ],
+   "files": {
+    "src": "src/icons/hd-incense.svg",
+    "common": "common/composeResources/drawable/ic_hd_incense.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-lantern",
+   "kind": "icon",
+   "desc": "Hoa đăng: đèn hoa sen trên mặt nước",
+   "used_in": [],
+   "files": {
+    "src": "src/icons/hd-lantern.svg",
+    "common": "common/composeResources/drawable/ic_hd_lantern.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-sutra",
+   "kind": "icon",
+   "desc": "Kinh sách: bìa có dải tên, dây đánh dấu",
+   "used_in": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.6",
+    "2.7",
+    "7.1",
+    "8.1",
+    "8.4",
+    "10.8"
+   ],
+   "files": {
+    "src": "src/icons/hd-sutra.svg",
+    "common": "common/composeResources/drawable/ic_hd_sutra.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-scroll",
+   "kind": "icon",
+   "desc": "Văn khấn: tờ sớ cuộn hai đầu",
+   "used_in": [
+    "4.7",
+    "4.9",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.5",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "8.1",
+    "8.4",
+    "10.8"
+   ],
+   "files": {
+    "src": "src/icons/hd-scroll.svg",
+    "common": "common/composeResources/drawable/ic_hd_scroll.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-portrait",
+   "kind": "icon",
+   "desc": "Người đã khuất: khung ảnh thờ, ô vòm, dây treo",
+   "used_in": [
+    "1.5",
+    "1.6",
+    "3.4",
+    "3.5",
+    "3.6",
+    "4.3",
+    "5.4",
+    "10.3",
+    "11.2",
+    "11.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-portrait.svg",
+    "common": "common/composeResources/drawable/ic_hd_portrait.xml",
+    "android_widget": "android/res/drawable/ic_hd_portrait.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-portrait.imageset/hd-portrait.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-tray",
+   "kind": "icon",
+   "desc": "Sắm lễ: mâm ngũ quả trên đĩa có chân",
+   "used_in": [
+    "5.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-tray.svg",
+    "common": "common/composeResources/drawable/ic_hd_tray.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-moon-full",
+   "kind": "icon",
+   "desc": "Rằm: trăng tròn",
+   "used_in": [
+    "1.5",
+    "5.4",
+    "10.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-moon-full.svg",
+    "common": "common/composeResources/drawable/ic_hd_moon_full.xml",
+    "android_widget": "android/res/drawable/ic_hd_moon_full.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-moon-full.imageset/hd-moon-full.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-moon-new",
+   "kind": "icon",
+   "desc": "Mùng 1: trăng non",
+   "used_in": [
+    "11.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-moon-new.svg",
+    "common": "common/composeResources/drawable/ic_hd_moon_new.xml",
+    "android_widget": "android/res/drawable/ic_hd_moon_new.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-moon-new.imageset/hd-moon-new.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-hours",
+   "kind": "icon",
+   "desc": "Giờ hoàng đạo: vòng 12 giờ quanh tâm",
+   "used_in": [
+    "1.6",
+    "11.1",
+    "11.2",
+    "11.3"
+   ],
+   "files": {
+    "src": "src/icons/hd-hours.svg",
+    "common": "common/composeResources/drawable/ic_hd_hours.xml",
+    "android_widget": "android/res/drawable/ic_hd_hours.xml",
+    "ios_widget": "ios/WidgetAssets.xcassets/hd-hours.imageset/hd-hours.svg"
+   },
+   "platforms": "common + widget Android/iOS"
+  },
+  {
+   "id": "hd-convert",
+   "kind": "icon",
+   "desc": "Đổi ngày âm dương: mặt trời, trăng, hai mũi tên",
+   "used_in": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.10",
+    "4.12"
+   ],
+   "files": {
+    "src": "src/icons/hd-convert.svg",
+    "common": "common/composeResources/drawable/ic_hd_convert.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-bodhi",
+   "kind": "icon",
+   "desc": "Thiền: lá bồ đề",
+   "used_in": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.6",
+    "2.7",
+    "7.1"
+   ],
+   "files": {
+    "src": "src/icons/hd-bodhi.svg",
+    "common": "common/composeResources/drawable/ic_hd_bodhi.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-festival",
+   "kind": "icon",
+   "desc": "Dịp lễ: đèn lồng",
+   "used_in": [
+    "1.5",
+    "3.1",
+    "3.2",
+    "3.3",
+    "5.4",
+    "10.3",
+    "10.4",
+    "10.8"
+   ],
+   "files": {
+    "src": "src/icons/hd-festival.svg",
+    "common": "common/composeResources/drawable/ic_hd_festival.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "hd-candle",
+   "kind": "icon",
+   "desc": "Đèn nến",
+   "used_in": [],
+   "files": {
+    "src": "src/icons/hd-candle.svg",
+    "common": "common/composeResources/drawable/ic_hd_candle.xml"
+   },
+   "platforms": "common"
+  },
+  {
+   "id": "ill-lotus",
+   "kind": "illustration",
+   "desc": "Hoa sen sau lớp kính (nền mọi màn), một màu, độ trong theo từng cánh; tô màu đỏ / xanh theo token khi vẽ",
+   "used_in": [
+    "mọi màn có nền hoa sen",
+    "1.1"
+   ],
+   "platforms": "common",
+   "files": {
+    "src": "src/illustrations/lotus.svg",
+    "common": "common/composeResources/drawable/ill_lotus.xml"
+   }
+  },
+  {
+   "id": "ill-portrait-lantern",
+   "kind": "illustration",
+   "desc": "Ảnh mặc định trong khung ảnh thờ khi chưa đặt ảnh: đèn hoa sen thắp sáng",
+   "used_in": [
+    "4.1",
+    "4.2",
+    "4.4",
+    "4.12"
+   ],
+   "platforms": "common",
+   "files": {
+    "src": "src/illustrations/portrait-lantern.svg",
+    "common": "common/composeResources/drawable/ill_portrait_lantern.xml"
+   }
+  },
+  {
+   "id": "app-icon",
+   "kind": "launcher",
+   "desc": "Icon app: tờ lịch dải xanh hai lỗ ghim, đèn hoa sen đỏ có ngọn lửa",
+   "used_in": [
+    "màn hình chính",
+    "store",
+    "1.1"
+   ],
+   "platforms": "android + ios",
+   "files": {
+    "src": "src/launcher/app-icon-default.svg",
+    "android_adaptive": "android/res/mipmap-anydpi-v26/ic_launcher.xml",
+    "android_background": "android/res/drawable/ic_launcher_background.xml",
+    "android_foreground": "android/res/drawable/ic_launcher_foreground.xml",
+    "android_monochrome": "android/res/drawable/ic_launcher_monochrome.xml",
+    "android_round": "android/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+    "play_512": "android/play/ic_launcher_512.png",
+    "ios_1024": "ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "ios_1024_dark": "ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-dark.png",
+    "ios_1024_tinted": "ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024-tinted.png"
+   },
+   "sizes": {
+    "play_512": [
+     512,
+     512
+    ],
+    "ios_1024": [
+     1024,
+     1024
+    ],
+    "ios_1024_dark": [
+     1024,
+     1024
+    ],
+    "ios_1024_tinted": [
+     1024,
+     1024
+    ]
+   }
+  },
+  {
+   "id": "splash",
+   "kind": "splash",
+   "desc": "Hình đèn hoa sen ở màn chờ hệ thống (trước 1.1), nền #E8ECF2",
+   "used_in": [
+    "màn chờ hệ thống",
+    "1.1"
+   ],
+   "platforms": "android + ios",
+   "files": {
+    "src": "src/launcher/splash-glyph.svg",
+    "android": "android/res/drawable/ic_splash.xml",
+    "ios": "ios/Assets.xcassets/LaunchLogo.imageset/launch-logo.svg"
+   }
+  },
+  {
+   "id": "notification-icon",
+   "kind": "notification",
+   "desc": "Icon nhỏ của thông báo Android (setSmallIcon): đèn hoa sen một màu trắng. iOS dùng icon app.",
+   "used_in": [
+    "1.5",
+    "2.8",
+    "9.11",
+    "11.4"
+   ],
+   "platforms": "android (iOS: icon app)",
+   "files": {
+    "android": "android/res/drawable/ic_stat_hoadang.xml",
+    "ios": "ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+   }
+  },
+  {
+   "id": "widget-preview-day",
+   "kind": "widget-preview",
+   "desc": "Ảnh xem trước widget day trong bảng chọn widget, Android 11 (previewImage). Android 12 trở lên dùng previewLayout / bản xem trước sinh tự động; iOS dùng bản xem trước trực tiếp của WidgetKit.",
+   "used_in": [
+    "11.2"
+   ],
+   "platforms": "android",
+   "files": {
+    "android_mdpi": "android/res/drawable-mdpi/widget_preview_day.png",
+    "android_hdpi": "android/res/drawable-hdpi/widget_preview_day.png",
+    "android_xhdpi": "android/res/drawable-xhdpi/widget_preview_day.png",
+    "android_xxhdpi": "android/res/drawable-xxhdpi/widget_preview_day.png",
+    "android_xxxhdpi": "android/res/drawable-xxxhdpi/widget_preview_day.png"
+   },
+   "sizes": {
+    "android_mdpi": [
+     156,
+     156
+    ],
+    "android_hdpi": [
+     234,
+     234
+    ],
+    "android_xhdpi": [
+     312,
+     312
+    ],
+    "android_xxhdpi": [
+     468,
+     468
+    ],
+    "android_xxxhdpi": [
+     624,
+     624
+    ]
+   }
+  },
+  {
+   "id": "widget-preview-wide",
+   "kind": "widget-preview",
+   "desc": "Ảnh xem trước widget wide trong bảng chọn widget, Android 11 (previewImage). Android 12 trở lên dùng previewLayout / bản xem trước sinh tự động; iOS dùng bản xem trước trực tiếp của WidgetKit.",
+   "used_in": [
+    "11.2"
+   ],
+   "platforms": "android",
+   "files": {
+    "android_mdpi": "android/res/drawable-mdpi/widget_preview_wide.png",
+    "android_hdpi": "android/res/drawable-hdpi/widget_preview_wide.png",
+    "android_xhdpi": "android/res/drawable-xhdpi/widget_preview_wide.png",
+    "android_xxhdpi": "android/res/drawable-xxhdpi/widget_preview_wide.png",
+    "android_xxxhdpi": "android/res/drawable-xxxhdpi/widget_preview_wide.png"
+   },
+   "sizes": {
+    "android_mdpi": [
+     328,
+     156
+    ],
+    "android_hdpi": [
+     492,
+     234
+    ],
+    "android_xhdpi": [
+     656,
+     312
+    ],
+    "android_xxhdpi": [
+     984,
+     468
+    ],
+    "android_xxxhdpi": [
+     1312,
+     624
+    ]
+   }
+  },
+  {
+   "id": "widget-preview-countdown",
+   "kind": "widget-preview",
+   "desc": "Ảnh xem trước widget countdown trong bảng chọn widget, Android 11 (previewImage). Android 12 trở lên dùng previewLayout / bản xem trước sinh tự động; iOS dùng bản xem trước trực tiếp của WidgetKit.",
+   "used_in": [
+    "11.2"
+   ],
+   "platforms": "android",
+   "files": {
+    "android_mdpi": "android/res/drawable-mdpi/widget_preview_countdown.png",
+    "android_hdpi": "android/res/drawable-hdpi/widget_preview_countdown.png",
+    "android_xhdpi": "android/res/drawable-xhdpi/widget_preview_countdown.png",
+    "android_xxhdpi": "android/res/drawable-xxhdpi/widget_preview_countdown.png",
+    "android_xxxhdpi": "android/res/drawable-xxxhdpi/widget_preview_countdown.png"
+   },
+   "sizes": {
+    "android_mdpi": [
+     156,
+     156
+    ],
+    "android_hdpi": [
+     234,
+     234
+    ],
+    "android_xhdpi": [
+     312,
+     312
+    ],
+    "android_xxhdpi": [
+     468,
+     468
+    ],
+    "android_xxxhdpi": [
+     624,
+     624
+    ]
+   }
+  },
+  {
+   "id": "widget-preview-month",
+   "kind": "widget-preview",
+   "desc": "Ảnh xem trước widget month trong bảng chọn widget, Android 11 (previewImage). Android 12 trở lên dùng previewLayout / bản xem trước sinh tự động; iOS dùng bản xem trước trực tiếp của WidgetKit.",
+   "used_in": [
+    "11.2"
+   ],
+   "platforms": "android",
+   "files": {
+    "android_mdpi": "android/res/drawable-mdpi/widget_preview_month.png",
+    "android_hdpi": "android/res/drawable-hdpi/widget_preview_month.png",
+    "android_xhdpi": "android/res/drawable-xhdpi/widget_preview_month.png",
+    "android_xxhdpi": "android/res/drawable-xxhdpi/widget_preview_month.png",
+    "android_xxxhdpi": "android/res/drawable-xxxhdpi/widget_preview_month.png"
+   },
+   "sizes": {
+    "android_mdpi": [
+     328,
+     328
+    ],
+    "android_hdpi": [
+     492,
+     492
+    ],
+    "android_xhdpi": [
+     656,
+     656
+    ],
+    "android_xxhdpi": [
+     984,
+     984
+    ],
+    "android_xxxhdpi": [
+     1312,
+     1312
+    ]
+   }
+  }
+ ]
+}

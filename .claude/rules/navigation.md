@@ -1,0 +1,25 @@
+---
+paths:
+  - "core/navigation/**"
+  - "shared/**/*.kt"
+  - "feature/**/*Screen.kt"
+---
+
+# Navigation 3 (KMP)
+
+- Chỉ Navigation 3, bản đa nền tảng của JetBrains (`org.jetbrains.androidx.navigation3`). Không navigation-compose.
+- Destination: `@Serializable` trong `sealed interface AppDestination : NavKey` ở `core:navigation`; không tham số thì
+  `data object`, có tham số thì `data class` với field primitive / `@Serializable`.
+- Trên iOS không có serialization bằng reflection: back stack tạo bằng `rememberNavBackStack(config, start)`, trong đó
+  `config` là `SavedStateConfiguration` đăng ký `polymorphic(NavKey::class) { subclassesOfSealed<AppDestination>() }`.
+  Không dùng overload không có `config`.
+- Màn mới = thêm destination vào `AppDestination` + `screen<XxxDestination> { dest -> XxxScreen(…) }` trong
+  `AppNavDisplay` (hàm bọc `entry`, tự cấp `LocalTag` = `K::class.simpleName`).
+- `NavDisplay` phải đủ 2 decorator: saveable state holder + ViewModel store (`lifecycle-viewmodel-navigation3`).
+- Chỉ Screen đụng `backStack`; ViewModel phát Effect. Thay cả stack: `navigateTo(dest, preserveState = false)`;
+  `navigateTo(dest)` xoá mọi màn giữa root và dest nên mở màn chồng lên dùng `backStack.add`; quay lại luôn
+  `navigateBack()`. Không `backStack.remove…` (back stack rỗng làm `NavDisplay` crash).
+- Tab chính theo `MainNavDisplay` của Aodamn: `Scaffold` chứa thanh tab và `NavDisplay` của các tab, không ViewModel;
+  mỗi tab là Screen đủ bộ. Lần đầu mở app theo `OnboardingNavDisplay` (back stack riêng).
+- Mở app từ thông báo / widget: nền tảng đổi Intent / URL / payload thành `LaunchTarget` rồi truyền vào
+  `App(launchTarget)`; chỉ `shared` đẩy destination. Feature không đọc Intent / URL.
