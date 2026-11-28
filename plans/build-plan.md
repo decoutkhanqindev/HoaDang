@@ -71,7 +71,7 @@ M-iOS: viết code iOS sau M8 (chưa build); build, test khi có Mac có Xcode (
 |---|---|---|---|---|---|
 | M0 | Chốt các câu ở mục 10 (xong 28/11/2026) | | | Quyết định ghi vào tech-design mục 18 và file này | |
 | M1 | Repo, khung Gradle, `androidApp`, AVD, spike công cụ | M0 | Không: một người làm, gần như toàn file chung | `:androidApp:assembleDebug` pass; app mở màn trống trên AVD `hoadang`; render được một preview của module KMP; một test UI JVM mẫu pass; `check-rules.sh` 0 vi phạm | Nhỏ |
-| M2 | Nền: M2a, M2b (làn 1), M2c (làn 2) | M1 | M2a → M2b ∥ M2c | U1–U8, U10, U12; C1–C16 (fixture 100%); D1–D12 (D11 trên AVD `hoadang-api30`); preview mọi component so với bản vẽ | Lớn |
+| M2 | Nền: M2a, M2b (làn 1), M2c (làn 2) | M1 | M2a → M2b ∥ M2c | U1–U8, U10, U12; C1–C16 (fixture, trừ 31 tháng lệch đã liệt kê); D1–D12 (D11 trên AVD `hoadang-api30`); preview mọi component so với bản vẽ | Lớn |
 | M3 | Dữ liệu: M3a → M3b → M3c | M2a, M2b | Làn 1; M2c vẫn chạy ở làn 2 | T1–T18 (T3, T14 trên AVD); test dữ liệu của từng F (bảng gán, mục 3) | Lớn |
 | M4 | Manager Android, spike nền tảng Android | M3a | Hai nhóm Manager, chia cho làn rảnh; nhóm 2 và spike chạy cùng M6 | P1; báo cáo spike; lượt máy ảo P3, P9 | Vừa |
 | M5 | Khung app `shared`, màn tạm mọi destination, `SplashScreen`, `LaunchTarget` | M2a, khung của M2c; Koin đủ khi M3, M4 xong | Không | U9, U11; mở được mọi tab, back stack đúng shared-architecture mục 2.2; process death trên AVD | Nhỏ |

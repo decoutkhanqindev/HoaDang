@@ -165,7 +165,7 @@ Mỗi bước có đặc tả riêng; bước sau dựa trên bước trước. 
 | 0 | Chốt tech-design mục 18 việc 1, 2, 3, 4, 5, 6, 9 | | | Đã chốt 28/11/2026 ([build-plan](../../plans/build-plan.md) mục 10) |
 | 1 | Khung Gradle, `build-logic`, module rỗng, `androidApp`, `iosApp` (tech-design mục 17 bước 2) | Mục 6 dưới | 0 | `:androidApp:assembleDebug` pass; `iosApp` và lệnh compile iOS ở mốc M-iOS (build-plan, README quyết định 12) |
 | 2a | `core:common`, `core:ui`, `core:navigation` (port Aodamn, tech-design mục 16) | [`shared-common-ui.md`](shared-common-ui.md) | 1 | Test `core:common` pass |
-| 2b | `core:calendar` + bộ test 1900–2100 | [`shared-calendar.md`](shared-calendar.md) | 1 | Test so fixture pass 100% |
+| 2b | `core:calendar` + bộ test 1900–2100 | [`shared-calendar.md`](shared-calendar.md) | 1 | Test so fixture: khớp mọi tháng trừ 31 tháng lệch đã liệt kê |
 | 2c | `core:designsystem`: theme, component, motion | [`shared-designsystem.md`](shared-designsystem.md) | 1 | Preview mọi component, so ảnh với bản vẽ |
 | 3 | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:data` | [`shared-data.md`](shared-data.md) | 2a, 2b | Test UseCase, mapper, Prefs, migration pass |
 | 4 | `core:platform`: Manager và bản cài đặt hai nền tảng | [`shared-platform.md`](shared-platform.md) | 2a, 3 | Spike Android của tech-design mục 17 bước 4 xong trước luồng cần nó (build-plan M4); spike iOS ở M-iOS |

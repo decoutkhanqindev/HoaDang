@@ -201,7 +201,7 @@ Mỗi màn mới có đủ: `XxxScreen.kt`, `XxxContent.kt`, `XxxViewModel.kt`, 
 - Code Kotlin thuần trong commonMain, không phụ thuộc nền tảng; dùng `LocalDate` của kotlinx-datetime.
 - API dự kiến: đổi dương → âm và âm → dương (có tháng nhuận), can chi ngày / tháng / năm, tiết khí. Tiết khí tính theo kinh độ Mặt Trời (hàm `getSunLongitude` trong bài của tác giả).
 - Lịch vạn sự (hoàng đạo, sao, trực, việc nên / kiêng, tuổi xung) đọc quy tắc dạng dữ liệu từ gói nội dung, không viết cứng trong code.
-- **Test:** chương trình JavaScript của tác giả dùng bảng tính sẵn cho 1800–2199 ([Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/calrules.html)). Dùng nó sinh fixture để so mọi ngày từ 1900 đến 2100 (PRD F01, F02).
+- **Test:** chương trình JavaScript của tác giả dùng bảng tính sẵn cho 1800–2199 ([Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/calrules.html)). Dùng nó sinh fixture để so mọi ngày từ 1900 đến 2100 (PRD F01, F02). App tính bằng thuật toán UTC+7, không nhúng bảng (tệp JS chỉ cho dùng phi thương mại); bảng lệch thuật toán 31 / 2486 tháng (28 tháng trước 1968, 3 tháng ở 2054, 2072, 2077), test liệt kê rõ từng tháng (Khang chọn 28/11/2026, [`shared-calendar.md`](spec/shared-calendar.md) mục 7).
 - Tính trước theo tháng / năm và lưu đệm; không tính âm lịch trong composition.
 
 ## 10. Thông báo, báo thức và chuông

@@ -23,7 +23,7 @@ enum class SolarTerm { XUAN_PHAN, THANH_MINH, COC_VU, LAP_HA, TIEU_MAN, MANG_CHU
     LAP_THU, XU_THU, BACH_LO, THU_PHAN, HAN_LO, SUONG_GIANG, LAP_DONG, TIEU_TUYET, DAI_TUYET, DONG_CHI,
     TIEU_HAN, DAI_HAN, LAP_XUAN, VU_THUY, KINH_TRAP }
 
-data class LunarMonth(val month: Int, val year: Int, val isLeapMonth: Boolean, val firstDay: LocalDate, val length: Int)
+data class LunarMonth(val month: Int, val year: Int, val isLeapMonth: Boolean, val firstDay: LocalDate, val lengthDays: Int)
 
 data class CalendarDay(
     val date: LocalDate,
@@ -103,11 +103,14 @@ object Almanac {
 
 - `AlmanacRules` do `core:content` đọc từ `almanac.json` trong gói nội dung, `core:data` đổi DTO sang model này (rule `data.md`: model JSON chỉ ở `core:content`).
 - `goodHoursByDayChi`: 12 khoá. Bản 1 dùng bảng truyền thống (Tý, Ngọ: Tý Sửu Mão Ngọ Thân Dậu; Sửu, Mùi: Dần Mão Tỵ Thân Tuất Hợi; Dần, Thân: Tý Sửu Thìn Tỵ Mùi Tuất; Mão, Dậu: Tý Dần Mão Ngọ Mùi Dậu; Thìn, Tuất: Dần Thìn Tỵ Thân Dậu Hợi; Tỵ, Hợi: Sửu Thìn Ngọ Mùi Tuất Hợi), như bảng `GHD` của bản tham chiếu; đội nội dung chốt lại (PRD mục 9.4).
+- Bản M2b chỉ hiện thực giờ hoàng đạo (mục 8 quyết định 6).
 - Ngày hoàng đạo / hắc đạo, trực, sao, việc nên / kiêng, tuổi xung: **chờ đội nội dung chốt quy tắc** (PRD mục 9.4, user-flow "Quyết định khi vẽ UI" dòng 2.5). Bản vẽ 2.5 dùng chữ mẫu. Khi chưa có quy tắc, `AlmanacDay` trả `null` / danh sách rỗng và màn ẩn khối tương ứng (flow-02, màn 2.5).
 
-## 5. Định dạng hiển thị (ở `core:common`, không ở module này)
+## 5. Định dạng hiển thị
 
-Hàm định dạng tiếng Việt nằm ở `core:common` (rule `compose-ui.md`): "Thứ Ba, 8/12/2026", "30/10 âm", "mùng 1 tháng 11", "tháng Giêng", "tháng Chạp", "năm Bính Ngọ", "Đại tuyết". Hợp đồng ở [`shared-common-ui.md`](shared-common-ui.md) mục 2.
+- Ngày dương, số, ngày / tháng âm dạng số ("Thứ Ba, 8/12/2026", "30/10", "mùng 1 tháng 11", "tháng Giêng", "tháng Chạp") ở `core:common` (rule `compose-ui.md`: định dạng ngày / số ở `core:common`).
+- Tên can chi, tiết khí, giờ và `lunarFull` ("năm Bính Ngọ", "Đại tuyết", "3–5 giờ") ở module này (`CalendarNames.kt`), vì cần `Can`, `Chi`, `SolarTerm`, `LunarDate` mà `core:common` không phụ thuộc được (README quyết định 20).
+- Hợp đồng từng hàm: [`shared-common-ui.md`](shared-common-ui.md) mục 1.4.
 
 ## 6. Bộ đệm (ở `core:data`)
 
@@ -120,9 +123,9 @@ Bắt buộc theo rule: so mọi ngày 1900–2100 với fixture.
 
 | # | Lớp | Ca | Kỳ vọng |
 |---|---|---|---|
-| C1 | `Unit` | `toLunar` cho mọi ngày 1900-01-31 … 2100-12-31 | Khớp fixture 100% |
+| C1 | `Unit` | `toLunar` cho mọi ngày 1900-01-31 … 2100-12-31 | Khớp fixture, trừ 31 tháng lệch (bảng dưới) |
 | C2 | `Unit` | `toSolar(toLunar(d)) == d` cho mọi ngày trong khoảng | Đúng 100% |
-| C3 | `Unit` | `lunarYearMonths(y)` 1900–2100 | Số tháng (12 / 13), tháng nhuận, ngày mùng 1, độ dài khớp fixture |
+| C3 | `Unit` | `lunarYearMonths(y)` 1900–2100 | Số tháng (12 / 13), tháng nhuận, ngày mùng 1, độ dài khớp fixture, trừ 31 tháng lệch |
 | C4 | `Unit` | Tết Việt Nam lệch Trung Quốc | 1985: 21/01/1985 (Ất Sửu); 2007: 17/02/2007 (Đinh Hợi) |
 | C5 | `Unit` | Tết các năm gần | 2020-01-25, 2023-01-22, 2025-01-29, 2026-02-17, 2027-02-06, 2033-01-31, 2034-02-19 |
 | C6 | `Unit` | Tháng nhuận | 2020 tháng 4 (mùng 1 là 23/05/2020); 2023 tháng 2 (22/03/2023); 2025 tháng 6 (25/07/2025); 2028 tháng 5 (23/06/2028); 2031 tháng 3 (21/04/2031); 2033 tháng 11 (22/12/2033); 2036 tháng 6 (23/07/2036) |
@@ -139,6 +142,13 @@ Bắt buộc theo rule: so mọi ngày 1900–2100 với fixture.
 
 Fixture: tệp `commonTest/resources/lunar-months-1900-2100.csv`, mỗi dòng là một tháng âm (năm, tháng, nhuận, ngày dương mùng 1, độ dài), sinh bằng chương trình gốc của tác giả (trang trong rule `calendar.md`), đối chiếu ngẫu nhiên với bảng năm trên trang của tác giả. Ca C4–C9 ở trên tính bằng bản tham chiếu `amlich.py` (cùng thuật toán) ngày 28/11/2026 và phải khớp fixture.
 
+Tháng lệch (Khang chọn "thuật toán + ngoại lệ" 28/11/2026): app tính bằng thuật toán UTC+7; bảng tính sẵn của tác giả lệch thuật toán 31 / 2486 tháng (56 dòng của fixture, vì lệch ngày mùng 1 kéo theo độ dài tháng trước). Danh sách đủ ở `core/calendar/src/commonTest/.../LunarMonthsFixture.kt`, sinh lại bằng `python3 tools/calendar/crosscheck.py ~/reskin/figma-reskin/x-spiritual tools/calendar/lunar-months-1900-2100.csv`.
+
+| Nhóm | Năm âm | Lý do |
+|---|---|---|
+| 28 tháng trước 1968 | 1903, 1905, 1908, 1910, 1916, 1917 (2), 1922 (2), 1925, 1933 (2), 1935, 1936, 1938 (2), 1939, 1947, 1950, 1951, 1953, 1956, 1957 (2), 1961, 1964, 1965, 1967; năm 1917, 1922, 1938 lệch vị trí tháng nhuận | Bảng của tác giả theo lịch thực dùng từng thời kỳ, không theo thuật toán UTC+7 |
+| 3 tháng sau 1968 | tháng 4/2054, 11/2072, 10/2077 | Trăng mới sát nửa đêm, thuật toán và bảng lệch một ngày |
+
 ## 8. Quyết định
 
 | # | Chỗ chưa phủ | Quyết định | Lý do |
@@ -146,3 +156,8 @@ Fixture: tệp `commonTest/resources/lunar-months-1900-2100.csv`, mỗi dòng l�
 | 1 | Bộ đệm ở đâu khi hàm phải thuần | Engine không trạng thái; bộ đệm theo tháng ở `CalendarRepositoryImpl` | Rule `calendar.md` (lưu đệm theo tháng) + rule `coroutines.md` (dispatcher, lỗi ở Repository) |
 | 2 | Giờ hoàng đạo là công thức hay dữ liệu | Dữ liệu trong `AlmanacRules` | Rule `calendar.md`: lịch vạn sự đọc quy tắc từ gói nội dung |
 | 3 | Tiết khí tính lúc nào trong ngày | Lúc 24:00 giờ Việt Nam (như hàm `getSolarTerm(jd + 1)` của tác giả) | Khớp bản tham chiếu và bản vẽ (08/12/2026 là Đại tuyết) |
+| 4 | Ngày ngay trước sóc khi ước lượng số kỳ trăng lệch một | `toLunar` lùi thêm một kỳ sóc; bản tham chiếu và JS gốc trả "ngày 0" của tháng sau ở 4 ngày 1800–2199 (2 ngày trong khoảng: 07/05/2054, 09/04/2062) | Ngày 0 không tồn tại; sau khi sửa, hai ngày đó là ngày 30 của tháng trước, khớp fixture. Có test riêng (M2b, 28/11/2026) |
+| 5 | Test đọc fixture CSV thế nào trên cả Android và iOS | Gradle sinh `LunarMonthsCsv.kt` (hằng `LUNAR_MONTHS_CSV`) từ `commonTest/resources/lunar-months-1900-2100.csv` lúc build | `commonTest` không có API đọc resource chung cho JVM và Kotlin/Native; không thêm thư viện |
+| 6 | `AlmanacDay`, `AlmanacRules` bản đầu | Chỉ có giờ hoàng đạo (`goodHours`, `goodHoursByDayChi`); các trường ngày hoàng đạo / hắc đạo, trực, sao, nên / kiêng, tuổi xung thêm khi đội nội dung chốt quy tắc | Mục 4: chưa có kiểu quy tắc để khai, không tự chế |
+| 7 | C16 "đo, không chặn build" | Lấy lần nhanh nhất trong 5 lần sau 3 lượt khởi động, chỉ fail khi quá 50 ms; đo được dưới 1 ms trên JVM nên không chập chờn | Phải có ngưỡng thì test mới bắt được lỗi hiệu năng |
+| 8 | Tên trường độ dài tháng, khung giờ Tý | `LunarMonth.lengthDays` (rule `conventions.md`: đơn vị trong tên); `chiHourRange(RAT)` = "23–1 giờ" theo mẫu "3–5 giờ" | Chưa có bản vẽ ghi khung giờ Tý; đổi nếu bản vẽ khác |
