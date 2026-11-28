@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+.idea/
+*.iml
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+iosApp/build/
+
+.claude/work/
