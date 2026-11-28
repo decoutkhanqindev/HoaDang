@@ -1,0 +1,85 @@
+package com.decoutkhanqindev.hoadang.core.designsystem.theme
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
+
+val LocalAppColors = staticCompositionLocalOf<AppColors> { error("No AppColors provided") }
+val LocalMotionLevel = staticCompositionLocalOf { MotionLevel.FULL }
+
+@Composable
+fun Theme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    fontScaleFactor: Float = 1f,
+    motionLevel: MotionLevel = MotionLevel.FULL,
+    content: @Composable () -> Unit,
+) {
+    val appColors = if (isDark) DarkAppColors else LightAppColors
+    val fonts = rememberAppFonts()
+    val typography = remember(fonts) { appTypography(fonts) }
+    val density = LocalDensity.current
+    val scaledDensity = remember(density, fontScaleFactor) {
+        Density(density.density, density.fontScale * fontScaleFactor)
+    }
+    val colorScheme = remember(isDark) {
+        (if (isDark) darkColorScheme() else lightColorScheme()).copy(
+            primary = appColors.primaryMain,
+            onPrimary = appColors.inkOnPrimary,
+            primaryContainer = appColors.primaryLight,
+            onPrimaryContainer = appColors.primaryDeep,
+            secondary = appColors.primaryLight,
+            onSecondary = appColors.inkOnPrimary,
+            background = appColors.ground,
+            onBackground = appColors.textPrimary,
+            surface = appColors.surfaceGlass,
+            onSurface = appColors.textPrimary,
+            surfaceVariant = appColors.surfaceTint,
+            onSurfaceVariant = appColors.textBody,
+            outline = appColors.surfaceLine,
+            outlineVariant = appColors.surfaceLine,
+            error = appColors.statusDanger,
+            onError = appColors.inkOnPrimary,
+        )
+    }
+    val materialTypography = remember(typography) {
+        Typography(
+            displayLarge = typography.displayLarge,
+            displayMedium = typography.displayMedium,
+            displaySmall = typography.headlineLarge,
+            headlineLarge = typography.headlineLarge,
+            headlineMedium = typography.headlineMedium,
+            headlineSmall = typography.headlineSmall,
+            titleLarge = typography.titleLarge,
+            titleMedium = typography.titleMedium,
+            titleSmall = typography.bodyMediumSemiBold,
+            bodyLarge = typography.bodyLarge,
+            bodyMedium = typography.bodyMedium,
+            bodySmall = typography.bodySmall,
+            labelLarge = typography.labelLargeMedium,
+            labelMedium = typography.labelMediumMedium,
+            labelSmall = typography.labelSmallMedium,
+        )
+    }
+
+    CompositionLocalProvider(
+        LocalDensity provides scaledDensity,
+        LocalAppColors provides appColors,
+        LocalAppTypography provides typography,
+        LocalMotionLevel provides motionLevel,
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = materialTypography,
+            content = content,
+        )
+    }
+}
