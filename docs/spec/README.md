@@ -229,6 +229,7 @@ Bấm: mọi phần tử bấm được dùng `Modifier.onClick` của Aodamn (b
 | 17 | Lưới tháng ở 2.4 và 3.1, 3.2: bản vẽ dùng chung hàm `month_grid`, spec để lưới trong `feature:calendar` | `AppMonthGrid` ở `core:designsystem`, bản thường (3.1) và bản gọn (2.4); sửa ghi chú 2.4 (số tuần theo tháng, cột 48, ô 44 × 50, số âm `LabelSmallMedium`) | Rule `presentation-mvi.md`: dùng ≥ 2 màn thì đưa về designsystem |
 | 18 | Koin cho UseCase: tech-design mục 7 muốn mỗi module một Koin module; rule cấm Koin trong `core:domain` | `domainModule` ở `shared`; `core:calendar` không có Koin module (`LunarCalendar` là `object`) | Rule là luật; composition root là `shared` (tech-design mục 18 việc 12) |
 | 19 | F04 ghi lịch nhắc dùng báo thức chính xác | Sửa theo tech-design mục 10, shared-platform mục 2: nhắc dùng báo thức không chính xác, chỉ chuông dùng chính xác | Tech-design là nguồn kiến trúc |
+| 20 | `VnFormat` (`core:common`) có hàm nhận `LunarDate`, `CanChi`, `SolarTerm` của `core:calendar`, trong khi `core:calendar` phụ thuộc `core:common` | Định dạng ngày dương, số, ngày / tháng âm dạng số ở `core:common` (hàm âm nhận `Int` / `Boolean`); tên can chi, tiết khí, giờ, `lunarFull` ở `core:calendar` (`CalendarNames.kt`) | Không được vòng phụ thuộc; rule `compose-ui.md` chỉ buộc định dạng ngày / số ở `core:common` |
 
 ## Chuỗi
 

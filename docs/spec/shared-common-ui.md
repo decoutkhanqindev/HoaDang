@@ -29,14 +29,16 @@ Mọi hàm ném lại `CancellationException`, bắt phần còn lại. Cách d�
 
 ### 1.3 Thời gian
 
-- Koin cấp `single<Clock> { Clock.System }` và `single<TimeZone> { TimeZone.currentSystemDefault() }`; UseCase cần "hôm nay" nhận `Clock` + `TimeZone` qua constructor để test thay được.
-- `fun Clock.today(zone: TimeZone): LocalDate`.
+- Koin (ở `shared`, vì `core:common` không có Koin module) cấp `single<Clock> { Clock.System }` và `single<TimeZone> { TimeZone.currentSystemDefault() }`; UseCase cần "hôm nay" nhận `Clock` + `TimeZone` qua constructor để test thay được. `Clock` là `kotlin.time.Clock` (kotlinx-datetime từ 0.7 dùng `Clock`, `Instant` của thư viện chuẩn Kotlin).
+- Hôm nay: `clock.todayIn(zone)` có sẵn của kotlinx-datetime, không viết hàm bọc.
 - Âm lịch luôn tính theo UTC+7 trong `core:calendar`; ngày "hôm nay" của người dùng theo múi giờ của máy (PRD NFR-09).
 - Đo khoảng thời gian bằng `TimeSource.Monotonic` (dùng trong `Modifier.onClick`, bộ đếm phút tu tập).
 
 ### 1.4 Định dạng tiếng Việt (`VnFormat.kt`)
 
 Hàm thuần, không dùng API định dạng của nền tảng (rule `compose-ui.md`). Tên ngày, tháng, can chi lấy từ bảng chữ trong hàm (không phải chuỗi giao diện), vì là dữ liệu định dạng dùng cả ở widget và thông báo.
+
+Hàm cần kiểu của `core:calendar` (`canChiName`, `chiName`, `solarTermName`, `chiHourRange`, `lunarFull`) nằm ở `core:calendar` (`CalendarNames.kt`), vì `core:calendar` phụ thuộc `core:common` chứ không ngược lại (README quyết định 20). Hàm âm lịch chỉ cần số nhận `Int` / `Boolean` và ở lại `core:common`.
 
 | Hàm | Ví dụ vào | Ra |
 |---|---|---|
@@ -47,15 +49,15 @@ Hàm thuần, không dùng API định dạng của nền tảng (rule `compose-
 | `dayMonth(date)` | 16/12/2026 | `16/12` |
 | `dayMonthName(date)` | 23/12/2026 | `23 tháng 12` |
 | `monthYearTitle(year, month)` | 2026, 12 | `Tháng 12 · 2026` |
-| `lunarDayMonth(lunar)` | 30/10 | `30/10` (nhuận: `30/10 nhuận`) |
+| `lunarDayMonth(day, month, isLeap)` | 30, 10 | `30/10` (nhuận: `30/10 nhuận`) |
 | `lunarDayName(day)` | 1; 10; 15; 23 | `mùng 1`; `mùng 10`; `rằm`; `23` |
 | `lunarMonthName(month, isLeap)` | 1; 12; 11; 4 nhuận | `tháng Giêng`; `tháng Chạp`; `tháng 11`; `tháng 4 nhuận` |
-| `lunarFull(lunar, yearCanChi)` | 8/11/1998 | `8 tháng 11 năm Mậu Dần` |
-| `lunarDateText(lunar)` | 30/10; 1/11; 15/1; 23/12; 8/4 nhuận | `30 tháng 10`; `mùng 1 tháng 11`; `15 tháng Giêng`; `23 tháng Chạp`; `8 tháng 4 nhuận` (theo bản vẽ 3.x: chỉ ngày 1 có "mùng"; đầu dòng thì component viết hoa chữ đầu) |
-| `canChiName(canChi)` | Bính, Thìn | `Bính Thìn` |
-| `chiName(chi)` | `SNAKE` | `Tỵ` |
-| `solarTermName(term)` | `DAI_TUYET` | `Đại tuyết` |
-| `chiHourRange(chi)` | `TIGER` | `3–5 giờ` |
+| `lunarFull(lunar, yearCanChi)` (ở `core:calendar`) | 8/11/1998 | `8 tháng 11 năm Mậu Dần` |
+| `lunarDateText(day, month, isLeap)` | 30/10; 1/11; 15/1; 23/12; 8/4 nhuận | `30 tháng 10`; `mùng 1 tháng 11`; `15 tháng Giêng`; `23 tháng Chạp`; `8 tháng 4 nhuận` (theo bản vẽ 3.x: chỉ ngày 1 có "mùng"; đầu dòng thì component viết hoa chữ đầu) |
+| `canChiName(canChi)` (ở `core:calendar`) | Bính, Thìn | `Bính Thìn` |
+| `chiName(chi)` (ở `core:calendar`) | `SNAKE` | `Tỵ` |
+| `solarTermName(term)` (ở `core:calendar`) | `DAI_TUYET` | `Đại tuyết` |
+| `chiHourRange(chi)` (ở `core:calendar`) | `TIGER` | `3–5 giờ` |
 | `count(n)` | 12534 | `12.534` (dấu chấm phân cách nghìn) |
 | `decimal(x, digits)` | 1.0 | `1,0` |
 | `minutesLong(min)` | 21; 112 | `21 phút`; `1 giờ 52 phút` |
