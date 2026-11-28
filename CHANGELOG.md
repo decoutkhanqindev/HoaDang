@@ -1,0 +1,96 @@
+# CHANGELOG
+
+Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bản phát hành. Phần đã review được commit theo mốc khi Khang bảo, push lên `main` của GitHub `decoutkhanqindev/HoaDang`.
+
+- Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
+- Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
+
+## 28/11/2026
+
+### Máy nhà: commit theo mốc, push GitHub
+
+- 7 commit nối sau "Initial commit" của `main`: tài liệu M0, khung M1, M2a, M2c-1, M2b, tài liệu chuyển máy, luật giao Kiro (`plans/build-log.md`, dòng "Commit theo mốc").
+- Không commit dòng Android Studio thêm vào `gradle.properties` (`plans/resume.md` mục "Kiểm ở máy nhà").
+
+### M2b: `core:calendar` (máy nhà)
+
+- Âm lịch Hồ Ngọc Đức UTC+7, can chi, tiết khí, giờ hoàng đạo; tên tiếng Việt ở `CalendarNames.kt`.
+- Test so mọi ngày 1900–2100 với fixture, trừ 31 tháng lệch đã liệt kê (`docs/spec/shared-calendar.md` mục 7); sửa lỗi "ngày 0" của bản tham chiếu (mục 8).
+- Rule `calendar.md` đổi "pass 100%" thành "khớp trừ danh sách lệch" (Khang duyệt).
+
+### Máy nhà: nhận gói 001, review M2a, M2c-1
+
+- Nhận gói 001 hai bản: 17:05, rồi bản lọc 17:48. Code hai bản giống nhau; chỗ lệch của máy nhà ở `plans/resume.md` mục "Kiểm ở máy nhà".
+- M2a đã review, đã `git add`: sửa 10 phát hiện của `/code-review` (`plans/build-log.md`, dòng "M2a review").
+- M2c-1 đã review, đã `git add`: sửa 10 phát hiện (`build-log.md`, dòng "M2c-1 review"):
+  - test D3 viết lại thành UI test bấm vào node thật;
+  - trả lại `fontScaleFactor` của `Theme`;
+  - `AppModifiers` viết lại bằng `Modifier.Node`.
+- `tools/check-rules.sh`: thu hẹp 2 grep (khoá hoặc chia `fontScale`; bỏ thư mục test khỏi check tiền tố `App`).
+
+### Chuyển máy: gói 001 (máy văn phòng → máy nhà)
+
+- Thêm `HANDOFF.md` (quy tắc zip qua lại), `plans/resume.md` (điểm dừng), `CHANGELOG.md`.
+- Thêm `tools/handoff/pack.sh`, `unpack.sh`:
+  - kiểm `MANIFEST.sha256`;
+  - đổi tên thư mục cũ thành `*.bak-<giờ>`, không ghi đè;
+  - chặn gói có khoá bí mật hoặc chữ thuộc công việc ở công ty.
+- Gói chỉ mang phần của Hoa Đăng: không transcript phiên Claude; bản chép skill, memory, `CLAUDE.md` chung đã bỏ phần công ty; pipeline bản vẽ chỉ mang 3 script.
+
+### M2: nền `core:*` (tạm dừng)
+
+- M2a, Kiro làm, **chưa review**:
+  - `core:common`: `CoroutineExt`, `Tag`, `Analytics`, `VnFormat`, `VnText`;
+  - `core:ui`: `BaseViewModel`, `LaunchedWithLifecycleEffect`, `AppTagProvider`, `NavExt`;
+  - `core:navigation`: `AppDestination`, `AppSavedStateConfiguration`.
+- M2c-1, Kiro làm, **chưa review**: theme sáng / tối, `AppTypography` qua `LocalAppTypography`, `AppMotion`, `AppModifiers` của `core:designsystem`. Test D3 phải viết lại thành UI test (`resume.md`).
+- Đã review: 8 font Anton, Archivo, Spectral (giấy phép OFL, `tools/fonts/`); 103 icon vector, gồm 61 icon Phosphor (MIT, `tools/icons/`) và 42 icon riêng `ic_hd_*`.
+- Âm lịch: chốt thuật toán Hồ Ngọc Đức UTC+7 kèm danh sách ngoại lệ.
+  - Bảng tính sẵn của tác giả lệch thuật toán 31 / 2486 tháng.
+  - Thêm `tools/calendar/`: fixture 1900–2100, `gen_fixture.py`, `crosscheck.py`.
+  - Code `core:calendar` chưa làm (M2b).
+- `VnFormat` tách theo module để tránh vòng phụ thuộc (`docs/spec/README.md` quyết định 20).
+
+### M1: khung dự án (đã review)
+
+- Repo `~/Documents/HoaDang`: 22 module Gradle, 4 convention plugin ở `build-logic`, `androidApp` chạy trên AVD `hoadang`, `shared` (`App()`, `MainViewController`).
+- Package gốc `com.decoutkhanqindev.hoadang`.
+- Spike công cụ ([`plans/spike-m1-tooling.md`](plans/spike-m1-tooling.md)):
+  - render preview qua `androidApp`;
+  - Robolectric SDK 36, JVM chạy test Java 21;
+  - compile Kotlin cho iOS chạy được khi chưa có Xcode.
+
+### M0: chốt kế hoạch
+
+- Duyệt `plans/build-plan.md`:
+  - mốc M0–M8 và M-iOS, hai làn song song theo module;
+  - Android trước, iOS viết code trước, build khi có Mac có Xcode;
+  - Claude lập kế hoạch và review, Kiro viết code.
+- Chốt 10 câu (build-plan mục 10), sửa 7 chỗ lệch giữa các spec (build-plan mục 9, tech-design mục 18).
+
+### Đặc tả bàn giao, kiểm thử, rule UI
+
+- 12 đặc tả luồng (`docs/spec/flow-*.md`, 94 màn), 6 spec dùng chung (`docs/spec/shared-*.md`), spec tính năng F01–F12, F28, P6-3 (`docs/features/`).
+- `docs/spec/test-plan.md`: lớp kiểm của từng ca, review cuối, cách test iOS; `docs/spec/skills-kmp-cmp.md`: skill Android nào dùng được cho KMP / CMP.
+- Rule UI theo skill `jetpack-compose-performance`:
+  - bỏ `@Immutable` / `ImmutableList`;
+  - `LazyColumn` chỉ cho danh sách dài;
+  - bảng review trong `CLAUDE.md`, thêm check vào `tools/check-rules.sh`.
+
+### Thiết kế UI
+
+- Chốt tên app "Hoa Đăng".
+- Vẽ toàn app theo theme đã chốt ngày 27/11: 94 màn theo 12 luồng, 8 màn giao diện tối; icon `ic_hd_*`; `docs/design/motion-spec.md`.
+- Canvas Design bản 9 (`CANVAS_LINK.txt`); ảnh màn `docs/design/screens/`; `docs/design/flow.json`, `docs/design/user-flow.md`.
+- Khang duyệt thư viện Haze (kính mờ) và Compottie (Lottie).
+
+## 27/11/2026
+
+- Nghiên cứu app tâm linh, Phật giáo, lễ Việt trên store Việt Nam và cách kiếm tiền (IAA, IAP, Hybrid): `docs/research/`; bản gốc các báo cáo ở `~/Documents/hoadang-context/research-original/`.
+- PRD 0.1 (`docs/prd.md`), tech-design 0.1 (`docs/tech-design.md`).
+- Bộ khởi tạo theo repo Aodamn: `CLAUDE.md`, 11 rule ở `.claude/rules/`.
+- Bản vẽ thử:
+  - user flow bản 1: 82 màn, 11 luồng;
+  - bỏ bản men ngọc (`docs/design/man-mau-men-ngoc.png`), chốt theme "Lịch bloc xanh đỏ" với font Anton, Spectral, Archivo;
+  - chuyển toàn bộ sang kính mờ; hai đĩa màu sau kính thành hai hoa sen, đỏ cho dương lịch, xanh cho âm lịch (bản đĩa tròn cũ: `docs/design/man-mau-dia-tron.png`);
+  - 6 màn mẫu: `docs/design/man-mau.png`.

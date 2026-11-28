@@ -11,13 +11,14 @@ báo lại.
   Room 3 · DataStore. Pattern và quy ước lấy theo repo
   [decoutkhanqindev/Aodamn](https://github.com/decoutkhanqindev/Aodamn); chỗ khác Aodamn vì KMP / nhiều module được
   ghi rõ trong rule và trong `docs/tech-design.md`.
-- Package gốc `com.decoutkhanqindev.<app>` (đổi khi chốt tên app). Phiên bản thư viện: `gradle/libs.versions.toml`.
+- Package gốc `com.decoutkhanqindev.hoadang` (tech-design mục 18 việc 9). Phiên bản thư viện: `gradle/libs.versions.toml`.
 - Tài liệu:
   - `docs/prd.md`: yêu cầu sản phẩm;
   - `docs/tech-design.md`: kiến trúc, module, quyết định kỹ thuật;
   - `docs/features/<tính năng>.md`: spec từng tính năng (khung ở `docs/features/README.md`);
   - `docs/research/`: nghiên cứu thị trường làm bằng chứng cho PRD.
-- Trạng thái: mới có bộ khởi tạo, chưa có code. Thứ tự dựng dự án: `docs/tech-design.md` mục 17.
+- Trạng thái: đang dựng theo `plans/build-plan.md`; điểm dừng và việc kế tiếp ở `plans/resume.md` (đọc trước khi làm).
+- Chuyển máy / tài khoản (zip qua lại): theo `HANDOFF.md`.
 - Chưa có module ads.
 
 ## Commands

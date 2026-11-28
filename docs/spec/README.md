@@ -245,8 +245,15 @@ Theo [PRD mục 13](../prd.md); không gửi tên người, ghi chú, thông tin
 
 ## Công cụ
 
-- Sinh lại phần tự trích: `source ~/reskin/env.sh; python3 ~/reskin/figma-reskin/x-spiritual/spec_build.py ~/Documents/.claude/work/spiritual-app/docs` (thêm `--fresh` để dựng lại mọi màn). Thứ tự: sửa bản vẽ → `preview.py` → `build_handoff.py` (flow.json) → `spec_build.py`.
-- Kiểm tương phản: `contrast_audit.py` trong skill app-reskin.
+- Pipeline bản vẽ: chạy trong `~/reskin` sau `source ~/reskin/env.sh` (cài đặt: [`HANDOFF.md`](../../HANDOFF.md) mục 4). Thứ tự:
+  1. Sửa code bản vẽ ở `figma-reskin/x-spiritual/` (`lib.py`, `screens_*.py`, `app.json`).
+  2. Ảnh từng module đã sửa: `python3 figma-reskin/x-spiritual/preview.py screens_<module>` (ra `_preview/screens_<module>/`).
+  3. Bộ bàn giao: `python3 .claude/skills/app-reskin/scripts/build_handoff.py figma-reskin/x-spiritual` (ra `x-spiritual/1 - Dev Handoff/`).
+  4. Chép `1 - Dev Handoff/flow.json` sang `~/Documents/HoaDang/docs/design/flow.json`, ảnh trong `1 - Dev Handoff/1 - Screens Reskin/` sang `docs/design/screens/` (giữ tên tệp).
+  5. Sơ đồ luồng: `python3 .claude/skills/app-reskin/scripts/flow_map.py figma-reskin/x-spiritual ~/Documents/HoaDang/docs/design/user-flow` (ra `flow-NN.png`, `flow-overview.png`, `_thumbs/`).
+  6. Phần tự trích của spec: `python3 figma-reskin/x-spiritual/spec_build.py ~/Documents/HoaDang/docs` (thêm `--fresh` để dựng lại mọi màn).
+  7. Canvas: `python3 figma-reskin/x-spiritual/gen.py <thư mục canvas>`, rồi publish (`HANDOFF.md` mục 6).
+- Kiểm tương phản: `python3 .claude/skills/app-reskin/scripts/contrast_audit.py figma-reskin/x-spiritual <thư mục ra> <module,module…>`; bản tối đặt `XS_THEME=lich-bloc-dark` trước lệnh.
 - iOS: máy dựng tài liệu này không có Xcode, nên phần iOS chưa build được ở đây; cần một máy Mac có Xcode (`compileKotlinIosSimulatorArm64`).
 - Test: lớp kiểm, lệnh, báo cáo, review cuối ở [`test-plan.md`](test-plan.md).
 - Skill Android dùng được cho KMP / CMP (source set, giới hạn, cách tương đương cho iOS): [`skills-kmp-cmp.md`](skills-kmp-cmp.md).

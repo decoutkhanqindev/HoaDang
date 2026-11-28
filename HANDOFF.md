@@ -1,0 +1,109 @@
+# Chuyển máy / tài khoản (handoff)
+
+Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy ở nhà) rồi mang về. Gói zip là "gậy tiếp sức": **một lúc chỉ một bên làm**. Bên nào đang cầm gói mới được sửa repo.
+
+Điểm dừng nằm ở [`plans/resume.md`](plans/resume.md). Đọc file đó trước mọi việc khác. Đã đổi gì qua từng đợt: [`CHANGELOG.md`](CHANGELOG.md).
+
+## 1. Gói gồm gì
+
+| Trong zip | Đặt ở máy nhận | Nội dung |
+|---|---|---|
+| `HoaDang/` | `~/Documents/HoaDang` | Repo: code, `docs/` (PRD, tech-design, spec, bản vẽ, user flow), `plans/`, `tools/`, `.claude/rules/`, `CLAUDE.md`, `CHANGELOG.md`, `.git` |
+| `design-source/x-spiritual/` | `~/reskin/figma-reskin/x-spiritual` | Nguồn bản vẽ: sinh ảnh màn, `flow.json`, phần "(tự trích)" của spec, canvas. Có cả `_preview/` (ảnh render từng module) và `_backup/` (bản vẽ cũ) |
+| `design-source/pipeline/` | `~/reskin/.claude/skills/app-reskin/scripts/` | 3 script của pipeline bản vẽ: `build_handoff.py`, `flow_map.py`, `contrast_audit.py`. Chỉ đặt khi máy nhận chưa có tệp cùng tên |
+| `design-source/env.sh` | `~/reskin/env.sh` | Biến môi trường của pipeline (`CHROME`, `SSL_CERT_FILE`), đường dẫn ghi theo `$HOME`. Chỉ đặt khi máy nhận chưa có |
+| `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, brief Kiro và cấu hình agent `hands`, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas-b9/` là canvas dựng sẵn (bản 9) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
+| `MANIFEST.sha256` | (không đặt) | Mã SHA-256 của mọi tệp trong gói |
+
+- Đặt đúng đường dẫn trên thì lệnh trong tài liệu chạy được nguyên văn. Tên người dùng máy khác nhau không sao, vì tài liệu ghi dạng `~/…`.
+- Gói chỉ mang phần của Hoa Đăng. Bản chép skill, memory, `CLAUDE.md` chung trong `context/` đã bỏ phần riêng công việc ở công ty (mục 7).
+
+## 2. Bên nhận làm gì
+
+1. Giải nén bằng `bash tools/handoff/unpack.sh <tệp zip>`, script nằm trong gói ở `HoaDang/tools/handoff/unpack.sh`. Lần đầu thì giải nén tay rồi chạy script từ bản vừa giải. Script:
+   - kiểm `MANIFEST.sha256`;
+   - đặt các thư mục vào đúng chỗ, đổi tên thư mục cũ thành `*.bak-<ngày giờ>` chứ không ghi đè;
+   - với 3 script pipeline và `env.sh`: giữ bản đang có trên máy, in lệnh `diff` nếu khác bản trong gói.
+2. Đọc lần lượt `plans/resume.md`, `CHANGELOG.md` (mục mới nhất), `CLAUDE.md`, `plans/build-plan.md`, `plans/build-log.md`. Ngữ cảnh dài hơn ở `~/Documents/hoadang-context/session-summary.md`.
+3. Kiểm môi trường (mục 4).
+4. Chạy lệnh kiểm ở mục "Kiểm lần cuối" của `resume.md`, so với kết quả ghi ở đó. Lệch thì ghi vào `resume.md` trước khi làm tiếp.
+5. Làm tiếp từ mục "Việc kế tiếp" của `resume.md`. Không làm lại bước đã ghi "đã review".
+6. Ghi tiến độ vào `plans/build-log.md` như trước.
+
+## 3. Bên gửi làm gì trước khi zip
+
+1. Dừng mọi việc nền: Kiro, `./gradlew --stop`, `emu.sh down`.
+2. Cập nhật `plans/resume.md`:
+   - mốc và bước đang làm;
+   - việc đã xong và đã review;
+   - việc đã làm nhưng chưa review;
+   - câu hỏi đang chờ Khang;
+   - quyết định mới;
+   - lệnh kiểm và kết quả lần cuối, ghi thật cả chỗ lỗi.
+3. Cập nhật `plans/build-log.md`: mốc, quyết định nhỏ, tệp đã tải, phiên Kiro.
+4. Thêm mục vào `CHANGELOG.md`: đã đổi gì từ gói trước, xem chi tiết ở đâu.
+5. Đã đổi bản vẽ thì chạy lại chuỗi pipeline và cập nhật `CANVAS_LINK.txt` (mục 6).
+6. Chạy kiểm: `./gradlew :androidApp:assembleDebug`, `./gradlew :shared:compileKotlinIosSimulatorArm64`, test Android của các module đã đụng, `bash tools/check-rules.sh`. Ghi kết quả vào `resume.md`.
+7. Thêm một dòng vào bảng "Lịch sử chuyển" (mục 8).
+8. Đóng gói: `bash tools/handoff/pack.sh <số thứ tự 3 chữ số> <mốc>`, vd `bash tools/handoff/pack.sh 002 M3`. Gói ra ở `~/Documents/hoadang-handoff/hoadang-handoff-<số>-<yyyymmdd-hhmm>-<mốc>.zip`. Script dừng nếu thấy tệp nghi chứa khoá bí mật hoặc chữ thuộc công việc ở công ty: sửa ở nguồn rồi chạy lại.
+9. Từ lúc gửi gói đi, bên gửi không sửa repo nữa cho tới khi nhận gói quay về. Lỡ sửa thì giữ thành một bản patch (`git diff > ~/Documents/hoadang-handoff/lo-sua-<ngày>.patch`) và gộp tay sau khi nhận gói về.
+
+## 4. Môi trường cần ở máy nhận
+
+| Thứ | Bản | Dùng cho |
+|---|---|---|
+| macOS Apple Silicon | | Như máy gửi; máy khác thì đường dẫn SDK, Chrome trong `env.sh` phải sửa |
+| JDK 17 | | Compile (`jvmToolchain(17)`) |
+| JDK 21 | | JVM chạy test Robolectric SDK 36 (`plans/spike-m1-tooling.md`); Gradle tự tìm JDK đã cài |
+| Android SDK | platform `android-37.0`, build-tools 37.0.0, system image `android-37.2` `google_apis_playstore_ps16k` | Build, máy ảo |
+| `android` CLI | 1.1 trở lên | Render preview (`android preview render androidApp --fqn=…`) |
+| Python 3, Node | | Script trong `tools/`, pipeline bản vẽ |
+| `kiro-cli` | Tuỳ chọn | Tay chân viết code (skill `kiro-hands`, cấu hình agent ở mục 5). Không có thì Claude tự code; `CLAUDE.md` của dự án vốn mặc định "tự làm" |
+| Xcode | Tuỳ chọn | Mốc M-iOS (build, test iOS). Compile Kotlin cho iOS chạy được cả khi không có Xcode |
+
+- Lần build đầu tự tải Gradle 9.7.0 và thư viện (khoảng 2 GB cache). Compile iOS tự tải Kotlin/Native (khoảng 1,6 GB ở `~/.konan`).
+- Máy ảo: tạo AVD `hoadang` bằng skill `android-emulator` (`emu.sh up hoadang`; map `HoaDang|hoadang` phải có trong `emu.sh`). Chỉ test trên máy ảo này, không dùng máy thật đang cắm (Khang dặn).
+- Pipeline bản vẽ (chỉ khi sửa bản vẽ):
+  - Python: `pip install pillow numpy websockets`.
+  - Chrome: máy văn phòng dùng Chrome for Testing 158.0.8127.36 ở `~/reskin/.browsers/` (ghi trong `env.sh`). Máy nhận cài cùng bản vào chỗ đó, hoặc sửa `CHROME` trong `~/reskin/env.sh` trỏ tới Chrome đã có. `preview.py`, `flow_map.py` tự dùng Google Chrome khi không có `CHROME`; `spec_build.py`, `contrast_audit.py` bắt buộc có biến này.
+  - Lệnh: `docs/spec/README.md` mục "Công cụ".
+
+## 5. Thứ không đi theo gói
+
+| Thứ | Vì sao | Bên nhận làm gì |
+|---|---|---|
+| Canvas bản vẽ trên claude.ai (`CANVAS_LINK.txt`) | Artifact thuộc tài khoản đã publish nó, mặc định riêng tư | Theo mục 6 |
+| Memory của Claude Code, `~/.claude/CLAUDE.md`, skill ở `~/.claude/skills` | Theo máy và tài khoản | Bản chép đã lọc ở `context/` (`memory/`, `user-global-CLAUDE.md`, `skills/`); tự cài lại nếu muốn |
+| Cấu hình Kiro (`~/.kiro/agents/hands*.json`, `hands-prompt.md`) | Theo máy | Bản chép đã lọc ở `context/kiro/agent/`: chép vào `~/.kiro/agents/`, sửa đường dẫn trong `resources` của `hands.json` theo máy |
+| Phiên Claude, transcript | Theo máy; transcript không đi theo gói (Khang chọn 28/11/2026) | Ngữ cảnh đã tóm ở `context/session-summary.md`, `context/notes/`, `CHANGELOG.md` |
+| Skill `app-reskin` đầy đủ, phần công việc ở công ty trong skill, memory, `CLAUDE.md` chung | Gói chỉ mang phần của Hoa Đăng (Khang chọn 28/11/2026) | Không cần: pipeline bản vẽ chạy được với 3 script trong `design-source/pipeline/` |
+| `~/reskin/.env` (khoá API của pipeline) | Khoá bí mật | Pipeline của Hoa Đăng không cần khoá này |
+| Cache Gradle, Kotlin/Native, máy ảo, Chrome for Testing, `local.properties` | Theo máy | Tự tạo lại (mục 4); `local.properties` ghi `sdk.dir` của máy mình |
+| Mã Aodamn, chương trình âm lịch của Hồ Ngọc Đức | Tải lại được; tệp JS của tác giả chỉ cho dùng phi thương mại nên không đưa vào gói | Aodamn: commit `1815a6c` trên GitHub. JS: `https://www.xemamlich.uhm.vn/JavaScript/amlich-hnd.js`, chỉ đọc như dữ liệu (`tools/calendar/gen_fixture.py`) |
+
+## 6. Bản vẽ và canvas
+
+- Code bản vẽ ở `design-source/x-spiritual` (`lib.py`, `screens_*.py`, `app.json`) là nguồn duy nhất. Canvas trên claude.ai, ảnh `docs/design/screens/`, `docs/design/flow.json` và phần "(tự trích)" của spec đều sinh từ code này; canvas chỉ là bản xem.
+- Link canvas đang dùng ghi ở `CANVAS_LINK.txt`: bản 9 của tài khoản văn phòng, riêng tư. Tài khoản khác chỉ mở được khi Khang chia sẻ link; muốn sửa thì phải được cấp quyền sửa.
+- Tài khoản mới cần canvas để xem hoặc chỉnh thì dựng canvas riêng:
+  1. `Artifact` quickstart `intent: "design"`, tạo từ type Design.
+  2. Publish với `root` = thư mục canvas, `file_path` = `project/canvas.json`, `files` = mọi `*.dc.html`. Thư mục canvas lấy bản dựng sẵn `~/Documents/hoadang-context/canvas-b9/`, hoặc dựng lại bằng `python3 ~/reskin/figma-reskin/x-spiritual/gen.py <thư mục>`.
+  3. Thêm link mới vào `CANVAS_LINK.txt` (ghi tài khoản, ngày, bản), giữ dòng link cũ.
+- Sửa bản vẽ: sửa code rồi chạy lại chuỗi `preview.py` → `build_handoff.py` → chép `flow.json` và ảnh màn vào `docs/design/` → `flow_map.py` → `spec_build.py` → `gen.py` → publish lại canvas. Lệnh đủ ở `docs/spec/README.md` mục "Công cụ".
+- Không sửa tay trên canvas rồi để đó: chỉnh trên canvas (tay hoặc Claude Design) không tự về code, và zip không mang artifact theo. Lỡ sửa trên canvas thì chép thay đổi vào code trước khi zip, ghi vào `build-log.md`.
+- Nhận gói về mà bản vẽ đã đổi: chạy `gen.py` rồi publish lên canvas của tài khoản mình (link cũ giữ nguyên), ghi bản mới vào `CANVAS_LINK.txt`.
+
+## 7. Quy tắc chung
+
+- Repo là nguồn sự thật: `plans/resume.md` là điểm dừng, `plans/build-log.md` là nhật ký, `CHANGELOG.md` là lịch sử theo đợt, `plans/build-plan.md` là kế hoạch, `docs/` là đặc tả.
+- Chưa commit cho tới khi Khang yêu cầu (build-plan mục 10 câu 3). Phần đã review được `git add`; `.git` đi theo gói để giữ dấu này.
+- Không đưa vào gói: `local.properties`, keystore, token, khoá API, thư mục `build/`, transcript phiên Claude.
+- Không mang thông tin công việc ở công ty (tên app, SDK, dashboard, tài khoản, người, quy ước nội bộ) vào gói, kể cả trong bản chép skill, memory, ghi chú. `pack.sh` chặn các chữ ghi trong `~/.config/hoadang-handoff/company-words.txt`. Tệp này chỉ có ở máy văn phòng, không đưa vào repo hay gói (chính danh sách đó là thông tin công ty); gặp chữ mới thì sửa ở nguồn và thêm vào tệp. Máy không có tệp thì `pack.sh` bỏ qua bước chặn.
+- Tài liệu, ghi chú viết tiếng Việt; đường dẫn ghi dạng `~/…`.
+- Mọi quy tắc khác vẫn theo `CLAUDE.md` và `.claude/rules/` như trên máy cũ.
+
+## 8. Lịch sử chuyển
+
+| # | Ngày giờ | Từ → đến | Mốc lúc gửi | Ghi chú |
+|---|---|---|---|---|
+| 001 | 28/11/2026 | Máy văn phòng → máy nhà (tài khoản Claude khác) | M2 tạm dừng | Gói đầu tiên: chỉ phần của Hoa Đăng, không transcript; kèm canvas dựng sẵn bản 9 (`context/canvas-b9/`) |

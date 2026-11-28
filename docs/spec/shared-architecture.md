@@ -4,7 +4,7 @@ Tài liệu "sẵn sàng để code", chưa hiện thực. Bám [`tech-design.md
 
 ## 1. Gói và module
 
-- Gói gốc `com.decoutkhanqindev.hoadang` (đề xuất ở tech-design mục 18 việc 9, **chờ Khang chốt**). Gói của module = gói gốc + đường dẫn module (`…hoadang.core.calendar`, `…hoadang.feature.today`), theo `.claude/rules/conventions.md`.
+- Gói gốc `com.decoutkhanqindev.hoadang` (đã chốt, tech-design mục 18 việc 9). Gói của module = gói gốc + đường dẫn module (`…hoadang.core.calendar`, `…hoadang.feature.today`), theo `.claude/rules/conventions.md`.
 - Cây module như tech-design mục 3.2. Tên feature chốt theo bảng dưới (tech-design mục 3.3 cho phép chốt lúc khởi tạo).
 
 | Module | Màn (mã trong `design/user-flow.md`) | PRD |

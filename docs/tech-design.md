@@ -5,7 +5,7 @@
 | Phiên bản | 0.1, bản nháp chờ duyệt |
 | Ngày | 27/11/2026 |
 | Dự án | Cá nhân (Khang) |
-| Tên app | Hoa Đăng (PRD mục 14.4); package chờ Khang chốt (mục 18) |
+| Tên app | Hoa Đăng (PRD mục 14.4); package `com.decoutkhanqindev.hoadang` (đã chốt, mục 18 việc 9) |
 | Đầu vào | [prd.md](prd.md) (PRD 0.1); repo tham chiếu [Aodamn](https://github.com/decoutkhanqindev/Aodamn) ở commit `1815a6c` (21/11/2026) |
 | Phạm vi | Kiến trúc, module, quy ước chung, dependency, quyết định kỹ thuật. Chưa có module ads. Chi tiết từng tính năng viết riêng ở `docs/features/` sau khi có UI và user flow |
 
