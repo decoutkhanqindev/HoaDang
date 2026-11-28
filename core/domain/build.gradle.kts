@@ -7,9 +7,14 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(project(":core:common"))
-                implementation(project(":core:calendar"))
-                implementation(libs.kotlinx.coroutines.core)
-                implementation(libs.kotlinx.datetime)
+                api(project(":core:calendar"))
+                api(libs.kotlinx.coroutines.core)
+                api(libs.kotlinx.datetime)
+            }
+        }
+        commonTest {
+            dependencies {
+                implementation(libs.kotlinx.coroutines.test)
             }
         }
     }

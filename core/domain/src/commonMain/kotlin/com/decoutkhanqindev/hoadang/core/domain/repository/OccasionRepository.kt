@@ -1,0 +1,20 @@
+package com.decoutkhanqindev.hoadang.core.domain.repository
+
+import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
+import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
+import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.LocalDate
+
+interface OccasionRepository {
+    suspend fun occasions(): List<Occasion>
+
+    fun offeringChecks(key: String, instanceDate: LocalDate): Flow<Set<Int>>
+
+    suspend fun toggleOffering(key: String, instanceDate: LocalDate, index: Int)
+
+    suspend fun offeringChecksOf(key: String): List<OfferingCheck>
+
+    suspend fun deleteOfferingChecks(key: String)
+
+    suspend fun restoreOfferingChecks(checks: List<OfferingCheck>)
+}

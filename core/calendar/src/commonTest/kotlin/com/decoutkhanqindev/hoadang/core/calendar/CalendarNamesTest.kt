@@ -37,4 +37,10 @@ class CalendarNamesTest {
         assertEquals("mùng 1 tháng Giêng năm Bính Ngọ", lunarFull(LunarDate(1, 1, 2026, false), LunarCalendar.yearCanChi(2026)))
         assertEquals("8 tháng 4 nhuận năm Canh Tý", lunarFull(LunarDate(8, 4, 2020, true), LunarCalendar.yearCanChi(2020)))
     }
+
+    @Test
+    fun `lunarFullSpoken names mung 1 and ram the way a prayer reads`() {
+        assertEquals("mùng 1 tháng 11 năm Bính Ngọ", lunarFullSpoken(LunarDate(1, 11, 2026, false), LunarCalendar.yearCanChi(2026)))
+        assertEquals("rằm tháng 11 năm Bính Ngọ", lunarFullSpoken(LunarDate(15, 11, 2026, false), LunarCalendar.yearCanChi(2026)))
+    }
 }

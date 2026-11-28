@@ -44,6 +44,12 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
   dùng, không bọc UseCase / Repository.
 - Cài đặt không có model domain / UseCase: nơi dùng inject `DataStoreManager`, presentation map thẳng
   `XxxPrefs.toUiModel()`.
+- Ngoại lệ, khi logic ở `core:domain` cần cài đặt làm đầu vào mà nơi gọi không truyền được (lập lịch nhắc, chuông chánh
+  niệm, widget: Manager của nền tảng cũng gọi, mà Manager không đọc được DataStore): domain khai interface chỉ đọc `XxxSettingsRepository` trả model đầu vào tối thiểu (vd `ReminderSettings`),
+  Impl ở `core:data` map từ `XxxPrefs`. Không có hàm ghi; màn cài đặt vẫn đọc, ghi qua `DataStoreManager`.
+- UseCase cần kích hạ tầng sau khi ghi (đặt lại nhắc, chuông, widget, chuyển ảnh) thì gọi interface do `core:domain` khai
+  (vd `ReminderScheduler`); Manager ở `core:platform` cài interface đó, nối trong `platformModule`. Domain không nhắc tới
+  tên nào của vòng ngoài (quy tắc phụ thuộc của Clean Architecture; Khang chốt 28/11/2026).
 - Qua biên layer phải map: entity / DTO / nội dung → model domain (mapper ở `core:data`) → `XxxUiModel` (`toUiModel()` ở
   `feature:*/presentation/model/`).
 

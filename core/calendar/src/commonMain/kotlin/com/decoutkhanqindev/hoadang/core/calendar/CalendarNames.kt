@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.calendar
 
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
+import com.decoutkhanqindev.hoadang.core.common.lunarDayName
+import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 
 private val CAN_NAMES = listOf("Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý")
 
@@ -25,3 +27,6 @@ fun chiHourRange(chi: Chi): String {
 
 fun lunarFull(lunar: LunarDate, yearCanChi: CanChi): String =
     "${lunarDateText(lunar.day, lunar.month, lunar.isLeapMonth)} năm ${canChiName(yearCanChi)}"
+
+fun lunarFullSpoken(lunar: LunarDate, yearCanChi: CanChi): String =
+    "${lunarDayName(lunar.day)} ${lunarMonthName(lunar.month, lunar.isLeapMonth)} năm ${canChiName(yearCanChi)}"

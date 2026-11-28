@@ -11,8 +11,9 @@ Cập nhật 28/11/2026, gói handoff 001 (máy văn phòng → máy nhà). Quy 
 | M2a: `core:common`, `core:ui`, `core:navigation` | Xong, đã review (máy nhà 28/11/2026), đã commit |
 | M2c-1: theme, chuyển động, `AppModifiers` của `core:designsystem` | Xong, đã review (máy nhà 28/11/2026), đã commit |
 | M2b: `core:calendar` + fixture 1900–2100 | Xong ở máy nhà 28/11/2026, đã review (`/code-review`, `/simplify` soát tay), đã commit |
+| M3a: `core:domain` (model, Repository, port, hàm thuần, 47 UseCase) | Xong ở máy nhà 29/11/2026, đã review (`/code-review` medium), đã commit (gộp cả dòng luật commit mới của `CLAUDE.md`, Khang chọn) |
 | M2c-2 tới M2c-4: component đơn, component ghép, vật lý | Chưa làm |
-| M3–M8, M-iOS | Chưa làm |
+| M3b–M8, M-iOS | Chưa làm |
 
 Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việc nền nào đang chạy.
 
@@ -27,7 +28,9 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
    - chép `tools/calendar/lunar-months-1900-2100.csv` vào `core/calendar/src/commonTest/resources/`;
    - test C1–C16, kèm danh sách 31 tháng lệch (sinh lại bằng `tools/calendar/crosscheck.py`);
    - sửa dòng "pass 100%" trong `.claude/rules/calendar.md` (Khang đã duyệt).
-5. Tiếp M2c-2 (component đơn), song song với M3 (dữ liệu) theo build-plan mục 3, 4.
+5. ~~M3a~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M3a"; đã commit, push.
+6. M3b (`core:database`, `core:datastore`, `core:content`): hỏi Khang trước khi thêm Room 3, KSP, sqlite-bundled, DataStore, kotlinx-serialization vào module; T3, T14 cần AVD `hoadang` (máy nhà chưa có, khoảng 7,4 GB).
+7. M2c-2 (component đơn) song song với M3b theo build-plan mục 3, 4; hỏi Khang chạy song song hay lần lượt.
 
 ## Quyết định chờ áp
 

@@ -38,7 +38,7 @@ Mọi hàm ném lại `CancellationException`, bắt phần còn lại. Cách d�
 
 Hàm thuần, không dùng API định dạng của nền tảng (rule `compose-ui.md`). Tên ngày, tháng, can chi lấy từ bảng chữ trong hàm (không phải chuỗi giao diện), vì là dữ liệu định dạng dùng cả ở widget và thông báo.
 
-Hàm cần kiểu của `core:calendar` (`canChiName`, `chiName`, `solarTermName`, `chiHourRange`, `lunarFull`) nằm ở `core:calendar` (`CalendarNames.kt`), vì `core:calendar` phụ thuộc `core:common` chứ không ngược lại (README quyết định 20). Hàm âm lịch chỉ cần số nhận `Int` / `Boolean` và ở lại `core:common`.
+Hàm cần kiểu của `core:calendar` (`canChiName`, `chiName`, `solarTermName`, `chiHourRange`, `lunarFull`, `lunarFullSpoken`) nằm ở `core:calendar` (`CalendarNames.kt`), vì `core:calendar` phụ thuộc `core:common` chứ không ngược lại (README quyết định 20). Hàm âm lịch chỉ cần số nhận `Int` / `Boolean` và ở lại `core:common`.
 
 | Hàm | Ví dụ vào | Ra |
 |---|---|---|
@@ -53,6 +53,7 @@ Hàm cần kiểu của `core:calendar` (`canChiName`, `chiName`, `solarTermName
 | `lunarDayName(day)` | 1; 10; 15; 23 | `mùng 1`; `mùng 10`; `rằm`; `23` |
 | `lunarMonthName(month, isLeap)` | 1; 12; 11; 4 nhuận | `tháng Giêng`; `tháng Chạp`; `tháng 11`; `tháng 4 nhuận` |
 | `lunarFull(lunar, yearCanChi)` (ở `core:calendar`) | 8/11/1998 | `8 tháng 11 năm Mậu Dần` |
+| `lunarFullSpoken(lunar, yearCanChi)` (ở `core:calendar`) | 1/11/2026; 15/11/2026 | `mùng 1 tháng 11 năm Bính Ngọ`; `rằm tháng 11 năm Bính Ngọ` (dòng ngày của văn khấn, F07) |
 | `lunarDateText(day, month, isLeap)` | 30/10; 1/11; 15/1; 23/12; 8/4 nhuận | `30 tháng 10`; `mùng 1 tháng 11`; `15 tháng Giêng`; `23 tháng Chạp`; `8 tháng 4 nhuận` (theo bản vẽ 3.x: chỉ ngày 1 có "mùng"; đầu dòng thì component viết hoa chữ đầu) |
 | `canChiName(canChi)` (ở `core:calendar`) | Bính, Thìn | `Bính Thìn` |
 | `chiName(chi)` (ở `core:calendar`) | `SNAKE` | `Tỵ` |

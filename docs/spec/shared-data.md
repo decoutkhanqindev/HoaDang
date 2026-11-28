@@ -59,6 +59,16 @@ Interface `XxxRepository` theo nhu cầu nghiệp vụ, không lộ entity / Pre
 | `PracticeRepository` | `record(session)`, `observeToday(today): Flow<PracticeStats>` |
 | `ContentRepository` | `info(): ContentInfo`, `checkForUpdate(): Result<Boolean>`, `holidays(year)`, `quote(date)`, `anniversaryRules()`, `almanacRules()` |
 | `BackupRepository` | `export(includePhotos): Result<BackupFile>`, `import(file): Result<BackupSummary>` |
+| `ReminderSettingsRepository`, `MindfulnessSettingsRepository`, `WidgetSettingsRepository` | Chỉ đọc, trả model đầu vào của domain (`ReminderSettings`, `MindfulnessSettings`, `WidgetSettings`); Impl ở `core:data` map từ `NotificationPrefs`, `MeditationPrefs`, `WidgetPrefs` (rule `architecture.md`, Khang chốt 28/11/2026). Tín chủ của văn khấn không cần: ViewModel truyền `PrayerFillContext` (F07) |
+
+Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `architecture.md`):
+
+| Interface | Hàm | Cài bởi |
+|---|---|---|
+| `ReminderScheduler` | `reschedule()`: gọi `PlanRemindersUseCase(now)` rồi đặt danh sách | `ReminderManager` |
+| `BellScheduler` | `reschedule()`: gọi `PlanBellsUseCase(now)` rồi đặt | `BellManager` |
+| `WidgetUpdater` | `refresh()`: gọi `BuildWidgetSnapshotUseCase(today)`, ghi, vẽ lại | `WidgetManager` |
+| `PortraitStorage` | `moveToTrash(path): String?`, `restoreFromTrash(trashPath): String?` | `PortraitManager` |
 
 | UseCase | Dùng ở màn | Trả |
 |---|---|---|
@@ -69,7 +79,7 @@ Interface `XxxRepository` theo nhu cầu nghiệp vụ, không lộ entity / Pre
 | `ConvertSolarToLunarUseCase(date)`, `ConvertLunarToSolarUseCase(lunar)` | 3.4–3.6, 4.4 | `Result<CalendarDay>`; `Result<LunarConversion>` (lỗi `DateNotExisting`, `LeapMonthNotInYear` là giá trị trả về, không ném exception riêng) |
 | `GetHolidaysUseCase(today, months = 12)` | 3.7 | `Result<List<HolidayItem>>` từ 1/1 năm nay tới hết `months` tháng tới, sắp theo ngày; `isPast` cho ngày đã qua (khối "Đã qua trong năm") |
 | `ObserveAnniversariesUseCase(today)` | 4.1, 2.1, widget đếm ngược | `Flow<List<Anniversary>>` sắp theo `daysLeft` |
-| `GetDeceasedUseCase(id)`, `ObserveMemorialUseCase(deceasedId, today)`, `SaveDeceasedUseCase(input)`, `DeleteDeceasedUseCase(id)`, `RestoreDeceasedUseCase(deleted)` | 4.4, 4.7, 4.9, 4.10 | `ObserveMemorialUseCase` trả `Flow<Anniversary?>` (null khi đã xoá); `SaveDeceasedUseCase` kiểm hợp lệ (mục 7), ghi, lên lịch nhắc lại, trả `Result<Long>` (id); `DeleteDeceasedUseCase` xoá dòng, đánh dấu sắm lễ, lịch nhắc, chuyển ảnh vào `portraits/tmp/`, trả `Result<DeletedDeceased>`; `RestoreDeceasedUseCase` ghi lại đúng id, đánh dấu, ảnh, lịch nhắc |
+| `GetDeceasedUseCase(id)`, `ObserveMemorialUseCase(deceasedId, today)`, `SaveDeceasedUseCase(input)`, `DeleteDeceasedUseCase(id)`, `RestoreDeceasedUseCase(deleted)` | 4.4, 4.7, 4.9, 4.10 | `ObserveMemorialUseCase` trả `Flow<Anniversary?>` (null khi đã xoá); `SaveDeceasedUseCase` kiểm hợp lệ (mục 7), ghi, lên lịch nhắc lại qua `ReminderScheduler`, trả `Result<DeceasedSaveResult>` (`Saved(id)` hoặc `Invalid(errors)`, lỗi là giá trị); `DeleteDeceasedUseCase` xoá dòng, đánh dấu sắm lễ, chuyển ảnh vào `portraits/tmp/` qua `PortraitStorage`, đặt lại nhắc, trả `Result<DeletedDeceased>`; `RestoreDeceasedUseCase` ghi lại đúng id, đánh dấu, ảnh, lịch nhắc |
 | `ObservePersonalEventsUseCase(today)`, `GetPersonalEventUseCase(id)`, `SavePersonalEventUseCase`, `DeletePersonalEventUseCase(id)`, `RestorePersonalEventUseCase(event)` | 4.1, 4.8 | `ObservePersonalEventsUseCase` trả `Flow<List<PersonalEventInstance>>` sắp theo `nextDate`, sự kiện đã qua ở cuối; lưu / xoá đặt lại lịch nhắc |
 | `ObserveOccasionsUseCase(today)` | 5.1, 3.7, 10.4 | `Flow<List<OccasionInstance>>` |
 | `ObserveOfferingChecklistUseCase(key, instanceDate)`, `ToggleOfferingItemUseCase(key, instanceDate, index)` | 4.7, 5.2, 5.3 | Đánh dấu theo từng lần lễ (ngày dương của lần đó), nên giữ tới hết ngày lễ rồi lần sau bắt đầu trống (PRD F06); `key` là `occasionId` (mâm chay: `occasionId:chay`), hoặc `deceased:<id>` cho ngày giỗ |
@@ -82,10 +92,10 @@ Interface `XxxRepository` theo nhu cầu nghiệp vụ, không lộ entity / Pre
 | `PlanRemindersUseCase(now)` | Mở app, lưu ngày giỗ / sự kiện, đổi cài đặt nhắc, khởi động lại máy | `Result<List<PlannedNotification>>` cho `ReminderManager` (mục 6) |
 | `PlanBellsUseCase(now)` | 9.9, 9.1 | `Result<BellPlan>` cho `BellManager` |
 | `BuildWidgetSnapshotUseCase(today)` | Widget (11.x) | `Result<WidgetSnapshot>`: 60 ngày tới (ngày âm, can chi, mùng 1 / rằm, dịp lễ, ngày giỗ, giờ hoàng đạo, câu mỗi ngày), lưới tháng hiện tại và tháng sau, mốc đếm ngược theo `WidgetPrefs.countdownTarget`, kiểu dáng theo `WidgetPrefs.styles` (tech-design mục 11); gọi khi dữ liệu hay cài đặt widget đổi và lúc 0:00 |
-| `ExportBackupUseCase(includePhotos)`, `ReadBackupSummaryUseCase(bytes)`, `ImportBackupUseCase(bytes)` | 10.6, 10.7 | `ReadBackupSummaryUseCase` đọc `backup.json` (ngày xuất, số ngày giỗ, số sự kiện, `schemaVersion`) để hiện 10.7 mà chưa ghi gì; `ImportBackupUseCase` thay toàn bộ trong một giao dịch, rồi đặt lại lịch nhắc, chuông, widget |
+| `ExportBackupUseCase(includePhotos)`, `ReadBackupSummaryUseCase(bytes)`, `ImportBackupUseCase(bytes)` | 10.6, 10.7 | `ReadBackupSummaryUseCase` đọc `backup.json` (ngày xuất, số ngày giỗ, số sự kiện, `schemaVersion`) để hiện 10.7 mà chưa ghi gì; `ImportBackupUseCase` thay toàn bộ trong một giao dịch, rồi đặt lại lịch nhắc, chuông, widget qua `ReminderScheduler`, `BellScheduler`, `WidgetUpdater` |
 | `CheckContentUpdateUseCase`, `GetContentInfoUseCase` | 3.7, 10.8 | `GetContentInfoUseCase` trả `Result<ContentInfo>` |
 
-Cài đặt không có model domain: nơi dùng inject `DataStoreManager`, presentation map thẳng `XxxPrefs.toUiModel()` (rule `architecture.md`).
+Cài đặt không có model domain: nơi dùng inject `DataStoreManager`, presentation map thẳng `XxxPrefs.toUiModel()` (rule `architecture.md`). Ngoại lệ: UseCase cần cài đặt làm đầu vào đọc qua `XxxSettingsRepository` chỉ đọc ở bảng trên.
 
 ## 3. Room 3 (`core:database`)
 
@@ -141,7 +151,7 @@ JSON có phiên bản trong `composeResources/files/content/`; bản cập nhậ
 
 Theo tech-design mục 10 và PRD mục 8. `ReminderPlanner.plan(input): List<PlannedNotification>`; `BellPlanner.plan(input): BellPlan`. Manager của nền tảng chỉ đặt danh sách (shared-platform).
 
-- `PlannedNotification(id: String, at: LocalDateTime, kind, titleArgs, bodyArgs, launchTarget, isExact = false)`; `id` ổn định theo (loại, đối tượng, ngày) để đặt lại không tạo trùng.
+- `PlannedNotification(id: String, at: LocalDateTime, kind: NotificationKind, date: LocalDate, lunar: LunarDate, name: String?, daysBefore: Int, target: NotificationTarget, isExact = false)`; `id` ổn định theo (loại, đối tượng, ngày) để đặt lại không tạo trùng. `date`, `lunar` là ngày được nhắc; `name` là tên dịp lễ / người đã khuất / sự kiện. `NotificationTarget` là kiểu của domain (`Prayer(prayerId, date)`, `Festival(occasionId)`, `Memorial(deceasedId)`, `PersonalEvent(eventId)`); `ReminderManager` đổi sang `LaunchTarget`, chọn kênh, nút và ghép chữ (F05). Domain không biết `LaunchTarget`, kênh, chuỗi giao diện (thay bản cũ có `titleArgs`, `bodyArgs`, `launchTarget`).
 - Nguồn: mùng 1 / rằm (18:00 hôm trước; thêm 6:00 trong ngày nếu bật); dịp lễ (trước 7 ngày và 1 ngày lúc 9:00, từng dịp bật / tắt); giỗ (trước `daysBefore` ngày lúc `time`, và 18:00 hôm trước nếu bật); sự kiện cá nhân (như giỗ).
 - Khung thời gian: Android 60 ngày tới; iOS theo ngân sách.
 - **Ngân sách iOS 64** (PRD 8.2): chuông chánh niệm là thông báo lặp hằng ngày theo từng mốc giờ (`UNCalendarNotificationTrigger` với `repeats`), dùng tối đa 32 chỗ; phần còn lại cho nhắc một lần:
@@ -201,3 +211,15 @@ Theo tech-design mục 10 và PRD mục 8. `ReminderPlanner.plan(input): List<Pl
 | 3 | Bật / tắt từng dịp lễ | `NotificationPrefs.occasionEnabled` | Là cài đặt thông báo (PRD 8.2: tắt được từng loại) |
 | 4 | Giữ chỗ giỗ trong ngân sách iOS | Giữ một chỗ cho lần gần nhất mỗi giỗ, tối đa 16 | PRD 8.2 "ưu tiên giỗ" mà vẫn không bỏ sót mùng 1 sắp tới |
 | 5 | Quy tắc giỗ khi chưa chốt | Đọc từ `anniversary_rules.json` với giá trị đề xuất | Rule `calendar.md`: quy tắc là dữ liệu; đội nội dung chốt rồi đổi tệp, không sửa code |
+| 6 | Domain cần cài đặt, cần kích hạ tầng | `XxxSettingsRepository` chỉ đọc; port `ReminderScheduler`, `BellScheduler`, `WidgetUpdater`, `PortraitStorage` do domain khai, Manager cài | Quy tắc phụ thuộc của Clean Architecture (rule `architecture.md`, Khang chốt 28/11/2026) |
+| 7 | Đích khi chạm thông báo | `NotificationTarget` của domain; `ReminderManager` đổi sang `LaunchTarget`, chọn kênh, ghép chữ | Domain không biết `core:navigation`, chuỗi giao diện |
+| 8 | Lỗi khi lưu | `DeceasedSaveResult` / `PersonalEventSaveResult` (`Saved(id)` / `Invalid(errors)`) | Lỗi kiểm hợp lệ là giá trị, không exception |
+| 9 | Thứ tự cùng ngày (Hôm nay, màn ngày) | Giỗ, sự kiện, dịp lễ, mùng 1 / rằm (`UpcomingKind.sameDayOrder`); mùng 1 / rằm trùng ngày dịp lễ thì bỏ khi danh sách có dịp lễ | F01 ưu tiên giỗ; tránh hai dòng cho một ngày |
+| 10 | Cửa sổ "sắp tới" | Dịp lễ, mùng 1 / rằm 14 ngày; giỗ, sự kiện 30 ngày | F01-2 |
+| 11 | Danh sách ngày lễ (3.7) | Từ 1/1 năm nay tới hết tháng thứ `months`; ngày nghỉ trùng dịp lễ gộp vào dòng dịp lễ; ngày nghỉ ngoài khoảng không hiện | T18; tránh dòng trùng |
+| 12 | Sự kiện lặp ngày 29/2, sự kiện đã qua | Năm thường lấy 28/2; sự kiện không lặp đã qua ở cuối, ngày giảm dần | Không mất nhắc; sự kiện gần nhất đã qua lên trước |
+| 13 | Planner nhắc | Gộp rằm với dịp lễ theo mọi mục dịp lễ trước bộ lọc giờ; mỗi ngày đặt tối đa 2 mục nhóm mùng 1 / rằm / dịp lễ, dịp lễ trước; iOS giữ chỗ giỗ (quyết định 4) rồi lấp bằng mọi mục còn lại theo giờ | Lập lại lịch giữa ngày không tạo nhắc trùng; giỗ là ưu tiên cao nhất |
+| 14 | Chuông iOS | Thưa bớt `k` nhỏ nhất sao cho `ceil(số mốc / k) × số ngày ≤ 32`; mốc sau 0:00 thuộc thứ kế tiếp; `skipUntil` không áp vào `dailyMarks` | Không vượt 32 chỗ lặp; chuông đúng ngày |
+| 15 | Văn khấn ở màn đọc | `ReadableContent` của văn khấn không có `parts`, thân lấy qua `GetPrayerUseCase`; dòng ngày âm dạng "mùng 1 tháng 11 năm Bính Ngọ" | Thân có chỗ điền theo tín chủ, người đã khuất (F07, T9) |
+| 16 | Đếm ngược widget | `countdownTarget`: `auto`, `moon_day`, `deceased:<id>`, `occasion:<id>`; `auto` lấy mốc gần nhất, cùng ngày thì giỗ trước | Tech-design mục 11 |
+| 17 | Phụ thuộc của `core:domain` | `api` cho `core:calendar`, coroutines, kotlinx-datetime | Kiểu của chúng nằm trong API công khai của domain |

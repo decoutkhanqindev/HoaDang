@@ -36,14 +36,15 @@ báo lại.
 - **Git — KHÔNG tự chạy khi chưa được phép:** `git commit` · `git push` / `--force` · `git reset --hard` ·
   `git rebase` · `git merge` · `git branch -D`.
 - Commit message không thêm dòng `Co-Authored-By` (hay trailer đồng tác giả nào khác).
-- Commit theo Conventional Commits: `type(scope): mô tả mệnh lệnh ngắn` (scope tuỳ chọn, thường là tên module; `feat`,
-  `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `chore`). Một commit một thay đổi hoàn chỉnh, không thêm file
-  IDE, build, secret hay artifact tạm.
+- Commit theo Conventional Commits, viết tiếng Anh, chỉ một dòng: `type(scope): imperative summary`, mốc build-plan ở cuối
+  nếu có (vd `feat(calendar): add lunar calendar and solar terms (M2b)`; Khang chốt 28/11/2026). Scope tuỳ chọn, thường
+  là tên module; type là `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `build`, `chore`. Một commit một thay đổi
+  hoàn chỉnh, không thêm file IDE, build, secret hay artifact tạm.
 - Thêm dependency, thêm module Gradle, thêm permission (AndroidManifest, Info.plist, entitlement), hoặc xoá code /
   resource đang dùng → hỏi trước.
 - Xong việc phải: hai lệnh verify ở trên pass + `bash tools/check-rules.sh` ra 0 vi phạm + test của module đã sửa pass.
 - **Không viết comment** (`//`, `/* */`, KDoc) trong Kotlin / Swift / Gradle, chỉ thêm khi user yêu cầu; ngoại lệ duy
-  nhất `// TODO:`. Lý do / ngữ cảnh ghi ở commit message, CHANGELOG, tài liệu.
+  nhất `// TODO:`. Lý do / ngữ cảnh ghi ở CHANGELOG, tài liệu.
 - Nội dung thiêng (văn khấn, kinh, chú) chỉ lấy từ gói nội dung đã duyệt; không tự viết, không tự sửa chữ.
 
 ## Kiến trúc (tóm tắt)

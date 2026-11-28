@@ -145,6 +145,9 @@ check "commonMain import API nền tảng" \
 check "core:domain import thư viện ngoài Kotlin thuần" \
   "domain chỉ Kotlin thuần, không import module khác ngoài core:common / core:calendar" \
   'grep -rnE "^import (androidx\.|org\.koin|io\.ktor|kotlinx\.serialization|[a-z0-9_.]+\.core\.(data|database|datastore|content|platform|ui|designsystem|navigation)\.)" ./core/domain --include="*.kt"'
+check "XxxSettingsRepository của domain có hàm ghi" \
+  "chỉ đọc; ghi cài đặt qua DataStoreManager (architecture.md)" \
+  'grep -rnE "fun (save|set|update|write|toggle|clear|delete)" ./core/domain --include="*SettingsRepository.kt"'
 check "feature import data / database / content" \
   "UseCase (nghiệp vụ) hoặc Manager (hạ tầng)" \
   'grep -rnE "^import [a-z0-9_.]+\.core\.(data|database|content)\." ./feature --include="*.kt"'

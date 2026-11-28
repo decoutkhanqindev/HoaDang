@@ -5,6 +5,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 29/11/2026
+
+### M3a: `core:domain` (máy nhà)
+
+- Model, interface Repository, port hạ tầng; hàm thuần ngày giỗ, dịp lễ, lập lịch nhắc, chuông; kiểm hợp lệ; 47 UseCase; 135 test (`plans/build-log.md`, dòng "M3a").
+- Rule `architecture.md`: domain có `XxxSettingsRepository` chỉ đọc và port do domain khai (Khang chốt); spec `shared-data.md` mục 2, 6, 10 và F05 sửa theo.
+- `CLAUDE.md`: code giao được thì giao Kiro; lời commit tiếng Anh, một dòng.
+
 ## 28/11/2026
 
 ### Máy nhà: commit theo mốc, push GitHub

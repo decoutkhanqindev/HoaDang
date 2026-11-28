@@ -22,20 +22,20 @@ Nhắc mùng 1, rằm lúc 18:00 hôm trước (tuỳ chọn thêm 6:00 trong ng
 
 ### `ReminderPlanner` (hàm thuần, `core:domain`)
 
-- Vào: hôm nay và giờ hiện tại (múi giờ của máy), `NotificationPrefs`, danh sách ngày giỗ (`AnniversaryReminder` của từng người), sự kiện (`EventReminder`), dịp lễ (`occasions.json` + `occasionEnabled`), mùng 1 / rằm (âm lịch tính theo UTC+7, giờ nhắc theo giờ của máy; PRD NFR-09).
-- Ra: `List<PlannedNotification>` (`id` ổn định theo loại + ngày + đối tượng, `fireAt`, `channel`, `title`, `body`, `target: LaunchTarget`, `actions`, `isExact = false`) trong khoảng đủ cho ngân sách (shared-data mục nhắc).
+- Vào: hôm nay và giờ hiện tại (múi giờ của máy), `ReminderSettings` (model của domain, `core:data` map từ `NotificationPrefs`; rule `architecture.md`), danh sách ngày giỗ (`AnniversaryReminder` của từng người), sự kiện (`EventReminder`), dịp lễ (`occasions.json` + `occasionEnabled`), mùng 1 / rằm (âm lịch tính theo UTC+7, giờ nhắc theo giờ của máy; PRD NFR-09).
+- Ra: `List<PlannedNotification>` theo shared-data mục 6 (`id` ổn định theo loại + đối tượng + ngày, giờ đặt, loại, ngày được nhắc, tên, `target: NotificationTarget`), trong khoảng đủ cho ngân sách. Domain không biết `LaunchTarget`, kênh, chuỗi giao diện (quy tắc phụ thuộc của Clean Architecture).
 - Luật:
   - Ưu tiên khi đụng giới hạn: giỗ → dịp lễ → mùng 1 / rằm (tech-design mục 10, PRD mục 8.2).
   - Không quá 2 lời nhắc mùng 1 / rằm / dịp lễ trong một ngày (không tính chuông, PRD F05): cùng ngày có rằm và dịp lễ trùng ngày (vd Vu Lan là rằm tháng 7) thì gộp thành một thông báo của dịp lễ.
   - Không đặt mốc đã qua; đổi múi giờ thì tính lại (shared-data T11).
   - iOS: tổng ≤ 64 thông báo chờ, giữ chỗ cho lần gần nhất của mỗi ngày giỗ (shared-data quyết định 4).
-- Chữ thông báo ghép từ chuỗi giao diện + `VnFormat` (bảng 11.4 của flow-11); tên người chỉ là dữ liệu trên máy.
+- `ReminderManager` ghép chữ thông báo từ chuỗi giao diện + `VnFormat` (bảng 11.4 của flow-11), chọn kênh và nút theo loại, đổi `NotificationTarget` sang `LaunchTarget`; tên người chỉ là dữ liệu trên máy.
 
 ### `ReminderManager` (Android / iOS)
 
 - `apply(plan)`: đặt mới, huỷ cái không còn, giữ cái trùng `id` (shared-platform P1).
 - Android: báo thức không chính xác (`setAndAllowWhileIdle`), receiver dựng thông báo theo kênh; đặt lại sau khi khởi động máy, đổi giờ, đổi múi giờ (`RECEIVE_BOOT_COMPLETED`, tech-design mục 10). iOS: `UNCalendarNotificationTrigger` một lần cho từng mốc.
-- Gọi `PlanRemindersUseCase` khi: mở app, lưu / xoá ngày giỗ, sự kiện, đổi cài đặt nhắc, cho quyền, khôi phục sao lưu, cập nhật gói nội dung, khởi động lại máy (Android).
+- Cài interface `ReminderScheduler` của domain: `reschedule()` gọi `PlanRemindersUseCase(now)` rồi `apply`. UseCase gọi `reschedule()` khi lưu / xoá ngày giỗ, sự kiện, khôi phục sao lưu, cập nhật gói nội dung; nơi khác gọi thẳng Manager khi mở app, đổi cài đặt nhắc, cho quyền, khởi động lại máy, đổi giờ / múi giờ (Android).
 
 ### Chạm thông báo
 
