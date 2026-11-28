@@ -103,6 +103,7 @@ nạp phần liên quan tới file đang sửa.
   | Chỉ tài liệu, chuỗi, asset | Không chạy, ghi một dòng là bỏ qua |
 
   Sửa vi phạm rồi mới coi là xong; báo cáo ghi đã chạy bước nào và vì sao.
-- **Mặc định tự làm, không tạo agent** (agent phải đọc lại toàn bộ ngữ cảnh, tốn token). Chỉ dùng agent khi user bảo;
-  agent đang chạy cùng việc thì SendMessage tiếp.
+- **Code giao được thì giao Kiro** (skill `kiro-hands`; build-plan mục 10 câu 4, Khang nhắc lại 28/11/2026): Claude lập
+  kế hoạch, viết brief, chẩn đoán, review; sửa vài dòng thì Claude tự sửa. Subagent của Claude (Agent tool) chỉ dùng khi
+  user bảo (agent phải đọc lại toàn bộ ngữ cảnh, tốn token); agent đang chạy cùng việc thì SendMessage tiếp.
 - Giữ CLAUDE.md dưới 200 dòng; chỉ ghi thứ code, README và tài liệu không nói.

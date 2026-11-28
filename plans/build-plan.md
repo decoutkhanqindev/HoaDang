@@ -345,7 +345,7 @@ Thứ tự khi chưa đạt:
 
 - Các bước liên tiếp của cùng module dùng lại phiên Kiro (`--resume-id`, id ghi ở `build-log.md`); review perf, ANR mở phiên mới để có góc nhìn độc lập.
 - Không tạo subagent Claude: song song bằng nhiều phiên Kiro chạy nền (skill `kiro-hands`). Chỉ thêm session Claude cho M-iOS nếu làm trên một Mac khác.
-- `CLAUDE.md` của dự án ghi "Mặc định tự làm, không tạo agent… Chỉ dùng agent khi user bảo". Kế hoạch này dùng Kiro và 2 làn, nên Khang duyệt kế hoạch là bảo dùng agent cho giai đoạn code (mục 10 câu 4).
+- `CLAUDE.md` ghi "Code giao được thì giao Kiro" (Khang duyệt kế hoạch là bảo dùng Kiro cho giai đoạn code, mục 10 câu 4; nhắc lại 28/11/2026).
 
 | Mốc | Kiro | Claude | Khang |
 |---|---|---|---|

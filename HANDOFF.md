@@ -58,7 +58,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | Android SDK | platform `android-37.0`, build-tools 37.0.0, system image `android-37.2` `google_apis_playstore_ps16k` | Build, máy ảo |
 | `android` CLI | 1.1 trở lên | Render preview (`android preview render androidApp --fqn=…`) |
 | Python 3, Node | | Script trong `tools/`, pipeline bản vẽ |
-| `kiro-cli` | Tuỳ chọn | Tay chân viết code (skill `kiro-hands`, cấu hình agent ở mục 5). Không có thì Claude tự code; `CLAUDE.md` của dự án vốn mặc định "tự làm" |
+| `kiro-cli` | Tuỳ chọn | Tay chân viết code (skill `kiro-hands`, cấu hình agent ở mục 5). `CLAUDE.md`: code giao được thì giao Kiro, Claude review. Không có `kiro-cli` thì Claude tự code, ghi lý do vào `build-log.md` |
 | Xcode | Tuỳ chọn | Mốc M-iOS (build, test iOS). Compile Kotlin cho iOS chạy được cả khi không có Xcode |
 
 - Lần build đầu tự tải Gradle 9.7.0 và thư viện (khoảng 2 GB cache). Compile iOS tự tải Kotlin/Native (khoảng 1,6 GB ở `~/.konan`).
