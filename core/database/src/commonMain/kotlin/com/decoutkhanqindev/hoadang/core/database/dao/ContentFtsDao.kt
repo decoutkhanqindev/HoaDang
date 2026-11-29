@@ -16,14 +16,21 @@ abstract class ContentFtsDao {
     abstract suspend fun deleteAll()
 
     @Transaction
-    open suspend fun replaceAll(rows: List<ContentFtsEntity>) {
+    open suspend fun replaceAll(rows: List<ContentFtsEntity>, contentVersion: String) {
         deleteAll()
-        insertAll(rows)
+        insertAll(rows + ContentFtsEntity(META_TYPE, contentVersion, "", ""))
     }
+
+    @Query("SELECT content_id FROM content_fts WHERE content_type = '$META_TYPE' LIMIT 1")
+    abstract suspend fun indexedVersion(): String?
 
     @Query("SELECT content_type, content_id FROM content_fts WHERE content_fts MATCH :match AND content_type = :contentType ORDER BY rank")
     abstract suspend fun search(match: String, contentType: String): List<ContentFtsMatch>
 
     @Query("SELECT COUNT(*) FROM content_fts")
     abstract suspend fun count(): Int
+
+    companion object {
+        const val META_TYPE = "meta"
+    }
 }

@@ -13,6 +13,7 @@ kotlin {
                 implementation(libs.androidx.datastore.core)
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
+                implementation(libs.koin.core)
             }
         }
         commonTest {

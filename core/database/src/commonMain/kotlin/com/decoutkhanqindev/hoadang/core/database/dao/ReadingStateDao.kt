@@ -25,7 +25,7 @@ interface ReadingStateDao {
     @Query("SELECT * FROM reading_state WHERE content_type = :contentType AND last_opened_at IS NOT NULL ORDER BY last_opened_at DESC LIMIT :limit")
     fun observeRecent(contentType: String, limit: Int): Flow<List<ReadingStateEntity>>
 
-    @Query("SELECT * FROM reading_state WHERE content_type = :contentType AND last_opened_at IS NOT NULL ORDER BY last_opened_at DESC LIMIT 1")
+    @Query("SELECT * FROM reading_state WHERE content_type = :contentType AND last_opened_at IS NOT NULL AND (part_index > 0 OR char_offset > 0) ORDER BY last_opened_at DESC LIMIT 1")
     fun observeLatestOpened(contentType: String): Flow<ReadingStateEntity?>
 
     @Query("SELECT * FROM reading_state")

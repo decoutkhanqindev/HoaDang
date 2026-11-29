@@ -271,7 +271,7 @@ class AppDatabaseTest {
 
         val latest = db.readingStateDao().observeLatestOpened(contentType).first()
         assertNotNull(latest)
-        assertEquals("p2", latest.contentId)
+        assertEquals("p1", latest.contentId)
     }
 
     @Test
@@ -291,8 +291,10 @@ class AppDatabaseTest {
             listOf(
                 ContentFtsEntity("prayer", "p1", "van khan mung mot", "noi dung"),
                 ContentFtsEntity("sutra", "s1", "chu dai bi", "noi dung chu dai bi"),
-            )
+            ),
+            contentVersion = "1.0.0"
         )
+        assertEquals("1.0.0", db.contentFtsDao().indexedVersion())
 
         val match = ftsMatchQuery("dai bi")!!
         val sutraResults = db.contentFtsDao().search(match, "sutra")
@@ -302,8 +304,9 @@ class AppDatabaseTest {
         val prayerResults = db.contentFtsDao().search(match, "prayer")
         assertTrue(prayerResults.isEmpty())
 
-        db.contentFtsDao().replaceAll(listOf(ContentFtsEntity("prayer", "p2", "kinh moi", "noi dung")))
-        assertEquals(1, db.contentFtsDao().count())
+        db.contentFtsDao().replaceAll(listOf(ContentFtsEntity("prayer", "p2", "kinh moi", "noi dung")), "1.0.1")
+        assertEquals(2, db.contentFtsDao().count())
+        assertEquals("1.0.1", db.contentFtsDao().indexedVersion())
         val newResults = db.contentFtsDao().search(ftsMatchQuery("kinh")!!, "prayer")
         assertEquals(1, newResults.size)
         assertEquals("p2", newResults[0].contentId)

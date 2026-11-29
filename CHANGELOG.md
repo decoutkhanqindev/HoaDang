@@ -5,6 +5,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 30/11/2026
+
+### M3c: `core:data` (máy nhà)
+
+- 13 Repository Impl, mapper (T2), bộ đệm lịch 24 tháng (T15), chỉ mục tìm kiếm dựng lại khi gói nội dung đổi bản, sao lưu `.zip` gồm `backup.json` và ảnh (T14 trên AVD `hoadang`), Koin module cho 4 module dữ liệu (`plans/build-log.md`, dòng "M3c").
+- Thư viện: `koin-core` cho `core:data`, `core:database`, `core:datastore`, `core:content`; `okio`, kotlinx-serialization cho `core:data` (Khang duyệt). Zip không nén tự viết, không thêm thư viện.
+- `check-rules.sh`: check `internal` của composable không còn bắt nhầm hàm mở rộng của mapper.
+
 ## 29/11/2026
 
 ### Rà perf, ANR từ M1 tới M2c-4 (máy nhà, Khang duyệt)

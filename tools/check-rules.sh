@@ -80,7 +80,7 @@ check "File component dùng chung không tên AppXxx.kt" \
   'find ./core/designsystem -path "*/components/*" -name "*.kt" -not -name "App*.kt" -not -path "*/build/*"'
 check "Composable / giá trị theme dùng internal" \
   "private hoặc public" \
-  'grep -rnE "^internal (fun [A-Z]|val [A-Z])" $SRC --include="*.kt"'
+  'grep -rnE "^internal (fun (<[^>]*> )?[A-Z][A-Za-z0-9_]*\(|val [A-Z][A-Za-z0-9_]*[ :])" $SRC --include="*.kt"'
 check "ViewModel tự implement Tag" \
   "BaseViewModel đã implement Tag" \
   'grep -rn "\.Tag$\|, Tag\b\|: Tag\b" $SRC --include="*ViewModel.kt" | grep -v "/BaseViewModel\.kt"'

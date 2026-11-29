@@ -27,6 +27,7 @@ kotlin {
                 api(libs.androidx.room3.runtime)
                 implementation(libs.androidx.sqlite.bundled)
                 implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.koin.core)
             }
         }
         getByName("androidDeviceTest") {
