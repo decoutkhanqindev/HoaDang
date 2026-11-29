@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -163,9 +162,14 @@ private fun AppDayLeafStrip(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 38.dp)
-            .drawBehind {
-                drawRect(Brush.verticalGradient(0f to c.leafStripTop, 1f to c.leafStripBottom))
-                drawLine(WhiteAlpha35, Offset(0f, 0.5.dp.toPx()), Offset(size.width, 0.5.dp.toPx()), 1.dp.toPx())
+            .drawWithCache {
+                val strip = Brush.verticalGradient(0f to c.leafStripTop, 1f to c.leafStripBottom)
+                val y = 0.5.dp.toPx()
+                val lineWidth = 1.dp.toPx()
+                onDrawBehind {
+                    drawRect(strip)
+                    drawLine(WhiteAlpha35, Offset(0f, y), Offset(size.width, y), lineWidth)
+                }
             }
             .padding(horizontal = 14.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -201,9 +205,12 @@ private fun AppDayLeafHole() {
     Spacer(
         modifier = Modifier
             .size(10.dp)
-            .drawBehind {
-                drawCircle(WhiteAlpha92)
-                drawCircle(BlackAlpha30, style = Stroke(1.dp.toPx()))
+            .drawWithCache {
+                val ring = Stroke(1.dp.toPx())
+                onDrawBehind {
+                    drawCircle(WhiteAlpha92)
+                    drawCircle(BlackAlpha30, style = ring)
+                }
             },
     )
 }

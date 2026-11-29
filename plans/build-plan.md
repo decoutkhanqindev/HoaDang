@@ -295,7 +295,7 @@ Số là số bước trong bảng "Kế hoạch dựng" của spec đó. Spec d
 | 2 | Code + Unit test cùng lúc; kịch bản UI khi bước có bấm, vuốt; chạy compile và test Android của module | Kiro | `Unit`, `UI JVM` |
 | 3 | Đọc diff theo checklist của `kiro-hands`; chạy lại test của module, `check-rules.sh` | Claude | `Kiểm rule` |
 | 4 | Bước có UI: render preview từng trạng thái, so với ảnh bản vẽ bằng `ui_compare.py` (test-plan mục 6) | Claude | `Preview` |
-| 5 | `/code-review` mức `medium` + `/simplify`; perf, ANR khi diff đụng (cột "Review cuối" của bước) | Claude; perf, ANR: Kiro READ-ONLY S2 | test-plan mục 9 |
+| 5 | `/code-review` mức `medium` + `/simplify`; perf, ANR khi diff đụng (cột "Review cuối" của bước) | Claude; perf, ANR: Kiro READ-ONLY S2, Kiro không dùng được thì Claude gọi skill (bắt buộc khi diff đụng, `CLAUDE.md`) | test-plan mục 9 |
 | 6 | Sửa theo FINDINGS đã lọc, chạy lại 3–4 | Kiro, Claude | |
 | 7 | `git add` đường dẫn của bước (đánh dấu đã review); ghi `build-log.md`. Commit (Conventional Commits, không trailer đồng tác giả) khi Khang yêu cầu | Claude | |
 

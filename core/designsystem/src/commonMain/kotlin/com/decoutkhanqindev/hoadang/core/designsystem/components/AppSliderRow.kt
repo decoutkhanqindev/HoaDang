@@ -24,7 +24,7 @@ import org.jetbrains.compose.resources.painterResource
 @Composable
 fun AppSliderRow(
     title: String,
-    value: () -> Int,
+    value: Int,
     valueRange: IntRange,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -75,7 +75,7 @@ fun AppSliderRow(
 private fun AppSliderRowSamples() {
     AppSliderRow(
         title = "Âm lượng",
-        value = { 70 },
+        value = 70,
         valueRange = 0..100,
         onValueChange = {},
         startIcon = Res.drawable.ic_speaker_low,

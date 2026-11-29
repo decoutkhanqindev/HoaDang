@@ -195,7 +195,7 @@ fun ComposeUiTest.sliderSetsProgressScenario() {
     setContent {
         Theme {
             AppSlider(
-                value = { 70 },
+                value = 70,
                 valueRange = 0..100,
                 onValueChange = { values += it },
                 contentDescription = "Âm lượng",

@@ -42,7 +42,7 @@ fun rememberAppFonts(): AppFonts {
     val anton = FontFamily(
         Font(Res.font.anton_regular, FontWeight.Normal),
     )
-    return remember { AppFonts(spectral, archivo, anton) }
+    return remember(spectral, archivo, anton) { AppFonts(spectral, archivo, anton) }
 }
 
 data class AppTypography(

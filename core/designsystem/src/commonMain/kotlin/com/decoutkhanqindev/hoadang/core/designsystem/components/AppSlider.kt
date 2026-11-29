@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -47,7 +47,7 @@ import kotlin.math.roundToInt
 
 @Composable
 fun AppSlider(
-    value: () -> Int,
+    value: Int,
     valueRange: IntRange,
     onValueChange: (Int) -> Unit,
     contentDescription: String,
@@ -60,7 +60,7 @@ fun AppSlider(
     val haptic = LocalHaptic.current
     val currentOnValueChange by rememberUpdatedState(onValueChange)
     val currentValue by rememberUpdatedState(value)
-    val current = value().coerceIn(valueRange)
+    val current = value.coerceIn(valueRange)
     val span = (valueRange.last - valueRange.first).coerceAtLeast(1)
     val stepSize = step.coerceAtLeast(1)
     val fraction = (current - valueRange.first).toFloat() / span
@@ -71,7 +71,7 @@ fun AppSlider(
     }
 
     fun commit(next: Int) {
-        if (next != currentValue()) {
+        if (next != currentValue) {
             haptic(HapticToken.TICK)
             currentOnValueChange(next)
         }
@@ -121,26 +121,20 @@ fun AppSlider(
                     disabled()
                 }
             }
-            .drawBehind {
+            .drawWithCache {
                 val thumb = 13.dp.toPx()
                 val trackHeight = 6.dp.toPx()
-                val top = (size.height - trackHeight) / 2
+                val top = Offset(0f, (size.height - trackHeight) / 2)
                 val radius = CornerRadius(trackHeight / 2)
-                val filled = thumb + (size.width - thumb * 2) * fraction
-                drawRoundRect(c.sliderTrack, Offset(0f, top), Size(size.width, trackHeight), radius)
-                drawRoundRect(
-                    color = c.sliderTrackBorder,
-                    topLeft = Offset(0f, top),
-                    size = Size(size.width, trackHeight),
-                    cornerRadius = radius,
-                    style = Stroke(1.dp.toPx()),
-                )
-                drawRoundRect(
-                    brush = Brush.horizontalGradient(listOf(c.primaryLight, c.primaryMain), endX = filled),
-                    topLeft = Offset(0f, top),
-                    size = Size(filled, trackHeight),
-                    cornerRadius = radius,
-                )
+                val track = Size(size.width, trackHeight)
+                val filled = Size(thumb + (size.width - thumb * 2) * fraction, trackHeight)
+                val fill = Brush.horizontalGradient(listOf(c.primaryLight, c.primaryMain), endX = filled.width)
+                val stroke = Stroke(1.dp.toPx())
+                onDrawBehind {
+                    drawRoundRect(c.sliderTrack, top, track, radius)
+                    drawRoundRect(color = c.sliderTrackBorder, topLeft = top, size = track, cornerRadius = radius, style = stroke)
+                    drawRoundRect(brush = fill, topLeft = top, size = filled, cornerRadius = radius)
+                }
             },
     ) {
         Box(
@@ -167,8 +161,8 @@ fun AppSlider(
 
 @Composable
 private fun AppSliderSamples() {
-    AppSlider(value = { 70 }, valueRange = 0..100, onValueChange = {}, contentDescription = "Âm lượng")
-    AppSlider(value = { 20 }, valueRange = 0..100, onValueChange = {}, contentDescription = "Âm lượng", isEnabled = false)
+    AppSlider(value = 70, valueRange = 0..100, onValueChange = {}, contentDescription = "Âm lượng")
+    AppSlider(value = 20, valueRange = 0..100, onValueChange = {}, contentDescription = "Âm lượng", isEnabled = false)
 }
 
 @Preview(widthDp = 360)

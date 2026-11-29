@@ -22,12 +22,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
@@ -121,6 +123,10 @@ fun Modifier.topDivider(isVisible: Boolean = true): Modifier {
         val y = 0.5.dp.toPx()
         drawLine(color, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
     }
+}
+
+fun Modifier.drawIcon(painter: Painter, tint: () -> Color): Modifier = drawBehind {
+    with(painter) { draw(size = size, colorFilter = ColorFilter.tint(tint())) }
 }
 
 fun Modifier.scaleToFit(): Modifier = layout { measurable, constraints ->

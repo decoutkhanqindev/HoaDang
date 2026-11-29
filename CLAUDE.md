@@ -93,17 +93,20 @@ nạp phần liên quan tới file đang sửa.
 - CLAUDE.md và `.claude/rules/` là chuẩn: skill / agent trong `.claude/` khác thì theo CLAUDE.md và rule. Rule mới của
   user ghi vào CLAUDE.md hoặc đúng file rule, kèm một check trong `tools/check-rules.sh` nếu grep được; không ghi vào
   skill.
-- Code do agent viết (Kiro, subagent, cả Claude tự viết): trước khi báo xong phải review. `/code-review` và `/simplify`
-  chạy mặc định khi có code; perf và ANR là tuỳ chọn, **chỉ chạy khi diff đụng phần liên quan**:
+- Code do agent viết (Kiro, subagent, cả Claude tự viết): trước khi báo xong phải review theo bảng dưới. Dòng nào khớp
+  diff là **bắt buộc**. Perf và ANR phải gọi đúng skill (Skill tool; hoặc Kiro READ-ONLY khi Kiro dùng được, không được
+  thì Claude tự gọi): soát tay theo rule, hay tự phán "không nặng", "đã ở `Dispatchers.IO`", không thay được skill
+  (Khang yêu cầu 29/11/2026, sau khi M1–M2c bỏ sót cả hai skill):
 
   | Thay đổi đụng | Chạy |
   |---|---|
   | Mọi thay đổi có code | `/code-review` (bug logic, mức `medium`) + `/simplify` (gọn hoá) |
-  | UI Compose: recomposition, danh sách, hoạt ảnh nặng (tuỳ chọn) | skill `jetpack-compose-performance` |
-  | I/O, coroutine / luồng, việc nặng có thể nằm trên main, khởi động app, receiver / service / WorkManager, thông báo, báo thức, âm thanh, widget (tuỳ chọn) | skill `anr-audit-and-fix` |
-  | Chỉ tài liệu, chuỗi, asset | Không chạy, ghi một dòng là bỏ qua |
+  | Code Compose: `@Composable`, `Modifier`, hoạt ảnh, danh sách | skill `jetpack-compose-performance` |
+  | Code chạy trên Android có I/O, coroutine / Flow (kể cả `LaunchedEffect`), tính toán nặng, khởi động app, receiver / service / WorkManager, thông báo, báo thức, âm thanh, widget | skill `anr-audit-and-fix` |
+  | Chỉ tài liệu, chuỗi, asset | Không chạy |
 
-  Sửa vi phạm rồi mới coi là xong; báo cáo ghi đã chạy bước nào và vì sao.
+  Sửa vi phạm rồi mới coi là xong. `plans/build-log.md` ghi perf và ANR của mỗi mốc ở một trong ba dạng: "đã chạy
+  skill", "chưa chạy (nợ, lý do)", "không áp (lý do theo bảng)"; `tools/check-rules.sh` bắt câu không theo dạng này.
 - **Code giao được thì giao Kiro** (skill `kiro-hands`; build-plan mục 10 câu 4, Khang nhắc lại 28/11/2026): Claude lập
   kế hoạch, viết brief, chẩn đoán, review; sửa vài dòng thì Claude tự sửa. Subagent của Claude (Agent tool) chỉ dùng khi
   user bảo (agent phải đọc lại toàn bộ ngữ cảnh, tốn token); agent đang chạy cùng việc thì SendMessage tiếp.

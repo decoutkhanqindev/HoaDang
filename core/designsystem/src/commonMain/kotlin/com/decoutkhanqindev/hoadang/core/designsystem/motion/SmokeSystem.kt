@@ -18,7 +18,7 @@ class SmokeSystem(
 
     fun step(dtSeconds: Float) {
         val dt = dtSeconds.coerceIn(0f, FixedStepClock.MAX_FRAME_SECONDS)
-        for (index in pool.indices.reversed()) {
+        for (index in pool.lastIndex downTo 0) {
             val particle = pool[index]
             particle.ageSeconds += dt
             if (particle.ageSeconds >= particle.lifeSeconds) {

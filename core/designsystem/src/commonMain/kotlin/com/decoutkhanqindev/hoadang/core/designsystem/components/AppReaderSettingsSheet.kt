@@ -126,7 +126,7 @@ private fun AppReaderSettingsSheetContent(
             style = TitleMedium,
         )
         AppSlider(
-            value = { fontStep },
+            value = fontStep,
             valueRange = 0..4,
             onValueChange = onFontStepChange,
             contentDescription = stringResource(Res.string.reader_settings_font_size_description),

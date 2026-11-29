@@ -35,8 +35,9 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
 6. ~~M3b~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M3b"; đã commit, push. AVD `hoadang` đã tạo ở máy nhà (Android 37.0).
 7. ~~M2c-2~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M2c-2"; đã commit, push. Kiro hết hạn mức tháng: việc code tới khi có lại credit do Claude tự viết (build-plan mục 7 bước 5).
 8. ~~M2c-3~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M2c-3"; đã commit, push.
-9. ~~M2c-4~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M2c-4"; đã commit, push. M2c xong cả 4 bước; skill `jetpack-compose-performance` chưa chạy cho M2c-2, M2c-3 (mới soát tay theo rule).
-10. M3c (`core:data`): Repository Impl, mapper (T2), bộ đệm lịch (T15), sao lưu (T14 trên AVD), dữ liệu widget, Koin; dựng lại chỉ mục FTS khi `contentVersion` đổi.
+9. ~~M2c-4~~: xong 29/11/2026, chi tiết `build-log.md` dòng "M2c-4"; đã commit, push. M2c xong cả 4 bước.
+10. ~~Nợ review perf, ANR~~: rà lại xong 29/11/2026 (Khang duyệt), chi tiết `build-log.md` dòng "Rà lại hai skill review"; đã commit, push.
+11. M3c (`core:data`): Repository Impl, mapper (T2), bộ đệm lịch (T15), sao lưu (T14 trên AVD), dữ liệu widget, Koin; dựng lại chỉ mục FTS khi `contentVersion` đổi. Lưu ý từ lượt rà ANR: `ContentPackRepositoryImpl` gọi `ContentPackLoader.pack()` trong `withContextCatching(Dispatchers.Default)` (parse JSON, SHA-256 chạy trên luồng của nơi gọi); Repository / Manager gọi planner, tính lịch nhiều tháng thì cũng chọn dispatcher.
 
 ## Quyết định chờ áp
 

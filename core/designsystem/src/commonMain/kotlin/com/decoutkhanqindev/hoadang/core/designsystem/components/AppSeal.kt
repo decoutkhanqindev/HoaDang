@@ -18,7 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -77,15 +77,15 @@ fun AppSeal(
             }
             .appGlass(shape = shape, tint = tint, blurRadius = 10.dp, hasShadow = !isSmall)
             .border(2.dp, outerColor, shape)
-            .drawBehind {
+            .drawWithCache {
                 val inset = 3.dp.toPx()
-                drawRoundRect(
-                    color = innerColor,
-                    topLeft = Offset(inset, inset),
-                    size = Size(this.size.width - inset * 2, this.size.height - inset * 2),
-                    cornerRadius = CornerRadius(innerRadius.toPx()),
-                    style = Stroke(1.dp.toPx()),
-                )
+                val topLeft = Offset(inset, inset)
+                val inner = Size(this.size.width - inset * 2, this.size.height - inset * 2)
+                val radius = CornerRadius(innerRadius.toPx())
+                val stroke = Stroke(1.dp.toPx())
+                onDrawBehind {
+                    drawRoundRect(color = innerColor, topLeft = topLeft, size = inner, cornerRadius = radius, style = stroke)
+                }
             },
         contentAlignment = Alignment.Center,
     ) {

@@ -67,8 +67,11 @@ class SpringChain(
         }
     }
 
-    private fun isSettled(): Boolean = (0 until count).all { index ->
-        abs(offsets[index] - settledTarget) + abs(velocities[index] / omega) < restThreshold
+    private fun isSettled(): Boolean {
+        for (index in 0 until count) {
+            if (abs(offsets[index] - settledTarget) + abs(velocities[index] / omega) >= restThreshold) return false
+        }
+        return true
     }
 
     private fun settle() {

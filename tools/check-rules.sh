@@ -28,6 +28,11 @@ check() {
   fi
 }
 
+# --- Quy trình review ---------------------------------------------------------------------------
+check "build-log: perf / ANR không ghi rõ đã chạy skill, nợ hay không áp" \
+  "ghi \"đã chạy skill\", \"chưa chạy (nợ, lý do)\" hoặc \"không áp (lý do theo bảng của CLAUDE.md)\"" \
+  'grep -noE "[^.;|]*([Pp]erf|ANR|anr-audit)[^.;|]*" plans/build-log.md | grep -vE "đã chạy skill|chưa chạy|không áp"'
+
 # --- Theme và UI -------------------------------------------------------------------------------
 check "Hex / Color.White / Color.Black ngoài theme" \
   "màu theo tên trong core/designsystem/.../theme/Colors.kt" \

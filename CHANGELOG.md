@@ -7,6 +7,15 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 29/11/2026
 
+### Rà perf, ANR từ M1 tới M2c-4 (máy nhà, Khang duyệt)
+
+- Skill perf ra 10 chỗ, đã sửa: thanh trượt đọc giá trị ở pha dựng giao diện, màu hoạt ảnh đọc ở pha dựng (thanh tab, hàng thu gọn, ô nhập), cấp phát mỗi khung trong lambda vẽ, effect rung dùng `DisposableEffect` rỗng, font không key làm iOS kẹt font mặc định, node thừa ở lưới tháng (`plans/build-log.md`, dòng "Rà lại hai skill review").
+- Skill ANR không ra phát hiện; ghi lưu ý dispatcher cho M3c.
+
+### Quy trình review: perf, ANR bắt buộc khi diff đụng
+
+- Từ M1 tới M2c-4 chưa mốc nào gọi skill `jetpack-compose-performance` hay `anr-audit-and-fix`: chỗ thì soát tay theo rule, chỗ thì tự phán "không I/O", mà vẫn ghi vào build-log như đã review. `CLAUDE.md` đổi "tuỳ chọn" thành bắt buộc khi diff đụng, phải gọi đúng skill; build-log ghi rõ đã chạy, nợ, hay không áp; `check-rules.sh` thêm một check. Các mốc cũ ghi là nợ, chờ Khang duyệt rà lại.
+
 ### M2c-4: vật lý của `core:designsystem` (máy nhà)
 
 - Dao động tắt dần (mõ nảy, gõ dồn cộng xung), con lắc (tua, chuông), khói nhang (tối đa 48 hạt, cùng hạt giống ra cùng khói), lò xo hạt (hạt trễ theo nhau tối đa 40 ms), vòng khung hình tự dừng khi vật đứng yên; test D5, D6, D7 (`plans/build-log.md`, dòng "M2c-4").

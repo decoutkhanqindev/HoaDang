@@ -2,7 +2,6 @@ package com.decoutkhanqindev.hoadang.core.designsystem.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +20,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
@@ -89,7 +93,17 @@ fun AppTextField(
                     modifier = Modifier
                         .heightIn(min = minHeight)
                         .appGlass(RoundedCornerShape14dp, blurRadius = 12.dp, hasShadow = false)
-                        .border(1.5.dp, borderColor, RoundedCornerShape14dp)
+                        .drawWithCache {
+                            val width = 1.5.dp.toPx()
+                            val inset = Offset(width / 2, width / 2)
+                            val inner = Size(size.width - width, size.height - width)
+                            val radius = CornerRadius(14.dp.toPx() - width / 2)
+                            val stroke = Stroke(width)
+                            onDrawWithContent {
+                                drawContent()
+                                drawRoundRect(borderColor, inset, inner, radius, style = stroke)
+                            }
+                        }
                         .padding(horizontal = 14.dp, vertical = if (singleLine) 0.dp else 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,

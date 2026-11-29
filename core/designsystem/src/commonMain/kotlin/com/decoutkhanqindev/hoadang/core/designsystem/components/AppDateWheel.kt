@@ -106,34 +106,35 @@ private fun AppWheelLane(
     val invalidText = stringResource(Res.string.wheel_invalid)
     val selectedText = column.items.getOrElse(column.selectedIndex) { "" }
 
-    LaunchedEffect(state, count) {
-        var lastValue = column.selectedIndex
-        var lastTick: TimeMark? = null
-        snapshotFlow { centered % count }.collectCatching(
-            block = { value ->
-                if (value != lastValue) {
-                    lastValue = value
-                    if (lastTick?.let { it.elapsedNow() < 40.milliseconds } != true) {
-                        lastTick = TimeSource.Monotonic.markNow()
-                        haptic(HapticToken.TICK)
-                    }
-                    currentOnSelect(value)
-                }
-            },
-            catch = { log("AppDateWheel").w(it) { "Wheel selection failed" } },
-        )
-    }
-
     val currentSelectedIndex by rememberUpdatedState(column.selectedIndex)
     LaunchedEffect(state, count) {
-        snapshotFlow { state.isScrollInProgress to currentSelectedIndex }.collectCatching(
-            block = { (isScrolling, selected) ->
-                if (!isScrolling && centered % count != selected) {
-                    state.scrollToItem(state.indexFor(selected, count, column.isLooping))
-                }
-            },
-            catch = { log("AppDateWheel").w(it) { "Wheel sync failed" } },
-        )
+        launch {
+            var lastValue = column.selectedIndex
+            var lastTick: TimeMark? = null
+            snapshotFlow { centered % count }.collectCatching(
+                block = { value ->
+                    if (value != lastValue) {
+                        lastValue = value
+                        if (lastTick?.let { it.elapsedNow() < 40.milliseconds } != true) {
+                            lastTick = TimeSource.Monotonic.markNow()
+                            haptic(HapticToken.TICK)
+                        }
+                        currentOnSelect(value)
+                    }
+                },
+                catch = { log("AppDateWheel").w(it) { "Wheel selection failed" } },
+            )
+        }
+        launch {
+            snapshotFlow { state.isScrollInProgress to currentSelectedIndex }.collectCatching(
+                block = { (isScrolling, selected) ->
+                    if (!isScrolling && centered % count != selected) {
+                        state.scrollToItem(state.indexFor(selected, count, column.isLooping))
+                    }
+                },
+                catch = { log("AppDateWheel").w(it) { "Wheel sync failed" } },
+            )
+        }
     }
 
     LazyColumn(

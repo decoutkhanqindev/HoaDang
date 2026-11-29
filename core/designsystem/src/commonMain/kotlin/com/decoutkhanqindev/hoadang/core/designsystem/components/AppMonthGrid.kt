@@ -11,12 +11,11 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
@@ -295,33 +294,23 @@ private fun AppMonthGridDay(
         modifier = modifier,
         contentAlignment = Alignment.TopCenter,
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .width(44.dp)
-                .clearAndSetSemantics {},
-        ) {
-            if (hasMarks && cell.hasOccasion) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_hd_festival),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(start = 4.dp, top = 5.dp)
-                        .size(10.dp),
-                    tint = colors.primaryMain,
-                )
-            }
-            if (hasMarks && cell.hasAnniversary) {
-                AppPetalMark(
-                    width = 10.dp,
-                    height = 12.dp,
-                    color = colors.accentRed,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 4.dp, top = 5.dp),
-                )
-            }
+        if (hasMarks && cell.hasOccasion) {
+            Icon(
+                painter = painterResource(Res.drawable.ic_hd_festival),
+                contentDescription = null,
+                modifier = Modifier
+                    .offset(x = (-13).dp, y = 5.dp)
+                    .size(10.dp),
+                tint = colors.primaryMain,
+            )
+        }
+        if (hasMarks && cell.hasAnniversary) {
+            AppPetalMark(
+                width = 10.dp,
+                height = 12.dp,
+                color = colors.accentRed,
+                modifier = Modifier.offset(x = 13.dp, y = 5.dp),
+            )
         }
 
         Column(
