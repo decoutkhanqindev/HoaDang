@@ -137,6 +137,26 @@ val RedF29384Alpha90 = Color(0xE6F29384)
 val GroundE8ECF2Alpha45 = Color(0x73E8ECF2)
 val Ground0E1522Alpha45 = Color(0x730E1522)
 val GlowFFC860Alpha30 = Color(0x4DFFC860)
+val RedC62828Alpha80 = Color(0xCCC62828)
+val RedC62828Alpha90 = Color(0xE6C62828)
+val RedF2867EAlpha80 = Color(0xCCF2867E)
+val RedF2867EAlpha90 = Color(0xE6F2867E)
+val Blue4A74BDAlpha90 = Color(0xE64A74BD)
+val BlueA9C3F4Alpha90 = Color(0xE6A9C3F4)
+val Blue1F4E9EAlpha15 = Color(0x261F4E9E)
+val Blue86AAEEAlpha15 = Color(0x2686AAEE)
+val Scrim0F141EAlpha12 = Color(0x1F0F141E)
+val Scrim0F141EAlpha20 = Color(0x330F141E)
+val BlackAlpha25 = Color(0x40000000)
+val BlackAlpha30 = Color(0x4D000000)
+val Brown3B2F1E = Color(0xFF3B2F1E)
+val Brown3C280AAlpha12 = Color(0x1F3C280A)
+val Brown7A6A52Alpha20 = Color(0x337A6A52)
+val Night1A2740Alpha85 = Color(0xD91A2740)
+val Night0D1524Alpha90 = Color(0xE60D1524)
+val NightDDE5F2Alpha14 = Color(0x24DDE5F2)
+val NightDDE5F2Alpha16 = Color(0x29DDE5F2)
+val NightDDE5F2Alpha78 = Color(0xC7DDE5F2)
 
 data class AppColors(
     val ground: Color,
@@ -220,6 +240,12 @@ data class AppColors(
     val navBorder: Color,
     val navRing: Color,
     val groundFade: Color,
+    val tieTop: Color,
+    val leafStripTop: Color,
+    val leafStripBottom: Color,
+    val perforationBorder: Color,
+    val quoteMark: Color,
+    val readerTrack: Color,
 )
 
 val LightAppColors = AppColors(
@@ -304,6 +330,12 @@ val LightAppColors = AppColors(
     navBorder = WhiteAlpha85,
     navRing = Blue1F4E9EAlpha10,
     groundFade = GroundE8ECF2Alpha45,
+    tieTop = RedC62828Alpha90,
+    leafStripTop = Blue4A74BDAlpha90,
+    leafStripBottom = Blue1F4E9EAlpha94,
+    perforationBorder = Blue1F4E9EAlpha25,
+    quoteMark = RedC62828Alpha80,
+    readerTrack = Blue1F4E9EAlpha15,
 )
 
 val DarkAppColors = AppColors(
@@ -388,4 +420,10 @@ val DarkAppColors = AppColors(
     navBorder = Glass1A2436Alpha85,
     navRing = Blue86AAEEAlpha14,
     groundFade = Ground0E1522Alpha45,
+    tieTop = RedF2867EAlpha90,
+    leafStripTop = BlueA9C3F4Alpha90,
+    leafStripBottom = Blue86AAEEAlpha94,
+    perforationBorder = Blue86AAEEAlpha25,
+    quoteMark = RedF2867EAlpha80,
+    readerTrack = Blue86AAEEAlpha15,
 )

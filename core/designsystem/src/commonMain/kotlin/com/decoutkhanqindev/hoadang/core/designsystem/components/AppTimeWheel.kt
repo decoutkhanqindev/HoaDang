@@ -16,11 +16,13 @@ fun AppTimeWheel(
     minuteOfDay: Int,
     onMinuteOfDayChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    minuteStep: Int = 1,
 ) {
+    val step = minuteStep.coerceIn(1, 30)
     val hour = (minuteOfDay / 60).coerceIn(0, 23)
-    val minute = (minuteOfDay % 60).coerceIn(0, 59)
+    val minute = (minuteOfDay % 60).coerceIn(0, 59) / step * step
     val hours = remember { List(24) { it.toString().padStart(2, '0') } }
-    val minutes = remember { List(60) { it.toString().padStart(2, '0') } }
+    val minutes = remember(step) { List(60 / step) { (it * step).toString().padStart(2, '0') } }
 
     AppDateWheel(
         columns = listOf(
@@ -33,14 +35,14 @@ fun AppTimeWheel(
             ),
             AppWheelColumn(
                 items = minutes,
-                selectedIndex = minute,
+                selectedIndex = minute / step,
                 label = stringResource(Res.string.time_wheel_minute),
                 width = 72.dp,
                 isLooping = true,
             ),
         ),
         onSelect = { columnIndex, itemIndex ->
-            onMinuteOfDayChange(if (columnIndex == 0) itemIndex * 60 + minute else hour * 60 + itemIndex)
+            onMinuteOfDayChange(if (columnIndex == 0) itemIndex * 60 + minute else hour * 60 + itemIndex * step)
         },
         modifier = modifier,
     )

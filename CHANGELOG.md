@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 29/11/2026
 
+### M2c-3: component ghép của `core:designsystem` (máy nhà)
+
+- 13 component ghép dùng ở ≥ 2 màn: tờ lịch, lưới tháng (kèm chú thích dấu), thẻ ngày giỗ, thẻ treo, sheet chọn ngày, sheet ngày âm, sheet nhắc, trang đọc, sheet cài đặt đọc, sheet báo sai chữ, sheet "Thêm", hướng dẫn thêm widget, sheet tiếng chuông (`plans/build-log.md`, dòng "M2c-3").
+- Sửa component của M2c-2: nút tắt không còn tách chữ khỏi nút khi đọc màn hình; nút Bớt / Thêm giữ để lặp; bánh xe giờ có bước phút; triện, vòng giờ, số ngày lớn thu vừa khung ở chữ 200%.
+
 ### M2c-2: component đơn của `core:designsystem` (máy nhà)
 
 - 37 component dùng chung (kính, nút, thanh trên, thanh tab, sheet, toast, hàng chọn, công tắc, ô nhập, bánh xe ngày / giờ, triện, thẻ ngày, vòng giờ, khung ảnh, logo, Lottie), mỗi cái có preview sáng, tối, chữ 200% và test UI (`plans/build-log.md`, dòng "M2c-2").

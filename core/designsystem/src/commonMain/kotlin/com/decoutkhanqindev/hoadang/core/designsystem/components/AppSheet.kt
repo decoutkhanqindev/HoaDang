@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -44,6 +45,7 @@ fun <T : Any> AppSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     isDragEnabled: Boolean = true,
+    scrimColor: Color = Scrim0F141EAlpha35,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -69,7 +71,7 @@ fun <T : Any> AppSheet(
             shape = RoundedCornerTopShape28dp,
             containerColor = if (isBlurEnabled) c.glass78 else c.glassOpaque,
             contentColor = c.textPrimary,
-            scrimColor = Scrim0F141EAlpha35,
+            scrimColor = scrimColor,
             tonalElevation = 0.dp,
             dragHandle = { AppSheetHandle() },
         ) {
@@ -92,6 +94,7 @@ fun AppSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     isDragEnabled: Boolean = true,
+    scrimColor: Color = Scrim0F141EAlpha35,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     AppSheet(
@@ -99,6 +102,7 @@ fun AppSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
         isDragEnabled = isDragEnabled,
+        scrimColor = scrimColor,
     ) {
         content()
     }
@@ -111,6 +115,7 @@ fun AppSheetHeader(
     subtitle: String? = null,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
+    isActionEnabled: Boolean = true,
 ) {
     val c = LocalAppColors.current
 
@@ -145,6 +150,7 @@ fun AppSheetHeader(
             AppTextButton(
                 text = actionLabel,
                 onClick = onAction,
+                isEnabled = isActionEnabled,
             )
         }
     }

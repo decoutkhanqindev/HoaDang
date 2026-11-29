@@ -14,10 +14,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -47,6 +50,39 @@ fun AppPreviewBox(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 content = content,
             )
+        }
+    }
+}
+
+@Composable
+fun AppSheetPreviewBox(
+    isDark: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Theme(isDark = isDark) {
+        val c = LocalAppColors.current
+
+        Box(
+            modifier = Modifier
+                .background(c.ground)
+                .padding(top = 24.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .appGlass(shape = RoundedCornerTopShape28dp, fill = c.glass78)
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = 24.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(top = 10.dp, bottom = 12.dp)
+                        .size(width = 44.dp, height = 5.dp)
+                        .background(c.handle, RoundedCornerShape3dp),
+                )
+                content()
+            }
         }
     }
 }

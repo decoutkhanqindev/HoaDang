@@ -10,12 +10,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.shape.CircleShape
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -33,12 +35,17 @@ fun AppIconButton(
     modifier: Modifier = Modifier,
     tint: Color = LocalAppColors.current.textPrimary,
     iconSize: Dp = 24.dp,
+    isEnabled: Boolean = true,
 ) {
     Box(
         modifier = modifier
             .size(48.dp)
-            .onClick(shape = CircleShape, action = onClick)
-            .semantics { role = Role.Button },
+            .then(if (isEnabled) Modifier.onClick(shape = CircleShape, action = onClick) else Modifier)
+            .dimmed(!isEnabled)
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                if (!isEnabled) disabled()
+            },
         contentAlignment = Alignment.Center,
     ) {
         Icon(

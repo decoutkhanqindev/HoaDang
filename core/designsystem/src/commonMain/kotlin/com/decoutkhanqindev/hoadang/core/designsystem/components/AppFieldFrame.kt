@@ -8,22 +8,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -35,15 +28,8 @@ fun AppFieldFrame(
     content: @Composable () -> Unit,
 ) {
     val c = LocalAppColors.current
-    val haptic = LocalHaptic.current
-    val hasError = error != null
 
-    var hadError by remember { mutableStateOf(hasError) }
-    DisposableEffect(hasError) {
-        if (hasError && !hadError) haptic(HapticToken.REJECT)
-        hadError = hasError
-        onDispose {}
-    }
+    AppRejectHapticEffect(hasError = error != null)
 
     Column(modifier = modifier) {
         Text(

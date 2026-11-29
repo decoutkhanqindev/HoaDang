@@ -184,7 +184,7 @@ fun AppTextButton(
             .heightIn(min = 48.dp)
             .dimmed(!isEnabled)
             .then(if (isEnabled) Modifier.onClick(action = onClick) else Modifier)
-            .semantics {
+            .semantics(mergeDescendants = true) {
                 role = Role.Button
                 if (!isEnabled) disabled()
             }
@@ -240,7 +240,7 @@ private fun AppButtonBox(
             .heightIn(min = height)
             .dimmed(!isEnabled)
             .then(if (isEnabled && !isLoading) Modifier.onClick(action = onClick) else Modifier)
-            .semantics {
+            .semantics(mergeDescendants = true) {
                 role = Role.Button
                 if (!isEnabled) disabled()
                 if (isLoading) contentDescription = loadingText

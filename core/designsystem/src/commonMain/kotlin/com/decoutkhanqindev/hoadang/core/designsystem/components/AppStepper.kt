@@ -1,5 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -11,8 +14,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
@@ -20,8 +29,9 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_minus
@@ -31,7 +41,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.stepper_increase
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -87,10 +102,47 @@ private fun AppStepperButton(
     isEnabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val haptic = LocalHaptic.current
+    val currentOnClick by rememberUpdatedState(onClick)
+    val isRepeating = remember { mutableStateOf(false) }
+
     Box(
         modifier = Modifier
             .size(48.dp)
-            .then(if (isEnabled) Modifier.onClick(shape = CircleShape, action = onClick) else Modifier)
+            .pointerInput(isEnabled) {
+                if (!isEnabled) return@pointerInput
+                coroutineScope {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        isRepeating.value = false
+                        val repeat = launch {
+                            delay(300)
+                            isRepeating.value = true
+                            haptic(HapticToken.TOGGLE)
+                            while (isActive) {
+                                currentOnClick()
+                                delay(100)
+                            }
+                        }
+                        waitForUpOrCancellation(pass = PointerEventPass.Initial)
+                        repeat.cancel()
+                    }
+                }
+            }
+            .then(
+                if (isEnabled) {
+                    Modifier.onClick(shape = CircleShape) {
+                        if (isRepeating.value) {
+                            isRepeating.value = false
+                        } else {
+                            haptic(HapticToken.TOGGLE)
+                            onClick()
+                        }
+                    }
+                } else {
+                    Modifier
+                },
+            )
             .dimmed(!isEnabled)
             .semantics {
                 role = Role.Button

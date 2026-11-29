@@ -5,11 +5,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -30,6 +32,7 @@ fun AppChip(
     isSelected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    contentDescription: String? = null,
 ) {
     val c = LocalAppColors.current
     val haptic = LocalHaptic.current
@@ -44,12 +47,14 @@ fun AppChip(
             .semantics {
                 role = Role.RadioButton
                 selected = isSelected
+                if (contentDescription != null) this.contentDescription = contentDescription
             },
         contentAlignment = Alignment.Center,
+        propagateMinConstraints = true,
     ) {
         Box(
             modifier = Modifier
-                .heightIn(min = 40.dp)
+                .requiredHeightIn(min = 40.dp)
                 .then(
                     if (isSelected) {
                         Modifier.appGlassPick(RoundedCornerShape14dp, isTinted = true)

@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hour_dial_description
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hour_dial_description_no_current
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number14
 import org.jetbrains.compose.resources.stringResource
@@ -30,7 +32,7 @@ import kotlin.math.sin
 fun AppHourDial(
     labels: List<String>,
     goodHourIndexes: Set<Int>,
-    currentHourIndex: Int,
+    currentHourIndex: Int?,
     modifier: Modifier = Modifier,
     size: Dp = 156.dp,
 ) {
@@ -38,11 +40,12 @@ fun AppHourDial(
     val textMeasurer = rememberTextMeasurer()
     val labelStyle = Number14
     val goodLabels = labels.filterIndexed { index, _ -> index in goodHourIndexes }.joinToString(", ")
-    val description = stringResource(
-        Res.string.hour_dial_description,
-        goodLabels,
-        labels.getOrElse(currentHourIndex) { "" },
-    )
+    val currentLabel = currentHourIndex?.let { labels.getOrNull(it) }
+    val description = if (currentLabel != null) {
+        stringResource(Res.string.hour_dial_description, goodLabels, currentLabel)
+    } else {
+        stringResource(Res.string.hour_dial_description_no_current, goodLabels)
+    }
 
     Spacer(
         modifier = modifier
@@ -71,6 +74,8 @@ fun AppHourDial(
                 val thin = Stroke(1.2.dp.toPx())
                 val thick = Stroke(2.4.dp.toPx())
                 val labelRadius = (r0 + r1) / 2 + side * 0.02f
+                val labelMaxWidth = side * 0.25f
+                val labelMaxHeight = side * 0.12f
                 val layouts = labels.mapIndexed { index, label ->
                     textMeasurer.measure(
                         text = label,
@@ -108,10 +113,17 @@ fun AppHourDial(
                         val angle = index * 30.0 * PI / 180.0
                         val x = center + labelRadius * sin(angle).toFloat()
                         val y = center - labelRadius * cos(angle).toFloat()
-                        drawText(
-                            textLayoutResult = layout,
-                            topLeft = Offset(x - layout.size.width / 2f, y - layout.size.height / 2f),
+                        val fit = minOf(
+                            1f,
+                            labelMaxWidth / layout.size.width.coerceAtLeast(1),
+                            labelMaxHeight / layout.size.height.coerceAtLeast(1),
                         )
+                        scale(scale = fit, pivot = Offset(x, y)) {
+                            drawText(
+                                textLayoutResult = layout,
+                                topLeft = Offset(x - layout.size.width / 2f, y - layout.size.height / 2f),
+                            )
+                        }
                     }
                 }
             },

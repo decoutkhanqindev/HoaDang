@@ -1,9 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,18 +8,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.AppPressIndication
@@ -35,8 +27,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha70
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -99,35 +89,7 @@ fun AppOptionRow(
             }
         }
 
-        AppRadioDot(isSelected = isSelected)
-    }
-}
-
-@Composable
-private fun AppRadioDot(isSelected: Boolean) {
-    val c = LocalAppColors.current
-
-    if (isSelected) {
-        Box(
-            modifier = Modifier
-                .size(24.dp)
-                .dropShadow(
-                    shape = CircleShape,
-                    shadow = Shadow(radius = 6.dp, color = c.primaryShadow, offset = DpOffset(0.dp, 2.dp)),
-                )
-                .background(Brush.verticalGradient(0f to c.primaryGradientTop, 1f to c.primaryGradientBottom), CircleShape)
-                .border(1.dp, WhiteAlpha70, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(modifier = Modifier.size(8.dp).background(White, CircleShape))
-        }
-    } else {
-        Box(
-            modifier = Modifier
-                .size(24.dp)
-                .background(c.radioOffFill, CircleShape)
-                .border(1.5.dp, c.radioOffBorder, CircleShape),
-        )
+        AppRadio(isSelected = isSelected)
     }
 }
 

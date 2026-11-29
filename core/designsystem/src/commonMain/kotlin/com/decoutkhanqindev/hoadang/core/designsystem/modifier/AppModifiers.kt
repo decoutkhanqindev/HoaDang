@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
 import androidx.compose.ui.node.DelegatableNode
@@ -38,6 +39,7 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
@@ -110,6 +112,33 @@ fun Modifier.dimmed(isDimmed: Boolean, alpha: Float = 0.4f): Modifier =
     } else {
         this
     }
+
+@Composable
+fun Modifier.topDivider(isVisible: Boolean = true): Modifier {
+    if (!isVisible) return this
+    val color = LocalAppColors.current.divider
+    return drawBehind {
+        val y = 0.5.dp.toPx()
+        drawLine(color, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+    }
+}
+
+fun Modifier.scaleToFit(): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(Constraints())
+    val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+    val height = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
+    val scale = minOf(
+        1f,
+        width.toFloat() / placeable.width.coerceAtLeast(1),
+        height.toFloat() / placeable.height.coerceAtLeast(1),
+    )
+    layout(width, height) {
+        placeable.placeWithLayer((width - placeable.width) / 2, (height - placeable.height) / 2) {
+            scaleX = scale
+            scaleY = scale
+        }
+    }
+}
 
 @Composable
 fun Modifier.bottomDivider(isVisible: Boolean = true): Modifier {
