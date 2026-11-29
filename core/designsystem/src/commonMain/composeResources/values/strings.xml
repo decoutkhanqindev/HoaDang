@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">Quay lại</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_clear_text">Xoá chữ đã nhập</string>
+    <string name="button_loading">Đang xử lý</string>
+    <string name="stepper_decrease">Bớt</string>
+    <string name="stepper_increase">Thêm</string>
+    <string name="step_indicator_label">Bước %1$d/%2$d</string>
+    <string name="step_indicator_description">Bước %1$d trên %2$d</string>
+    <string name="fold_expand">Mở rộng</string>
+    <string name="fold_collapse">Thu gọn</string>
+    <string name="wheel_invalid">không có</string>
+    <string name="time_wheel_hour">Giờ</string>
+    <string name="time_wheel_minute">Phút</string>
+    <string name="hour_dial_description">Giờ hoàng đạo: %1$s; giờ đang tới: %2$s</string>
+</resources>

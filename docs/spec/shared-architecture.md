@@ -183,7 +183,7 @@ Theo tech-design mục 2–3 và rule `dependencies.md`:
 - `settings.gradle.kts`: `includeBuild("build-logic")`, khai mọi module ở mục 1; version catalog `gradle/libs.versions.toml`.
 - Convention plugin trong `build-logic` (cấu hình chung chỉ khai ở đây):
   - `hoadang.kmp.library`: Kotlin Multiplatform + `com.android.kotlin.multiplatform.library` (khối `android { }`), target `iosArm64`, `iosSimulatorArm64`, JVM 17, compileSdk / minSdk theo catalog;
-  - `hoadang.kmp.compose`: thêm Compose Multiplatform + compose compiler + `components.resources`;
+  - `hoadang.kmp.compose`: thêm Compose Multiplatform + compose compiler + `components.resources`, bật `androidResources.enable = true` để `composeResources` vào APK và test Robolectric đọc được (M2c-2, shared-designsystem quyết định 12);
   - `hoadang.kmp.feature`: compose + phụ thuộc chuẩn của feature (`core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`, Koin compose viewmodel);
   - `hoadang.android.application`: cho `androidApp`.
 - `shared` xuất framework iOS (`baseName = "Shared"`, static); chỉ `shared` xuất framework (rule `dependencies.md`).

@@ -11,16 +11,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
+import dev.chrisbanes.haze.HazeState
 
 val LocalAppColors = staticCompositionLocalOf<AppColors> { error("No AppColors provided") }
 val LocalMotionLevel = staticCompositionLocalOf { MotionLevel.FULL }
+val LocalHaptic = staticCompositionLocalOf<(HapticToken) -> Unit> { {} }
+val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
 
 @Composable
 fun Theme(
     isDark: Boolean = isSystemInDarkTheme(),
     fontScaleFactor: Float = 1f,
     motionLevel: MotionLevel = MotionLevel.FULL,
+    onHaptic: (HapticToken) -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     val appColors = if (isDark) DarkAppColors else LightAppColors
@@ -75,6 +80,7 @@ fun Theme(
         LocalAppColors provides appColors,
         LocalAppTypography provides typography,
         LocalMotionLevel provides motionLevel,
+        LocalHaptic provides onHaptic,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

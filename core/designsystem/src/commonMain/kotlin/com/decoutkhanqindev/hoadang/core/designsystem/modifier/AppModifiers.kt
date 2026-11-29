@@ -18,13 +18,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.SuspendingPointerInputModifierNode
 import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
@@ -35,20 +38,22 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha30
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 @Composable
 fun Modifier.onClick(
@@ -60,7 +65,7 @@ fun Modifier.onClick(
     var lastClick by remember { mutableStateOf<TimeMark?>(null) }
     return this
         .then(if (shape != null) Modifier.clip(shape) else Modifier)
-        .clickable(interactionSource = interactionSource, indication = PressScaleIndication) {
+        .clickable(interactionSource = interactionSource, indication = AppPressIndication) {
             if (lastClick?.let { it.elapsedNow() <= 300.milliseconds } != true) {
                 lastClick = timeSource.markNow()
                 action()
@@ -96,7 +101,27 @@ fun Modifier.shimmerHighlight(
     .then(if (shape != null) Modifier.clip(shape) else Modifier)
     .then(ShimmerElement(backgroundColor, shimmerColor, durationMillis, isBehindContent = true))
 
-private data object PressScaleIndication : IndicationNodeFactory {
+fun Modifier.dimmed(isDimmed: Boolean, alpha: Float = 0.4f): Modifier =
+    if (isDimmed) {
+        graphicsLayer {
+            this.alpha = alpha
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
+    } else {
+        this
+    }
+
+@Composable
+fun Modifier.bottomDivider(isVisible: Boolean = true): Modifier {
+    if (!isVisible) return this
+    val color = LocalAppColors.current.divider
+    return drawBehind {
+        val y = size.height - 0.5.dp.toPx()
+        drawLine(color, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+    }
+}
+
+data object AppPressIndication : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode = PressScaleNode(interactionSource)
 }
 

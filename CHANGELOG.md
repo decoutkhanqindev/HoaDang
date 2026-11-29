@@ -7,6 +7,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 29/11/2026
 
+### M2c-2: component đơn của `core:designsystem` (máy nhà)
+
+- 37 component dùng chung (kính, nút, thanh trên, thanh tab, sheet, toast, hàng chọn, công tắc, ô nhập, bánh xe ngày / giờ, triện, thẻ ngày, vòng giờ, khung ảnh, logo, Lottie), mỗi cái có preview sáng, tối, chữ 200% và test UI (`plans/build-log.md`, dòng "M2c-2").
+- Rung đi qua `Theme(onHaptic)` với `HapticToken` ở `core:common` (Khang chọn); màu kính theo vai trò sáng / tối lấy từ bản vẽ.
+- Sửa lỗi APK không có font, chuỗi, gói nội dung: bật `androidResources` cho module Compose và `core:content`.
+
 ### M3b: `core:database`, `core:datastore`, `core:content` (máy nhà)
 
 - Room 3 (6 bảng, FTS5, schema bản 1, test T3 trên AVD `hoadang`), `DataStoreManager` với 7 cụm Prefs (T1), gói nội dung JSON đọc qua Compose resources, kiểm gói tải về bằng SHA-256 (T13), gói mẫu cho dev (`plans/build-log.md`, dòng "M3b").

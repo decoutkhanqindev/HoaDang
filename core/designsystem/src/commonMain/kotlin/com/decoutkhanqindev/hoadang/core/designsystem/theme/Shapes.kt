@@ -22,6 +22,8 @@ val RoundedCornerShape24dp = RoundedCornerShape(24.dp)
 val RoundedCornerShape26dp = RoundedCornerShape(26.dp)
 val RoundedCornerShape30dp = RoundedCornerShape(30.dp)
 val RoundedCornerTopShape28dp = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+val RoundedCornerBottomShape4dp = RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp)
+val RoundedCornerShape24Percent = RoundedCornerShape(percent = 24)
 val ArchPortraitShape = RoundedCornerShape(
     topStart = CornerSize(50),
     topEnd = CornerSize(50),

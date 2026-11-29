@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.plugins.ExtensionAware
@@ -22,6 +23,10 @@ class KmpComposeConventionPlugin : Plugin<Project> {
             }
 
             extensions.configure<KotlinMultiplatformExtension> {
+                extensions.configure<KotlinMultiplatformAndroidLibraryExtension>("android") {
+                    androidResources.enable = true
+                }
+
                 sourceSets["commonMain"].dependencies {
                     implementation(libs.library("compose-runtime"))
                     implementation(libs.library("compose-foundation"))

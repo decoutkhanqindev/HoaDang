@@ -7,7 +7,7 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 
 | Module | Chứa | Được phụ thuộc vào |
 |---|---|---|
-| `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics | Không module nào của app |
+| `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics, `HapticToken` (token rung dùng chung của `core:designsystem` và `core:platform`) | Không module nào của app |
 | `core:calendar` | Âm lịch, can chi, tiết khí, bộ tính lịch vạn sự | `core:common` |
 | `core:domain` | Model nghiệp vụ, interface `XxxRepository`, `XxxUseCase`, bộ tính lịch nhắc | `core:common`, `core:calendar` |
 | `core:database` | Room 3: entity, DAO, migration | `core:common` |

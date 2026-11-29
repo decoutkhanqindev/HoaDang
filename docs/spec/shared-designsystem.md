@@ -50,12 +50,23 @@ Theo tên của Aodamn: `RoundedCornerShape<N>dp`, `RoundedCornerTopShape<N>dp`.
 
 ```kotlin
 @Composable
-fun Theme(motionLevel: MotionLevel = MotionLevel.FULL, content: @Composable () -> Unit)
+fun Theme(
+    isDark: Boolean = isSystemInDarkTheme(),
+    fontScaleFactor: Float = 1f,
+    motionLevel: MotionLevel = MotionLevel.FULL,
+    onHaptic: (HapticToken) -> Unit = {},
+    content: @Composable () -> Unit,
+)
+val LocalAppColors = staticCompositionLocalOf<AppColors> { error("No AppColors provided") }
 val LocalMotionLevel = staticCompositionLocalOf { MotionLevel.FULL }
+val LocalHaptic = staticCompositionLocalOf<(HapticToken) -> Unit> { {} }
+val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
 ```
 
 - Cầu nối Material 3 như Aodamn (`MaterialTheme(colorScheme, typography, shapes)`) chỉ cho component Material bên trong `AppXxx`; UI không gọi `MaterialTheme.*` (rule).
 - `LocalMotionLevel` nằm ở đây (không ở `core:ui`) vì component dùng chung cần đọc; Screen lấy mức từ `MotionManager` rồi truyền vào `Theme` ở `shared`.
+- Rung: component gọi `LocalHaptic.current(HapticToken.X)`; `shared` truyền `onHaptic = hapticManager::perform` (giữ lambda ổn định bằng `remember`). Preview, test dùng mặc định không rung. `HapticToken` ở `core:common` vì cả `core:designsystem` lẫn `core:platform` cần, và đó là module duy nhất cả hai được phụ thuộc (quyết định 5).
+- Làm mờ: `shared` gắn `Modifier.hazeSource(state)` lên lớp nền (mặt đất + hoa sen) và cấp `LocalHazeState`; `AppGlass(isBlurred = true)` mới làm mờ (quyết định 7).
 
 ## 2. Chuyển động (`motion/`)
 
@@ -166,3 +177,12 @@ Bản 2 (F28, chưa làm ở bản 1; [flow-12](flow-12-v2-read-aloud.md) quyế
 | 2 | `LocalMotionLevel` ở đâu | `Theme.kt` của designsystem | Component dùng chung cần đọc; `core:designsystem` không phụ thuộc `core:ui` |
 | 3 | Token chuyển động | `object AppMotion` trong `motion/` | Theme chỉ có 4 file; file Compose không khai `val` cấp file |
 | 4 | Nút phụ (kính viền) | `AppSecondaryButton` dùng chung khung `AppButtonBox` của Aodamn | Rule liệt kê nút chính / nguy hiểm / chữ; bản vẽ cần nút phụ |
+| 5 | Component tự rung mà `HapticManager` ở `core:platform` (M2c-2, 29/11/2026) | `enum class HapticToken` ở `core:common`; `Theme(onHaptic)` cấp `LocalHaptic`; `shared` nối `HapticManager::perform` ở M5 (Khang chọn) | `core:designsystem` chỉ được phụ thuộc `core:common`; một enum dùng chung thay vì hai enum dịch qua lại |
+| 6 | `AppGlass(alpha: Float)` cần `.copy(alpha)` mà rule cấm | `AppColors` có vai trò kính theo bản vẽ (`glass72`, `glass78`, `glass80`, `glass82`, `glass86`, `glassOpaque`, `glassSheen`, `glassHighlight`, `glassShadow`, `glassTint*`, `pick*` và màu từng component, 51 vai trò, sáng / tối); `AppGlass` / `Modifier.appGlass` nhận `fill: Color` và `tint: AppGlassTint?` (`PRIMARY`, `RED`); kính chọn là `Modifier.appGlassPick` | Giữ rule; mọi rgba của `lib.py` có tên. Nhuộm `DANGER` của huy hiệu gộp vào `RED` |
+| 7 | Làm mờ ở đâu (giới hạn GPU, motion-spec mục 4) | `isBlurred` mặc định `false`; bật ở thanh tab, thanh trên khi cuộn và thẻ lớn. Sheet không làm mờ: `ModalBottomSheet` nằm ở cửa sổ riêng nên Haze không lấy được nền. Android 11 trở xuống (`HazeBlurDefaults.isBlurEnabledByDefault() == false`) mọi kính dùng `glassOpaque` (0,92) | Tối đa 3 lớp làm mờ thật; tương phản chữ khi không làm mờ |
+| 8 | Kiểu của module khác trong chữ ký (`MainTabValue`, `Chi`, `LocalTime`) | `AppBottomBar(items: List<AppBottomBarItem>, selectedIndex, onSelect)`; `AppHourDial(labels, goodHourIndexes, currentHourIndex)`; `AppTimeWheel(minuteOfDay, onMinuteOfDayChange)` | `core:designsystem` chỉ phụ thuộc `core:common` (bảng module); nơi gọi map từ kiểu của mình |
+| 9 | Số đo lệch giữa bảng mục 3 và bản vẽ | Theo bản vẽ (`lib.py`) vì D2 so với bản vẽ: ô tìm kiếm bo 26, ô nhập bo 14 cao 52, ô nhiều dòng tối thiểu 96, thanh tab cách đáy 20; nút trong `AppStepper` và nút xoá chữ của `AppSearchField` tăng lên 48 dp cho vùng chạm | Bảng mục 3 viết trước bản vẽ cuối; vùng chạm là rule |
+| 10 | `AppTopBar` của Aodamn bọc `TopAppBar` của Material | Hàng tự dựng (cao tối thiểu 56, tiêu đề trái, 1 dòng); lớp kính riêng phía sau, hiện dần khi `isScrolled` | Bản vẽ không căn giữa tiêu đề; cỡ chữ 200% không bị cắt |
+| 11 | `AppToast` của Aodamn có kiểu lỗi | Bỏ; `AppToastData(message, actionLabel)` + `showAppToast` (toast mới thay toast cũ) | Bản vẽ không có toast lỗi |
+| 13 | Phần dùng chung giữa các component (M2c-2) | Thêm `AppRow` (hàng icon + chữ + phần cuối, nền của `AppSwitchRow`, `AppValueRow`), `AppFieldFrame` (nhãn, gợi ý, lỗi của 3 ô nhập), `AppWheelColumn` + `AppDateWheel` dùng chung cho `AppTimeWheel`; ở `AppModifiers.kt`: `bottomDivider()`, `dimmed()` (đục bằng `ModulateAlpha` để không cắt bóng), `AppPressIndication` (lún 95% cho cả hàng `toggleable` / `selectable`) | Không chép một khối ở nhiều tệp (rule `conventions.md`) |
+| 12 | Module KMP dùng `com.android.kotlin.multiplatform.library` không đóng gói `composeResources` vào APK (APK thiếu font, chuỗi, gói nội dung) | Convention `hoadang.kmp.compose` và `core:content` bật `androidResources.enable = true` ([Compose Multiplatform resources setup](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html), mục "Resources in the androidLibrary target") | Đã kiểm: trước 0 tệp resource trong APK, sau đủ 8 font, chuỗi, 10 tệp gói; test Robolectric đọc được `Res` |
