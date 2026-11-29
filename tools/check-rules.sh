@@ -84,7 +84,7 @@ check "Intent / Effect đặt tên thì quá khứ" \
   'grep -rnE "data (object|class) [A-Za-z]+ed\b" $SRC --include="*Intent.kt" --include="*Effect.kt"'
 check "expect / actual class" \
   "interface XxxManager ở commonMain + bản cài đặt theo nền tảng, nối bằng Koin" \
-  'grep -rnE "^(expect|actual) (class|object|interface) " $SRC --include="*.kt"'
+  'grep -rnE "^(expect|actual) (class|object|interface) " $SRC --include="*.kt" | grep -v ": RoomDatabaseConstructor<"'
 check "ManagerImpl" \
   "Manager không nền tảng: 1 class XxxManager; Manager nền tảng: AndroidXxxManager / IosXxxManager" \
   'grep -rn "ManagerImpl" $SRC --include="*.kt"'

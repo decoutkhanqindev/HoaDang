@@ -1,0 +1,43 @@
+{
+  "updatedAt": "2026-11-29",
+  "years": [
+    {
+      "year": 2026,
+      "holidays": [
+        {
+          "name": "Tết Dương lịch",
+          "from": "2026-01-01",
+          "to": "2026-01-01",
+          "isDayOff": true,
+          "source": "Gói mẫu cho dev, chưa duyệt"
+        },
+        {
+          "name": "Giải phóng miền Nam",
+          "from": "2026-04-30",
+          "to": "2026-05-01",
+          "isDayOff": true,
+          "source": "Gói mẫu cho dev, chưa duyệt"
+        }
+      ]
+    },
+    {
+      "year": 2027,
+      "holidays": [
+        {
+          "name": "Tết Dương lịch",
+          "from": "2027-01-01",
+          "to": "2027-01-01",
+          "isDayOff": true,
+          "source": "Gói mẫu cho dev, chưa duyệt"
+        },
+        {
+          "name": "Tết Nguyên Đán",
+          "from": "2027-02-05",
+          "to": "2027-02-09",
+          "isDayOff": true,
+          "source": "Gói mẫu cho dev, chưa duyệt"
+        }
+      ]
+    }
+  ]
+}

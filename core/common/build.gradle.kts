@@ -8,7 +8,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.datetime)
-                implementation(libs.kermit)
+                api(libs.kermit)
             }
         }
         commonTest {

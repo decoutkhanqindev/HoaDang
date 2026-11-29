@@ -31,7 +31,9 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 
 - `core:domain` thuần Kotlin, chỉ có `commonMain`: KHÔNG Compose, Koin, Room, DataStore, Ktor, kotlinx-serialization,
   không `androidx.*` (trừ annotation thuần nếu thật cần).
-- `core:data` / `core:database` / `core:datastore` / `core:content`: KHÔNG Compose, không import presentation.
+- `core:data` / `core:database` / `core:datastore` / `core:content`: KHÔNG Compose UI, không import presentation. Riêng
+  `core:content` có plugin Compose + `components-resources` chỉ để đọc gói nội dung đóng gói (`Res.readBytes`), không có
+  `@Composable` (Khang chốt 29/11/2026).
 - Presentation (`feature:*`, `core:ui`): dùng UseCase và Manager; KHÔNG Repository Impl, DAO, DataSource.
 - `commonMain` KHÔNG import `android.*`, `platform.*` (iOS), `java.*`. API nền tảng chỉ ở `androidMain` / `iosMain` /
   `androidApp` / `iosApp`.
@@ -59,7 +61,8 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
   `StateFlow` nóng, tự xử lý lỗi (không trả `Result`), chỉ primitive / model nhỏ qua biên (như Aodamn).
 - Khác Aodamn (KMP): Manager cần API của nền tảng thì khai `interface XxxManager` ở `commonMain`, bản cài đặt
   `AndroidXxxManager` ở `androidMain` và `IosXxxManager` ở `iosMain`, nối trong `platformModule` của Koin. Không dùng
-  `expect` / `actual` class (Kotlin còn để Beta).
+  `expect` / `actual` class (Kotlin còn để Beta). Ngoại lệ duy nhất: `expect object AppDatabaseConstructor` mà Room 3
+  bắt buộc cho `@ConstructedBy` (`core:database`).
 - Signal hạ tầng mới → Manager mới, không UseCase / Repository / `object` trong `core:common`.
 - `KoinComponent` chỉ ở receiver / service / widget của `androidApp` và điểm nối Swift ↔ Kotlin của `shared`.
 

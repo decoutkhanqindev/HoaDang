@@ -106,11 +106,11 @@ Gói `androidx.room3`, `sqlite-bundled`, KSP, `@ConstructedBy`, export schema, k
 | `deceased` | `id` PK tự tăng, `full_name`, `relation`, `custom_relation`, `death_day`, `death_month`, `death_year`, `death_is_leap`, `photo_path`, `note`, `remind_days_before`, `remind_minute_of_day`, `evening_before_enabled`, `evening_minute_of_day`, `created_at`, `updated_at` | `death_month` |
 | `personal_event` | `id`, `title`, `calendar_type`, `day`, `month`, `year`, `is_leap`, `is_yearly`, `remind_days_before`, `remind_minute_of_day`, `created_at` | |
 | `offering_check` | `occasion_id`, `instance_date` (ngày dương của lần lễ, `yyyy-MM-dd`), `item_index` (PK ghép), `checked_at` | `occasion_id` chứa `deceased:<id>` với ngày giỗ, `<occasionId>:chay` với mâm chay; xoá dòng có `instance_date` cũ hơn 1 năm khi mở app |
-| `reading_state` | `content_type`, `content_id` (PK ghép), `part_index`, `offset`, `is_favorite`, `last_opened_at` | `last_opened_at` |
+| `reading_state` | `content_type`, `content_id` (PK ghép), `part_index`, `char_offset`, `is_favorite`, `last_opened_at` | `last_opened_at` |
 | `practice_session` | `id`, `type`, `started_at`, `duration_seconds`, `count` | `started_at` |
 | `content_fts` (FTS5) | `content_type`, `content_id`, `title_folded`, `body_folded` | Dựng lại khi `contentVersion` đổi |
 
-DAO chỉ `suspend` và `Flow`. Số có đơn vị ghi đơn vị trong tên (rule `conventions.md`: `remindMinuteOfDay`).
+DAO chỉ `suspend` và `Flow`. Số có đơn vị ghi đơn vị trong tên (rule `conventions.md`: `remindMinuteOfDay`); mốc thời gian lưu epoch mili giây (`createdAtMillis`, cột `created_at`). Câu MATCH của FTS5 dựng bằng `ftsMatchQuery` (mỗi từ đã bỏ dấu thành `"từ"*`, tìm theo tiền tố).
 
 ## 4. DataStore (`core:datastore`)
 
@@ -130,11 +130,11 @@ Một `DataStoreManager` (một instance), mỗi cụm một key JSON (`JsonPref
 
 ## 5. Gói nội dung (`core:content`)
 
-JSON có phiên bản trong `composeResources/files/content/`; bản cập nhật tải về (Ktor) ghi vào bộ nhớ app, được ưu tiên nếu hợp lệ; lỗi thì giữ bản đang có, không bao giờ để trống; chữ đã NFC từ lúc dựng gói; DTO (`XxxContentDto`) chỉ ở module này (rule `data.md`).
+JSON có phiên bản trong `core/content/src/commonMain/composeResources/files/content/`, đọc bằng `Res.readBytes`; bản cập nhật tải về (Ktor) ghi vào bộ nhớ app, được ưu tiên nếu hợp lệ và `packVersion` mới hơn; lỗi thì giữ bản đang có, không bao giờ để trống; chữ đã NFC từ lúc dựng gói; DTO (`XxxContentDto`) chỉ ở module này (rule `data.md`). Khuôn từng tệp: DTO ở `core/content/.../dto/`; gói mẫu cho dev, test (chữ thiêng là "Đoạn mẫu N"); sửa tệp nào thì chạy `python tools/content/update_manifest.py` để tính lại SHA-256 trong manifest.
 
 | Tệp | Nội dung chính |
 |---|---|
-| `manifest.json` | `schemaVersion`, `contentVersion` (vd `1.0.3`), `publishedAt`, `minAppVersion`, danh sách tệp kèm SHA-256 |
+| `manifest.json` | `schemaVersion`, `packVersion` (số nguyên tăng dần, `ContentInfo.packVersion`), `contentVersion` (vd `1.0.3`), `publishedAt`, `minAppVersion`, `files` (`name`, `sha256`) |
 | `prayers.json`, `prayer_categories.json` | Văn khấn (≥ 50 bài, PRD 9.1); chỗ điền viết `{{lunar_date}}`, `{{devotee_name}}`, `{{devotee_address}}`, `{{deceased_name}}`, `{{deceased_relation}}`… |
 | `sutras.json`, `sutra_categories.json` | Kinh, chú (≈ 15 bài), mỗi phần có `role` |
 | `occasions.json` | Dịp lễ (Phụ lục A của PRD): quy tắc ngày, ý nghĩa, sắm lễ, bài khấn, `defaultReminder` |
@@ -223,3 +223,14 @@ Theo tech-design mục 10 và PRD mục 8. `ReminderPlanner.plan(input): List<Pl
 | 15 | Văn khấn ở màn đọc | `ReadableContent` của văn khấn không có `parts`, thân lấy qua `GetPrayerUseCase`; dòng ngày âm dạng "mùng 1 tháng 11 năm Bính Ngọ" | Thân có chỗ điền theo tín chủ, người đã khuất (F07, T9) |
 | 16 | Đếm ngược widget | `countdownTarget`: `auto`, `moon_day`, `deceased:<id>`, `occasion:<id>`; `auto` lấy mốc gần nhất, cùng ngày thì giỗ trước | Tech-design mục 11 |
 | 17 | Phụ thuộc của `core:domain` | `api` cho `core:calendar`, coroutines, kotlinx-datetime | Kiểu của chúng nằm trong API công khai của domain |
+| 18 | Gói nội dung đóng gói ở đâu | `core:content` giữ JSON trong `composeResources/files/content/`, có plugin Compose + compose compiler + Compose runtime + `components-resources` chỉ để đọc tệp | Khang chốt 29/11/2026; khớp tech-design 8.3; rule `architecture.md` sửa thành "không Compose UI" |
+| 19 | SHA-256 của gói tải về | okio `ByteString.sha256()` | Khang chốt 29/11/2026; Kotlin common không có SHA-256; okio đã có trong app qua DataStore |
+| 20 | Cột vị trí đọc | `reading_state.char_offset` thay `offset` | OFFSET là từ khoá SQL |
+| 21 | `expect object` của Room | `AppDatabaseConstructor` là ngoại lệ duy nhất của luật không dùng `expect` / `actual` class; `check-rules.sh` bỏ qua dòng `: RoomDatabaseConstructor<` | Room 3 bắt `@ConstructedBy` (rule `data.md`) |
+| 22 | `@Fts5` | Ghi rõ `contentEntity = Any::class` | Bỏ đi thì KSP của Room cho iOS báo "Cannot find external content entity class" (thử ở máy nhà, Windows); SQL sinh ra giống hệt bản mặc định |
+| 23 | Dòng mới của gói nội dung | `.gitattributes`: `*.json` của gói giữ `eol=lf` | SHA-256 trong manifest tính trên byte; Git đổi CRLF trên Windows sẽ làm lệch |
+| 24 | Id trong Prefs | Lưu `String` (vd `interest = "both"`), không enum; presentation map sang `XxxValue` | Model cài đặt của domain cũng dùng `String`; giá trị lạ không làm hỏng cả cụm |
+| 25 | Gói tải về cũ hơn gói đóng gói | Bỏ, dùng gói đóng gói khi `packVersion` không lớn hơn | Bản app mới có thể mang gói mới hơn gói đã tải |
+| 26 | Log ở module dữ liệu | `core:common` để Kermit là `api` | `log(tag)` trả `co.touchlab.kermit.Logger`, nơi gọi phải thấy kiểu này |
+| 27 | Schema Room cho test migration | `core:database` bật `androidResources`, thêm `schemas/` vào assets của `androidDeviceTest` qua `androidComponents.onVariants` | Plugin Room không tự thêm khi dùng plugin KMP của AGP; `MigrationTestHelper` đọc schema từ assets |
+| 28 | Tệp DataStore hỏng | `ReplaceFileCorruptionHandler { emptyPreferences() }` khi tạo DataStore | Không có thì `data` báo lỗi một lần rồi dừng, StateFlow đứng ở `DEFAULT` dù ghi sau đó vẫn được |

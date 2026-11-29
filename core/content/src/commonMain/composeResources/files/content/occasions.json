@@ -1,0 +1,348 @@
+[
+  {
+    "id": "mung1",
+    "name": "Mùng 1",
+    "category": "monthly",
+    "rule": {
+      "type": "lunar_monthly",
+      "day": 1
+    },
+    "summary": "Đoạn mẫu 62",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_mung1"
+    ],
+    "tips": [
+      "Đoạn mẫu 63"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "ram",
+    "name": "Rằm",
+    "category": "monthly",
+    "rule": {
+      "type": "lunar_monthly",
+      "day": 15
+    },
+    "summary": "Đoạn mẫu 64",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_ram"
+    ],
+    "tips": [
+      "Đoạn mẫu 65"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "tet",
+    "name": "Tết Nguyên Đán",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 1,
+      "day": 1
+    },
+    "summary": "Đoạn mẫu 66",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [],
+    "tips": [
+      "Đoạn mẫu 67"
+    ],
+    "isDayOff": true,
+    "isReminderDefault": true
+  },
+  {
+    "id": "nguyen_tieu",
+    "name": "Tết Nguyên Tiêu",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 1,
+      "day": 15
+    },
+    "summary": "Đoạn mẫu 68",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_ram"
+    ],
+    "tips": [
+      "Đoạn mẫu 69"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "thanh_minh",
+    "name": "Tết Thanh Minh",
+    "category": "yearly",
+    "rule": {
+      "type": "solar_term",
+      "term": "thanh_minh"
+    },
+    "summary": "Đoạn mẫu 70",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [],
+    "tips": [
+      "Đoạn mẫu 71"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": false
+  },
+  {
+    "id": "doan_ngo",
+    "name": "Tết Đoan Ngọ",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 5,
+      "day": 5
+    },
+    "summary": "Đoạn mẫu 72",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [],
+    "tips": [
+      "Đoạn mẫu 73"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": false
+  },
+  {
+    "id": "vu_lan",
+    "name": "Lễ Vu Lan",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 7,
+      "day": 15
+    },
+    "summary": "Đoạn mẫu 74",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": [
+      {
+        "text": "Hoa sen",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Xôi, chè",
+        "note": null
+      }
+    ],
+    "prayerIds": [
+      "van_khan_vu_lan"
+    ],
+    "tips": [
+      "Đoạn mẫu 75"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "ong_tao",
+    "name": "Tết ông Công ông Táo",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 12,
+      "day": 23
+    },
+    "summary": "Đoạn mẫu 76",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_ong_tao"
+    ],
+    "tips": [
+      "Đoạn mẫu 77"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "giao_thua",
+    "name": "Giao thừa",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 12,
+      "day": 30
+    },
+    "summary": "Đoạn mẫu 78",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_giao_thua"
+    ],
+    "tips": [
+      "Đoạn mẫu 79"
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  }
+]

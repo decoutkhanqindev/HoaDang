@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "packVersion": 1,
+  "contentVersion": "0.1.0",
+  "publishedAt": "2026-11-29",
+  "minAppVersion": "1.0.0",
+  "files": [
+    {
+      "name": "prayer_categories.json",
+      "sha256": "1224ada7820ee14150d26a224f1d29cd1ec11e8b9cf0c2f9999c9f1cc7661705"
+    },
+    {
+      "name": "prayers.json",
+      "sha256": "78e7eefc740cbedaf0718c6d60f9b20e3e9d7273b85deda678fd3805f50ac00c"
+    },
+    {
+      "name": "sutra_categories.json",
+      "sha256": "885cb666f0cd63d0f474b838e354ac82473e735872dace1161ec6dc53b896e39"
+    },
+    {
+      "name": "sutras.json",
+      "sha256": "89e6b56e8bb762062b64a90e287b34151614b20e78c2c9c0827123aed5e7b856"
+    },
+    {
+      "name": "occasions.json",
+      "sha256": "f62b79493c3c972bab67a9eb8b06847220c51f7b0c8f95ebae99cbb4871be7c4"
+    },
+    {
+      "name": "holidays.json",
+      "sha256": "2af5708c9de2b405b1337bce346606e549b2fc8441c792660ef3307ddc6145a0"
+    },
+    {
+      "name": "quotes.json",
+      "sha256": "399c2baa3d83212c950228ac1ec72f66c7bda96e13b59da38119654b3a86980b"
+    },
+    {
+      "name": "almanac.json",
+      "sha256": "564eb07560976da45890ef9396a626dc5a38287bc855cd696ccd1040e17f9dd6"
+    },
+    {
+      "name": "anniversary_rules.json",
+      "sha256": "20212c37b8a7f25075016618d245e82c4ad721ccef5700ee0bba3b1a4d157a5e"
+    }
+  ]
+}

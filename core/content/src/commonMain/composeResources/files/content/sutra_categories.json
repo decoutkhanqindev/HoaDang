@@ -1,0 +1,12 @@
+[
+  {
+    "id": "kinh",
+    "name": "Kinh",
+    "iconKey": "book"
+  },
+  {
+    "id": "chu",
+    "name": "Chú",
+    "iconKey": "lotus"
+  }
+]

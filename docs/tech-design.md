@@ -48,6 +48,8 @@ Version kiểm trên Maven Central / Google Maven và trang tài liệu ngày 27
 | SQLite bundled | 2.7.1 | Driver SQLite đóng gói cùng app, Google khuyên dùng để hai nền tảng chạy giống nhau | [Android](https://developer.android.com/kotlin/multiplatform/room) |
 | DataStore | 1.3.0 | `datastore-preferences-core` cho commonMain | [Android](https://developer.android.com/kotlin/multiplatform/datastore) |
 | KSP | 2.3.14 | Cho Room | [Maven Central](https://repo1.maven.org/maven2/com/google/devtools/ksp/com.google.devtools.ksp.gradle.plugin/maven-metadata.xml) |
+| Room testing | 3.0.3 | `room3-testing` (`MigrationTestHelper`) ở `androidDeviceTest` của `core:database`, cho T3 | [Google Maven](https://dl.google.com/android/maven2/androidx/room3/room3-testing/maven-metadata.xml), [Android](https://developer.android.com/training/data-storage/room/migrating-db-versions) |
+| okio | 3.18.2 | SHA-256 của gói nội dung tải về (`ByteString.sha256()`) ở `core:content`. DataStore 1.3.0 đã kéo okio 3.17.0 vào app; Khang chốt khai thẳng ngày 29/11/2026 | [Maven Central](https://repo1.maven.org/maven2/com/squareup/okio/okio/maven-metadata.xml) |
 | Kermit | 2.2.0 | Log đa nền tảng, thay Timber | [Maven Central](https://repo1.maven.org/maven2/co/touchlab/kermit/maven-metadata.xml) |
 | Ktor client | 3.6.2 | Chỉ dùng để tải gói nội dung cập nhật | [Maven Central](https://repo1.maven.org/maven2/io/ktor/ktor-client-core/maven-metadata.xml) |
 | AndroidX cho `androidApp` | activity-compose 1.13.0, core-ktx 1.19.1, glance-appwidget 1.2.0, work-runtime-ktx 2.12.0 | activity, core như Aodamn | [activity](https://dl.google.com/android/maven2/androidx/activity/activity-compose/maven-metadata.xml), [core](https://dl.google.com/android/maven2/androidx/core/core-ktx/maven-metadata.xml), [glance](https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/maven-metadata.xml), [work](https://dl.google.com/android/maven2/androidx/work/work-runtime-ktx/maven-metadata.xml) |
@@ -185,7 +187,8 @@ Mỗi màn mới có đủ: `XxxScreen.kt`, `XxxContent.kt`, `XxxViewModel.kt`, 
 
 ### 8.3 Nội dung (`core:content`)
 
-- Văn khấn, kinh, dịp lễ, ngày nghỉ lễ, câu mỗi ngày và quy tắc lịch vạn sự là file JSON có phiên bản, đóng gói trong `composeResources/files/` và đọc bằng API resources của Compose Multiplatform ([JetBrains](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html)).
+- Văn khấn, kinh, dịp lễ, ngày nghỉ lễ, câu mỗi ngày và quy tắc lịch vạn sự là file JSON có phiên bản, đóng gói trong `core/content/src/commonMain/composeResources/files/content/` và đọc bằng API resources của Compose Multiplatform ([JetBrains](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html)). `core:content` có plugin Compose, compose compiler và `components-resources` chỉ để đọc tệp, không có UI (Khang chốt 29/11/2026). Plugin Compose bắt áp cả compose compiler, compose compiler bắt có Compose runtime trên classpath (đã thử ở M3b).
+- `manifest.json` ghi SHA-256 của từng tệp; gói tải về chỉ dùng khi đúng `schemaVersion`, SHA-256 khớp (okio), parse được hết, số bài không giảm quá 10% và `packVersion` mới hơn gói đóng gói (shared-data mục 5).
 - Cập nhật từ xa (PRD 9.3): Ktor tải gói mới khi có mạng, ghi vào bộ nhớ của app, tải lỗi thì giữ bản cũ. Nơi host gói nội dung chờ chốt (mục 18).
 - Văn bản được chuẩn hoá NFC ngay lúc dựng gói nội dung (PRD NFR-08), không chuẩn hoá lúc chạy.
 - Tìm không dấu: bỏ dấu tiếng Việt bằng bảng ánh xạ trong `core:common`, vì Kotlin commonMain không có `java.text.Normalizer`.

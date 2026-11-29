@@ -1,0 +1,254 @@
+[
+  {
+    "id": "van_khan_mung1",
+    "code": "VK01",
+    "title": "Văn khấn mùng 1",
+    "categoryId": "hang_thang",
+    "minutes": 3,
+    "whenToUse": "Đoạn mẫu 5",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Đoạn mẫu 1 {{lunar_date}} Đoạn mẫu 2 {{devotee_name}} Đoạn mẫu 3 {{devotee_address}} Đoạn mẫu 4",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_ram",
+    "code": "VK02",
+    "title": "Văn khấn ngày rằm",
+    "categoryId": "hang_thang",
+    "minutes": 3,
+    "whenToUse": "Đoạn mẫu 10",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Đoạn mẫu 6 {{lunar_date}} Đoạn mẫu 7 {{devotee_name}} Đoạn mẫu 8 {{devotee_address}} Đoạn mẫu 9",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_giao_thua",
+    "code": "VK03",
+    "title": "Văn khấn giao thừa",
+    "categoryId": "le_tet",
+    "minutes": 5,
+    "whenToUse": "Đoạn mẫu 15",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Đoạn mẫu 11 {{lunar_date}} Đoạn mẫu 12 {{devotee_name}} Đoạn mẫu 13 {{devotee_address}} Đoạn mẫu 14",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_ong_tao",
+    "code": "VK04",
+    "title": "Văn khấn ông Công ông Táo",
+    "categoryId": "le_tet",
+    "minutes": 4,
+    "whenToUse": "Đoạn mẫu 20",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Đoạn mẫu 16 {{lunar_date}} Đoạn mẫu 17 {{devotee_name}} Đoạn mẫu 18 {{devotee_address}} Đoạn mẫu 19",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_vu_lan",
+    "code": "VK05",
+    "title": "Văn khấn lễ Vu Lan",
+    "categoryId": "le_tet",
+    "minutes": 4,
+    "whenToUse": "Đoạn mẫu 26",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Đoạn mẫu 21 {{lunar_date}} Đoạn mẫu 22 {{devotee_name}} Đoạn mẫu 23 {{devotee_address}} Đoạn mẫu 24 {{solar_date}} Đoạn mẫu 25",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_gio_dau",
+    "code": "VK06",
+    "title": "Văn khấn giỗ đầu",
+    "categoryId": "gio",
+    "minutes": 5,
+    "whenToUse": "Đoạn mẫu 33",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      },
+      {
+        "text": "Mâm cơm",
+        "note": "Theo gia đình"
+      }
+    ],
+    "body": "Đoạn mẫu 27 {{lunar_date}} Đoạn mẫu 28 {{devotee_name}} Đoạn mẫu 29 {{devotee_address}} Đoạn mẫu 30 {{deceased_relation}} Đoạn mẫu 31 {{deceased_name}} Đoạn mẫu 32",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_gio_het",
+    "code": "VK07",
+    "title": "Văn khấn giỗ hết",
+    "categoryId": "gio",
+    "minutes": 5,
+    "whenToUse": "Đoạn mẫu 40",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      },
+      {
+        "text": "Mâm cơm",
+        "note": "Theo gia đình"
+      }
+    ],
+    "body": "Đoạn mẫu 34 {{lunar_date}} Đoạn mẫu 35 {{devotee_name}} Đoạn mẫu 36 {{devotee_address}} Đoạn mẫu 37 {{deceased_relation}} Đoạn mẫu 38 {{deceased_name}} Đoạn mẫu 39",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "van_khan_gio_thuong",
+    "code": "VK08",
+    "title": "Văn khấn giỗ thường",
+    "categoryId": "gio",
+    "minutes": 4,
+    "whenToUse": "Đoạn mẫu 47",
+    "offerings": [
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Hương",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      },
+      {
+        "text": "Mâm cơm",
+        "note": "Theo gia đình"
+      }
+    ],
+    "body": "Đoạn mẫu 41 {{lunar_date}} Đoạn mẫu 42 {{devotee_name}} Đoạn mẫu 43 {{devotee_address}} Đoạn mẫu 44 {{deceased_relation}} Đoạn mẫu 45 {{deceased_name}} Đoạn mẫu 46",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-11-29"
+  }
+]

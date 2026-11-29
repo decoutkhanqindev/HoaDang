@@ -1,5 +1,8 @@
 plugins {
     id("hoadang.kmp.library")
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -8,7 +11,22 @@ kotlin {
             dependencies {
                 implementation(project(":core:common"))
                 implementation(project(":core:calendar"))
+                api(libs.kotlinx.datetime)
+                implementation(libs.compose.runtime)
+                implementation(libs.compose.components.resources)
+                implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.kotlinx.serialization.json)
+                implementation(libs.okio)
+            }
+        }
+        commonTest {
+            dependencies {
+                implementation(libs.kotlinx.coroutines.test)
             }
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.decoutkhanqindev.hoadang.core.content.resources"
 }

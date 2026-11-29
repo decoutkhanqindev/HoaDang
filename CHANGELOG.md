@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 29/11/2026
 
+### M3b: `core:database`, `core:datastore`, `core:content` (máy nhà)
+
+- Room 3 (6 bảng, FTS5, schema bản 1, test T3 trên AVD `hoadang`), `DataStoreManager` với 7 cụm Prefs (T1), gói nội dung JSON đọc qua Compose resources, kiểm gói tải về bằng SHA-256 (T13), gói mẫu cho dev (`plans/build-log.md`, dòng "M3b").
+- Thư viện mới: Room 3, KSP, sqlite-bundled, DataStore, kotlinx-serialization ở các module dữ liệu; `room3-testing`; okio 3.18.2 (Khang duyệt). Rule `architecture.md`, `data.md`, tech-design mục 2, 8.3, shared-data mục 3, 5, 10 cập nhật theo.
+
 ### M3a: `core:domain` (máy nhà)
 
 - Model, interface Repository, port hạ tầng; hàm thuần ngày giỗ, dịp lễ, lập lịch nhắc, chuông; kiểm hợp lệ; 47 UseCase; 135 test (`plans/build-log.md`, dòng "M3a").

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "goodHoursByDayChi": {
+    "rat": [
+      "rat",
+      "ox",
+      "cat",
+      "horse",
+      "monkey",
+      "rooster"
+    ],
+    "horse": [
+      "rat",
+      "ox",
+      "cat",
+      "horse",
+      "monkey",
+      "rooster"
+    ],
+    "ox": [
+      "tiger",
+      "cat",
+      "snake",
+      "monkey",
+      "dog",
+      "pig"
+    ],
+    "goat": [
+      "tiger",
+      "cat",
+      "snake",
+      "monkey",
+      "dog",
+      "pig"
+    ],
+    "tiger": [
+      "rat",
+      "ox",
+      "dragon",
+      "snake",
+      "goat",
+      "dog"
+    ],
+    "monkey": [
+      "rat",
+      "ox",
+      "dragon",
+      "snake",
+      "goat",
+      "dog"
+    ],
+    "cat": [
+      "rat",
+      "tiger",
+      "cat",
+      "horse",
+      "goat",
+      "rooster"
+    ],
+    "rooster": [
+      "rat",
+      "tiger",
+      "cat",
+      "horse",
+      "goat",
+      "rooster"
+    ],
+    "dragon": [
+      "tiger",
+      "dragon",
+      "snake",
+      "monkey",
+      "rooster",
+      "pig"
+    ],
+    "dog": [
+      "tiger",
+      "dragon",
+      "snake",
+      "monkey",
+      "rooster",
+      "pig"
+    ],
+    "snake": [
+      "ox",
+      "dragon",
+      "horse",
+      "goat",
+      "dog",
+      "pig"
+    ],
+    "pig": [
+      "ox",
+      "dragon",
+      "horse",
+      "goat",
+      "dog",
+      "pig"
+    ]
+  }
+}

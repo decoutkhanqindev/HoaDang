@@ -1,0 +1,44 @@
+[
+  {
+    "id": "q001",
+    "text": "Câu mẫu 1",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q002",
+    "text": "Câu mẫu 2",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q003",
+    "text": "Câu mẫu 3",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q004",
+    "text": "Câu mẫu 4",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q005",
+    "text": "Câu mẫu 5",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q006",
+    "text": "Câu mẫu 6",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  },
+  {
+    "id": "q007",
+    "text": "Câu mẫu 7",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "kind": "sample"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "firstYear": 1,
+  "finalYear": 2,
+  "leapMonthRule": "same_month_regular",
+  "missingDay30Rule": "use_day_29",
+  "prayerIds": {
+    "first": "van_khan_gio_dau",
+    "final": "van_khan_gio_het",
+    "regular": "van_khan_gio_thuong"
+  }
+}

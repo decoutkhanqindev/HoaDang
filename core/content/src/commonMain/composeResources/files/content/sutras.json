@@ -1,0 +1,100 @@
+[
+  {
+    "id": "chu_dai_bi",
+    "code": "CH01",
+    "title": "Chú Đại Bi",
+    "categoryId": "chu",
+    "minutes": 8,
+    "intro": "Đoạn mẫu 48",
+    "parts": [
+      {
+        "title": "Phần 1",
+        "text": "Đoạn mẫu 49",
+        "role": "intro"
+      },
+      {
+        "title": "Phần 2",
+        "text": "Đoạn mẫu 50",
+        "role": "repeat"
+      },
+      {
+        "title": "Phần 3",
+        "text": "Đoạn mẫu 51",
+        "role": "outro"
+      }
+    ],
+    "translator": "Chưa duyệt",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "chu_vang_sanh",
+    "code": "CH02",
+    "title": "Chú Vãng Sanh",
+    "categoryId": "chu",
+    "minutes": 3,
+    "intro": "Đoạn mẫu 52",
+    "parts": [
+      {
+        "title": "Phần 1",
+        "text": "Đoạn mẫu 53",
+        "role": "repeat"
+      }
+    ],
+    "translator": "Chưa duyệt",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "kinh_a_di_da",
+    "code": "K01",
+    "title": "Kinh A Di Đà",
+    "categoryId": "kinh",
+    "minutes": 20,
+    "intro": "Đoạn mẫu 54",
+    "parts": [
+      {
+        "title": "Phần 1",
+        "text": "Đoạn mẫu 55",
+        "role": "intro"
+      },
+      {
+        "title": "Phần 2",
+        "text": "Đoạn mẫu 56"
+      },
+      {
+        "title": "Phần 3",
+        "text": "Đoạn mẫu 57"
+      },
+      {
+        "title": "Phần 4",
+        "text": "Đoạn mẫu 58",
+        "role": "outro"
+      }
+    ],
+    "translator": "Chưa duyệt",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "bat_nha_tam_kinh",
+    "code": "K02",
+    "title": "Bát Nhã Tâm Kinh",
+    "categoryId": "kinh",
+    "minutes": 5,
+    "intro": "Đoạn mẫu 59",
+    "parts": [
+      {
+        "title": "Phần 1",
+        "text": "Đoạn mẫu 60"
+      },
+      {
+        "title": "Phần 2",
+        "text": "Đoạn mẫu 61"
+      }
+    ],
+    "translator": "Chưa duyệt",
+    "source": "Gói mẫu cho dev, chưa duyệt",
+    "reviewedBy": "Chưa duyệt"
+  }
+]

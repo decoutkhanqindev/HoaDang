@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hang_thang",
+    "name": "Hằng tháng",
+    "iconKey": "moon"
+  },
+  {
+    "id": "le_tet",
+    "name": "Lễ Tết",
+    "iconKey": "lantern"
+  },
+  {
+    "id": "gio",
+    "name": "Ngày giỗ",
+    "iconKey": "incense"
+  }
+]
