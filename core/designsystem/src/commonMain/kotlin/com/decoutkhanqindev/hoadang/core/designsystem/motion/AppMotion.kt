@@ -27,7 +27,10 @@ object AppMotion {
 
     object Spring {
         fun <T> press(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 1500f)
-        fun <T> bead(): SpringSpec<T> = spring(dampingRatio = 0.85f, stiffness = 400f)
+        const val BeadDampingRatio = 0.85f
+        const val BeadStiffness = 400f
+
+        fun <T> bead(): SpringSpec<T> = spring(dampingRatio = BeadDampingRatio, stiffness = BeadStiffness)
         fun <T> sheet(): SpringSpec<T> = spring(dampingRatio = 1f, stiffness = 400f)
         fun <T> strike(): SpringSpec<T> = spring(dampingRatio = 0.25f, stiffness = 1500f)
         fun <T> mallet(): SpringSpec<T> = spring(dampingRatio = 0.5f, stiffness = 300f)

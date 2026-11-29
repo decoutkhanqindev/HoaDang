@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 29/11/2026
 
+### M2c-4: vật lý của `core:designsystem` (máy nhà)
+
+- Dao động tắt dần (mõ nảy, gõ dồn cộng xung), con lắc (tua, chuông), khói nhang (tối đa 48 hạt, cùng hạt giống ra cùng khói), lò xo hạt (hạt trễ theo nhau tối đa 40 ms), vòng khung hình tự dừng khi vật đứng yên; test D5, D6, D7 (`plans/build-log.md`, dòng "M2c-4").
+
 ### M2c-3: component ghép của `core:designsystem` (máy nhà)
 
 - 13 component ghép dùng ở ≥ 2 màn: tờ lịch, lưới tháng (kèm chú thích dấu), thẻ ngày giỗ, thẻ treo, sheet chọn ngày, sheet ngày âm, sheet nhắc, trang đọc, sheet cài đặt đọc, sheet báo sai chữ, sheet "Thêm", hướng dẫn thêm widget, sheet tiếng chuông (`plans/build-log.md`, dòng "M2c-3").

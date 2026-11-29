@@ -68,4 +68,9 @@ class CompositeScenarioTest {
     fun `reader settings select a background and a line spacing`() = runComposeUiTest {
         readerSettingsBackgroundScenario()
     }
+
+    @Test
+    fun `frame clock reports frame times only while running`() = runComposeUiTest {
+        frameClockRunsOnlyWhileRunningScenario()
+    }
 }

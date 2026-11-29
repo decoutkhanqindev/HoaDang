@@ -1,6 +1,9 @@
 package com.decoutkhanqindev.hoadang.core.designsystem
 
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -34,10 +37,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderPage
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderPart
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTieTag
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetHowTo
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private fun hourLabels(): List<String> = listOf("Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi")
 
@@ -235,4 +240,28 @@ fun ComposeUiTest.widgetHowToTabsScenario() {
         .performClick()
     onNodeWithText("Bước mẫu hai", substring = true).assertExists()
     assertEquals(listOf(1), selections)
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.frameClockRunsOnlyWhileRunningScenario() {
+    var isRunning by mutableStateOf(true)
+    val frames = mutableListOf<Float>()
+    mainClock.autoAdvance = false
+    setContent {
+        Theme {
+            rememberFrameClock(isRunning = isRunning, onFrame = { frames += it })
+        }
+    }
+
+    mainClock.advanceTimeBy(200)
+    val whileRunning = frames.size
+    isRunning = false
+    mainClock.advanceTimeByFrame()
+    mainClock.advanceTimeByFrame()
+    val afterStop = frames.size
+    mainClock.advanceTimeBy(200)
+
+    assertTrue(whileRunning >= 5)
+    assertTrue(frames.all { it > 0f && it < 0.05f })
+    assertEquals(afterStop, frames.size)
 }
