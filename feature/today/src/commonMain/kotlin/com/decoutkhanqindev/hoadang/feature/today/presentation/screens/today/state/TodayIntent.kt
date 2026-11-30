@@ -52,6 +52,14 @@ sealed interface TodayIntent {
         data class SaveImageResult(val isSuccess: Boolean) : Share
     }
 
+    sealed interface Reminder : TodayIntent {
+        data object ConfirmEnableReminders : Reminder
+
+        data class NotificationPermissionResult(val isGranted: Boolean) : Reminder
+
+        data object DismissReminderCard : Reminder
+    }
+
     sealed interface Upcoming : TodayIntent {
         data class OpenUpcomingItem(val item: UpcomingUiModel) : Upcoming
 

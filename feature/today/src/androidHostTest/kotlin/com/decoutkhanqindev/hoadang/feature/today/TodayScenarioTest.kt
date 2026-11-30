@@ -28,4 +28,9 @@ class TodayScenarioTest {
     fun `F01-14 the leaf reads as one sentence`() = runComposeUiTest {
         leafReadsAsOneSentenceScenario()
     }
+
+    @Test
+    fun `F01-6 hiding the reminder card removes it from today`() = runComposeUiTest {
+        hideReminderCardScenario()
+    }
 }

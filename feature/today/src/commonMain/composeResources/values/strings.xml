@@ -50,6 +50,11 @@
     <string name="today_share_quote_text">%1$s — %2$s</string>
     <string name="today_share_quote_date">%1$s · %2$s âm</string>
     <string name="today_image_saved">Đã lưu ảnh</string>
+    <string name="today_reminder_card_title">Nhắc mùng 1, rằm đang tắt</string>
+    <string name="today_reminder_card_body">Bật để được báo từ chiều hôm trước, kèm văn khấn của ngày đó.</string>
+    <string name="today_reminder_card_hide">Ẩn</string>
+    <string name="today_reminder_card_enable">Bật nhắc</string>
+    <string name="today_reminders_enabled">Đã bật nhắc mùng 1, rằm</string>
     <string name="today_image_save_failed">Chưa lưu được ảnh</string>
     <string name="today_image_share_failed">Chưa chia sẻ được ảnh</string>
     <string name="day_detail_title">Chi tiết ngày</string>

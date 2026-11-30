@@ -19,6 +19,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayU
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayContent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +35,10 @@ private class FixedClock(private val instant: Instant) : Clock {
     override fun now(): Instant = instant
 }
 
-private fun todayViewModel(analytics: FakeAnalytics): TodayViewModel {
+private fun todayViewModel(
+    analytics: FakeAnalytics,
+    permission: PermissionStatus = PermissionStatus.GRANTED,
+): TodayViewModel {
     val calendar = FakeCalendarRepository()
     val content = FakeContentRepository()
     val deceased = FakeDeceasedRepository()
@@ -46,7 +50,7 @@ private fun todayViewModel(analytics: FakeAnalytics): TodayViewModel {
         observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
         observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
         dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences()), CoroutineScope(SupervisorJob())),
-        permissionManager = FakePermissionManager(),
+        permissionManager = FakePermissionManager(permission),
         analytics = analytics,
         clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),
         timeZone = { TimeZone.UTC },
@@ -129,4 +133,17 @@ fun ComposeUiTest.leafReadsAsOneSentenceScenario() {
     ).assertExists()
     assertEquals(0, onAllNodesWithText("Bính Thìn").fetchSemanticsNodes().size)
     assertEquals(0, onAllNodesWithText("8").fetchSemanticsNodes().size)
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.hideReminderCardScenario() {
+    showToday(todayViewModel(FakeAnalytics(), permission = PermissionStatus.DENIED))
+
+    onNodeWithText("Nhắc mùng 1, rằm đang tắt").performScrollTo().assertExists()
+    onNode(hasText("Bật nhắc") and hasClickAction()).assertExists()
+
+    onNode(hasText("Ẩn") and hasClickAction()).performScrollTo().performClick()
+    waitForIdle()
+
+    onNodeWithText("Nhắc mùng 1, rằm đang tắt").assertDoesNotExist()
 }

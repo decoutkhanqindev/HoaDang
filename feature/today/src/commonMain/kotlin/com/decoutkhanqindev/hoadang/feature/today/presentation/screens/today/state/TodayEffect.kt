@@ -12,6 +12,12 @@ sealed interface TodayEffect {
         data class SaveImage(val kind: ShareKindValue) : Share
     }
 
+    sealed interface Reminder : TodayEffect {
+        data object RequestNotificationPermission : Reminder
+
+        data object OpenNotificationSettings : Reminder
+    }
+
     sealed interface Day : TodayEffect {
         data class NavigateToDayDetail(val dateIso: String) : Day
     }

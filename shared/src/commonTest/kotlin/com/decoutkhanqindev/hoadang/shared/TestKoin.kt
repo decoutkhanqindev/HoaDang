@@ -26,6 +26,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.feature.today.di.featureTodayModule
 import com.decoutkhanqindev.hoadang.shared.di.commonModule
@@ -121,6 +122,18 @@ private class GrantedPermissionManager : PermissionManager {
     override suspend fun requestNotification(): PermissionStatus = PermissionStatus.GRANTED
 }
 
+private class SilentSystemSettingsManager : SystemSettingsManager {
+    override fun openNotificationSettings() = Unit
+
+    override fun openExactAlarmSettings() = Unit
+
+    override fun openAppSettings() = Unit
+
+    override fun openEmail(to: String, subject: String, body: String): Boolean = false
+
+    override fun openUrl(url: String): Boolean = false
+}
+
 private class SilentShareManager : ShareManager {
     override fun shareText(text: String) = Unit
 
@@ -143,6 +156,7 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<OccasionRepository> { EmptyOccasionRepository() }
                 single<PermissionManager> { GrantedPermissionManager() }
                 single<ShareManager> { SilentShareManager() }
+                single<SystemSettingsManager> { SilentSystemSettingsManager() }
                 single { DataStoreManager(EmptyPreferencesDataStore(), CoroutineScope(SupervisorJob())) }
             },
         )

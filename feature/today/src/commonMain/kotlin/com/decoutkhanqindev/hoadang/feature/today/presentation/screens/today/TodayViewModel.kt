@@ -38,6 +38,7 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_save_failed
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_share_failed
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminders_enabled
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -78,12 +79,14 @@ class TodayViewModel(
     private var dayItemsJob: Job? = null
     private var upcomingJob: Job? = null
     private var pickerJob: Job? = null
+    private var reminderCardJob: Job? = null
 
     init {
         val today = now().date
         updateState { copy(day = day.copy(today = today, selectedDate = today)) }
         loadDay(today)
         observeUpcoming(today)
+        observeReminderCard(today)
         observePracticeFirst()
         runClock()
     }
@@ -93,6 +96,7 @@ class TodayViewModel(
         is TodayIntent.Picker -> onPickerIntent(intent)
         is TodayIntent.Share -> onShareIntent(intent)
         is TodayIntent.Upcoming -> onUpcomingIntent(intent)
+        is TodayIntent.Reminder -> onReminderIntent(intent)
     }
 
     private fun onDayIntent(intent: TodayIntent.Day) {
@@ -168,6 +172,34 @@ class TodayViewModel(
             TodayIntent.Upcoming.NavigateToMeditationSetup -> send(TodayEffect.Upcoming.NavigateToMeditationSetup)
             TodayIntent.Upcoming.NavigateToSettings -> send(TodayEffect.Upcoming.NavigateToSettings)
             TodayIntent.Upcoming.NavigateToEventForm -> navigateToEventForm()
+        }
+    }
+
+    private fun onReminderIntent(intent: TodayIntent.Reminder) {
+        when (intent) {
+            TodayIntent.Reminder.ConfirmEnableReminders -> confirmEnableReminders()
+            is TodayIntent.Reminder.NotificationPermissionResult -> notificationPermissionResult(intent.isGranted)
+            TodayIntent.Reminder.DismissReminderCard -> dismissReminderCard()
+        }
+    }
+
+    private fun confirmEnableReminders() {
+        when (permissionManager.notification.value) {
+            PermissionStatus.DENIED -> send(TodayEffect.Reminder.RequestNotificationPermission)
+            PermissionStatus.BLOCKED -> send(TodayEffect.Reminder.OpenNotificationSettings)
+            PermissionStatus.GRANTED -> updateState { copy(reminder = reminder.copy(showReminderCard = false)) }
+        }
+    }
+
+    private fun notificationPermissionResult(isGranted: Boolean) {
+        if (isGranted) send(TodayEffect.ShowMessage(Res.string.today_reminders_enabled))
+    }
+
+    private fun dismissReminderCard() {
+        val today = state.value.day.today ?: return
+        updateState { copy(reminder = reminder.copy(showReminderCard = false)) }
+        dataStoreManager.updateAppShell {
+            it.copy(reminderCardHiddenUntil = today.plus(REMINDER_CARD_HIDDEN_DAYS, DateTimeUnit.DAY))
         }
     }
 
@@ -368,6 +400,24 @@ class TodayViewModel(
             prefs.moonDayTime.takeIf { prefs.isMoonDaysEnabled && status == PermissionStatus.GRANTED }?.let(::time24)
         }.distinctUntilChanged()
 
+    private fun observeReminderCard(today: LocalDate) {
+        reminderCardJob?.cancel()
+        reminderCardJob = viewModelScope.launch {
+            combine(
+                permissionManager.notification,
+                dataStoreManager.notification.filterNotNull(),
+                dataStoreManager.appShell.filterNotNull(),
+            ) { status, notification, appShell ->
+                val hiddenUntil = appShell.reminderCardHiddenUntil
+                status != PermissionStatus.GRANTED && notification.isMoonDaysEnabled &&
+                    (hiddenUntil == null || today >= hiddenUntil)
+            }.distinctUntilChanged().collectCatching(
+                block = { isShown -> updateState { copy(reminder = reminder.copy(showReminderCard = isShown)) } },
+                catch = { e -> log(tag).w(e) { "Observe reminder card failed" } },
+            )
+        }
+    }
+
     private fun observePracticeFirst() {
         viewModelScope.launch {
             dataStoreManager.appShell
@@ -400,6 +450,7 @@ class TodayViewModel(
             val selected = if (day.selectedDate == day.today) now.date else day.selectedDate ?: now.date
             updateState { copy(day = this.day.copy(today = now.date, selectedDate = selected, isLeafFading = false)) }
             observeUpcoming(now.date)
+            observeReminderCard(now.date)
             loadDay(selected)
         } else if (day.selectedDate == day.today) {
             updateState { copy(day = this.day.copy(leaf = this.day.leaf?.copy(currentHourIndex = hour.ordinal))) }
@@ -453,6 +504,7 @@ class TodayViewModel(
         val MIN_DATE = LocalDate(1900, 1, 31)
         val MAX_DATE = LocalDate(2100, 12, 31)
         const val UPCOMING_LIMIT = 3
+        const val REMINDER_CARD_HIDDEN_DAYS = 30
         const val EVENT_DAY_VIEW = "day_view"
         const val SOURCE_SWIPE = "swipe"
         const val SOURCE_TODAY = "today"

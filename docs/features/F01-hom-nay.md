@@ -108,7 +108,7 @@ data class DayDetailState(
 | `Upcoming.OpenUpcomingItem(item)` | Theo `item.target` | Effect `NavigateToPrayer` / `NavigateToFestival` / `NavigateToMemorial` / `NavigateToEventForm` |
 | `Upcoming.NavigateToInstrument`, `NavigateToSutras`, `NavigateToMeditationSetup`, `NavigateToSettings`, `NavigateToEventForm` | | Effect cùng tên |
 | `Reminder.ConfirmEnableReminders` | Còn hỏi được: Effect `RequestNotificationPermission`; không: Effect `OpenNotificationSettings` | |
-| `Reminder.NotificationPermissionResult(isGranted)` | Cho: `PlanRemindersUseCase` | `reminder.showReminderCard = false`; Effect `ShowMessage(reminders_enabled)` |
+| `Reminder.NotificationPermissionResult(isGranted)` | Cho: `ReminderManager` tự đặt lại nhắc khi quyền đổi (flow-02 quyết định 29) | Thẻ thu lại theo luồng quyền; Effect `ShowMessage(reminders_enabled)` |
 | `Reminder.DismissReminderCard` | `AppShellPrefs.reminderCardHiddenUntil = today + 30` | `reminder.showReminderCard = false` |
 | `Share.ShowShareDay` / `DismissShareDay`, `ShowShareQuote` / `DismissShareQuote` | | `share.showShareDay` / `share.showShareQuote` |
 | `Share.ImageSaved(isSuccess)` | | Effect `ShowMessage(image_saved / image_save_failed)` |

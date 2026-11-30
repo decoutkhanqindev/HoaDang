@@ -20,6 +20,7 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_save_failed
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_share_failed
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminders_enabled
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -46,6 +47,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Clock
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -60,6 +62,8 @@ class TodayViewModelTest {
         val viewModel: TodayViewModel,
         val analytics: FakeAnalytics,
         val calendar: FakeCalendarRepository,
+        val permission: FakePermissionManager,
+        val dataStoreManager: DataStoreManager,
     )
 
     private fun todayTest(
@@ -67,6 +71,8 @@ class TodayViewModelTest {
         interest: String = "both",
         permission: PermissionStatus = PermissionStatus.GRANTED,
         isCalendarFailing: Boolean = false,
+        reminderCardHiddenUntil: String? = null,
+        isMoonDaysEnabled: Boolean = true,
         block: suspend TestScope.(Subject) -> Unit,
     ) = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
@@ -79,20 +85,23 @@ class TodayViewModelTest {
             val deceased = FakeDeceasedRepository()
             val events = FakePersonalEventRepository()
             val occasions = FakeOccasionRepository()
+            val permissionManager = FakePermissionManager(permission)
+            val preferences = todayPreferences(interest, reminderCardHiddenUntil, isMoonDaysEnabled)
+            val dataStoreManager = DataStoreManager(FakePreferencesDataStore(preferences), backgroundScope)
             val viewModel = TodayViewModel(
                 getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
                 observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
                 observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
                 observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
-                dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences(interest)), backgroundScope),
-                permissionManager = FakePermissionManager(permission),
+                dataStoreManager = dataStoreManager,
+                permissionManager = permissionManager,
                 analytics = analytics,
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
                 timeZone = { TimeZone.UTC },
             )
             try {
                 runCurrent()
-                block(Subject(viewModel, analytics, calendar))
+                block(Subject(viewModel, analytics, calendar, permissionManager, dataStoreManager))
             } finally {
                 viewModel.viewModelScope.cancel()
             }
@@ -460,4 +469,99 @@ class TodayViewModelTest {
             effects,
         )
     }
+
+    @Test
+    fun `F01-6 the reminder card shows when notifications are denied and moon day reminders are on`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED) { subject ->
+            assertTrue(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `F01-6 the reminder card stays hidden 10 days after it was hidden`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED, reminderCardHiddenUntil = "2026-12-28") { subject ->
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `F01-6 the reminder card comes back 31 days after it was hidden`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED, reminderCardHiddenUntil = "2026-12-07") { subject ->
+            assertTrue(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `F01-6 the reminder card is hidden when notifications are granted`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.GRANTED) { subject ->
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `the reminder card is hidden when moon day reminders are turned off`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.BLOCKED, isMoonDaysEnabled = false) { subject ->
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `F01-7 enabling reminders asks for the permission while it can still be asked`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED) { subject ->
+            val effects = mutableListOf<TodayEffect>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+            send(subject, TodayIntent.Reminder.ConfirmEnableReminders)
+
+            assertEquals(listOf<TodayEffect>(TodayEffect.Reminder.RequestNotificationPermission), effects)
+        }
+
+    @Test
+    fun `F01-7 enabling reminders opens the notification settings once the permission is blocked`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.BLOCKED) { subject ->
+            val effects = mutableListOf<TodayEffect>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+            send(subject, TodayIntent.Reminder.ConfirmEnableReminders)
+
+            assertEquals(listOf<TodayEffect>(TodayEffect.Reminder.OpenNotificationSettings), effects)
+        }
+
+    @Test
+    fun `hiding the reminder card keeps it away for 30 days`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED) { subject ->
+            send(subject, TodayIntent.Reminder.DismissReminderCard)
+
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+            assertEquals(LocalDate(2027, 1, 7), subject.dataStoreManager.appShell.value?.reminderCardHiddenUntil)
+
+            advanceTimeBy(29.days)
+            runCurrent()
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+
+            advanceTimeBy(1.days)
+            runCurrent()
+            assertTrue(subject.viewModel.state.value.reminder.showReminderCard)
+        }
+
+    @Test
+    fun `granting the permission shows the enabled message and hides the card`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED) { subject ->
+            val effects = mutableListOf<TodayEffect>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+            subject.permission.notification.value = PermissionStatus.GRANTED
+            send(subject, TodayIntent.Reminder.NotificationPermissionResult(isGranted = true))
+
+            assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
+            assertEquals(listOf<TodayEffect>(TodayEffect.ShowMessage(Res.string.today_reminders_enabled)), effects)
+        }
+
+    @Test
+    fun `a refused permission shows no message and keeps the card`() =
+        todayTest(start = "2026-12-08T08:00", permission = PermissionStatus.DENIED) { subject ->
+            val effects = mutableListOf<TodayEffect>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+            subject.permission.notification.value = PermissionStatus.BLOCKED
+            send(subject, TodayIntent.Reminder.NotificationPermissionResult(isGranted = false))
+
+            assertTrue(subject.viewModel.state.value.reminder.showReminderCard)
+            assertTrue(effects.isEmpty())
+        }
 }

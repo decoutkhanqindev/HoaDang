@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M6-5: thẻ nhắc trên màn Hôm nay (máy nhà)
+
+- Chưa cho thông báo thì màn Hôm nay hiện thẻ "Nhắc mùng 1, rằm đang tắt": "Bật nhắc" hỏi quyền, hoặc mở cài đặt thông báo khi máy không cho hỏi lại; "Ẩn" ẩn 30 ngày. Xong M6 (`plans/build-log.md`, dòng "M6-5").
+
 ### Bộ hoa sen mới (app, máy nhà)
 
 - App dùng bộ hoa sen mới: hai hoa đủ màu sau kính (sen hồng đỏ, súng xanh), logo và icon app, màn splash Android, icon thông báo là đèn hoa sen; vòng giờ hoàng đạo vẽ thành một bông sen liền. Màn chờ đợi trình tự chạy xong rồi đứng thêm 500 ms mới sang màn sau. Chữ giờ hoàng đạo trắng, gân cánh dừng trước dải chữ: đạt tương phản ở cả hai giao diện; bản vẽ, ảnh màn, user flow, icon PNG, canvas (bản 13, tài khoản nhà) đã đồng bộ (`plans/build-log.md`, dòng "Bộ hoa sen mới (app)", "Chữ vòng giờ đạt tương phản").

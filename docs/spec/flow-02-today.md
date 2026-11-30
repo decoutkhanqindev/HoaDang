@@ -1706,3 +1706,6 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
 | 26 | Sau khi lưu ảnh / chia sẻ lỗi | Đóng sheet rồi hiện toast ("Đã lưu ảnh", "Chưa lưu được ảnh", "Chưa chia sẻ được ảnh"); chia sẻ được thì giữ sheet | Toast nằm dưới sheet nên phải đóng sheet mới thấy |
 | 27 | Đang chuẩn bị ảnh | `isPreparingImage`: nút "Chia sẻ" xoay, hai nút tắt tới khi màn báo kết quả; bấm lặp không gửi thêm | Rule MVI: thao tác đang xử lý phải có trạng thái chờ |
 | 28 | Sự kiện `share_day` | Gửi khi bấm "Chia sẻ" / "Lưu ảnh" (`kind` `day` / `quote`, `action` `share` / `save`), ở cả 2.1 và 2.5 | F01 mục Đo lường (đề xuất) |
+| 29 | Đặt nhắc khi được cấp quyền ở 2.8 | ViewModel không gọi `PlanRemindersUseCase`; `ReminderManager` tự đặt lại khi quyền chuyển sang cho phép (M4), kể cả khi cho phép từ cài đặt của máy | Một nơi đặt nhắc, không đặt hai lần |
+| 30 | Thẻ 2.8 hiện khi nào | Quyền chưa cho (`DENIED` hoặc `BLOCKED`, kể cả chưa từng hỏi) và bật nhắc mùng 1, rằm và hôm nay ≥ `reminderCardHiddenUntil`; "Ẩn" ghi hôm nay + 30, tức ẩn đúng 30 ngày | F01-6 |
+| 31 | Quay lại từ cài đặt của máy | `PermissionManager` đọc lại quyền mỗi lần app trở lại; ViewModel theo dõi luồng quyền nên thẻ tự thu lại, không cần `LifecycleResumeEffect` riêng; chỉ hỏi thẳng mới có toast "Đã bật nhắc mùng 1, rằm" | Thay câu "kiểm lại quyền ở `LifecycleResumeEffect`" ở mục 2.8 |

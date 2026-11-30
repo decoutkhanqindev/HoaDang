@@ -4,6 +4,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -18,6 +19,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.image.toPngBytes
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
@@ -46,8 +50,11 @@ fun TodayScreen(
     val scrollState = rememberScrollState()
     val isScrollAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
     val shareManager = koinInject<ShareManager>()
+    val permissionManager = koinInject<PermissionManager>()
+    val systemSettingsManager = koinInject<SystemSettingsManager>()
     val shareLayer = rememberGraphicsLayer()
     val toastState = rememberAppToastState()
+    val scope = rememberCoroutineScope()
     val dayShareText = state.day.leaf
         ?.let { stringResource(Res.string.today_share_day_text, it.shareDate, it.lunarShort, it.dayCanChi) }
         .orEmpty()
@@ -81,6 +88,22 @@ fun TodayScreen(
                 viewModel.effect.filterIsInstance<TodayEffect.ShowMessage>().collectCatching(
                     block = { effect -> screenScope.launch { toastState.show(getString(effect.message)) } },
                     catch = { e -> log(tag).e(e) { "Message effect failed" } },
+                )
+            }
+            launch {
+                viewModel.effect.filterIsInstance<TodayEffect.Reminder>().collectCatching(
+                    block = { effect ->
+                        when (effect) {
+                            TodayEffect.Reminder.RequestNotificationPermission -> scope.launch {
+                                val status = permissionManager.requestNotification()
+                                viewModel.onIntent(
+                                    TodayIntent.Reminder.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED),
+                                )
+                            }
+                            TodayEffect.Reminder.OpenNotificationSettings -> systemSettingsManager.openNotificationSettings()
+                        }
+                    },
+                    catch = { e -> log(tag).e(e) { "Reminder effect failed" } },
                 )
             }
             launch {

@@ -2,8 +2,10 @@ package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,13 +13,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
@@ -48,6 +53,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareCard
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareSheet
@@ -58,7 +64,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
@@ -69,7 +78,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -89,6 +100,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.com
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayReminderState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayUpcomingState
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
@@ -107,6 +119,10 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.today_practice_sutra
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_previous_day
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_quote
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_quote_mark
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminder_card_body
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminder_card_enable
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminder_card_hide
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_reminder_card_title
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_retry
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_lunar
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_ram
@@ -131,6 +147,7 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_tomor
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_with_reminder
 import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
@@ -183,9 +200,9 @@ fun TodayContent(
             } else {
                 if (state.isPracticeFirst) {
                     PracticeSection(onIntent = onIntent)
-                    UpcomingSection(upcoming = state.upcoming, onIntent = onIntent)
+                    UpcomingSection(upcoming = state.upcoming, reminder = state.reminder, onIntent = onIntent)
                 } else {
-                    UpcomingSection(upcoming = state.upcoming, onIntent = onIntent)
+                    UpcomingSection(upcoming = state.upcoming, reminder = state.reminder, onIntent = onIntent)
                     PracticeSection(onIntent = onIntent)
                 }
                 state.quote?.let { QuoteSection(quote = it, onIntent = onIntent) }
@@ -447,12 +464,93 @@ private fun SectionTitle(text: String) {
 @Composable
 private fun UpcomingSection(
     upcoming: TodayUpcomingState,
+    reminder: TodayReminderState,
     onIntent: (TodayIntent) -> Unit,
 ) {
-    if (upcoming.items.isEmpty()) return
-
-    SectionTitle(text = stringResource(Res.string.today_upcoming))
+    Collapsible(isVisible = upcoming.items.isNotEmpty() || reminder.showReminderCard) {
+        SectionTitle(text = stringResource(Res.string.today_upcoming))
+    }
+    Collapsible(isVisible = reminder.showReminderCard) {
+        ReminderCard(onIntent = onIntent)
+    }
     UpcomingStubs(items = upcoming.items, onIntent = onIntent)
+}
+
+@Composable
+private fun Collapsible(
+    isVisible: Boolean,
+    content: @Composable () -> Unit,
+) {
+    val durationMillis = when (LocalMotionLevel.current) {
+        MotionLevel.FULL -> AppMotion.DurationMillis.Base
+        MotionLevel.REDUCED -> AppMotion.DurationMillis.Quick
+        MotionLevel.MINIMAL -> 0
+    }
+
+    AnimatedVisibility(
+        visible = isVisible,
+        enter = fadeIn(tween(durationMillis, easing = AppMotion.Easing.Enter)) +
+            expandVertically(tween(durationMillis, easing = AppMotion.Easing.Enter)),
+        exit = fadeOut(tween(durationMillis, easing = AppMotion.Easing.Exit)) +
+            shrinkVertically(tween(durationMillis, easing = AppMotion.Easing.Exit)),
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun ReminderCard(onIntent: (TodayIntent) -> Unit) {
+    val c = LocalAppColors.current
+    val bell = painterResource(DesignRes.drawable.ic_bell_ringing)
+
+    AppGlass(
+        modifier = Modifier
+            .padding(bottom = 8.dp)
+            .fillMaxWidth(),
+        shape = RoundedCornerShape20dp,
+        tint = AppGlassTint.RED,
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Spacer(
+                    modifier = Modifier
+                        .size(26.dp)
+                        .drawIcon(bell) { c.accentRed },
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    BasicText(
+                        text = stringResource(Res.string.today_reminder_card_title),
+                        color = { c.textPrimary },
+                        style = BodyLargeBold,
+                    )
+                    BasicText(
+                        text = stringResource(Res.string.today_reminder_card_body),
+                        color = { c.textMuted },
+                        style = BodySmall,
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                AppTextButton(
+                    text = stringResource(Res.string.today_reminder_card_hide),
+                    onClick = { onIntent(TodayIntent.Reminder.DismissReminderCard) },
+                    color = c.textMuted,
+                )
+                AppPrimaryButton(
+                    text = stringResource(Res.string.today_reminder_card_enable),
+                    onClick = { onIntent(TodayIntent.Reminder.ConfirmEnableReminders) },
+                    modifier = Modifier.widthIn(min = 132.dp),
+                    height = 44.dp,
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -641,6 +739,7 @@ private fun previewState(
     isOtherDay: Boolean = false,
     isPracticeFirst: Boolean = false,
     hasHours: Boolean = true,
+    showReminderCard: Boolean = false,
 ): TodayState {
     val today = LocalDate(2026, 12, 8)
     val selected = if (isOtherDay) LocalDate(2026, 12, 23) else today
@@ -672,6 +771,7 @@ private fun previewState(
             },
         ),
         upcoming = TodayUpcomingState(items = previewUpcoming()),
+        reminder = TodayReminderState(showReminderCard = showReminderCard),
     )
 }
 
@@ -703,6 +803,18 @@ private fun TodayContentOtherDayPreview() {
 @Composable
 private fun TodayContentPracticeFirstNoHoursPreview() {
     Theme { TodayContent(state = previewState(isPracticeFirst = true, hasHours = false), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1100)
+@Composable
+private fun TodayContentNoReminderPreview() {
+    Theme { TodayContent(state = previewState(showReminderCard = true), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1800, fontScale = 2f)
+@Composable
+private fun TodayContentNoReminderLargeFontPreview() {
+    Theme { TodayContent(state = previewState(showReminderCard = true), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)

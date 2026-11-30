@@ -154,7 +154,15 @@ class FakePreferencesDataStore(initial: Preferences) : DataStore<Preferences> {
         transform(state.value).also { state.value = it }
 }
 
-fun todayPreferences(interest: String = "both"): Preferences = mutablePreferencesOf(
-    stringPreferencesKey("app_shell") to """{"isOnboardingDone":true,"interest":"$interest"}""",
-    stringPreferencesKey("notification") to "{}",
+fun todayPreferences(
+    interest: String = "both",
+    reminderCardHiddenUntil: String? = null,
+    isMoonDaysEnabled: Boolean = true,
+): Preferences = mutablePreferencesOf(
+    stringPreferencesKey("app_shell") to buildString {
+        append("""{"isOnboardingDone":true,"interest":"$interest"""")
+        if (reminderCardHiddenUntil != null) append(""","reminderCardHiddenUntil":"$reminderCardHiddenUntil"""")
+        append("}")
+    },
+    stringPreferencesKey("notification") to """{"isMoonDaysEnabled":$isMoonDaysEnabled}""",
 )
