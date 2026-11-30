@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### Shared element, bước 1: chuyển màn (máy nhà)
+
+- Mở màn mới trượt vào từ phải, màn cũ lùi lại; quay lại trượt ra phải; vuốt back Android thu nhỏ theo tay; tắt / giảm hiệu ứng động thì chỉ mờ dần hoặc không hoạt ảnh. Màn chờ sang Hôm nay mờ chéo. Còn 3 bước: tờ lịch bay sang Chi tiết ngày, hai hoa sen trôi, sheet làm mờ nền (`plans/build-log.md`, dòng "SE-1").
+
 ### M6-5: thẻ nhắc trên màn Hôm nay (máy nhà)
 
 - Chưa cho thông báo thì màn Hôm nay hiện thẻ "Nhắc mùng 1, rằm đang tắt": "Bật nhắc" hỏi quyền, hoặc mở cài đặt thông báo khi máy không cho hỏi lại; "Ẩn" ẩn 30 ngày. Xong M6 (`plans/build-log.md`, dòng "M6-5").

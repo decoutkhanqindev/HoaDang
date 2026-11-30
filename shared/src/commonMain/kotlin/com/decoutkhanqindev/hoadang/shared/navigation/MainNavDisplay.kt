@@ -49,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.TodayDestinat
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
+import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.CalendarScreen
@@ -102,6 +103,7 @@ fun MainNavDisplay(
                     },
                 ),
                 modifier = Modifier.fillMaxSize(),
+                sharedTransitionScope = LocalSharedTransitionScope.current,
                 transitionSpec = { tabTransition(isAnimated) },
                 popTransitionSpec = { tabTransition(isAnimated) },
                 predictivePopTransitionSpec = { tabTransition(isAnimated) },

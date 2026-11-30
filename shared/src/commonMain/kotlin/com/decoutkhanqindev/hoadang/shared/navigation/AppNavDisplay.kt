@@ -14,6 +14,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.AboutDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.BackupDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.ContentInfoDestination
@@ -98,6 +100,7 @@ fun AppNavDisplay(
 ) {
     val backStack = rememberNavBackStack(appSavedStateConfiguration, SplashDestination)
     val resultEventBus = rememberResultEventBus()
+    val motionLevel = LocalMotionLevel.current
 
     SideEffect(launchRequest) {
         if (launchRequest == null) return@SideEffect
@@ -118,10 +121,11 @@ fun AppNavDisplay(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),
                 rememberResultEventBusNavEntryDecorator(resultEventBus),
+                rememberScreenAnimatedScopeNavEntryDecorator(),
             ),
             entryProvider = entryProvider {
-                screen<SplashDestination> { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
-                screen<OnboardingDestination> { OnboardingScreen(backStack) }
+                screen<SplashDestination>(metadata = ScreenTransitions.crossfadeMetadata) { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
+                screen<OnboardingDestination>(metadata = ScreenTransitions.crossfadeMetadata) { OnboardingScreen(backStack) }
                 screen<MainDestination> { dest ->
                     MainNavDisplay(
                         backStack = backStack,
@@ -176,14 +180,21 @@ fun AppNavDisplay(
             },
         ),
         modifier = Modifier.fillMaxSize(),
+        sharedTransitionScope = LocalSharedTransitionScope.current,
+        transitionSpec = {
+            ScreenTransitions.push(motionLevel, isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull()))
+        },
+        popTransitionSpec = { ScreenTransitions.pop(motionLevel) },
+        predictivePopTransitionSpec = { ScreenTransitions.predictivePop(motionLevel) },
         onBack = { backStack.navigateBack() },
     )
 }
 
 internal inline fun <reified K : NavKey> EntryProviderScope<NavKey>.screen(
+    metadata: Map<String, Any> = emptyMap(),
     crossinline content: @Composable (K) -> Unit,
 ) {
-    entry<K> { dest ->
+    entry<K>(metadata = metadata) { dest ->
         AppTagProvider(tag = K::class.simpleName.orEmpty()) { content(dest) }
     }
 }

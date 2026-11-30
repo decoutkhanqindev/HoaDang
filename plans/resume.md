@@ -25,7 +25,8 @@ Cập nhật 30/11/2026, gói handoff 003 (máy văn phòng → máy nhà). Gói
 | M6-4: chia sẻ 2.6, 2.7 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | Bộ hoa sen mới (app) + màn chờ chờ xong trình tự | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, **chưa commit** |
 | M6-5: thẻ nhắc 2.8 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, **chưa commit** |
-| Bước shared element + hoa sen trôi, M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
+| Bước shared element: SE-1 khung chuyển màn | Xong ở máy nhà 30/11/2026, đã review, chạy trên AVD `hoadang`, **chưa commit**; còn SE-2 tờ lịch → 2.5, SE-3 hai hoa sen trôi (nền chung), SE-4 `AppSheet` làm mờ + vuốt lưới tháng (flow-02 quyết định 32) |
+| M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
 
 Dừng 30/11/2026 ở máy văn phòng để đóng gói 003 mang về nhà (Khang bảo). Vẫn ở M6: xong M6-1 … M6-4, chưa làm M6-5. `origin/main` vẫn là `33b40c2`; mọi việc làm ở máy văn phòng sau gói 002 **chưa commit**, Khang commit, push ở nhà (mục "Tệp đã review / chưa review"). Ngoài mốc, ở máy văn phòng đã làm: chạy thử iOS sớm (`iosApp/`, 4 Manager iOS), một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design (`CLAUDE.md`), bộ hoa sen mới (bản vẽ xong, app chưa làm). Không có việc nền nào đang chạy: đã `./gradlew --stop`, tắt simulator.
 
