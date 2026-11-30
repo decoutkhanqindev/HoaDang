@@ -18,7 +18,7 @@ Vì sao không xuất ảnh PNG mdpi…xxxhdpi và @1x/@2x/@3x cho từng icon: 
 | Thư mục | Nội dung | Chép vào |
 |---|---|---|
 | `src/icons/`, `src/illustrations/`, `src/launcher/` | SVG nguồn | Giữ trong repo thiết kế |
-| `common/composeResources/drawable/` | `ic_hd_*.xml` (21 icon), `ill_lotus.xml`, `ill_portrait_lantern.xml` | `core:designsystem/src/commonMain/composeResources/drawable/` |
+| `common/composeResources/drawable/` | `ic_hd_*.xml` (21 icon), `ill_lotus.xml` (thay bằng `ill_lotus_red.xml`, `ill_lotus_blue.xml`, `ill_lotus_lamp.xml` khi xuất lại, `plans/lotus-redesign.md`), `ill_portrait_lantern.xml` | `core:designsystem/src/commonMain/composeResources/drawable/` |
 | `android/res/mipmap-anydpi-v26/` | `ic_launcher.xml`, `ic_launcher_round.xml` (adaptive icon) | `androidApp/src/main/res/` |
 | `android/res/drawable/` | Lớp nền, tiền cảnh, đơn sắc của icon app; `ic_splash.xml`; `ic_stat_hoadang.xml`; icon dùng trong widget Glance | `androidApp/src/main/res/` |
 | `android/res/drawable-{mdpi…xxxhdpi}/` | `widget_preview_*.png` | `androidApp/src/main/res/` |
@@ -60,7 +60,8 @@ Mã màn chính xác cho từng icon do script ghi vào `used_in` của manifest
 
 | Tài nguyên | Nội dung | Dùng ở | Tệp |
 |---|---|---|---|
-| `ill_lotus` | Hoa sen nhìn ngang 6 cánh, một màu, độ trong theo từng cánh | Nền sau lớp kính của mọi màn; tô đỏ (dương lịch) hoặc xanh (âm lịch) theo token, hoa mờ hơn ở giao diện tối | `common/…/ill_lotus.xml` |
+| `ill_lotus_red`, `ill_lotus_blue` | Sen hồng đỏ nhiều lớp cánh, súng xanh cánh nhọn lòng chén có nhuỵ; chuyển màu, gân, vệt sáng (Khang chốt 30/11/2026; nguồn `x-spiritual/lotus/`) | Nền sau lớp kính của mọi màn: đỏ là dương lịch, xanh là âm lịch, không tô màu; mờ hơn ở giao diện tối | `common/…/ill_lotus_red.xml`, `ill_lotus_blue.xml` (chưa xuất: `plans/lotus-redesign.md` bước 1). Bản cũ `ill_lotus` (6 cánh một màu) bỏ khi app đổi xong |
+| `ill_lotus_lamp` | Đèn hoa sen: sen hồng đỏ đỡ ngọn lửa | Dấu app, icon app, màn chờ | `common/…/ill_lotus_lamp.xml` (chưa xuất) |
 | `ill_portrait_lantern` | Đèn hoa sen thắp sáng | Ảnh mặc định trong khung ảnh thờ khi chưa đặt ảnh (4.1, 4.2, 4.4, 4.12) | `common/…/ill_portrait_lantern.xml` |
 
 Ảnh chân dung trong bản vẽ (4.1, 4.7, 4.10–4.12) là hình vẽ minh hoạ, không phải người thật, và không đóng gói vào app.
@@ -69,7 +70,7 @@ Mã màn chính xác cho từng icon do script ghi vào `used_in` của manifest
 
 | Tài nguyên | Android | iOS | Quy cách và nguồn |
 |---|---|---|---|
-| Icon app | Adaptive icon: `mipmap-anydpi-v26/ic_launcher.xml` gồm lớp nền (trắng, dải xanh có hai lỗ ghim), tiền cảnh (đèn hoa sen), đơn sắc (đèn hoa sen một màu cho icon theo chủ đề) | `AppIcon.appiconset`: 1024 × 1024 sáng, tối, tô màu | Android: mọi lớp 108 × 108 dp, hình chính 48–66 dp vì chỉ 66 × 66 dp ở giữa luôn hiện; Android 13 trở lên dùng lớp `monochrome` khi người dùng bật icon theo chủ đề ([Android, Adaptive icons](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)). iOS: bố cục 1024 × 1024 px, có các kiểu default, dark, clear, tinted ([Apple HIG, App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)) |
+| Icon app | Adaptive icon: `mipmap-anydpi-v26/ic_launcher.xml` gồm lớp nền (trắng, dải xanh có hai lỗ ghim), tiền cảnh (đèn hoa sen mới `lotus_lamp`), đơn sắc (bóng một màu của nó, mỗi cánh một lớp mờ, cho icon theo chủ đề) | `AppIcon.appiconset`: 1024 × 1024 sáng, tối, tô màu | Android: mọi lớp 108 × 108 dp, hình chính 48–66 dp vì chỉ 66 × 66 dp ở giữa luôn hiện; Android 13 trở lên dùng lớp `monochrome` khi người dùng bật icon theo chủ đề ([Android, Adaptive icons](https://developer.android.com/develop/ui/views/launch/icon_design_adaptive)). iOS: bố cục 1024 × 1024 px, có các kiểu default, dark, clear, tinted ([Apple HIG, App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons)) |
 | Icon trên store | `play/ic_launcher_512.png`: 512 × 512, PNG 32-bit, sRGB, vuông đủ khung, không bo góc, không bóng | Dùng icon 1024 của app | Google Play tự bo góc 30% và đổ bóng ([Google Play icon design specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications)) |
 | Màn chờ | `drawable/ic_splash.xml`: khung 288 dp, hình nằm trong vòng tròn 192 dp, nền `#E8ECF2` | `LaunchLogo.imageset` (SVG), nền `#E8ECF2` trên màn LaunchScreen | Icon màn chờ Android 12 không có nền icon: 288 × 288 dp, nằm trong vòng tròn 192 dp ([Android, Splash screens](https://developer.android.com/develop/ui/views/launch/splash-screen)) |
 | Icon thông báo | `drawable/ic_stat_hoadang.xml`: đèn hoa sen một màu, 24 dp | Hệ điều hành dùng icon app | Thông báo Android bắt buộc có icon nhỏ đặt bằng `setSmallIcon()` ([Android, Create a notification](https://developer.android.com/develop/ui/views/notifications/build-notification)) |

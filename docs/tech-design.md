@@ -284,7 +284,7 @@ Mỗi màn mới có đủ: `XxxScreen.kt`, `XxxContent.kt`, `XxxViewModel.kt`, 
 
 ### 13.1 Bộ thiết kế đã chốt (28/11/2026)
 
-- Theme "Lịch bloc xanh đỏ": kính mờ làm ngôn ngữ chính; hai hoa sen sau kính (đỏ là dương lịch, xanh là âm lịch). Font Anton (số), Spectral (tiêu đề, lời khấn), Archivo (giao diện).
+- Theme "Lịch bloc xanh đỏ": kính mờ làm ngôn ngữ chính; hai hoa sen sau kính (sen hồng đỏ là dương lịch, súng xanh là âm lịch; vẽ vector chân thực có chuyển màu từ 30/11/2026, `plans/lotus-redesign.md`). Một font Archivo cho toàn app: Archivo 400–700 cho chữ, Archivo ExtraCondensed 800 cho số lịch, bộ đếm (Khang chốt 30/11/2026; trước đó Anton cho số, Spectral cho tiêu đề và lời khấn).
 - 88 màn bản 1 và 6 màn mẫu bản 2, sơ đồ luồng, `flow.json`, quyết định thiết kế: [`design/user-flow.md`](design/user-flow.md). Icon và tài nguyên hình: [`design/assets.md`](design/assets.md). Chuyển động, rung, mức giảm chuyển động: [`design/motion-spec.md`](design/motion-spec.md).
 - Token màu theo vai trò (Background, Surface, Primary, Accent, Text, Night) nằm trong `TOKENS` của file nguồn thiết kế `~/reskin/figma-reskin/x-spiritual/lib.py`. Khi dựng `Colors.kt`, `AppColors` thì lấy từ đó.
 - Token chuyển động (`motion.*`, `ease.*`, `spring.*`) và token rung (`haptic.*`) ở `design/motion-spec.md` mục 2–3. Chuyển động đặt ở `core:designsystem`; rung và mức chuyển động của hệ thống đi qua Manager ở `core:platform`.
@@ -330,7 +330,7 @@ Một bộ UI chung trong commonMain. Chỗ hai nền tảng khác nhau đi qua 
 
 Chi tiết, danh sách và nơi dùng: [`design/assets.md`](design/assets.md); tệp xuất sẵn ở [`design/assets/`](design/assets/).
 
-- 21 icon riêng `ic_hd_*` và hình `ill_lotus`, `ill_portrait_lantern` là vector XML, đặt ở `core:designsystem/src/commonMain/composeResources/drawable/`. Compose Multiplatform đọc vector XML của Android trên cả hai nền tảng ([Kotlin, resources setup](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html)), nên một tệp phục vụ cả Android và iOS.
+- 21 icon riêng `ic_hd_*` và hình `ill_lotus_red`, `ill_lotus_blue`, `ill_lotus_lamp` (có chuyển màu: Compose Multiplatform 1.12.2 đọc `gradient` trong vector XML), `ill_portrait_lantern` là vector XML, đặt ở `core:designsystem/src/commonMain/composeResources/drawable/`. Compose Multiplatform đọc vector XML của Android trên cả hai nền tảng ([Kotlin, resources setup](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html)), nên một tệp phục vụ cả Android và iOS.
 - Phần riêng từng nền tảng nằm ngoài `composeResources`:
   - Android: adaptive icon có lớp đơn sắc, icon màn chờ, icon thông báo, icon cho widget Glance, ảnh xem trước widget cho Android 11;
   - iOS: AppIcon sáng, tối, tô màu; ảnh LaunchScreen; icon trong Widget Extension.
@@ -354,7 +354,7 @@ Chi tiết, danh sách và nơi dùng: [`design/assets.md`](design/assets.md); t
   - mức Giảm và Tối thiểu (motion-spec mục 4): không chạy, vẽ khung cuối (trạng thái đứng yên); lật trang đổi sang trượt ngang 150 ms (mức Giảm) hoặc đổi trang ngay (Tối thiểu);
   - máy báo bộ nhớ thấp, Android 11, chế độ tiết kiệm pin: như mức Giảm;
   - mỗi màn chỉ một Lottie chạy cùng lúc; dừng khi ra khỏi màn hình hoặc app vào nền;
-  - đọc tệp lỗi (`rememberLottieComposition` trả null hoặc `isFailure`): vẽ hình vector tĩnh tương ứng (`ill_lotus`, dấu app), không để trống.
+  - đọc tệp lỗi (`rememberLottieComposition` trả null hoặc `isFailure`): vẽ hình vector tĩnh tương ứng (`ill_lotus_red`, dấu app), không để trống.
 - Hiệu năng: đọc trạng thái hoạt ảnh trong lambda vẽ (`drawBehind`, `Canvas`, `graphicsLayer`) để không dựng lại composable mỗi khung ([Android, Compose performance](https://developer.android.com/develop/ui/compose/performance/bestpractices)); ngân sách và cách đo ở motion-spec mục 12, 13.6.
 - Mức chuyển động (Đầy đủ / Giảm / Tối thiểu) lấy từ `MotionManager` (mục 13.2), thêm cờ tiết kiệm pin; bảng bản giảm của từng vật ở motion-spec mục 13.5.
 
