@@ -67,6 +67,7 @@ val RedC62828Alpha55 = Color(0x8CC62828)
 val RedC62828Alpha92 = Color(0xEBC62828)
 val Scrim0F141EAlpha35 = Color(0x590F141E)
 val Scrim080C16Alpha66 = Color(0xA8080C16)
+val Glass1A2436Alpha40 = Color(0x661A2436)
 val Glass1A2436Alpha72 = Color(0xB81A2436)
 val Glass1A2436Alpha86 = Color(0xDB1A2436)
 val WhiteAlpha06 = Color(0x0FFFFFFF)
@@ -84,6 +85,7 @@ val WhiteAlpha45 = Color(0x73FFFFFF)
 val WhiteAlpha50 = Color(0x80FFFFFF)
 val WhiteAlpha55 = Color(0x8CFFFFFF)
 val WhiteAlpha60 = Color(0x99FFFFFF)
+val WhiteAlpha40 = Color(0x66FFFFFF)
 val WhiteAlpha70 = Color(0xB3FFFFFF)
 val WhiteAlpha80 = Color(0xCCFFFFFF)
 val WhiteAlpha92 = Color(0xEBFFFFFF)
@@ -189,6 +191,7 @@ data class AppColors(
     val flame: Color,
     val flameCore: Color,
     val flameGlow: Color,
+    val glass40: Color,
     val glass72: Color,
     val glass78: Color,
     val glass80: Color,
@@ -279,6 +282,7 @@ val LightAppColors = AppColors(
     flame = FlameF5B041,
     flameCore = FlameFFF3D1,
     flameGlow = GlowFFC45C,
+    glass40 = WhiteAlpha40,
     glass72 = WhiteAlpha72,
     glass78 = WhiteAlpha78,
     glass80 = WhiteAlpha80,
@@ -369,6 +373,7 @@ val DarkAppColors = AppColors(
     flame = FlameF5B041,
     flameCore = FlameFFF3D1,
     flameGlow = GlowFFC45C,
+    glass40 = Glass1A2436Alpha40,
     glass72 = Glass1A2436Alpha72,
     glass78 = Glass1A2436Alpha78,
     glass80 = Glass1A2436Alpha80,

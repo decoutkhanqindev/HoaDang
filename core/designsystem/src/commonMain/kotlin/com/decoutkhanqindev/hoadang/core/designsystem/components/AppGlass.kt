@@ -27,6 +27,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.blur.HazeBlurDefaults
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -35,9 +36,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHazeState
 @Composable
 fun Modifier.appGlass(
     shape: Shape = RoundedCornerShape18dp,
-    fill: Color = LocalAppColors.current.glass72,
+    fill: Color = LocalAppColors.current.glass40,
     tint: AppGlassTint? = null,
-    isBlurred: Boolean = false,
+    isBlurred: Boolean = true,
     blurRadius: Dp = 18.dp,
     hasShadow: Boolean = true,
     borderColor: Color = LocalAppColors.current.glassBorder,
@@ -106,6 +107,12 @@ fun Modifier.appGlass(
 }
 
 @Composable
+fun Modifier.appBlurSource(zIndex: Float = 0f): Modifier {
+    val hazeState = LocalHazeState.current ?: return this
+    return hazeSource(hazeState, zIndex)
+}
+
+@Composable
 fun Modifier.appGlassPick(
     shape: Shape,
     isTinted: Boolean = false,
@@ -149,9 +156,9 @@ fun Modifier.appGlassPick(
 fun AppGlass(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape18dp,
-    fill: Color = LocalAppColors.current.glass72,
+    fill: Color = LocalAppColors.current.glass40,
     tint: AppGlassTint? = null,
-    isBlurred: Boolean = false,
+    isBlurred: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(

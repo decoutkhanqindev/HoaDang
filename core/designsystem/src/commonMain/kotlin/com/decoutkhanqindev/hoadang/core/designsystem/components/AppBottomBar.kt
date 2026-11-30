@@ -23,18 +23,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -53,8 +51,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape19dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape22dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha18
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.painterResource
 
@@ -81,47 +77,25 @@ fun AppBottomBar(
 
     Box(
         modifier = modifier
-            .drawWithCache {
-                val fade = Brush.verticalGradient(
-                    0f to Color.Transparent,
-                    1f to c.groundFade,
-                    startY = 20.dp.toPx() + 34.dp.toPx(),
-                    endY = size.height,
-                )
-                onDrawBehind { drawRect(brush = fade) }
+            .appGlass(
+                shape = RectangleShape,
+                fill = c.glass40,
+                isBlurred = true,
+                blurRadius = 20.dp,
+                hasShadow = false,
+                borderColor = Color.Transparent,
+            )
+            .drawBehind {
+                val y = 0.5.dp.toPx()
+                drawLine(c.glassBorder, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
             }
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 14.dp, end = 14.dp, bottom = 20.dp),
+            .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(68.dp)
-                .dropShadow(
-                    shape = RoundedCornerShape22dp,
-                    shadow = Shadow(
-                        radius = 30.dp,
-                        color = Scrim0F141EAlpha18,
-                        offset = DpOffset(0.dp, 12.dp),
-                    ),
-                )
-                .dropShadow(
-                    shape = RoundedCornerShape22dp,
-                    shadow = Shadow(
-                        radius = 0.dp,
-                        spread = 1.dp,
-                        color = c.navRing,
-                    ),
-                )
-                .appGlass(
-                    shape = RoundedCornerShape22dp,
-                    fill = c.glass86,
-                    isBlurred = true,
-                    blurRadius = 20.dp,
-                    hasShadow = false,
-                    borderColor = c.navBorder,
-                )
-                .padding(horizontal = 4.dp),
+                .height(58.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
             Box(

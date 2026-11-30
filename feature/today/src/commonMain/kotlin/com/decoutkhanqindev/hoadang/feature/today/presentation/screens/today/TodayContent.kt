@@ -57,6 +57,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
@@ -131,6 +132,7 @@ import kotlinx.coroutines.delay
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
+import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 
 @Composable
 fun TodayContent(
@@ -142,33 +144,37 @@ fun TodayContent(
     toastState: AppToastState = rememberAppToastState(),
 ) {
     val c = LocalAppColors.current
+    val bottomBarInset = LocalBottomBarInset.current
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
     val day = state.day
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(c.ground),
-    ) {
-        AppIllustration(
-            image = DesignRes.drawable.ill_lotus,
-            modifier = Modifier.offset(x = 214.dp, y = 96.dp),
-            size = 200.dp,
-            tint = c.lotusRed,
-        )
-        AppIllustration(
-            image = DesignRes.drawable.ill_lotus,
-            modifier = Modifier.offset(x = (-120).dp, y = 566.dp),
-            size = 250.dp,
-            tint = c.lotusBlue,
-        )
-
+    Box(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .appBlurSource()
+                .background(c.ground),
+        ) {
+            AppIllustration(
+                image = DesignRes.drawable.ill_lotus,
+                modifier = Modifier.offset(x = 214.dp, y = 96.dp),
+                size = 200.dp,
+                tint = c.lotusRed,
+            )
+            AppIllustration(
+                image = DesignRes.drawable.ill_lotus,
+                modifier = Modifier.offset(x = (-120).dp, y = 566.dp),
+                size = 250.dp,
+                tint = c.lotusBlue,
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .appBlurSource(zIndex = 1f)
                 .verticalScroll(scrollState)
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 16.dp, top = 58.dp, end = 16.dp, bottom = 24.dp),
+                .padding(start = 16.dp, top = 58.dp, end = 16.dp, bottom = 24.dp + bottomBarInset),
         ) {
             DayLeafSection(state = state, onIntent = onIntent)
             if (day.isOtherDay) {
@@ -202,7 +208,7 @@ fun TodayContent(
             state = toastState,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(16.dp),
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + bottomBarInset),
         )
     }
 }
@@ -267,7 +273,7 @@ private fun TodayTopBar(
 
     AppTopBar(
         title = title,
-        isLarge = !isScrolled,
+        isLarge = true,
         isScrolled = isScrolled,
     ) {
         AnimatedVisibility(

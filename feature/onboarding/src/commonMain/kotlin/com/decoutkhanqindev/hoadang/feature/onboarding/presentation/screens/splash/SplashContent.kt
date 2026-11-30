@@ -30,6 +30,7 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLogo
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
@@ -55,27 +56,33 @@ fun SplashContent(modifier: Modifier = Modifier) {
     }
 
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(c.ground),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        AppIllustration(
-            image = DesignRes.drawable.ill_lotus,
+        Box(
             modifier = Modifier
-                .offset(x = (-115).dp, y = (-130).dp)
-                .bloom { elapsed.value },
-            size = 150.dp,
-            tint = c.primaryMain,
-        )
-        AppIllustration(
-            image = DesignRes.drawable.ill_lotus,
-            modifier = Modifier
-                .offset(x = 108.dp, y = 72.dp)
-                .bloom { elapsed.value },
-            size = 156.dp,
-            tint = c.accentRed,
-        )
+                .fillMaxSize()
+                .appBlurSource()
+                .background(c.ground),
+            contentAlignment = Alignment.Center,
+        ) {
+            AppIllustration(
+                image = DesignRes.drawable.ill_lotus,
+                modifier = Modifier
+                    .offset(x = (-115).dp, y = (-130).dp)
+                    .bloom { elapsed.value },
+                size = 150.dp,
+                tint = c.primaryMain,
+            )
+            AppIllustration(
+                image = DesignRes.drawable.ill_lotus,
+                modifier = Modifier
+                    .offset(x = 108.dp, y = 72.dp)
+                    .bloom { elapsed.value },
+                size = 156.dp,
+                tint = c.accentRed,
+            )
+        }
         AppGlass(
             modifier = Modifier
                 .size(width = 260.dp, height = 267.dp)

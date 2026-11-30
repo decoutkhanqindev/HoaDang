@@ -8,12 +8,18 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -42,6 +48,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PrayersDestin
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.TodayDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
+import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.CalendarScreen
@@ -69,35 +76,38 @@ fun MainNavDisplay(
     val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
     val selectTab: (MainTabValue) -> Unit = { tabBackStack.selectTab(it) }
     val todayReselections = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
+    val bottomBarInset = 68.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(LocalAppColors.current.ground),
     ) {
-        NavDisplay(
-            entries = rememberDecoratedNavEntries(
-                backStack = tabBackStack,
-                entryDecorators = listOf(
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator(),
-                    rememberResultEventBusNavEntryDecorator(resultEventBus),
+        CompositionLocalProvider(LocalBottomBarInset provides bottomBarInset) {
+            NavDisplay(
+                entries = rememberDecoratedNavEntries(
+                    backStack = tabBackStack,
+                    entryDecorators = listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberViewModelStoreNavEntryDecorator(),
+                        rememberResultEventBusNavEntryDecorator(resultEventBus),
+                    ),
+                    entryProvider = entryProvider {
+                        screen<TodayDestination> { TodayScreen(backStack, todayReselections) }
+                        screen<CalendarDestination> { CalendarScreen(backStack, selectTab) }
+                        screen<MemorialsDestination> { MemorialsScreen(backStack, selectTab) }
+                        screen<FestivalsDestination> { FestivalsScreen(backStack, selectTab) }
+                        screen<PrayersDestination> { PrayersScreen(backStack, selectTab) }
+                        screen<PracticeDestination> { PracticeScreen(backStack) }
+                    },
                 ),
-                entryProvider = entryProvider {
-                    screen<TodayDestination> { TodayScreen(backStack, todayReselections) }
-                    screen<CalendarDestination> { CalendarScreen(backStack, selectTab) }
-                    screen<MemorialsDestination> { MemorialsScreen(backStack, selectTab) }
-                    screen<FestivalsDestination> { FestivalsScreen(backStack, selectTab) }
-                    screen<PrayersDestination> { PrayersScreen(backStack, selectTab) }
-                    screen<PracticeDestination> { PracticeScreen(backStack) }
-                },
-            ),
-            modifier = Modifier.weight(1f),
-            transitionSpec = { tabTransition(isAnimated) },
-            popTransitionSpec = { tabTransition(isAnimated) },
-            predictivePopTransitionSpec = { tabTransition(isAnimated) },
-            onBack = { tabBackStack.navigateBack() },
-        )
+                modifier = Modifier.fillMaxSize(),
+                transitionSpec = { tabTransition(isAnimated) },
+                popTransitionSpec = { tabTransition(isAnimated) },
+                predictivePopTransitionSpec = { tabTransition(isAnimated) },
+                onBack = { tabBackStack.navigateBack() },
+            )
+        }
         AppBottomBar(
             items = listOf(
                 AppBottomBarItem(label = stringResource(Res.string.main_tab_hom_nay), icon = DesignRes.drawable.ic_hd_today),
@@ -114,7 +124,9 @@ fun MainNavDisplay(
                     selectTab(tab)
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter),
         )
     }
 }

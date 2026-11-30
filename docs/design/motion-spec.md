@@ -247,7 +247,7 @@ Gồm văn khấn (5.8, 5.9), màn đọc (6.x), thiền (9.4–9.8), chuông ch
 | 1.1 | Hoạt cảnh mở đầu (mục 6) | Không | Không |
 | 1.2–1.6 | Theo trình tự, hoa sen nở (mục 6) | Kính chọn trượt; 1.5 triện đóng khi cho phép | `haptic.toggle` |
 | 2.1, 2.3 | Từ 1.x: hoa sen trôi, phần tử vào theo trình tự; đổi tab: mờ chéo | Vuốt đổi ngày kiểu xé tờ lịch; chip "Hôm nay" mờ dần vào khi đang xem ngày khác | Không |
-| 2.2 | Cuộn | Thanh trên đổi sang dạng gọn có kính khi nội dung chạm dưới thanh, 200 ms | Không |
+| 2.2 | Cuộn | Thanh trên hiện dải kính khi nội dung chạm dưới thanh, 200 ms; tiêu đề giữ nguyên cỡ `HeadlineLarge`, không thu nhỏ (Khang chốt 30/11/2026) | Không |
 | 2.4, 2.6, 2.7 | Sheet | Ô ngày chọn; xem trước ảnh | `haptic.toggle` |
 | 2.5 | Tờ lịch bay thành thẻ đầu | Các thẻ dưới vào cách nhau 60 ms | Không |
 | 2.8 | Thẻ "Nhắc đang tắt" mở ra dưới tờ lịch | "Ẩn" thu thẻ lại | Không |
