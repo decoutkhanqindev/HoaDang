@@ -35,7 +35,7 @@ Làm trước, khi vừa nhận gói 003 ở nhà:
 - ~~A~~: đã commit, push (6 commit tới `cc772d0`). ~~B~~: xong, chưa commit (`build-log.md` dòng "Bộ hoa sen mới (app)"); chữ vòng giờ đã đạt tương phản, bản vẽ / ảnh / canvas bản 13 đồng bộ (`build-log.md` dòng "Chữ vòng giờ đạt tương phản"). Còn: bản tối có vài chữ ngoài vòng giờ dưới chuẩn (hoa sen lộ qua kính 0,4).
 - A. Commit, push phần làm ở máy văn phòng (Khang bảo commit ở nhà). Gợi ý tách: `docs: record handoff 002 and 003`; `feat(ios): add iosApp and iOS managers to run on simulator`; `feat(designsystem): use Archivo as the only app font`; `feat(designsystem): blur glass bars and panels at 0.4`; `docs(design): sync design, specs and canvas`; `docs(design): new lotus set and plan`. Không commit dòng Android Studio trong `gradle.properties`, `gradle/gradle-daemon-jvm.properties`.
 - B. Làm phần app của bộ hoa sen mới: `plans/lotus-redesign.md` (Khang đã chốt bản vẽ).
-- C. Xem hai thanh kính, mọi kính 0,4 có làm mờ trên Android (AVD `hoadang`), đo khung hình: Hôm nay có khoảng 10 lớp làm mờ (shared-designsystem quyết định 7).
+- ~~C~~: xong 30/11/2026 (`build-log.md` dòng "Việc C"): làm mờ đúng thiết kế; khung giật khoảng 6% trên AVD, tắt làm mờ 3,5%; làm mờ có chọn lọc không đỡ. Chưa đổi, chờ đo máy thật (M8).
 
 1. ~~Review M2a~~: xong 28/11/2026 ở máy nhà, chi tiết trong `build-log.md` (mốc M2).
 2. ~~Review M2c-1~~: xong 28/11/2026 ở máy nhà, D3 đã viết lại thành UI test; chi tiết trong `build-log.md`.
