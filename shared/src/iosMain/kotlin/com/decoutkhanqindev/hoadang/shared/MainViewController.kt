@@ -6,6 +6,14 @@ import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
 import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
+import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
+import com.decoutkhanqindev.hoadang.core.platform.haptic.IosHapticManager
+import com.decoutkhanqindev.hoadang.core.platform.motion.IosMotionManager
+import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
+import com.decoutkhanqindev.hoadang.core.platform.permission.IosPermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.share.IosShareManager
+import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -39,4 +47,8 @@ private fun iosPlatformModule(): Module = module {
         requireNotNull(documents?.path)
     }
     single { NotificationLimits(horizonDays = 400, pendingBudget = 64, repeatingBellBudget = 32) }
+    single<HapticManager> { IosHapticManager() }
+    single<MotionManager> { IosMotionManager() }
+    single<PermissionManager> { IosPermissionManager() }
+    single<ShareManager> { IosShareManager() }
 }
