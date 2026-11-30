@@ -3,6 +3,8 @@ package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.calendar.LunarMonth
+import com.decoutkhanqindev.hoadang.core.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
@@ -10,16 +12,26 @@ import com.decoutkhanqindev.hoadang.core.common.time24
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerModeValue
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.firstDayText
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.lastDay
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.lastDayText
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toPickerCells
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toPickerLunarMonths
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.withSelected
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toDayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayPickerState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -36,6 +48,8 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
+import kotlinx.datetime.number
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
@@ -46,6 +60,7 @@ class TodayViewModel(
     private val getCalendarDayUseCase: GetCalendarDayUseCase,
     private val observeUpcomingUseCase: ObserveUpcomingUseCase,
     private val observeDayItemsUseCase: ObserveDayItemsUseCase,
+    private val observeMonthGridUseCase: ObserveMonthGridUseCase,
     private val dataStoreManager: DataStoreManager,
     private val permissionManager: PermissionManager,
     private val analytics: Analytics,
@@ -56,6 +71,7 @@ class TodayViewModel(
     private var dayJob: Job? = null
     private var dayItemsJob: Job? = null
     private var upcomingJob: Job? = null
+    private var pickerJob: Job? = null
 
     init {
         val today = now().date
@@ -68,6 +84,7 @@ class TodayViewModel(
 
     override fun onIntent(intent: TodayIntent) = when (intent) {
         is TodayIntent.Day -> onDayIntent(intent)
+        is TodayIntent.Picker -> onPickerIntent(intent)
         is TodayIntent.Upcoming -> onUpcomingIntent(intent)
     }
 
@@ -79,6 +96,18 @@ class TodayViewModel(
             TodayIntent.Day.TickClock -> tickClock()
             TodayIntent.Day.ReloadDay -> reloadDay()
             TodayIntent.Day.NavigateToDayDetail -> navigateToDayDetail()
+        }
+    }
+
+    private fun onPickerIntent(intent: TodayIntent.Picker) {
+        when (intent) {
+            TodayIntent.Picker.ShowDatePicker -> showDatePicker()
+            TodayIntent.Picker.DismissDatePicker -> updateState { copy(picker = picker.copy(showDatePicker = false)) }
+            is TodayIntent.Picker.ChangePickerMode -> changePickerMode(intent.isLunar)
+            is TodayIntent.Picker.ChangePickerMonth -> changePickerMonth(intent.offset)
+            is TodayIntent.Picker.SelectPickerDate -> selectPickerDate(intent.date)
+            TodayIntent.Picker.SelectPickerToday -> state.value.day.today?.let(::selectPickerDate)
+            TodayIntent.Picker.ConfirmPickerDate -> confirmPickerDate()
         }
     }
 
@@ -106,11 +135,129 @@ class TodayViewModel(
         showDate(today, SOURCE_TODAY)
     }
 
-    private fun showDate(date: LocalDate, source: String) {
+    private fun showDate(date: LocalDate, source: String, isFading: Boolean = false) {
         val today = state.value.day.today ?: return
-        updateState { copy(day = day.copy(selectedDate = date)) }
+        updateState { copy(day = day.copy(selectedDate = date, isLeafFading = isFading)) }
         loadDay(date)
         analytics.track(EVENT_DAY_VIEW, mapOf("source" to source, "offset_days" to today.daysUntil(date)))
+    }
+
+    private fun showDatePicker() {
+        val selected = state.value.day.selectedDate ?: return
+        updateState {
+            copy(picker = TodayPickerState(showDatePicker = true, picker = DatePickerUiModel().withSelected(selected)))
+        }
+        displaySolarMonth(selected.year, selected.month.number)
+    }
+
+    private fun changePickerMode(isLunar: Boolean) {
+        val selected = state.value.picker.picker.selected ?: return
+        if (isLunar) displayLunarMonth(lunarMonthOf(selected)) else displaySolarMonth(selected.year, selected.month.number)
+    }
+
+    private fun changePickerMonth(offset: Int) {
+        val picker = state.value.picker.picker
+        if (offset < 0 && !picker.isPreviousEnabled || offset > 0 && !picker.isNextEnabled) return
+        when (picker.mode) {
+            DatePickerModeValue.SOLAR -> {
+                val month = LocalDate(picker.displayYear, picker.displayMonth, 1).plus(offset, DateTimeUnit.MONTH)
+                displaySolarMonth(month.year, month.month.number)
+            }
+            DatePickerModeValue.LUNAR -> {
+                val current = LunarCalendar.lunarYearMonths(picker.displayYear)
+                    .first { it.month == picker.displayMonth && it.isLeapMonth == picker.isLeapMonth }
+                val date = if (offset > 0) {
+                    current.lastDay().plus(1, DateTimeUnit.DAY)
+                } else {
+                    current.firstDay.minus(1, DateTimeUnit.DAY)
+                }
+                displayLunarMonth(lunarMonthOf(date))
+            }
+        }
+    }
+
+    private fun selectPickerDate(date: LocalDate) {
+        if (date < MIN_DATE || date > MAX_DATE) return
+        val picker = state.value.picker.picker
+        updateState { copy(picker = this.picker.copy(picker = this.picker.picker.withSelected(date))) }
+        if (picker.cells.any { it.date == date && it.isInMonth }) return
+        when (picker.mode) {
+            DatePickerModeValue.SOLAR -> displaySolarMonth(date.year, date.month.number)
+            DatePickerModeValue.LUNAR -> displayLunarMonth(lunarMonthOf(date))
+        }
+    }
+
+    private fun confirmPickerDate() {
+        val selected = state.value.picker.picker.selected
+        updateState { copy(picker = picker.copy(showDatePicker = false)) }
+        if (selected != null && selected != state.value.day.selectedDate) {
+            showDate(selected, SOURCE_PICKER, isFading = true)
+        }
+    }
+
+    private fun displaySolarMonth(year: Int, month: Int) {
+        pickerJob?.cancel()
+        val today = state.value.day.today ?: return
+        val first = LocalDate(year, month, 1)
+        updateState {
+            copy(
+                picker = picker.copy(
+                    picker = picker.picker.copy(
+                        mode = DatePickerModeValue.SOLAR,
+                        displayYear = year,
+                        displayMonth = month,
+                        isLeapMonth = false,
+                        isPreviousEnabled = first > MIN_DATE,
+                        isNextEnabled = first.plus(1, DateTimeUnit.MONTH) <= MAX_DATE,
+                    ),
+                ),
+            )
+        }
+        pickerJob = viewModelScope.launch {
+            observeMonthGridUseCase(year, month, today).collectCatching(
+                block = { grid ->
+                    updateState {
+                        copy(
+                            picker = picker.copy(
+                                picker = picker.picker.copy(
+                                    cells = grid.toPickerCells(),
+                                    lunarMonths = grid.toPickerLunarMonths(),
+                                ),
+                            ),
+                        )
+                    }
+                },
+                catch = { e -> log(tag).w(e) { "Observe month $year-$month failed" } },
+            )
+        }
+    }
+
+    private fun displayLunarMonth(month: LunarMonth) {
+        pickerJob?.cancel()
+        updateState {
+            copy(
+                picker = picker.copy(
+                    picker = picker.picker.copy(
+                        mode = DatePickerModeValue.LUNAR,
+                        displayYear = month.year,
+                        displayMonth = month.month,
+                        isLeapMonth = month.isLeapMonth,
+                        lunarYearName = canChiName(LunarCalendar.yearCanChi(month.year)),
+                        firstDayText = month.firstDayText(),
+                        lastDayText = month.lastDayText(),
+                        cells = month.toPickerCells(),
+                        isPreviousEnabled = month.firstDay > MIN_DATE,
+                        isNextEnabled = month.lastDay() < MAX_DATE,
+                    ),
+                ),
+            )
+        }
+    }
+
+    private fun lunarMonthOf(date: LocalDate): LunarMonth {
+        val lunar = LunarCalendar.toLunar(date)
+        return LunarCalendar.lunarYearMonths(lunar.year)
+            .first { it.month == lunar.month && it.isLeapMonth == lunar.isLeapMonth }
     }
 
     private fun reloadDay() {
@@ -202,7 +349,7 @@ class TodayViewModel(
         currentHour = hour
         if (now.date != day.today) {
             val selected = if (day.selectedDate == day.today) now.date else day.selectedDate ?: now.date
-            updateState { copy(day = this.day.copy(today = now.date, selectedDate = selected)) }
+            updateState { copy(day = this.day.copy(today = now.date, selectedDate = selected, isLeafFading = false)) }
             observeUpcoming(now.date)
             loadDay(selected)
         } else if (day.selectedDate == day.today) {
@@ -260,6 +407,7 @@ class TodayViewModel(
         const val EVENT_DAY_VIEW = "day_view"
         const val SOURCE_SWIPE = "swipe"
         const val SOURCE_TODAY = "today"
+        const val SOURCE_PICKER = "picker"
         private const val INTEREST_PRACTICE = "practice"
         private const val HOURS_PER_DAY = 24
     }

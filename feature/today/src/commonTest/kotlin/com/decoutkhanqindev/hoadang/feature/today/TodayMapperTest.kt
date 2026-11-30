@@ -8,15 +8,18 @@ import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toDayLeafUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toPickerCells
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toUiModel
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_lunar
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_mung1
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_ram
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class TodayMapperTest {
     private fun info(date: LocalDate, goodHours: List<Chi> = listOf(Chi.TIGER, Chi.DRAGON)) =
@@ -61,6 +64,19 @@ class TodayMapperTest {
         val leaf = info(LocalDate(2025, 8, 1)).toDayLeafUiModel(null)
 
         assertEquals("tháng 6 nhuận", leaf.lunarMonth)
+    }
+
+    @Test
+    fun `F01-8 the lunar grid of month 12 2026 has 29 days from Monday`() {
+        val month = LunarCalendar.lunarYearMonths(2026).single { it.month == 12 && !it.isLeapMonth }
+
+        val cells = month.toPickerCells()
+
+        assertEquals(29, cells.count { it.isInMonth })
+        assertEquals(0, cells.size % 7)
+        assertEquals(DayOfWeek.MONDAY, cells.first().date.dayOfWeek)
+        assertEquals("1", cells.first { it.isInMonth }.primary)
+        assertTrue(cells.first { it.isInMonth }.isNewMoon)
     }
 
     @Test

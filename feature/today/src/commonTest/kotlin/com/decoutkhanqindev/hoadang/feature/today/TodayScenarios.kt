@@ -10,12 +10,14 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayContent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
@@ -42,6 +44,7 @@ private fun todayViewModel(analytics: FakeAnalytics): TodayViewModel {
         getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
         observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
         observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
+        observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
         dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences()), CoroutineScope(SupervisorJob())),
         permissionManager = FakePermissionManager(),
         analytics = analytics,
@@ -91,6 +94,26 @@ fun ComposeUiTest.swipeTwiceThenTodayScenario() {
             "day_view" to mapOf<String, Any?>("source" to "swipe", "offset_days" to 2),
             "day_view" to mapOf<String, Any?>("source" to "today", "offset_days" to 0),
         ),
+        analytics.events,
+    )
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.pickDayFromSheetScenario() {
+    val analytics = FakeAnalytics()
+    showToday(todayViewModel(analytics))
+
+    onNode(hasContentDescription("Chọn ngày khác")).performClick()
+    waitForIdle()
+    onNode(hasContentDescription("Thứ Tư 23 tháng 12, rằm tháng 11")).performClick()
+    onNodeWithText("Thứ Tư, 23/12/2026 · rằm tháng 11, Bính Ngọ").assertExists()
+    onNodeWithText("Xem ngày này").performScrollTo().performClick()
+    waitForIdle()
+
+    onNode(hasContentDescription("Thứ Tư, 23 tháng 12 năm 2026", substring = true)).assertExists()
+    onNodeWithText("23 tháng 12").assertExists()
+    assertEquals(
+        listOf("day_view" to mapOf<String, Any?>("source" to "picker", "offset_days" to 15)),
         analytics.events,
     )
 }

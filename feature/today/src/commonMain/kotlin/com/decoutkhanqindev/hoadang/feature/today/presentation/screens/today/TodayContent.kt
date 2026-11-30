@@ -72,6 +72,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLe
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
@@ -173,6 +174,12 @@ fun TodayContent(
             isScrolled = isScrolled,
             onIntent = onIntent,
         )
+
+        DatePickerSheet(
+            isVisible = state.picker.showDatePicker,
+            picker = state.picker.picker,
+            onIntent = onIntent,
+        )
     }
 }
 
@@ -221,6 +228,7 @@ private fun DayLeafSection(
             leaf = leaf,
             onSwipePrevious = { onIntent(TodayIntent.Day.SelectPreviousDay) },
             onSwipeNext = { onIntent(TodayIntent.Day.SelectNextDay) },
+            canTear = !state.day.isLeafFading,
         ) { shownLeaf, leafModifier ->
             DayLeaf(leaf = shownLeaf, onIntent = onIntent, modifier = leafModifier)
         }
@@ -263,6 +271,7 @@ private fun DayLeaf(
             leaf.solarTerm,
         ),
         modifier = modifier,
+        onSolarDayClick = { onIntent(TodayIntent.Picker.ShowDatePicker) },
         actions = {
             AppTextButton(
                 text = stringResource(Res.string.today_previous_day),

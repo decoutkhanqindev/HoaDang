@@ -5,8 +5,10 @@ import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerModeValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
@@ -75,6 +77,7 @@ class TodayViewModelTest {
                 getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
                 observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
                 observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
+                observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
                 dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences(interest)), backgroundScope),
                 permissionManager = FakePermissionManager(permission),
                 analytics = analytics,
@@ -237,6 +240,120 @@ class TodayViewModelTest {
 
             assertFalse(subject.viewModel.state.value.hasError)
             assertNotNull(subject.viewModel.state.value.day.leaf)
+        }
+
+    @Test
+    fun `F01-8 the leap month 6 of 2025 shows as leap in lunar mode`() = todayTest(start = "2025-08-01T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+
+        val picker = subject.viewModel.state.value.picker.picker
+        assertEquals(DatePickerModeValue.LUNAR, picker.mode)
+        assertEquals(6, picker.displayMonth)
+        assertTrue(picker.isLeapMonth)
+        assertEquals("Ất Tỵ", picker.lunarYearName)
+    }
+
+    @Test
+    fun `F01-8 the lunar month 12 of 2026 has 29 days`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+
+        val picker = subject.viewModel.state.value.picker.picker
+        assertEquals(12, picker.displayMonth)
+        assertEquals(29, picker.cells.count { it.isInMonth })
+    }
+
+    @Test
+    fun `F01-8 month buttons stop at 2100-12`() = todayTest(start = "2100-12-30T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        assertFalse(subject.viewModel.state.value.picker.picker.isNextEnabled)
+
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+        assertEquals(12, subject.viewModel.state.value.picker.picker.displayMonth)
+        assertEquals(2100, subject.viewModel.state.value.picker.picker.displayYear)
+
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+        assertFalse(subject.viewModel.state.value.picker.picker.isNextEnabled)
+    }
+
+    @Test
+    fun `F01-8 month buttons stop at 1900-01`() = todayTest(start = "1900-02-01T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMonth(-1))
+
+        val solar = subject.viewModel.state.value.picker.picker
+        assertEquals(1, solar.displayMonth)
+        assertFalse(solar.isPreviousEnabled)
+
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        assertFalse(subject.viewModel.state.value.picker.picker.isPreviousEnabled)
+    }
+
+    @Test
+    fun `the solar grid of 12 2026 starts on Monday and marks the moon days`() =
+        todayTest(start = "2026-12-08T08:00") { subject ->
+            send(subject, TodayIntent.Picker.ShowDatePicker)
+
+            val picker = subject.viewModel.state.value.picker.picker
+            assertEquals(35, picker.cells.size)
+            assertEquals(LocalDate(2026, 11, 30), picker.cells.first().date)
+            val mung1 = picker.cells.single { it.date == LocalDate(2026, 12, 9) }
+            assertEquals("1/11", mung1.secondary)
+            assertTrue(mung1.isNewMoon)
+            assertTrue(picker.cells.single { it.date == LocalDate(2026, 12, 23) }.isFullMoon)
+            assertEquals(listOf(10, 11), picker.lunarMonths.map { it.month })
+            assertEquals("Thứ Ba, 8/12/2026", picker.selectedSolar)
+            assertEquals("30 tháng 10", picker.selectedLunar)
+        }
+
+    @Test
+    fun `confirming a picked day shows it with a fade and one picker day_view`() =
+        todayTest(start = "2026-12-08T08:00") { subject ->
+            send(subject, TodayIntent.Picker.ShowDatePicker)
+            send(subject, TodayIntent.Picker.SelectPickerDate(LocalDate(2026, 12, 23)))
+            send(subject, TodayIntent.Picker.ConfirmPickerDate)
+
+            val state = subject.viewModel.state.value
+            assertFalse(state.picker.showDatePicker)
+            assertEquals(LocalDate(2026, 12, 23), state.day.selectedDate)
+            assertEquals(LocalDate(2026, 12, 23), state.day.leaf?.date)
+            assertTrue(state.day.isLeafFading)
+            assertEquals(
+                listOf("day_view" to mapOf<String, Any?>("source" to "picker", "offset_days" to 15)),
+                subject.analytics.events,
+            )
+        }
+
+    @Test
+    fun `dismissing the picker keeps the day`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.SelectPickerDate(LocalDate(2026, 12, 23)))
+        send(subject, TodayIntent.Picker.DismissDatePicker)
+
+        assertEquals(LocalDate(2026, 12, 8), subject.viewModel.state.value.day.selectedDate)
+        assertTrue(subject.analytics.events.isEmpty())
+    }
+
+    @Test
+    fun `picking a day outside the month moves the grid and today brings it back`() =
+        todayTest(start = "2026-12-08T08:00") { subject ->
+            send(subject, TodayIntent.Picker.ShowDatePicker)
+            send(subject, TodayIntent.Picker.SelectPickerDate(LocalDate(2027, 1, 2)))
+
+            val moved = subject.viewModel.state.value.picker.picker
+            assertEquals(2027, moved.displayYear)
+            assertEquals(1, moved.displayMonth)
+            assertEquals(LocalDate(2027, 1, 2), moved.selected)
+
+            send(subject, TodayIntent.Picker.SelectPickerToday)
+
+            val back = subject.viewModel.state.value.picker.picker
+            assertEquals(12, back.displayMonth)
+            assertEquals(LocalDate(2026, 12, 8), back.selected)
         }
 
     @Test

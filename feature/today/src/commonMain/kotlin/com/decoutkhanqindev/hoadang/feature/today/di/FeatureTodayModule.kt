@@ -11,6 +11,7 @@ val featureTodayModule = module {
             getCalendarDayUseCase = get(),
             observeUpcomingUseCase = get(),
             observeDayItemsUseCase = get(),
+            observeMonthGridUseCase = get(),
             dataStoreManager = get(),
             permissionManager = get(),
             analytics = get(),

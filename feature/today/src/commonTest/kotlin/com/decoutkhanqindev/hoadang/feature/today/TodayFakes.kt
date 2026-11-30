@@ -32,7 +32,6 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDate
 
@@ -59,7 +58,8 @@ class FakeCalendarRepository : CalendarRepository {
 class FakeContentRepository(private val quotes: Map<LocalDate, DailyQuote> = emptyMap()) : ContentRepository {
     override suspend fun info(): ContentInfo = error("Not used")
 
-    override fun observeInfo(): Flow<ContentInfo> = emptyFlow()
+    override fun observeInfo(): Flow<ContentInfo> =
+        flowOf(ContentInfo(1, "1.0", LocalDate(2026, 1, 1), LocalDate(2026, 1, 1), emptyList()))
 
     override suspend fun checkForUpdate(): Boolean = false
 

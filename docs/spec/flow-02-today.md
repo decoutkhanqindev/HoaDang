@@ -1692,3 +1692,8 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
 | 12 | Vuốt tờ lịch | Tờ đi theo tay, nghiêng tới 4°; nhả quá 30% bề ngang thì đổi ngày. Sang ngày sau: tờ cũ bay sang trái phủ lên tờ mới; về ngày trước: tờ mới bay từ trái vào đè lên tờ cũ (`motion.enter`). Mức giảm: mờ chéo 150 ms; tối thiểu: đổi ngay | motion-spec mục 8 |
 | 13 | Nút chia sẻ (thanh trên, câu mỗi ngày), chạm số ngày mở 2.4 | Chưa hiện ở M6-1, thêm cùng M6-4 (2.6, 2.7) và M6-2 (2.4) | Không để nút bấm không làm gì |
 | 14 | Shared element tờ lịch → 2.5, hai hoa sen trôi giữa các màn | Làm một bước riêng sau M6, trước M7 (Khang chốt 30/11/2026); M6 dùng chuyển màn của M5, hoa sen đứng yên | Cần bọc mọi `NavDisplay` một lần cho cả app |
+| 15 | Nút "Hôm nay" trong 2.4 | Intent `Picker.SelectPickerToday`: chọn hôm nay, lưới về tháng chứa hôm nay (theo chế độ đang xem) | F01 bảng Intent chưa có dòng này |
+| 16 | Lưới âm lịch 2.4 | Tháng âm xếp theo tuần (Thứ Hai đầu), ô trong tháng có số âm lớn, số dương nhỏ (ngày 1 dương ghi `1/12`); ô ngoài tháng là ngày của tháng âm kề; không có dấu giỗ / dịp lễ (chỉ `ObserveMonthGridUseCase` theo tháng dương có) | Spec chỉ ghi nguồn `lunarYearMonths` |
+| 17 | Dòng phụ dưới tiêu đề 2.4 | Dương: `Tháng 10 và 11 âm lịch, năm Bính Ngọ` (khác năm âm: `Tháng 12 năm Bính Ngọ và tháng 1 năm Đinh Mùi âm lịch`); âm: `Dương lịch 9/11 – 8/12/2026` | Bản vẽ chỉ có chế độ dương |
+| 18 | Chuyển chế độ dương / âm | Lưới về tháng chứa ngày đang chọn ở chế độ mới; mỗi lần mở sheet bắt đầu ở chế độ dương với ngày đang xem | |
+| 19 | Biên 1900 / 2100 | Nút tháng tắt khi tháng trước / sau nằm ngoài 1900-01-31 … 2100-12-31; ô ngoài khoảng không chọn được | F01-8 |

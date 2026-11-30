@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M6-2: chọn ngày 2.4 (máy nhà)
+
+- Chạm số ngày trên tờ lịch mở sheet "Chọn ngày": theo dương lịch hoặc âm lịch (có tháng nhuận), nút tháng trước / sau tắt ở biên 1900 / 2100, "Hôm nay", "Xem ngày này" đổi tờ lịch bằng mờ chéo; gửi `day_view` nguồn `picker` (`plans/build-log.md`, dòng "M6-2"; quyết định flow-02 mục 15–19).
+
 ### M6-1: màn Hôm nay 2.1–2.3 (máy nhà)
 
 - Màn Hôm nay thật: tờ lịch của ngày đang xem (vuốt xé tờ để đổi ngày, nút Hôm qua / Ngày mai, chip "Hôm nay"), "Sắp tới" tối đa 3 thẻ, "Tu tập hôm nay", "Câu mỗi ngày", khối "Ngày này" khi xem ngày khác; tự sang ngày mới lúc 0:00 và đổi giờ đang tới mỗi mốc giờ; chạm lại tab Hôm nay thì cuộn lên đầu (`plans/build-log.md`, dòng "M6-1").

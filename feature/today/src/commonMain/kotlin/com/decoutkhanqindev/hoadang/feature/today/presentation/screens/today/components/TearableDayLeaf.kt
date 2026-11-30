@@ -33,6 +33,7 @@ fun TearableDayLeaf(
     onSwipePrevious: () -> Unit,
     onSwipeNext: () -> Unit,
     modifier: Modifier = Modifier,
+    canTear: Boolean = true,
     content: @Composable (leaf: DayLeafUiModel, modifier: Modifier) -> Unit,
 ) {
     val motionLevel = LocalMotionLevel.current
@@ -63,7 +64,10 @@ fun TearableDayLeaf(
             targetValue = 1f,
             animationSpec = motionSpec(
                 level = motionLevel,
-                full = tween(AppMotion.DurationMillis.Enter, easing = AppMotion.Easing.Standard),
+                full = tween(
+                    durationMillis = if (canTear) AppMotion.DurationMillis.Enter else AppMotion.DurationMillis.Quick,
+                    easing = AppMotion.Easing.Standard,
+                ),
                 reduced = tween(AppMotion.DurationMillis.Quick),
             ),
         )
@@ -101,7 +105,7 @@ fun TearableDayLeaf(
         },
     ) {
         val leavingLeaf = leaving
-        val isTearing = motionLevel == MotionLevel.FULL
+        val isTearing = canTear && motionLevel == MotionLevel.FULL
         if (leavingLeaf != null && isTearing && !isForward) {
             content(
                 leavingLeaf,

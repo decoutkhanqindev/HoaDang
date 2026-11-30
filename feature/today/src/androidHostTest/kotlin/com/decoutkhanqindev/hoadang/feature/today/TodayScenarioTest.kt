@@ -15,6 +15,11 @@ class TodayScenarioTest {
     }
 
     @Test
+    fun `F01-12 picking 23 12 in the sheet shows that day`() = runComposeUiTest {
+        pickDayFromSheetScenario()
+    }
+
+    @Test
     fun `F01-14 the leaf reads as one sentence`() = runComposeUiTest {
         leafReadsAsOneSentenceScenario()
     }

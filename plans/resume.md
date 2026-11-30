@@ -20,7 +20,8 @@ Cập nhật 28/11/2026, gói handoff 001 (máy văn phòng → máy nhà). Quy 
 | M5: khung app `shared` | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, skill ANR), chạy trên AVD `hoadang`, đã commit |
 | M4 nhóm 1: Manager Android | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR, hai skill bảo mật), chạy trên AVD `hoadang`, đã commit |
 | M6-1: Hôm nay 2.1–2.3 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
-| M6-2 … M6-5, M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
+| M6-2: chọn ngày 2.4 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
+| M6-3 … M6-5, M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
 
 Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việc nền nào đang chạy.
 
@@ -44,7 +45,7 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
 11. ~~M3c~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M3c"; đã commit, push. Kế hoạch cũ: Repository Impl, mapper (T2), bộ đệm lịch (T15), sao lưu (T14 trên AVD), dữ liệu widget, Koin; dựng lại chỉ mục FTS khi `contentVersion` đổi. Lưu ý từ lượt rà ANR: `ContentPackRepositoryImpl` gọi `ContentPackLoader.pack()` trong `withContextCatching(Dispatchers.Default)` (parse JSON, SHA-256 chạy trên luồng của nơi gọi); Repository / Manager gọi planner, tính lịch nhiều tháng thì cũng chọn dispatcher.
 12. ~~M5~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M5"; đã commit, push. Đã nối `platformModule` Android / iOS.
 13. ~~M4 nhóm 1~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M4 nhóm 1"; đã commit, push.
-14. Đang làm M6 (luồng 2 Hôm nay, F01), chia 5 bước (Khang chốt 30/11/2026): ~~M6-1~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-1"); kế tiếp M6-2 chọn ngày 2.4, M6-3 chi tiết ngày 2.5, M6-4 chia sẻ 2.6, 2.7, M6-5 thẻ nhắc 2.8; sau M6 là bước shared element + hoa sen trôi, trước M7. M4 nhóm 2 (`SoundManager`, `BellManager`, `ScreenAwakeManager`, `PortraitManager`, `FileTransferManager`, `WidgetManager`) và spike Android chạy song song với M6, phải xong trước M7. Ghi nhớ:
+14. Đang làm M6 (luồng 2 Hôm nay, F01), chia 5 bước (Khang chốt 30/11/2026): ~~M6-1~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-1"); ~~M6-2~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-2"); kế tiếp M6-3 chi tiết ngày 2.5, M6-4 chia sẻ 2.6, 2.7, M6-5 thẻ nhắc 2.8; sau M6 là bước shared element + hoa sen trôi, trước M7 (cùng bước này: nền `AppSheet` chưa mờ phía sau; vuốt ngang lưới đổi tháng ở 2.4 chưa có). M4 nhóm 2 (`SoundManager`, `BellManager`, `ScreenAwakeManager`, `PortraitManager`, `FileTransferManager`, `WidgetManager`) và spike Android chạy song song với M6, phải xong trước M7. Ghi nhớ:
     - `BellScheduler`, `WidgetUpdater`, `PortraitStorage` chưa có bản cài (nhóm 2): UseCase dùng chúng chưa lấy được từ Koin;
     - iOS: `iosPlatformModule` chưa có Manager nào, `App()` sẽ lỗi khi chạy trên iOS tới M-iOS;
     - `LogAnalytics` đã nối Koin (`commonModule`), `day_view` đã gửi; `notification_open`, `app_open` làm ở M8;

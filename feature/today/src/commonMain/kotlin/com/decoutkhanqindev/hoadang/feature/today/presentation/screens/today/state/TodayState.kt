@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state
 
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
@@ -11,6 +12,7 @@ data class TodayState(
     val quote: QuoteUiModel? = null,
     val isPracticeFirst: Boolean = false,
     val day: TodayDayState = TodayDayState(),
+    val picker: TodayPickerState = TodayPickerState(),
     val upcoming: TodayUpcomingState = TodayUpcomingState(),
 )
 
@@ -19,9 +21,15 @@ data class TodayDayState(
     val selectedDate: LocalDate? = null,
     val leaf: DayLeafUiModel? = null,
     val dayItems: List<UpcomingUiModel> = emptyList(),
+    val isLeafFading: Boolean = false,
 ) {
     val isOtherDay: Boolean get() = selectedDate != null && selectedDate != today
 }
+
+data class TodayPickerState(
+    val showDatePicker: Boolean = false,
+    val picker: DatePickerUiModel = DatePickerUiModel(),
+)
 
 data class TodayUpcomingState(
     val items: List<UpcomingUiModel> = emptyList(),

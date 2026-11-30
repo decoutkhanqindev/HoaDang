@@ -34,4 +34,13 @@
     <string name="today_upcoming_lunar">%1$s âm</string>
     <string name="today_error">Chưa mở được nội dung này</string>
     <string name="today_retry">Thử lại</string>
+    <string name="today_picker_solar_title">Tháng %1$d, %2$d</string>
+    <string name="today_picker_lunar_title">Tháng %1$s âm, năm %2$s</string>
+    <string name="today_picker_leap_month">%1$d nhuận</string>
+    <string name="today_picker_months">%1$s và %2$s</string>
+    <string name="today_picker_solar_subtitle">Tháng %1$s âm lịch, năm %2$s</string>
+    <string name="today_picker_solar_subtitle_two_years">Tháng %1$s năm %2$s và tháng %3$s năm %4$s âm lịch</string>
+    <string name="today_picker_lunar_subtitle">Dương lịch %1$s – %2$s</string>
+    <string name="today_picker_selected">%1$s · %2$s, %3$s</string>
+    <string name="today_picker_cell">%1$s %2$s, %3$s</string>
 </resources>
