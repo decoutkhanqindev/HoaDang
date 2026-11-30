@@ -12,7 +12,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | `design-source/x-spiritual/` | `~/reskin/figma-reskin/x-spiritual` | Nguồn bản vẽ: sinh ảnh màn, `flow.json`, phần "(tự trích)" của spec, canvas. Có cả `_preview/` (ảnh render từng module) và `_backup/` (bản vẽ cũ) |
 | `design-source/pipeline/` | `~/reskin/.claude/skills/app-reskin/scripts/` | 3 script của pipeline bản vẽ: `build_handoff.py`, `flow_map.py`, `contrast_audit.py`. Chỉ đặt khi máy nhận chưa có tệp cùng tên |
 | `design-source/env.sh` | `~/reskin/env.sh` | Biến môi trường của pipeline (`CHROME`, `SSL_CERT_FILE`), đường dẫn ghi theo `$HOME`. Chỉ đặt khi máy nhận chưa có |
-| `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, brief Kiro và cấu hình agent `hands`, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas-b9/` là canvas dựng sẵn (bản 9) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
+| `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, brief Kiro và cấu hình agent `hands`, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas/` là canvas dựng sẵn từ bản vẽ mới nhất (bản ghi ở `CANVAS_LINK.txt`) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
 | `MANIFEST.sha256` | (không đặt) | Mã SHA-256 của mọi tệp trong gói |
 
 - Đặt đúng đường dẫn trên thì lệnh trong tài liệu chạy được nguyên văn. Tên người dùng máy khác nhau không sao, vì tài liệu ghi dạng `~/…`.
@@ -87,7 +87,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 - Link canvas đang dùng ghi ở `CANVAS_LINK.txt`: bản 9 của tài khoản văn phòng, riêng tư. Tài khoản khác chỉ mở được khi Khang chia sẻ link; muốn sửa thì phải được cấp quyền sửa.
 - Tài khoản mới cần canvas để xem hoặc chỉnh thì dựng canvas riêng:
   1. `Artifact` quickstart `intent: "design"`, tạo từ type Design.
-  2. Publish với `root` = thư mục canvas, `file_path` = `project/canvas.json`, `files` = mọi `*.dc.html`. Thư mục canvas lấy bản dựng sẵn `~/Documents/hoadang-context/canvas-b9/`, hoặc dựng lại bằng `python3 ~/reskin/figma-reskin/x-spiritual/gen.py <thư mục>`.
+  2. Publish với `root` = thư mục canvas, `file_path` = `project/canvas.json`, `files` = mọi `*.dc.html`. Thư mục canvas lấy bản dựng sẵn `~/Documents/hoadang-context/canvas/`, hoặc dựng lại bằng `python3 ~/reskin/figma-reskin/x-spiritual/gen.py <thư mục>`.
   3. Thêm link mới vào `CANVAS_LINK.txt` (ghi tài khoản, ngày, bản), giữ dòng link cũ.
 - Sửa bản vẽ: sửa code rồi chạy lại chuỗi `preview.py` → `build_handoff.py` → chép `flow.json` và ảnh màn vào `docs/design/` → `flow_map.py` → `spec_build.py` → `gen.py` → publish lại canvas. Lệnh đủ ở `docs/spec/README.md` mục "Công cụ".
 - Không sửa tay trên canvas rồi để đó: chỉnh trên canvas (tay hoặc Claude Design) không tự về code, và zip không mang artifact theo. Lỡ sửa trên canvas thì chép thay đổi vào code trước khi zip, ghi vào `build-log.md`.
@@ -107,3 +107,5 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | # | Ngày giờ | Từ → đến | Mốc lúc gửi | Ghi chú |
 |---|---|---|---|---|
 | 001 | 28/11/2026 | Máy văn phòng → máy nhà (tài khoản Claude khác) | M2 tạm dừng | Gói đầu tiên: chỉ phần của Hoa Đăng, không transcript; kèm canvas dựng sẵn bản 9 (`context/canvas-b9/`) |
+| 002 | 30/11/2026 | Máy nhà → máy văn phòng | M6 đang làm (xong M6-1 … M6-4) | Mọi code đã push lên `origin/main` (`33b40c2`). Máy nhà (Windows) thiếu `rsync`, `zip` nên đóng gói bằng script Python làm đúng các bước của `pack.sh` (loại tệp, quét khoá bí mật cả lịch sử git, `MANIFEST.sha256`); không có danh sách chữ công ty nên bỏ bước chặn đó. Trong gói: trả LF cho tệp CRLF, trả `gradle.properties` về bản đã commit, giữ quyền 755. Không transcript; bản vẽ không đổi nên không cập nhật canvas. Ghi chú phiên máy nhà: `context/notes/may-nha-2026-11-28-30.md`; memory máy nhà: `context/memory/` |
+| 003 | 30/11/2026 | Máy văn phòng → máy nhà | M6 (xong M6-1 … M6-4) | Việc làm ở máy văn phòng chưa commit (iOS sớm, font Archivo, kính, bộ hoa sen bản vẽ): Khang commit, push ở nhà. Phần app của bộ hoa sen: `plans/lotus-redesign.md`. Canvas bản 12 (tài khoản văn phòng); canvas dựng sẵn `context/canvas/`; canvas duyệt hoa sen riêng ghi trong `plans/lotus-redesign.md` |

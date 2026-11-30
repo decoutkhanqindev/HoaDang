@@ -1,6 +1,6 @@
 # Điểm dừng (resume)
 
-Cập nhật 28/11/2026, gói handoff 001 (máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
+Cập nhật 30/11/2026, gói handoff 003 (máy văn phòng → máy nhà). Gói trước: 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu
 
@@ -25,9 +25,15 @@ Cập nhật 28/11/2026, gói handoff 001 (máy văn phòng → máy nhà). Quy 
 | M6-4: chia sẻ 2.6, 2.7 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | M6-5, M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
 
-Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việc nền nào đang chạy.
+Dừng 30/11/2026 ở máy văn phòng để đóng gói 003 mang về nhà (Khang bảo). Vẫn ở M6: xong M6-1 … M6-4, chưa làm M6-5. `origin/main` vẫn là `33b40c2`; mọi việc làm ở máy văn phòng sau gói 002 **chưa commit**, Khang commit, push ở nhà (mục "Tệp đã review / chưa review"). Ngoài mốc, ở máy văn phòng đã làm: chạy thử iOS sớm (`iosApp/`, 4 Manager iOS), một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design (`CLAUDE.md`), bộ hoa sen mới (bản vẽ xong, app chưa làm). Không có việc nền nào đang chạy: đã `./gradlew --stop`, tắt simulator.
 
 ## Việc kế tiếp (theo thứ tự)
+
+Làm trước, khi vừa nhận gói 003 ở nhà:
+
+- A. Commit, push phần làm ở máy văn phòng (Khang bảo commit ở nhà). Gợi ý tách: `docs: record handoff 002 and 003`; `feat(ios): add iosApp and iOS managers to run on simulator`; `feat(designsystem): use Archivo as the only app font`; `feat(designsystem): blur glass bars and panels at 0.4`; `docs(design): sync design, specs and canvas`; `docs(design): new lotus set and plan`. Không commit dòng Android Studio trong `gradle.properties`, `gradle/gradle-daemon-jvm.properties`.
+- B. Làm phần app của bộ hoa sen mới: `plans/lotus-redesign.md` (Khang đã chốt bản vẽ).
+- C. Xem hai thanh kính, mọi kính 0,4 có làm mờ trên Android (AVD `hoadang`), đo khung hình: Hôm nay có khoảng 10 lớp làm mờ (shared-designsystem quyết định 7).
 
 1. ~~Review M2a~~: xong 28/11/2026 ở máy nhà, chi tiết trong `build-log.md` (mốc M2).
 2. ~~Review M2c-1~~: xong 28/11/2026 ở máy nhà, D3 đã viết lại thành UI test; chi tiết trong `build-log.md`.
@@ -49,7 +55,7 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
 13. ~~M4 nhóm 1~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M4 nhóm 1"; đã commit, push.
 14. Đang làm M6 (luồng 2 Hôm nay, F01), chia 5 bước (Khang chốt 30/11/2026): ~~M6-1~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-1"); ~~M6-2~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-2"); ~~M6-3~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-3"); ~~M6-4~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-4"); kế tiếp M6-5 thẻ nhắc 2.8; sau M6 là bước shared element + hoa sen trôi, trước M7 (cùng bước này: nền `AppSheet` chưa mờ phía sau; vuốt ngang lưới đổi tháng ở 2.4 chưa có). M4 nhóm 2 (`SoundManager`, `BellManager`, `ScreenAwakeManager`, `PortraitManager`, `FileTransferManager`, `WidgetManager`) và spike Android chạy song song với M6, phải xong trước M7. Ghi nhớ:
     - `BellScheduler`, `WidgetUpdater`, `PortraitStorage` chưa có bản cài (nhóm 2): UseCase dùng chúng chưa lấy được từ Koin;
-    - iOS: `iosPlatformModule` chưa có Manager nào, `App()` sẽ lỗi khi chạy trên iOS tới M-iOS;
+    - iOS: `iosPlatformModule` có 4 Manager (rung, mức chuyển động, quyền thông báo, chia sẻ; `build-log.md` dòng "iOS sớm"), còn thiếu `ReminderManager`, `SystemSettingsManager` và nhóm 2 tới M-iOS;
     - `LogAnalytics` đã nối Koin (`commonModule`), `day_view` đã gửi; `notification_open`, `app_open` làm ở M8;
     - hộp xin quyền thật (P6), chia sẻ / lưu ảnh (P11) kiểm khi có màn 1.5, 2.8, 2.6;
     - xoá dòng `offering_check` cũ hơn 1 năm khi mở app (`OfferingCheckDao.deleteBefore`) chưa có nơi gọi;
@@ -64,10 +70,63 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
 
 ## Câu hỏi đang chờ Khang
 
-- Khi nào có Mac có Xcode; ai review phần Swift (build-plan mục 10 câu 9).
+- Ai review phần Swift (build-plan mục 10 câu 9). Máy văn phòng đã có Xcode 27.2 (30/11/2026); Khang chưa muốn làm M-iOS sớm.
 - Tải system image Android 11 (API 30) cho ca D11, khoảng cuối M2 (hỏi trước khi tải).
 - Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; tạm dùng bảng ở build-plan mục 7.
+- Commit phần làm ở máy văn phòng: Khang commit, push ở nhà (việc A ở trên).
+- Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
+- Kiro hết hạn mức tháng (kiểm lại 30/11/2026, `UsageLimitReachedError`): ở máy văn phòng thử lại `kiro-cli`; còn hạn mức thì giao Kiro theo `CLAUDE.md`.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
+## Kiểm lần cuối (máy văn phòng, 30/11/2026, trước khi đóng gói 003)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug`, `:shared:compileKotlinIosSimulatorArm64` | Đạt |
+| Test host 14 module (lệnh như bảng dưới, thêm `core:calendar`, `core:content`, `core:database`, `core:datastore`, `core:navigation`) | Đạt: 431 test, 0 fail (`core:common` 38, `core:calendar` 29, `core:domain` 139, `core:database` 7, `core:datastore` 7, `core:content` 21, `core:data` 33, `core:platform` 10, `core:designsystem` 71, `core:ui` 13, `core:navigation` 4, `feature:onboarding` 6, `feature:today` 45, `shared` 8) |
+| `iosSimulatorArm64Test` (Xcode 27.2) | Đạt 376 test lúc nhận gói 002; sau đó chỉ đổi giao diện và `iosMain`, chưa chạy lại |
+| `xcodebuild` `iosApp` + chạy trên iPhone 18 Pro (iOS 27.2) | Đạt, lần cuối sau "Mọi kính 0,4 có làm mờ" |
+| `bash tools/check-rules.sh` | 0 vi phạm (47 rule) |
+| Android trên máy ảo | Chưa xem hai thanh kính, kính 0,4 (việc C) |
+
+Khi nhận ở máy nhà:
+
+- `git status` có các tệp chưa commit của máy văn phòng (việc A); `HEAD` = `origin/main` = `33b40c2`.
+- Máy nhà là Windows: không build được `iosApp`, không chạy được test iOS; compile Kotlin cho iOS vẫn chạy (`build-log.md` dòng "Nhận gói 001").
+- Chạy lại bảng trên (trừ phần iOS), rồi làm việc B theo `plans/lotus-redesign.md`.
+
+## Kiểm lần cuối (máy nhà, 30/11/2026, trước khi đóng gói 002)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug` | Đạt |
+| `./gradlew :shared:compileKotlinIosSimulatorArm64` | Đạt (`iosSimulatorArm64Test` chỉ chạy trên macOS) |
+| `./gradlew :core:common:testAndroidHostTest :core:domain:testAndroidHostTest :core:designsystem:testAndroidHostTest :core:ui:testAndroidHostTest :core:platform:testAndroidHostTest :core:data:testAndroidHostTest :feature:today:testAndroidHostTest :feature:onboarding:testAndroidHostTest :shared:testAndroidHostTest` | Đạt: `core:common` 38, `core:domain` 139, `core:designsystem` 71, `core:ui` 13, `core:platform` 10, `core:data` 33, `feature:today` 45, `feature:onboarding` 6, `shared` 8; 0 fail |
+| Module không đổi từ lần chạy trước ở máy nhà | `core:calendar` 29, `core:content` 21, `core:database` 7, `core:datastore` 7, `core:navigation` 4; 0 fail |
+| `./gradlew :shared:connectedAndroidDeviceTest` (AVD `hoadang`, lần cuối ở M6-1) | Đạt 3/3 |
+| `bash tools/check-rules.sh` | 0 vi phạm (47 rule) |
+
+Khi nhận ở máy văn phòng:
+
+- `git status` phải sạch trừ 3 tệp chuyển máy chưa commit (`HANDOFF.md`, `CHANGELOG.md`, `plans/resume.md`). Gói đã trả đuôi dòng LF cho 16 tệp Windows đổi sang CRLF, trả `gradle.properties` về bản đã commit và giữ quyền 755 cho `gradlew`, `tools/check-rules.sh` như trong index; còn lệch thì `git diff` trước khi sửa.
+- `git fetch` rồi so `origin/main` với `33b40c2`: khớp thì repo trong gói đủ code.
+- Chạy lại bảng trên; trên Mac thêm `./gradlew :feature:today:iosSimulatorArm64Test` (chưa chạy được ở máy nhà).
+- AVD `hoadang` ở máy nhà là Android 37.0 x86_64 (tạo tay); máy văn phòng dùng AVD của `emu.sh`.
+
+## Kiểm ở máy văn phòng (30/11/2026, sau khi nhận gói 002)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug`, `:shared:compileKotlinIosSimulatorArm64` | Đạt |
+| Test host 14 module (bảng trên) | Đạt: 431 test, 0 fail, số từng module khớp máy nhà |
+| `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./gradlew iosSimulatorArm64Test` (Xcode 27.2, simulator iOS 27.2) | Đạt lần đầu: 376 test, 0 fail (`core:common` 38, `core:calendar` 29, `core:domain` 139, `core:database` 7, `core:datastore` 7, `core:content` 17, `core:data` 33, `core:platform` 10, `core:designsystem` 25, `core:ui` 13, `core:navigation` 4, `feature:onboarding` 6, `feature:today` 41, `shared` 7); ít hơn host vì một số test chỉ ở `androidHostTest` |
+| `bash tools/check-rules.sh` | 0 vi phạm (47 rule) |
+| `:shared:connectedAndroidDeviceTest` | Không chạy lần này (Khang muốn kiểm nhanh) |
+
+- `xcode-select` của máy văn phòng vẫn trỏ Command Line Tools: lệnh cần Xcode thêm `DEVELOPER_DIR` như trên, hoặc Khang chạy `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
+- Sau đó Khang muốn xem giao diện iOS: đã thêm `iosApp/` và bản iOS của 4 Manager (`build-log.md` dòng "iOS sớm"), app mở trên iPhone 18 Pro (iOS 27.2), xem qua DeviceHub của Xcode 27 (không còn Simulator.app). Chưa commit (Khang tự commit, push ở nhà).
+- Cũng ngày 30/11/2026 ở máy văn phòng: một font Archivo cho toàn app (`build-log.md` dòng "Một font Archivo") và hai thanh (trên, tab) thành dải kính tràn viền cùng chất liệu, nội dung cuộn dưới và bị làm mờ (dòng "Thanh tab nổi, làm mờ", "Thanh trên, thanh tab cùng kính"). Bản vẽ, ảnh màn, spec, canvas bản 10 đã đồng bộ (dòng "Đồng bộ bản vẽ, canvas bản 10"). Còn: xem hai thanh trên Android (mới kiểm trên iOS).
+- Android Studio lại sinh dòng `org.gradle.tooling.parallel=true` trong `gradle.properties` và `gradle/gradle-daemon-jvm.properties`: không commit.
+
 ## Kiểm lần cuối (máy văn phòng, 28/11/2026, sau khi chép M2c-1 về repo)
 
 | Lệnh | Kết quả |
@@ -134,5 +193,5 @@ Cảnh báo lúc build, soát khi review:
 
 ## Tệp đã review / chưa review
 
-- Đã review: mọi tệp đã commit (`git log`). Trước lần commit theo mốc (28/11/2026), tệp đã review được `git add`.
-- Chưa review: thay đổi chưa commit (`git status --short`).
+- Đã review: mọi tệp đã commit (`git log`).
+- Chưa commit (máy văn phòng 30/11/2026, đã review theo từng dòng của `build-log.md`: "iOS sớm", "Một font Archivo", "Thanh tab nổi, làm mờ", "Thanh trên, thanh tab cùng kính", "Đồng bộ bản vẽ, canvas bản 10", "Mọi kính 0,4 có làm mờ", "Bộ hoa sen mới (bản vẽ)"): xem `git status --short`. Không commit `gradle.properties` (dòng Android Studio) và `gradle/gradle-daemon-jvm.properties`.

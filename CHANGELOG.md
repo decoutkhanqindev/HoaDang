@@ -7,6 +7,28 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### Gói handoff 003: máy văn phòng → máy nhà
+
+- Ở máy văn phòng sau gói 002 (chưa commit, Khang commit ở nhà): chạy thử iOS sớm, một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design, bộ hoa sen mới (bản vẽ xong, app chưa làm). Điểm dừng: `plans/resume.md`; việc làm app của bộ hoa sen: `plans/lotus-redesign.md`; ghi chú phiên: `context/notes/may-van-phong-2026-11-30.md`.
+
+### Bộ hoa sen mới (bản vẽ, máy văn phòng)
+
+- Hoa sen sau kính vẽ lại chân thực, đủ màu: sen hồng đỏ (dương lịch), súng xanh (âm lịch); logo, icon app dùng đèn hoa sen mới; vòng giờ hoàng đạo thành một bông sen liền có nhị và gương sen. Bản vẽ, ảnh màn, spec, canvas bản 12 đã đổi; app chưa đổi (`plans/lotus-redesign.md`; `plans/build-log.md`, dòng "Bộ hoa sen mới (bản vẽ)").
+
+### Máy văn phòng sau khi nhận gói 002
+
+- Chạy thử iOS sớm: dự án Xcode `iosApp/` và bản iOS của 4 Manager (rung, mức chuyển động, quyền thông báo, chia sẻ); app chạy trên simulator iPhone 18 Pro (iOS 27.2). "Lưu ảnh" trên iOS chờ M-iOS (`plans/build-log.md`, dòng "iOS sớm").
+- Một font Archivo cho toàn app (Khang duyệt): Archivo 400–700 cho chữ, Archivo ExtraCondensed 800 cho số; gỡ Spectral, Anton (`plans/build-log.md`, dòng "Một font Archivo"; `tools/fonts/README.md`).
+- Thanh trên và thanh tab thành hai dải kính tràn viền cùng chất liệu (kính 0,4, làm mờ 20); nội dung cuộn xuống dưới cả hai thanh và bị làm mờ (`plans/build-log.md`, dòng "Thanh tab nổi, làm mờ" và "Thanh trên, thanh tab cùng kính"; shared-architecture quyết định 6).
+- Bản vẽ, ảnh màn, user flow, spec tự trích và canvas (bản 10, cùng link) đồng bộ với font Archivo và hai thanh kính mới; rule mới: sửa design thì sửa đồng bộ mọi nơi (`CLAUDE.md`; `plans/build-log.md`, dòng "Đồng bộ bản vẽ, canvas bản 10").
+- Mọi tấm kính (thẻ, hàng, nút, ô nhập) cùng chất liệu với hai thanh: kính 0,4 có làm mờ lớp nền phía sau; sheet, toast, trang đọc giữ độ đục riêng (`plans/build-log.md`, dòng "Mọi kính 0,4 có làm mờ").
+- Test iOS lần đầu trên simulator: 376 test đạt (`plans/resume.md`).
+
+### Gói handoff 002: máy nhà → máy văn phòng
+
+- Máy nhà làm từ 28/11 tới 30/11/2026: review M2a, M2c-1; M2b, M3a, M3b, M2c-2 … M2c-4, rà lại perf / ANR, M3c, M5, M4 nhóm 1, M6-1 … M6-4. Mọi mốc đã commit, push (`origin/main` = `33b40c2`); chi tiết từng mốc ở `plans/build-log.md`.
+- Điểm dừng, lệnh kiểm cuối và việc cần làm khi nhận: `plans/resume.md`. Lịch sử chuyển: `HANDOFF.md` mục 8. Ghi chú phiên máy nhà: `context/notes/may-nha-2026-11-28-30.md`.
+
 ### M6-4: chia sẻ tờ lịch, câu mỗi ngày 2.6, 2.7 (máy nhà)
 
 - Nút chia sẻ ở Hôm nay, thẻ "Câu mỗi ngày" và Chi tiết ngày mở sheet có ảnh xem trước: "Chia sẻ" gửi ảnh 1080×1350 kèm chữ qua bảng chia sẻ của máy, "Lưu ảnh" lưu vào thư mục ảnh "Hoa Đăng", có toast báo kết quả; gửi `share_day` (`plans/build-log.md`, dòng "M6-4"; quyết định flow-02 mục 24–28).
