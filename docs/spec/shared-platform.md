@@ -52,3 +52,18 @@ Tài liệu "sẵn sàng để code", chưa hiện thực. Bám rule [`platform.
 | P10 | Chọn ảnh, huỷ chọn, ảnh HEIC, ảnh rất lớn | `Máy ảo · drive` (Android: `drive.py push` ảnh HEIC, ảnh rất lớn rồi chọn); iOS: `Máy thật` | Ảnh vào 4.11; huỷ giữ ảnh cũ; HEIC đọc được; không tràn bộ nhớ |
 | P11 | Lưu ảnh tờ lịch | `Máy ảo · drive` (Android); iOS: `Máy thật` | Ảnh có trong thư viện; iOS từ chối quyền thì có hướng dẫn |
 | P12 | Widget sau khi lưu ngày giỗ / qua nửa đêm | `Máy thật` | Widget cập nhật đúng ngày |
+
+## 5. Quyết định
+
+| # | Chỗ chưa phủ | Quyết định | Lý do |
+|---|---|---|---|
+| 1 | `MotionLevel` nằm ở đâu | Chuyển từ `core:designsystem` sang `core:common` (cùng chỗ `HapticToken`) | `core:platform` không phụ thuộc `core:designsystem`. Khang chốt 30/11/2026 |
+| 2 | Chữ của thông báo | Compose resources ở `core:platform` (plugin Compose + `components-resources`, không có `@Composable`); `ReminderStrings.load()` đọc mẫu chữ, `contentOf(plan)` ghép chữ ở `commonMain` | Android và iOS dùng chung chữ. Khang chốt 30/11/2026 |
+| 3 | Cầu nối với Activity | `AndroidActivityBridge` (View cho rung, `NotificationPermissionRequester` cho xin quyền, tín hiệu `onResume`); `MainActivity` gắn ở `onCreate`, gỡ ở `onDestroy` qua `AndroidEntryPoints` (`shared/androidMain`) | `androidApp` không phụ thuộc Koin; Manager không giữ Activity |
+| 4 | `PermissionStatus` | `GRANTED` / `DENIED` (hỏi được) / `BLOCKED` (đã hỏi mà hệ thống không hiện hộp nữa, hoặc tắt trong cài đặt: mở cài đặt). Lần đã hỏi lưu ở SharedPreferences của `core:platform` | Android không báo thẳng "từ chối hai lần" |
+| 5 | Đã đặt lời nhắc nào | Mỗi lời nhắc có dấu (`id` + giờ + chữ + kênh + đích) lưu ở SharedPreferences; chỉ coi là đã đặt khi còn `PendingIntent` (mất khi khởi động lại máy, force stop, cập nhật app) | Bắt được ở P3 trên AVD: khởi động lại xong không đặt lại lời nhắc nào |
+| 6 | Chưa có quyền thông báo | `apply` huỷ hết, không đặt; khi quyền chuyển sang `GRANTED` (`PermissionManager.notification`), `ReminderManager` tự đặt lại | Mục 2 "Chưa có quyền: không đặt" |
+| 7 | Lên lịch lại khi mở app | `MainActivity.onCreate` (chỉ lần tạo mới) → `AndroidEntryPoints.onAppOpened()`; không chạy lại khi xoay màn hình | Code review M4 |
+| 8 | Đích khi chạm thông báo | Extra `notification_link` (`NotificationLink`: `prayer` / `festival` / `memorial` / `event` / `sutras`); `shared` đổi sang `LaunchTarget`. Sự kiện cá nhân mở `EventForm`. `MainActivity` `singleTop`, xử lý cả `onNewIntent` | `core:platform` không phụ thuộc `core:navigation`; chỉ `shared` đẩy destination (rule `navigation.md`) |
+| 9 | Đích nhận từ ngoài app | Chỉ giữ `Memorial`, `Festival`, `Prayer`, `EventForm`, `Sutras`, `MindfulnessBell`; đích khác bị bỏ, chỉ mở tab | Skill `android-intent-security`: `MainActivity` export, extra là dữ liệu ngoài (vd chặn mở `PortraitCrop` với đường dẫn tệp riêng của app) |
+| 10 | Kênh của sự kiện cá nhân | Chung kênh `anniversaries` ("Nhắc giỗ") | F05 chỉ có 3 kênh nhắc |

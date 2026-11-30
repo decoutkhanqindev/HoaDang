@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminder_channel_moon_days">Nhắc mùng 1, rằm</string>
+    <string name="reminder_channel_occasions">Nhắc dịp lễ</string>
+    <string name="reminder_channel_anniversaries">Nhắc giỗ</string>
+    <string name="reminder_action_tung_kinh">Tụng kinh</string>
+    <string name="reminder_moon_eve_title">Mai là %1$s %2$s, %3$s</string>
+    <string name="reminder_moon_morning_title">Hôm nay là %1$s %2$s</string>
+    <string name="reminder_moon_body">Chạm để mở văn khấn %1$s.</string>
+    <string name="reminder_countdown_title">Còn %1$s ngày tới %2$s</string>
+    <string name="reminder_tomorrow_title">Mai là %1$s</string>
+    <string name="reminder_today_title">Hôm nay là %1$s</string>
+    <string name="reminder_anniversary_countdown_title">Còn %1$s ngày tới giỗ %2$s</string>
+    <string name="reminder_anniversary_tomorrow_title">Mai là giỗ %1$s</string>
+    <string name="reminder_anniversary_today_title">Hôm nay là giỗ %1$s</string>
+    <string name="reminder_anniversary_body">%1$s âm, %2$s %3$s. Chạm để xem sắm lễ.</string>
+    <string name="reminder_occasion_body">%1$s, %2$s %3$s.</string>
+    <string name="reminder_event_body">%1$s %2$s.</string>
+</resources>

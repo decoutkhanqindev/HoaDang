@@ -5,6 +5,7 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 
 object AppMotion {
     object DurationMillis {

@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.shared.navigation
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
@@ -49,11 +50,11 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutraListDest
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutraSearchDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutrasDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.WidgetSettingsDestination
-import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
 import com.decoutkhanqindev.hoadang.core.ui.AppTagProvider
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateToStack
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.DateConverterScreen
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.DeceasedFormScreen
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventform.EventFormScreen
@@ -91,9 +92,24 @@ import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasear
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailScreen
 
 @Composable
-fun AppNavDisplay(launchTarget: LaunchTarget?) {
+fun AppNavDisplay(
+    launchRequest: LaunchRequest?,
+    onLaunchRequestHandled: () -> Unit,
+) {
     val backStack = rememberNavBackStack(appSavedStateConfiguration, SplashDestination)
     val resultEventBus = rememberResultEventBus()
+
+    SideEffect(launchRequest) {
+        if (launchRequest == null) return@SideEffect
+        when (backStack.firstOrNull()) {
+            is SplashDestination -> Unit
+            is MainDestination -> {
+                backStack.navigateToStack(launchBackStack(launchRequest.target))
+                onLaunchRequestHandled()
+            }
+            else -> onLaunchRequestHandled()
+        }
+    }
 
     NavDisplay(
         entries = rememberDecoratedNavEntries(
@@ -104,7 +120,7 @@ fun AppNavDisplay(launchTarget: LaunchTarget?) {
                 rememberResultEventBusNavEntryDecorator(resultEventBus),
             ),
             entryProvider = entryProvider {
-                screen<SplashDestination> { SplashScreen(backStack, mainStack = launchBackStack(launchTarget)) }
+                screen<SplashDestination> { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
                 screen<OnboardingDestination> { OnboardingScreen(backStack) }
                 screen<MainDestination> { dest ->
                     MainNavDisplay(

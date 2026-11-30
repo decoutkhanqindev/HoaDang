@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
+import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
 import com.decoutkhanqindev.hoadang.shared.navigation.launchBackStack
 import com.decoutkhanqindev.hoadang.shared.navigation.selectTab
 import com.decoutkhanqindev.hoadang.shared.navigation.tabStackOf
@@ -65,5 +66,16 @@ class MainTabNavigationTest {
         )
 
         cases.forEach { (target, expected) -> assertEquals(expected, launchBackStack(target)) }
+    }
+
+    @Test
+    fun `a launch from outside keeps only the destinations of the entry table`() {
+        val crop = LaunchTarget(MainTabValue.MEMORIALS, AppDestination.PortraitCropDestination("../databases/hoadang.db"))
+        val backup = LaunchTarget(MainTabValue.TODAY, AppDestination.BackupDestination)
+        val memorial = LaunchTarget(MainTabValue.MEMORIALS, AppDestination.MemorialDestination(4))
+
+        assertEquals(LaunchTarget(MainTabValue.MEMORIALS, null), crop.allowedFromOutside())
+        assertEquals(LaunchTarget(MainTabValue.TODAY, null), backup.allowedFromOutside())
+        assertEquals(memorial, memorial.allowedFromOutside())
     }
 }

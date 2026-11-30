@@ -7,7 +7,7 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 
 | Module | Chứa | Được phụ thuộc vào |
 |---|---|---|
-| `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics, `HapticToken` (token rung dùng chung của `core:designsystem` và `core:platform`) | Không module nào của app |
+| `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics, `HapticToken` và `MotionLevel` (token rung, mức chuyển động dùng chung của `core:designsystem` và `core:platform`) | Không module nào của app |
 | `core:calendar` | Âm lịch, can chi, tiết khí, bộ tính lịch vạn sự | `core:common` |
 | `core:domain` | Model nghiệp vụ, interface `XxxRepository`, `XxxUseCase`, bộ tính lịch nhắc | `core:common`, `core:calendar` |
 | `core:database` | Room 3: entity, DAO, migration | `core:common` |
@@ -33,7 +33,8 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
   không `androidx.*` (trừ annotation thuần nếu thật cần).
 - `core:data` / `core:database` / `core:datastore` / `core:content`: KHÔNG Compose UI, không import presentation. Riêng
   `core:content` có plugin Compose + `components-resources` chỉ để đọc gói nội dung đóng gói (`Res.readBytes`), không có
-  `@Composable` (Khang chốt 29/11/2026).
+  `@Composable` (Khang chốt 29/11/2026). `core:platform` cũng vậy, chỉ để đọc chuỗi thông báo dùng chung cho Android và
+  iOS (Khang chốt 30/11/2026).
 - Presentation (`feature:*`, `core:ui`): dùng UseCase và Manager; KHÔNG Repository Impl, DAO, DataSource.
 - `commonMain` KHÔNG import `android.*`, `platform.*` (iOS), `java.*`. API nền tảng chỉ ở `androidMain` / `iosMain` /
   `androidApp` / `iosApp`.
@@ -64,7 +65,9 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
   `expect` / `actual` class (Kotlin còn để Beta). Ngoại lệ duy nhất: `expect object AppDatabaseConstructor` mà Room 3
   bắt buộc cho `@ConstructedBy` (`core:database`).
 - Signal hạ tầng mới → Manager mới, không UseCase / Repository / `object` trong `core:common`.
-- `KoinComponent` chỉ ở receiver / service / widget của `androidApp` và điểm nối Swift ↔ Kotlin của `shared`.
+- `KoinComponent` (hay lấy thẳng từ Koin) chỉ ở điểm vào của nền tảng trong `shared`: điểm nối Swift ↔ Kotlin
+  (`iosMain`) và `AndroidEntryPoints` (`androidMain`), nơi receiver / service / widget / `MainActivity` của `androidApp`
+  gọi vào; `androidApp` không phụ thuộc Koin.
 
 ## Lỗi
 

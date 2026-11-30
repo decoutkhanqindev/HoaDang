@@ -3,7 +3,7 @@ package com.decoutkhanqindev.hoadang.core.designsystem
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.SnapSpec
 import androidx.compose.animation.core.tween
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9EAlpha55

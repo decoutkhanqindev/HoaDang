@@ -7,6 +7,8 @@ import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
+import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
+import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
 import org.koin.dsl.module
@@ -19,7 +21,7 @@ fun initKoinIos() {
 }
 
 fun MainViewController(launchTarget: String? = null) = ComposeUIViewController {
-    App(launchTarget?.let(LaunchTarget::decode))
+    App(launchTarget?.let(LaunchTarget::decode)?.allowedFromOutside()?.let(::LaunchRequest))
 }
 
 @OptIn(ExperimentalForeignApi::class)

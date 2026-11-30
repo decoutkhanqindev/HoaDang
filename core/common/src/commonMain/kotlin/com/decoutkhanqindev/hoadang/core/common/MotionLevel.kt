@@ -1,4 +1,4 @@
-package com.decoutkhanqindev.hoadang.core.designsystem.motion
+package com.decoutkhanqindev.hoadang.core.common
 
 enum class MotionLevel {
     FULL,

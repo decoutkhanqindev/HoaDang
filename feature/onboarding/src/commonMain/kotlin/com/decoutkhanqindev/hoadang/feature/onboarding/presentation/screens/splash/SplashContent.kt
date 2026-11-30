@@ -26,11 +26,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLogo
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold

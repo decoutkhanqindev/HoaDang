@@ -23,9 +23,9 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.ResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBottomBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBottomBarItem
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_practice

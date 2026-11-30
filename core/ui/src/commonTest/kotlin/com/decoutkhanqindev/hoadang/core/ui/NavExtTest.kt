@@ -72,4 +72,14 @@ class NavExtTest {
         backStack.navigateBack()
         assertEquals(listOf(DestinationA), backStack.toList())
     }
+
+    @Test
+    fun `navigateToStack replaces the whole stack and ignores an empty list`() {
+        val backStack = createBackStack(DestinationA, DestinationB)
+        backStack.navigateToStack(listOf(DestinationC, DestinationBWithParam(2)))
+        assertEquals(listOf(DestinationC, DestinationBWithParam(2)), backStack.toList())
+
+        backStack.navigateToStack(emptyList())
+        assertEquals(listOf(DestinationC, DestinationBWithParam(2)), backStack.toList())
+    }
 }

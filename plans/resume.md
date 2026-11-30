@@ -18,7 +18,8 @@ Cập nhật 28/11/2026, gói handoff 001 (máy văn phòng → máy nhà). Quy 
 | M2c-4: vật lý | Xong ở máy nhà 29/11/2026, đã review (`/code-review` medium), đã commit |
 | M3c: `core:data` | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill ANR), T14 đạt trên AVD `hoadang`, đã commit |
 | M5: khung app `shared` | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, skill ANR), chạy trên AVD `hoadang`, đã commit |
-| M4, M6–M8, M-iOS | Chưa làm |
+| M4 nhóm 1: Manager Android | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR, hai skill bảo mật), chạy trên AVD `hoadang`, đã commit |
+| M4 nhóm 2 + spike, M6–M8, M-iOS | Chưa làm |
 
 Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việc nền nào đang chạy.
 
@@ -41,15 +42,15 @@ Dừng ngày 28/11/2026 theo lời Khang ("tạm dừng nhé"). Không có việ
 10. ~~Nợ review perf, ANR~~: rà lại xong 29/11/2026 (Khang duyệt), chi tiết `build-log.md` dòng "Rà lại hai skill review"; đã commit, push.
 11. ~~M3c~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M3c"; đã commit, push. Kế hoạch cũ: Repository Impl, mapper (T2), bộ đệm lịch (T15), sao lưu (T14 trên AVD), dữ liệu widget, Koin; dựng lại chỉ mục FTS khi `contentVersion` đổi. Lưu ý từ lượt rà ANR: `ContentPackRepositoryImpl` gọi `ContentPackLoader.pack()` trong `withContextCatching(Dispatchers.Default)` (parse JSON, SHA-256 chạy trên luồng của nơi gọi); Repository / Manager gọi planner, tính lịch nhiều tháng thì cũng chọn dispatcher.
 12. ~~M5~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M5"; đã commit, push. Đã nối `platformModule` Android / iOS.
-13. Việc kế tiếp theo build-plan: M4 nhóm 1 (`HapticManager`, `MotionManager`, `PermissionManager`, `SystemSettingsManager`, `ShareManager`, `ReminderManager` bản Android), cần hỏi duyệt từng permission. Ghi nhớ khi làm:
-    - `ReminderScheduler`, `BellScheduler`, `WidgetUpdater`, `PortraitStorage` chưa có bản cài: UseCase dùng chúng (lưu / xoá ngày giỗ, nhập sao lưu…) chưa lấy được từ Koin tới khi M4 nối vào `platformModule`;
-    - `ReminderManager` dựng Intent mở app bằng extra `LaunchTarget.EXTRA_KEY` (JSON của `LaunchTarget.encode()`); `core:platform` chưa phụ thuộc `core:navigation` (bảng rule `architecture.md`): chọn chỗ đổi `NotificationTarget` → `LaunchTarget` (vd ở `androidApp`) và hỏi Khang;
-    - `MainActivity` chưa xử lý `onNewIntent`: app đang mở mà chạm thông báo thì chưa đi tới đích (M4 / M8);
-    - `MotionManager`, `HapticManager` nối vào `Theme(motionLevel, onHaptic)` trong `App()`;
-    - xoá dòng `offering_check` cũ hơn 1 năm khi mở app (`OfferingCheckDao.deleteBefore`, shared-data mục 3) chưa có nơi gọi;
+13. ~~M4 nhóm 1~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M4 nhóm 1"; đã commit, push.
+14. Việc kế tiếp theo build-plan: M6 (luồng 2 Hôm nay, F01). M4 nhóm 2 (`SoundManager`, `BellManager`, `ScreenAwakeManager`, `PortraitManager`, `FileTransferManager`, `WidgetManager`) và spike Android chạy song song với M6, phải xong trước M7. Ghi nhớ:
+    - `BellScheduler`, `WidgetUpdater`, `PortraitStorage` chưa có bản cài (nhóm 2): UseCase dùng chúng chưa lấy được từ Koin;
+    - iOS: `iosPlatformModule` chưa có Manager nào, `App()` sẽ lỗi khi chạy trên iOS tới M-iOS;
+    - chưa gửi `notification_open`, `app_open` (Analytics chưa nối Koin): làm cùng F01 / M8;
+    - hộp xin quyền thật (P6), chia sẻ / lưu ảnh (P11) kiểm khi có màn 1.5, 2.8, 2.6;
+    - xoá dòng `offering_check` cũ hơn 1 năm khi mở app (`OfferingCheckDao.deleteBefore`) chưa có nơi gọi;
     - dựng sẵn chỉ mục FTS lúc mở app thì gọi trong `Dispatchers.Default`;
     - `ContentPackLoader` chưa có bản tải về (`checkForUpdate` trả `false` tới khi chốt nơi host).
-14. Sau M4 nhóm 1: M6 (luồng 2 Hôm nay).
 
 ## Quyết định chờ áp
 

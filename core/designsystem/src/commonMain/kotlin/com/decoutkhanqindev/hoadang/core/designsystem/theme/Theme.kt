@@ -12,7 +12,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.MotionLevel
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import dev.chrisbanes.haze.HazeState
 
 val LocalAppColors = staticCompositionLocalOf<AppColors> { error("No AppColors provided") }

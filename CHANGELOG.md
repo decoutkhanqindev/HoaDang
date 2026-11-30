@@ -7,6 +7,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M4 nhóm 1: Manager Android (máy nhà)
+
+- Nhắc mùng 1, rằm, dịp lễ, giỗ, sự kiện chạy thật trên Android: đặt khi mở app, đặt lại sau khi khởi động máy, đổi giờ, đổi múi giờ, cho quyền thông báo; chữ theo bảng 11.4; 3 kênh tắt riêng được; nút "Tụng kinh"; chạm thông báo mở đúng màn kể cả khi app đang mở (`plans/build-log.md`, dòng "M4 nhóm 1").
+- Rung theo 5 token, mức chuyển động theo cài đặt máy, trạng thái quyền thông báo, mở cài đặt / email / URL, chia sẻ và lưu ảnh.
+- Quyền mới (Khang duyệt): `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`; FileProvider để chia sẻ ảnh. `MotionLevel` chuyển sang `core:common`; `core:platform` đọc chuỗi bằng Compose resources.
+
 ### M5: khung app `shared` (máy nhà)
 
 - App chạy được trên Android: màn chờ 1.1 (hoạt ảnh vào theo motion-spec), lần đầu vào onboarding tạm, các lần sau vào thẳng Hôm nay; thanh tab 4 mục cho 6 tab, màn chi tiết che thanh tab, Back đúng bảng shared-architecture mục 2.2; mở từ thông báo / widget qua `LaunchTarget`; giữ được back stack khi Android tắt tiến trình (`plans/build-log.md`, dòng "M5").

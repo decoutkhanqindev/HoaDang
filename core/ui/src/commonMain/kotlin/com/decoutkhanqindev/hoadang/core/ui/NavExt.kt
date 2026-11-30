@@ -33,3 +33,10 @@ fun NavBackStack<NavKey>.navigateBack() {
     log(NAV_TAG).d { "navigateBack, from=${map { it::class.simpleName }}" }
     if (size > 1) removeLastOrNull()
 }
+
+fun NavBackStack<NavKey>.navigateToStack(destinations: List<NavKey>) {
+    if (destinations.isEmpty()) return
+    log(NAV_TAG).d { "navigateToStack ${destinations.map { it::class.simpleName }}" }
+    navigateTo(destinations.first(), preserveState = false)
+    destinations.drop(1).forEach(::add)
+}

@@ -14,6 +14,7 @@ android {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(project(":core:platform"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
 }

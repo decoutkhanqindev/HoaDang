@@ -8,7 +8,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
-import com.decoutkhanqindev.hoadang.core.ui.navigateTo
+import com.decoutkhanqindev.hoadang.core.ui.navigateToStack
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashTarget
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -23,9 +23,9 @@ fun SplashScreen(
 
     SideEffect(target) {
         when (target) {
-            SplashTarget.ONBOARDING -> backStack.replaceWith(listOf(AppDestination.OnboardingDestination))
-            SplashTarget.MAIN -> backStack.replaceWith(mainStack)
-            SplashTarget.MEDITATION -> backStack.replaceWith(
+            SplashTarget.ONBOARDING -> backStack.navigateToStack(listOf(AppDestination.OnboardingDestination))
+            SplashTarget.MAIN -> backStack.navigateToStack(mainStack)
+            SplashTarget.MEDITATION -> backStack.navigateToStack(
                 listOf(AppDestination.MainDestination(MainTabValue.PRACTICE.name), AppDestination.MeditationDestination)
             )
             null -> Unit
@@ -33,9 +33,4 @@ fun SplashScreen(
     }
 
     SplashContent()
-}
-
-private fun NavBackStack<NavKey>.replaceWith(destinations: List<NavKey>) {
-    navigateTo(destinations.first(), preserveState = false)
-    destinations.drop(1).forEach(::add)
 }
