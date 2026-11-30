@@ -57,11 +57,11 @@
 - **Chip/Off** `16,364 · 114×40` · bo 14, → 8.3 Trang bài kinh
   - "Kinh A Di Đà" · `BodyMediumMedium` · `Text/Body`
 - "Danh mục" · `TitleLarge` · `Text/Primary`
-- **Link** "Kinh nhật tụng 9 bài · tụng hằng ngày" `16,457 · 159×131` · nhãn "Kinh nhật tụng", bo 18, → 8.2 Danh sách kinh
+- **Link** "Kinh nhật tụng 9 bài · tụng hằng ngày" `16,457 · 159×124` · nhãn "Kinh nhật tụng", bo 18, → 8.2 Danh sách kinh
   - icon `hd-sutra` 28 dp
   - "Kinh nhật tụng" · `TitleLarge` · `Text/Primary`
   - "9 bài · tụng hằng ngày" · `LabelLarge` · `Text/Muted`
-- **Link** "Chú 5 bài · Đại Bi, Dược Sư…" `185,457 · 159×131` · nhãn "Chú", bo 18, → 8.2 Danh sách kinh
+- **Link** "Chú 5 bài · Đại Bi, Dược Sư…" `185,457 · 159×124` · nhãn "Chú", bo 18, → 8.2 Danh sách kinh
   - icon `hd-scroll` 28 dp
   - "Chú" · `TitleLarge` · `Text/Primary`
   - "5 bài · Đại Bi, Dược Sư…" · `LabelLarge` · `Text/Muted`
@@ -74,7 +74,7 @@
 - `AppSearchField` "Tìm kinh, chú" chỉ để bấm → 8.4.
 - "Đang đọc dở": nhóm một hàng (icon `bookmark-simple`, tên bài, "Đang đọc phần 5/7") → 6.7. Không có thì ẩn mục.
 - "Yêu thích": các `AppChip` cao 40 xuống dòng, mỗi chip một bài → 8.3. Không có thì ẩn mục.
-- "Danh mục": hai thẻ kính bo 18 cạnh nhau (icon `hd-sutra` / `hd-scroll` 28, tên Spectral 18 một dòng, "9 bài · tụng hằng ngày") → 8.2.
+- "Danh mục": hai thẻ kính bo 18 cạnh nhau (icon `hd-sutra` / `hd-scroll` 28, tên Archivo 18 một dòng, "9 bài · tụng hằng ngày") → 8.2.
 - Câu cuối `Text/Muted`: "Toàn bộ kinh, chú đọc được khi không có mạng."
 
 | Tương tác | Việc làm |
@@ -93,8 +93,8 @@
 | Bát Nhã Tâm Kinh | Chip/Off | 148×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
 | Chú Đại Bi | Chip/Off | 101×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
 | Kinh A Di Đà | Chip/Off | 114×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
-| Kinh nhật tụng | Link | 159×131 | → 8.2 Danh sách kinh |
-| Chú | Link | 159×131 | → 8.2 Danh sách kinh |
+| Kinh nhật tụng | Link | 159×124 | → 8.2 Danh sách kinh |
+| Chú | Link | 159×124 | → 8.2 Danh sách kinh |
 <!-- /auto -->
 
 <!-- auto:strings 8.1 -->
@@ -262,7 +262,7 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
     - icon `info` 24 dp
     - "Bản nội dung" · `BodyLargeSemiBold` · `Text/Primary`
     - "1.0.3 · 01/12/2026" · `BodyMediumMedium` · `Text/Muted`
-- **Glass** `16,518 · 328×268` · bo 20
+- **Glass** `16,518 · 328×261` · bo 20
   - "Các phần" · `TitleLarge` · `Text/Primary`
   - "1" · `Number16` · `Text/Muted`
   - "Niệm hương" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
@@ -278,7 +278,7 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
   - "Vãng sanh thần chú" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
   - "7" · `Number16` · `Text/Muted`
   - "Hồi hướng" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
-- **Button/Primary** `16,802 · 328×54` · bo 18, → 6.1 Màn đọc
+- **Button/Primary** `16,795 · 328×54` · bo 18, → 6.1 Màn đọc
   - icon `book-open-text` 22 dp
   - "Đọc" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->

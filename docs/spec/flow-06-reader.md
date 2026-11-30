@@ -57,7 +57,7 @@
 **Ghi chú bố cục**
 
 - Màn đẩy; thanh trên: ‹, tên bài ("Kinh A Di Đà", một dòng, cắt "…"), icon mục lục (`list-bullets`) → 6.5, `text-aa` → 6.2, ba chấm → sheet "Thêm" (quyết định 1).
-- Trang (`AppReaderPage`): khối giấy cách mép 10, bo trên 22, liền xuống đáy; đệm 22. Chữ nhỏ "PHẦN 5/7 · KINH A DI ĐÀ" (`Eyebrow`), tên phần (tiêu đề 26), các đoạn (Spectral 500; cỡ, giãn dòng theo 6.2; cách đoạn 16). Cả trang là một danh sách cuộn (`LazyColumn` theo đoạn) để bài dài không nặng: `key` là `"<phần>_<đoạn>"`, hai `contentType` (tiêu đề phần, đoạn); README quyết định 15.
+- Trang (`AppReaderPage`): khối giấy cách mép 10, bo trên 22, liền xuống đáy; đệm 22. Chữ nhỏ "PHẦN 5/7 · KINH A DI ĐÀ" (`Eyebrow`), tên phần (tiêu đề 26), các đoạn (Archivo 500; cỡ, giãn dòng theo 6.2; cách đoạn 16). Cả trang là một danh sách cuộn (`LazyColumn` theo đoạn) để bài dài không nặng: `key` là `"<phần>_<đoạn>"`, hai `contentType` (tiêu đề phần, đoạn); README quyết định 15.
 - Thanh tiến độ ở đáy trang: vạch 3 dp (phần đã đọc `Primary/Main`, phần còn lại `Primary/Main` 0,15) + "phần 5/7"; tiến độ tính theo đoạn đang ở đầu khung nhìn trên tổng số đoạn của bài.
 - Nền theo 6.2: Sáng (6.1), Ngà (6.3), Tối (6.4).
 
@@ -156,30 +156,30 @@
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - "CỠ CHỮ · THÊM VÀO CỠ CHỮ CỦA MÁY" · `LabelMediumSemiBold` · `Text/Muted`
   - "A" · `TitleMedium` · `Text/Muted`
-  - **Slider** `39,393 · 246×26` · nhãn "Cỡ chữ"
+  - **Slider** `38,388 · 246×26` · nhãn "Cỡ chữ"
   - "A" · `HeadlineLarge` · `Text/Primary`
   - "NỀN" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Link** "Aa Sáng" `17,468 · 102×87` · bật, bo 16, → 6.1 Màn đọc
+  - **Link** "Aa Sáng" `17,458 · 102×87` · bật, bo 16, → 6.1 Màn đọc
     - "Aa" · `TitleLarge` · `Text/Primary`
     - "Sáng" · `BodySmallBold` · `Primary/Deep`
-  - **Link** "Aa Ngà" `129,468 · 102×87` · tắt, bo 16, → 6.3 Màn đọc · nền ngà
+  - **Link** "Aa Ngà" `129,458 · 102×87` · tắt, bo 16, → 6.3 Màn đọc · nền ngà
     - "Aa" · `TitleLarge` · `#3B2F1E` (cố định)
     - "Ngà" · `BodySmallMedium` · `Text/Body`
-  - **Link** "Aa Tối" `241,468 · 102×87` · tắt, bo 16, → 6.4 Màn đọc · nền tối
+  - **Link** "Aa Tối" `241,458 · 102×87` · tắt, bo 16, → 6.4 Màn đọc · nền tối
     - "Aa" · `TitleLarge` · `Night/Text`
     - "Tối" · `BodySmallMedium` · `Text/Body`
   - "GIÃN DÒNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Chip/Off** `17,599 · 100×40` · bo 14
+  - **Chip/Off** `17,589 · 100×40` · bo 14
     - "Vừa" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/On** `125,599 · 100×40` · đang chọn, bo 14
+  - **Chip/On** `125,589 · 100×40` · đang chọn, bo 14
     - "Rộng" · `BodyMediumBold` · `Primary/Deep`
-  - **Chip/Off** `233,599 · 108×40` · bo 14
+  - **Chip/Off** `233,589 · 108×40` · bo 14
     - "Rất rộng" · `BodyMediumMedium` · `Text/Body`
-  - **Group** `17,655 · 326×68` · bo 20
-    - **Row** `34,658 · 292×62`
+  - **Group** `17,645 · 326×68` · bo 20
+    - **Row** `34,648 · 292×62`
       - icon `sun` 24 dp
       - "Giữ màn hình sáng khi đọc" · `BodyLargeSemiBold` · `Text/Primary`
-      - **Switch/On** `274,673 · 52×32` · nhãn "Giữ màn hình sáng khi đọc", bật, bo 16
+      - **Switch/On** `274,663 · 52×32` · nhãn "Giữ màn hình sáng khi đọc", bật, bo 16
 <!-- /auto -->
 
 <!-- auto:strings 6.2 -->

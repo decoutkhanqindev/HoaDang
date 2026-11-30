@@ -825,7 +825,7 @@ Màn đẩy (chỉ Android, chỉ khi app cần xin quyền báo thức chính x
     - icon `caret-left` 24 dp
 - **Seal** `115,96 · 96×96` · bo 12
   - icon `bell-ringing` 44 dp
-- **Glass** `183,148 · 74×50` · bo 14
+- **Glass** `183,148 · 69×50` · bo 14
   - "10:30" · `Number26` · `Primary/Deep`
 - **Badge** "Chỉ trên Android" `120,226 · 120×28` · bo 10
 - "Cho chuông kêu đúng giờ" · `HeadlineLarge` · `Text/Primary`

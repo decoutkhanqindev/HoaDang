@@ -101,7 +101,7 @@
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,390 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Text/Primary`
   - "8" · `LabelMediumMedium` · `Text/Muted`
 - "17" · `Number23` · `Text/Primary`
@@ -160,17 +160,17 @@
   - "Giỗ bà nội · còn 8 ngày" · `BodyLargeBold` · `Text/Primary`
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -247,10 +247,10 @@
 | Ngày 16/12 | Link | 44×56 (mở rộng vùng chạm lên 48) | → 3.2 Lịch · ngày có giỗ |
 | 30 tháng 10 âm · Bính Thìn | Stub | 336×88 | → 2.5 Chi tiết ngày |
 | Giỗ bà nội · còn 8 ngày | Stub | 336×88 | → 4.7 Trang ngày giỗ |
-| Hôm nay | Link | 79×58 | → 2.1 Hôm nay |
-| Lịch | Link | 81×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
+| Lịch | Link | 86×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Android / iOS.** Giống nhau; vùng vuốt lưới chừa 24 dp hai mép cho cử chỉ back.
@@ -396,7 +396,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,390 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Primary/Deep`
   - "8" · `LabelMediumMedium` · `Primary/Deep`
 - "17" · `Number23` · `Text/Primary`
@@ -456,17 +456,17 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - **Seal** `277,765 · 58×58` · bo 12
     - "8" · `Number26` · `Accent/Red deep`
     - "ngày nữa" · `LabelSmallBold` · `Accent/Red deep`
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -591,7 +591,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,390 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Text/Primary`
   - "8" · `LabelMediumMedium` · `Text/Muted`
 - "17" · `Number23` · `Text/Primary`
@@ -650,17 +650,17 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - "Giỗ bà nội · còn 8 ngày" · `BodyLargeBold` · `Text/Primary`
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,370 · 360×430` · bo 28

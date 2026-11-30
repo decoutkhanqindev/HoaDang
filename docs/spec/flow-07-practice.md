@@ -70,17 +70,17 @@
   - icon `hd-bell` 28 dp
   - "Chuông chánh niệm" · `BodyLargeBold` · `Text/Primary`
   - "Đang bật · mỗi 30 phút, 7:00–21:00" · `LabelLarge` · `Text/Muted`
-- **BottomNav/Tu tập** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Tu tập** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `98,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `177,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `177,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `258,717 · 81×58` · nhãn "Tu tập", bo 19, → 7.1 Tu tập
+  - **Link** "Tu tập" `263,717 · 86×58` · nhãn "Tu tập", bo 19, → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeBold` · `Primary/Deep`
 <!-- /auto -->
@@ -119,10 +119,10 @@
 | Tủ kinh | PracticeCard | 159×120 | → 8.1 Tủ kinh |
 | Thiền | PracticeCard | 159×120 | → 9.1 Thiền · chuẩn bị |
 | Chuông chánh niệm | PracticeCard | 328×120 | → 9.9 Chuông chánh niệm |
-| Hôm nay | Link | 79×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 81×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 86×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 <!-- auto:strings 7.1 -->
@@ -641,7 +641,7 @@ Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính (th
 **Ghi chú bố cục**
 
 - Màn đẩy, không cuộn. Thanh trên: ‹, "Chuỗi hạt", icon `hd-scroll` "Câu niệm" → 7.11, icon `gear-six` "Cài đặt chuỗi hạt" → 7.10.
-- Đầu màn (giữa): "CÂU NIỆM" (`Eyebrow`) + câu niệm (tiêu đề 22, Spectral), cả khối bấm được → 7.11; `phraseId = none` thì ẩn. Số hạt (số lớn `Primary/Deep`) + "/ 108"; dòng "Vòng 2 · hôm nay 258 hạt, 14 phút".
+- Đầu màn (giữa): "CÂU NIỆM" (`Eyebrow`) + câu niệm (tiêu đề 22), cả khối bấm được → 7.11; `phraseId = none` thì ẩn. Số hạt (số lớn `Primary/Deep`) + "/ 108"; dòng "Vòng 2 · hôm nay 258 hạt, 14 phút".
 - `MalaString` (360 × 250 ở y 300): dây cung (tâm phía trên màn, bán kính 300), 19 hạt cách 7° dọc cung; hạt giữa 40 có quầng kính 66 (hạt đang lần); hạt bên trái đã lần (xanh), bên phải sắp tới (trắng); hạt mẫu châu đỏ 38 có tua xuất hiện ở đúng vị trí theo số hạt còn lại. Cả vùng là một nút "Lần một hạt".
 - Dòng nhắc "Chạm, hoặc vuốt sang trái, để lần một hạt"; hai nút kính "Tạm dừng" (icon `pause`), "Đặt lại".
 

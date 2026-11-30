@@ -116,17 +116,17 @@ Ngày mẫu trong bản vẽ: Thứ Ba 08/12/2026 = 30/10 Bính Ngọ (shared-ca
 - **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
   - icon `hd-bodhi` 28 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -207,10 +207,10 @@ Quy tắc "Sắp tới" (PRD 6.4, tối đa 3 thẻ, sắp theo ngày, cùng ng�
 | Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
 | Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
 | Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 81×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Chuyển động.** Vào màn từ 1.x: hoa sen trôi, phần tử vào theo trình tự (`motion.stagger` 80 ms, tối đa 5 bậc); đổi tab: mờ chéo (motion-spec mục 10). Vuốt đổi ngày `motion.enter`. Bản giảm: đổi ngày bằng mờ chéo 150 ms (motion-spec mục 4).
@@ -351,7 +351,7 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
     - icon `caret-right` 18 dp
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
-  - "Hôm nay" · `HeadlineSmall` · `Text/Primary`
+  - "Hôm nay" · `HeadlineLarge` · `Text/Primary`
   - **IconButton** `260,32 · 48×48` · nhãn "Chia sẻ tờ lịch", bo 24, → 2.6 Chia sẻ tờ lịch
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
@@ -387,17 +387,17 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
   - "Ca dao" · `BodySmallSemiBold` · `Text/Muted`
   - **IconButton** `277,727 · 48×48` · nhãn "Chia sẻ câu này", bo 24, → 2.7 Chia sẻ câu mỗi ngày
     - icon `share-network` 22 dp
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -547,17 +547,17 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 - **Button/Secondary** `16,642 · 328×50` · bo 18, → 4.8 Thêm sự kiện
   - icon `calendar-plus` 22 dp
   - "Tạo sự kiện ngày này" · `BodyLargeBold` · `Primary/Main`
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -693,17 +693,17 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 - **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
   - icon `hd-bodhi` 28 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,150 · 360×650` · bo 28
@@ -799,7 +799,7 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "26" · `LabelSmallMedium` · `Text/Muted`
   - icon `calendar-check` 22 dp
   - "Thứ Tư, 23/12/2026 · rằm tháng 11, Bính Ngọ" · `BodyMediumSemiBold` · `Text/Primary`
-  - **Button/Primary** `17,728 · 326×54` · bo 18, → 2.3 Hôm nay · ngày khác
+  - **Button/Primary** `17,722 · 326×54` · bo 18, → 2.3 Hôm nay · ngày khác
     - "Xem ngày này" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -840,10 +840,10 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 | Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
 | Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
 | Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 81×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 | Hôm nay | Button/Text | 63×48 | → 2.1 Hôm nay |
 | Theo âm lịch | Link | 156×40 (mở rộng vùng chạm lên 48) | → 4.5 Chọn ngày âm |
 | Tháng trước | Button | 40×44 (mở rộng vùng chạm lên 48) | trong màn |
@@ -1195,17 +1195,17 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 - **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
   - icon `hd-bodhi` 28 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,280 · 360×520` · bo 28
@@ -1276,10 +1276,10 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 | Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
 | Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
 | Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 81×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 | Đóng | Button/Text | 38×48 (mở rộng vùng chạm lên 48) | → 2.1 Hôm nay |
 | Chọn ngày khác | Link | 108×95 | → 2.4 Chọn ngày |
 | Chia sẻ | Button/Primary | 158×54 | trong màn |
@@ -1394,7 +1394,7 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
     - icon `caret-right` 18 dp
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
-  - "Hôm nay" · `HeadlineSmall` · `Text/Primary`
+  - "Hôm nay" · `HeadlineLarge` · `Text/Primary`
   - **IconButton** `260,32 · 48×48` · nhãn "Chia sẻ tờ lịch", bo 24, → 2.6 Chia sẻ tờ lịch
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
@@ -1430,17 +1430,17 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
   - "Ca dao" · `BodySmallSemiBold` · `Text/Muted`
   - **IconButton** `277,727 · 48×48` · nhãn "Chia sẻ câu này", bo 24, → 2.7 Chia sẻ câu mỗi ngày
     - icon `share-network` 22 dp
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,296 · 360×504` · bo 28
@@ -1615,17 +1615,17 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **BottomNav/Hôm nay** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `21,717 · 81×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
+- **BottomNav/Hôm nay** `0,717 · 360×58`
+  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `104,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->

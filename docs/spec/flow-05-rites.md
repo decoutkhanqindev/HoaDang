@@ -108,17 +108,17 @@
   - "Tết Hàn Thực" · `BodyLargeBold` · `Text/Primary`
   - "3 tháng 3 âm · còn 122 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- **BottomNav/Lễ Việt** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lễ Việt** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `98,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `179,717 · 81×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `179,717 · 86×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -167,10 +167,10 @@
 | Tết Nguyên Tiêu | Link | 298×67 | → 5.2 Trang dịp lễ |
 | Thanh minh, tảo mộ | Link | 298×67 | → 5.2 Trang dịp lễ |
 | Tết Hàn Thực | Link | 298×66 | → 5.2 Trang dịp lễ |
-| Hôm nay | Link | 79×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 81×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 86×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Đo lường.** Không có event riêng (5.2 gửi `occasion_view`).
@@ -595,17 +595,17 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
     - "Đi lễ chùa, đình, đền" · `BodyLargeSemiBold` · `Text/Primary`
     - "6 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **BottomNav/Lễ Việt** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lễ Việt** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `98,717 · 79×58` · nhãn "Lịch", → 3.1 Lịch tháng
+  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `179,717 · 81×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `179,717 · 86×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -643,10 +643,10 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 | Gia đình | Row | 294×52 | → 5.7 Nhóm văn khấn |
 | Thần linh trong nhà | Row | 294×52 | → 5.7 Nhóm văn khấn |
 | Đi lễ chùa, đình, đền | Row | 294×52 | → 5.7 Nhóm văn khấn |
-| Hôm nay | Link | 79×58 | → 2.1 Hôm nay |
-| Lịch | Link | 79×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 81×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
+| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 86×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 <!-- auto:strings 5.4 -->

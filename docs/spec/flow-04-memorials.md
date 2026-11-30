@@ -92,17 +92,17 @@
   - "Kỷ niệm ngày cưới" · `BodyLargeBold` · `Text/Primary`
   - "18/3 dương lịch · còn 100 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -154,10 +154,10 @@
 | Ngày giỗ Ông ngoại | MemorialCard | 328×109 | → 4.7 Trang ngày giỗ |
 | Sinh nhật mẹ (âm lịch) | Stub | 328×88 | → 4.8 Thêm sự kiện |
 | Kỷ niệm ngày cưới | Stub | 328×88 | → 4.8 Thêm sự kiện |
-| Hôm nay | Link | 79×58 | → 2.1 Hôm nay |
-| Lịch | Link | 81×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 79×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 79×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
+| Lịch | Link | 86×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 84×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Đo lường.** Không có event riêng.
@@ -248,17 +248,17 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
       - "Thêm ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
     - **Button/Text** `114,544 · 132×48` · → 4.8 Thêm sự kiện
       - "Thêm sự kiện khác" · `BodyMediumBold` · `Primary/Main`
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
@@ -349,17 +349,17 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
   - "Kỷ niệm ngày cưới" · `BodyLargeBold` · `Text/Primary`
   - "18/3 dương lịch · còn 100 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **BottomNav/Lịch** `14,712 · 332×68` · bo 22
-  - **Link** "Hôm nay" `19,717 · 79×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+- **BottomNav/Lịch** `0,717 · 360×58`
+  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
     - icon `hd-today` 24 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `100,717 · 81×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
+  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
     - icon `hd-calendar` 24 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 79×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
     - icon `hd-rites` 24 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `262,717 · 79×58` · nhãn "Tu tập", → 7.1 Tu tập
+  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
     - icon `hd-practice` 24 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,500 · 360×300` · bo 28

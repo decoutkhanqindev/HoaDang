@@ -64,22 +64,22 @@ Tên token là tên vai trò, giống nhau ở sáng và tối; dev cấp hai b�
 
 ## Kiểu chữ
 
-Tên kiểu: `title` = Spectral (tiêu đề, lời khấn), `body` = Archivo (giao diện), `num` = Anton (số lịch, bộ đếm), `sys` = font hệ thống (chỉ ở bản vẽ thông báo, widget của máy); số là cỡ sp; hậu tố độ đậm: không có = 400, `m` 500, `s` 600, `b` 700, `x` 800. Cỡ chữ là `sp`, theo cỡ chữ của máy (không khoá). Bảng dưới gồm mọi kiểu đang có trên 94 màn; gom vào `AppTypography` trong `core:designsystem`.
+App dùng một font: Archivo 400–700 cho mọi kiểu chữ, Archivo ExtraCondensed 800 cho số lịch, bộ đếm (Khang chốt 30/11/2026). Cột "Gom từ bản vẽ" ghi tổ hợp đo trên bản vẽ hiện tại. `spec_build.py` phân vai theo dấu trong bản vẽ, không theo tên font: `title` = chữ dùng `lib.DISPLAY` (tiêu đề, lời khấn), `num` = chữ hẹp (`font-stretch` < 100%, số lịch, bộ đếm), `body` = chữ giao diện còn lại, `sys` = font hệ thống (chỉ ở bản vẽ thông báo, widget của máy); số là cỡ sp; hậu tố độ đậm: không có = 400, `m` 500, `s` 600, `b` 700, `x` 800. Cỡ chữ là `sp`, theo cỡ chữ của máy (không khoá). Bảng dưới gồm mọi kiểu đang có trên 94 màn; gom vào `AppTypography` trong `core:designsystem`.
 
 <!-- auto:type all -->
 | Kiểu chữ (`Typography.kt`) | Font | Độ đậm | Cỡ (sp) | Dòng (sp) | Gom từ bản vẽ |
 |---|---|---|---|---|---|
-| `DisplayLarge` | Spectral | 700 | 38 | 48 | Spectral 700 38 |
-| `DisplayMedium` | Spectral | 700 | 30 | 39 | Spectral 700 28, Spectral 700 30, Spectral 700 32 |
-| `HeadlineLarge` | Spectral | 700 | 26 | 34 | Spectral 700 24, Spectral 700 25, Spectral 700 26, Spectral 700 27 |
-| `HeadlineMedium` | Spectral | 700 | 22 | 29 | Spectral 600 22, Spectral 700 22 |
-| `HeadlineSmall` | Spectral | 700 | 21 | 27 | Spectral 700 21 |
-| `TitleLarge` | Spectral | 700 | 19 | 25 | Spectral 600 18, Spectral 700 18, Spectral 600 19, Spectral 700 19, Spectral 700 20 |
-| `TitleMedium` | Spectral | 700 | 16 | 22 | Spectral 700 15, Spectral 700 16 |
-| `TitleMediumSemiBold` | Spectral | 600 | 16 | 22 | Spectral 600 16, Spectral 600 17 |
-| `ReadingLarge` | Spectral | 500 | 20 | 34 | Spectral 500 20 |
-| `ReadingMedium` | Spectral | 500 | 19 | 32 | Spectral 500 18, Spectral 500 19 |
-| `ReadingSmall` | Spectral | 500 | 16 | 26 | Spectral 500 16 |
+| `DisplayLarge` | Archivo | 700 | 38 | 48 | Archivo 700 38 |
+| `DisplayMedium` | Archivo | 700 | 30 | 39 | Archivo 700 28, Archivo 700 30, Archivo 700 32 |
+| `HeadlineLarge` | Archivo | 700 | 26 | 34 | Archivo 700 24, Archivo 700 25, Archivo 700 26, Archivo 700 27 |
+| `HeadlineMedium` | Archivo | 700 | 22 | 29 | Archivo 600 22, Archivo 700 22 |
+| `HeadlineSmall` | Archivo | 700 | 21 | 27 | Archivo 700 21 |
+| `TitleLarge` | Archivo | 700 | 19 | 25 | Archivo 600 18, Archivo 700 18, Archivo 600 19, Archivo 700 19, Archivo 700 20 |
+| `TitleMedium` | Archivo | 700 | 16 | 22 | Archivo 700 15, Archivo 700 16 |
+| `TitleMediumSemiBold` | Archivo | 600 | 16 | 22 | Archivo 600 16, Archivo 600 17 |
+| `ReadingLarge` | Archivo | 500 | 20 | 34 | Archivo 500 20 |
+| `ReadingMedium` | Archivo | 500 | 19 | 32 | Archivo 500 18, Archivo 500 19 |
+| `ReadingSmall` | Archivo | 500 | 16 | 26 | Archivo 500 16 |
 | `BodyXLarge` | Archivo | 400 | 18 | 26 | Archivo 400 18 |
 | `BodyXLargeBold` | Archivo | 700 | 18 | 26 | Archivo 700 17, Archivo 700 18 |
 | `BodyXLargeMedium` | Archivo | 500 | 18 | 26 | Archivo 500 18 |
@@ -109,20 +109,20 @@ Tên kiểu: `title` = Spectral (tiêu đề, lời khấn), `body` = Archivo (g
 | `LabelSmallSemiBold` | Archivo | 600 | 11 | 14 | Archivo 600 11 |
 | `CaptionBold` | Archivo | 700 | 10 | 13 | Archivo 700 10 |
 | `CaptionMedium` | Archivo | 500 | 10 | 13 | Archivo 500 10 |
-| `Number150` | Anton | 400 | 150 | 132 | Anton 400 150 |
-| `Number100` | Anton | 400 | 100 | 95 | Anton 400 96, Anton 400 100, Anton 400 104, Anton 400 118 |
-| `Number92` | Anton | 400 | 92 | 90 | Anton 400 92 |
-| `Number80` | Anton | 400 | 80 | 76 | Anton 400 76, Anton 400 78, Anton 400 80 |
-| `Number72` | Anton | 400 | 72 | 72 | Anton 400 72 |
-| `Number60` | Anton | 400 | 60 | 58 | Anton 400 56, Anton 400 62 |
-| `Number44` | Anton | 400 | 44 | 42 | Anton 400 40, Anton 400 44, Anton 400 46 |
-| `Number30` | Anton | 400 | 30 | 30 | Anton 400 30 |
-| `Number26` | Anton | 400 | 26 | 28 | Anton 400 24, Anton 400 26 |
-| `Number23` | Anton | 400 | 23 | 24 | Anton 400 23 |
-| `Number20` | Anton | 400 | 20 | 22 | Anton 400 19, Anton 400 20, Anton 400 21 |
-| `Number16` | Anton | 400 | 16 | 18 | Anton 400 15, Anton 400 16, Anton 400 17 |
-| `Number14` | Anton | 400 | 14 | 16 | Anton 400 13, Anton 400 13.4, Anton 400 14, Anton 700 14 |
-| `Number12` | Anton | 400 | 12 | 14 | Anton 700 11, Anton 400 11.8 |
+| `Number150` | Archivo ExtraCondensed | 800 | 150 | 132 | Archivo 800 150 |
+| `Number100` | Archivo ExtraCondensed | 800 | 100 | 95 | Archivo 800 96, Archivo 800 100, Archivo 800 104, Archivo 800 118 |
+| `Number92` | Archivo ExtraCondensed | 800 | 92 | 90 | Archivo 800 92 |
+| `Number80` | Archivo ExtraCondensed | 800 | 80 | 76 | Archivo 800 76, Archivo 800 78, Archivo 800 80 |
+| `Number72` | Archivo ExtraCondensed | 800 | 72 | 72 | Archivo 800 72 |
+| `Number60` | Archivo ExtraCondensed | 800 | 60 | 58 | Archivo 800 56, Archivo 800 62 |
+| `Number44` | Archivo ExtraCondensed | 800 | 44 | 42 | Archivo 800 40, Archivo 800 44, Archivo 800 46 |
+| `Number30` | Archivo ExtraCondensed | 800 | 30 | 30 | Archivo 800 30 |
+| `Number26` | Archivo ExtraCondensed | 800 | 26 | 28 | Archivo 800 24, Archivo 800 26 |
+| `Number23` | Archivo ExtraCondensed | 800 | 23 | 24 | Archivo 800 23 |
+| `Number20` | Archivo ExtraCondensed | 800 | 20 | 22 | Archivo 400 19, Archivo 800 20, Archivo 800 21 |
+| `Number16` | Archivo ExtraCondensed | 800 | 16 | 18 | Archivo 800 15, Archivo 800 16, Archivo 400 17 |
+| `Number14` | Archivo ExtraCondensed | 400 | 14 | 16 | Archivo 400 13, Archivo 800 13.4, Archivo 400 14, Archivo 700 14 |
+| `Number12` | Archivo ExtraCondensed | 800 | 12 | 14 | Archivo 700 11, Archivo 800 11.8 |
 | (không có) | font hệ thống | | | | Chỉ ở bản vẽ thông báo, widget của máy |
 <!-- /auto -->
 
