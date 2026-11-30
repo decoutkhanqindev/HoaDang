@@ -2,16 +2,29 @@ package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetai
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.image.toPngBytes
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
+import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailEffect
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day_text
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -23,22 +36,51 @@ fun DayDetailScreen(
     val viewModel = koinViewModel<DayDetailViewModel> { parametersOf(dateIso) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val tag = LocalTag.current
+    val shareManager = koinInject<ShareManager>()
+    val shareLayer = rememberGraphicsLayer()
+    val toastState = rememberAppToastState()
+    val shareText = state.leaf
+        ?.let { stringResource(Res.string.today_share_day_text, it.shareDate, it.lunarShort, it.dayCanChi) }
+        .orEmpty()
+    val latestShareText by rememberUpdatedState(shareText)
 
     LaunchedWithLifecycleEffect {
-        viewModel.effect.collectCatching(
-            block = { effect ->
-                when (effect) {
-                    DayDetailEffect.NavigateBack -> backStack.navigateBack()
-                    is DayDetailEffect.NavigateToPrayer -> backStack.add(
-                        AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "detail"),
-                    )
-                    is DayDetailEffect.NavigateToEventForm ->
-                        backStack.add(AppDestination.EventFormDestination(dateIso = effect.dateIso))
-                }
-            },
-            catch = { e -> log(tag).e(e) { "Day detail effect failed" } },
-        )
+        coroutineScope {
+            val screenScope = this
+            viewModel.effect.collectCatching(
+                block = { effect ->
+                    when (effect) {
+                        DayDetailEffect.NavigateBack -> backStack.navigateBack()
+                        is DayDetailEffect.NavigateToPrayer -> backStack.add(
+                            AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "detail"),
+                        )
+                        is DayDetailEffect.NavigateToEventForm ->
+                            backStack.add(AppDestination.EventFormDestination(dateIso = effect.dateIso))
+                        DayDetailEffect.ShareImage -> {
+                            val png = shareLayer.toPngBytes()
+                                .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }
+                                .getOrNull()
+                            if (png != null) shareManager.shareImage(png, latestShareText)
+                            viewModel.onIntent(DayDetailIntent.ShareImageResult(isSuccess = png != null))
+                        }
+                        DayDetailEffect.SaveImage -> {
+                            val png = shareLayer.toPngBytes()
+                                .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }
+                                .getOrNull()
+                            viewModel.onIntent(DayDetailIntent.SaveImageResult(isSuccess = png != null && shareManager.saveImage(png)))
+                        }
+                        is DayDetailEffect.ShowMessage -> screenScope.launch { toastState.show(getString(effect.message)) }
+                    }
+                },
+                catch = { e -> log(tag).e(e) { "Day detail effect failed" } },
+            )
+        }
     }
 
-    DayDetailContent(state = state, onIntent = viewModel::onIntent)
+    DayDetailContent(
+        state = state,
+        onIntent = viewModel::onIntent,
+        shareLayer = shareLayer,
+        toastState = toastState,
+    )
 }

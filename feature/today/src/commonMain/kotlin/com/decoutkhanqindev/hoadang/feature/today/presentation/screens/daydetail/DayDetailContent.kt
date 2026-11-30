@@ -32,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -41,19 +43,27 @@ import com.decoutkhanqindev.hoadang.core.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBadge
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDayLeaf
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppHourDial
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareCard
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
@@ -73,6 +83,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.D
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayPeriodValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.HourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.PrayerShortcutUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailState
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
@@ -101,7 +112,10 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_today_lin
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_year
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_create_event
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_error
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_leaf_description
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_lunar_year
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_retry
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -113,10 +127,13 @@ fun DayDetailContent(
     onIntent: (DayDetailIntent) -> Unit,
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
+    shareLayer: GraphicsLayer = rememberGraphicsLayer(),
+    toastState: AppToastState = rememberAppToastState(),
 ) {
     val c = LocalAppColors.current
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
     val header = state.header
+    val leaf = state.leaf
 
     Box(
         modifier = modifier
@@ -154,8 +171,66 @@ fun DayDetailContent(
             title = stringResource(Res.string.day_detail_title),
             onNavigateBack = { onIntent(DayDetailIntent.NavigateBack) },
             isScrolled = isScrolled,
+        ) {
+            if (leaf != null) {
+                AppIconButton(
+                    icon = DesignRes.drawable.ic_share_network,
+                    contentDescription = stringResource(Res.string.today_share_day),
+                    onClick = { onIntent(DayDetailIntent.ShowShareDay) },
+                )
+            }
+        }
+
+        AppShareSheet(
+            isVisible = state.showShareDay && leaf != null,
+            title = stringResource(Res.string.today_share_day),
+            onShare = { onIntent(DayDetailIntent.ShareImage) },
+            onSave = { onIntent(DayDetailIntent.SaveImage) },
+            onDismiss = { onIntent(DayDetailIntent.DismissShareDay) },
+            isBusy = state.isPreparingImage,
+        ) {
+            if (leaf != null) {
+                AppShareCard(exportLayer = shareLayer) { ShareLeaf(leaf = leaf) }
+            }
+        }
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp),
         )
     }
+}
+
+@Composable
+private fun ShareLeaf(leaf: DayLeafUiModel) {
+    val labels = remember { Chi.entries.map(::chiName) }
+
+    AppDayLeaf(
+        weekday = leaf.weekday,
+        monthYear = leaf.monthYear,
+        solarDay = leaf.solarDay,
+        sealLabel = stringResource(leaf.sealLabel),
+        lunarDay = leaf.lunarDay,
+        lunarMonth = leaf.lunarMonth,
+        lunarYear = stringResource(Res.string.today_lunar_year, leaf.lunarYear),
+        dayCanChi = leaf.dayCanChi,
+        monthCanChi = leaf.monthCanChi,
+        solarTerm = leaf.solarTerm,
+        hourLabels = labels,
+        goodHourIndexes = leaf.goodHourIndexes,
+        currentHourIndex = leaf.currentHourIndex,
+        contentDescription = stringResource(
+            Res.string.today_leaf_description,
+            leaf.weekday,
+            leaf.dayMonth,
+            leaf.date.year,
+            leaf.lunarFull,
+            leaf.dayCanChi,
+            leaf.monthCanChi,
+            leaf.solarTerm,
+        ),
+    )
 }
 
 @Composable

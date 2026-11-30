@@ -43,6 +43,15 @@
     <string name="today_picker_lunar_subtitle">Dương lịch %1$s – %2$s</string>
     <string name="today_picker_selected">%1$s · %2$s, %3$s</string>
     <string name="today_picker_cell">%1$s %2$s, %3$s</string>
+    <string name="today_share_day">Chia sẻ tờ lịch</string>
+    <string name="today_share_quote">Chia sẻ câu này</string>
+    <string name="today_share_quote_title">Chia sẻ câu mỗi ngày</string>
+    <string name="today_share_day_text">%1$s · %2$s âm, ngày %3$s</string>
+    <string name="today_share_quote_text">%1$s — %2$s</string>
+    <string name="today_share_quote_date">%1$s · %2$s âm</string>
+    <string name="today_image_saved">Đã lưu ảnh</string>
+    <string name="today_image_save_failed">Chưa lưu được ảnh</string>
+    <string name="today_image_share_failed">Chưa chia sẻ được ảnh</string>
     <string name="day_detail_title">Chi tiết ngày</string>
     <string name="day_detail_today_line">%1$s · HÔM NAY</string>
     <string name="day_detail_date">%1$d tháng %2$d, %3$d</string>

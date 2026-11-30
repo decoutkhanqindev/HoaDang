@@ -75,4 +75,7 @@
     <string name="widget_howto_iphone">iPhone</string>
     <string name="sound_picker_preview">Nghe thử %1$s</string>
     <string name="sound_picker_hint">Chạm nút tròn để nghe thử</string>
+    <string name="share_sheet_share">Chia sẻ</string>
+    <string name="share_sheet_save">Lưu ảnh</string>
+    <string name="share_card_app_name">Hoa Đăng</string>
 </resources>

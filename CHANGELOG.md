@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M6-4: chia sẻ tờ lịch, câu mỗi ngày 2.6, 2.7 (máy nhà)
+
+- Nút chia sẻ ở Hôm nay, thẻ "Câu mỗi ngày" và Chi tiết ngày mở sheet có ảnh xem trước: "Chia sẻ" gửi ảnh 1080×1350 kèm chữ qua bảng chia sẻ của máy, "Lưu ảnh" lưu vào thư mục ảnh "Hoa Đăng", có toast báo kết quả; gửi `share_day` (`plans/build-log.md`, dòng "M6-4"; quyết định flow-02 mục 24–28).
+- Design system thêm `AppShareSheet`, `AppShareCard`, `AppToastState` và hàm đổi ảnh sang PNG cho Android, iOS.
+
 ### M6-3: chi tiết ngày 2.5 (máy nhà)
 
 - Màn "Chi tiết ngày" thật: ngày dương, âm, can chi ngày / tháng / năm, tiết khí, giờ hoàng đạo kèm khung giờ và giờ đang tới, nút "Văn khấn mùng 1 / rằm" (kể cả khi trùng dịp lễ), "Tạo sự kiện ngày này"; khối lịch vạn sự chưa có quy tắc thì ẩn; gửi `day_view` nguồn `detail` (`plans/build-log.md`, dòng "M6-3"; quyết định flow-02 mục 20–23).

@@ -5,8 +5,11 @@ import com.decoutkhanqindev.hoadang.core.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.calendar.lunarFull
 import com.decoutkhanqindev.hoadang.core.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.common.dayMonthName
+import com.decoutkhanqindev.hoadang.core.common.lunarDateText
+import com.decoutkhanqindev.hoadang.core.common.lunarDayMonth
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.monthYearTitle
+import com.decoutkhanqindev.hoadang.core.common.solarDateWithWeekday
 import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.domain.model.DayInfo
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
@@ -22,6 +25,9 @@ data class DayLeafUiModel(
     val weekday: String,
     val monthYear: String,
     val dayMonth: String,
+    val shareDate: String,
+    val lunarShort: String,
+    val lunarText: String,
     val solarDay: String,
     val sealLabel: StringResource,
     val lunarDay: String,
@@ -42,6 +48,9 @@ fun DayInfo.toDayLeafUiModel(currentHour: Chi?): DayLeafUiModel {
         weekday = weekdayName(day.date),
         monthYear = monthYearTitle(day.date.year, day.date.month.number),
         dayMonth = dayMonthName(day.date),
+        shareDate = solarDateWithWeekday(day.date),
+        lunarShort = lunarDayMonth(lunar.day, lunar.month, lunar.isLeapMonth),
+        lunarText = lunarDateText(lunar.day, lunar.month, lunar.isLeapMonth),
         solarDay = day.date.day.toString(),
         sealLabel = when (lunar.day) {
             1 -> Res.string.today_seal_mung1

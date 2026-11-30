@@ -19,6 +19,7 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerModeValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.firstDayText
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.lastDay
@@ -32,6 +33,11 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toUiM
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayPickerState
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayShareState
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_save_failed
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_share_failed
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -85,6 +91,7 @@ class TodayViewModel(
     override fun onIntent(intent: TodayIntent) = when (intent) {
         is TodayIntent.Day -> onDayIntent(intent)
         is TodayIntent.Picker -> onPickerIntent(intent)
+        is TodayIntent.Share -> onShareIntent(intent)
         is TodayIntent.Upcoming -> onUpcomingIntent(intent)
     }
 
@@ -109,6 +116,48 @@ class TodayViewModel(
             TodayIntent.Picker.SelectPickerToday -> state.value.day.today?.let(::selectPickerDate)
             TodayIntent.Picker.ConfirmPickerDate -> confirmPickerDate()
         }
+    }
+
+    private fun onShareIntent(intent: TodayIntent.Share) {
+        when (intent) {
+            TodayIntent.Share.ShowShareDay -> if (state.value.day.leaf != null) {
+                updateState { copy(share = share.copy(showShareDay = true)) }
+            }
+            TodayIntent.Share.DismissShareDay -> updateState { copy(share = TodayShareState()) }
+            TodayIntent.Share.ShowShareQuote -> if (state.value.quote != null) {
+                updateState { copy(share = share.copy(showShareQuote = true)) }
+            }
+            TodayIntent.Share.DismissShareQuote -> updateState { copy(share = TodayShareState()) }
+            TodayIntent.Share.ShareImage -> prepareImage(ACTION_SHARE)
+            TodayIntent.Share.SaveImage -> prepareImage(ACTION_SAVE)
+            is TodayIntent.Share.ShareImageResult -> imageShareResult(intent.isSuccess)
+            is TodayIntent.Share.SaveImageResult -> imageSaved(intent.isSuccess)
+        }
+    }
+
+    private fun prepareImage(action: String) {
+        val share = state.value.share
+        if (share.isPreparingImage || !share.showShareDay && !share.showShareQuote) return
+        val kind = if (share.showShareQuote) ShareKindValue.QUOTE else ShareKindValue.DAY
+        updateState { copy(share = this.share.copy(isPreparingImage = true)) }
+        analytics.track(EVENT_SHARE_DAY, mapOf("kind" to kind.id, "action" to action))
+        send(
+            if (action == ACTION_SHARE) TodayEffect.Share.ShareImage(kind) else TodayEffect.Share.SaveImage(kind),
+        )
+    }
+
+    private fun imageShareResult(isSuccess: Boolean) {
+        if (isSuccess) {
+            updateState { copy(share = share.copy(isPreparingImage = false)) }
+        } else {
+            updateState { copy(share = TodayShareState()) }
+            send(TodayEffect.ShowMessage(Res.string.today_image_share_failed))
+        }
+    }
+
+    private fun imageSaved(isSuccess: Boolean) {
+        updateState { copy(share = TodayShareState()) }
+        send(TodayEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
     }
 
     private fun onUpcomingIntent(intent: TodayIntent.Upcoming) {
@@ -408,6 +457,9 @@ class TodayViewModel(
         const val SOURCE_SWIPE = "swipe"
         const val SOURCE_TODAY = "today"
         const val SOURCE_PICKER = "picker"
+        const val EVENT_SHARE_DAY = "share_day"
+        const val ACTION_SHARE = "share"
+        const val ACTION_SAVE = "save"
         private const val INTEREST_PRACTICE = "practice"
         private const val HOURS_PER_DAY = 24
     }

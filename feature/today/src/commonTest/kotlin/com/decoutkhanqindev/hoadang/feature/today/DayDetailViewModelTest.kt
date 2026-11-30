@@ -10,6 +10,8 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.t
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
@@ -138,6 +140,30 @@ class DayDetailViewModelTest {
             effects,
         )
     }
+
+    @Test
+    fun `saving the day image from the detail closes the sheet and shows the result`() =
+        detailTest("2026-12-23") { viewModel, analytics ->
+            val effects = mutableListOf<DayDetailEffect>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
+
+            viewModel.onIntent(DayDetailIntent.ShowShareDay)
+            viewModel.onIntent(DayDetailIntent.SaveImage)
+            runCurrent()
+            assertTrue(viewModel.state.value.isPreparingImage)
+
+            viewModel.onIntent(DayDetailIntent.SaveImageResult(isSuccess = true))
+            runCurrent()
+
+            assertFalse(viewModel.state.value.showShareDay)
+            assertFalse(viewModel.state.value.isPreparingImage)
+            assertEquals(
+                listOf(DayDetailEffect.SaveImage, DayDetailEffect.ShowMessage(Res.string.today_image_saved)),
+                effects,
+            )
+            assertEquals("share_day" to mapOf<String, Any?>("kind" to "day", "action" to "save"), analytics.events.last())
+            assertEquals("Thứ Tư, 23/12/2026", viewModel.state.value.leaf?.shareDate)
+        }
 
     @Test
     fun `each hour falls in its part of the day`() {

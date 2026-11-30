@@ -26,6 +26,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.feature.today.di.featureTodayModule
 import com.decoutkhanqindev.hoadang.shared.di.commonModule
 import com.decoutkhanqindev.hoadang.shared.di.domainModule
@@ -120,6 +121,14 @@ private class GrantedPermissionManager : PermissionManager {
     override suspend fun requestNotification(): PermissionStatus = PermissionStatus.GRANTED
 }
 
+private class SilentShareManager : ShareManager {
+    override fun shareText(text: String) = Unit
+
+    override suspend fun shareImage(png: ByteArray, text: String) = Unit
+
+    override suspend fun saveImage(png: ByteArray): Boolean = true
+}
+
 fun <T> withTestKoin(block: () -> T): T {
     startKoin {
         modules(
@@ -133,6 +142,7 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<PersonalEventRepository> { EmptyPersonalEventRepository() }
                 single<OccasionRepository> { EmptyOccasionRepository() }
                 single<PermissionManager> { GrantedPermissionManager() }
+                single<ShareManager> { SilentShareManager() }
                 single { DataStoreManager(EmptyPreferencesDataStore(), CoroutineScope(SupervisorJob())) }
             },
         )

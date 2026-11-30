@@ -4,6 +4,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.C
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayDetailHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.HourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.PrayerShortcutUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import kotlinx.datetime.LocalDate
 
 data class DayDetailState(
@@ -19,6 +20,9 @@ data class DayDetailState(
     val clashingAges: List<String> = emptyList(),
     val prayerShortcut: PrayerShortcutUiModel? = null,
     val hasError: Boolean = false,
+    val leaf: DayLeafUiModel? = null,
+    val showShareDay: Boolean = false,
+    val isPreparingImage: Boolean = false,
 ) {
     val hasAlmanac: Boolean
         get() = goodHours.isNotEmpty() || goodFor.isNotEmpty() || avoidFor.isNotEmpty() ||

@@ -41,6 +41,9 @@ class TodayMapperTest {
         assertEquals("Bính Thìn", leaf.dayCanChi)
         assertEquals("Kỷ Hợi", leaf.monthCanChi)
         assertEquals("Đại tuyết", leaf.solarTerm)
+        assertEquals("Thứ Ba, 8/12/2026", leaf.shareDate)
+        assertEquals("30/10", leaf.lunarShort)
+        assertEquals("30 tháng 10", leaf.lunarText)
         assertEquals(setOf(Chi.TIGER.ordinal, Chi.DRAGON.ordinal), leaf.goodHourIndexes)
         assertEquals(Chi.CAT.ordinal, leaf.currentHourIndex)
     }

@@ -11,9 +11,15 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.P
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toCurrentHourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toDayDetailHeader
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toHourUiModels
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toDayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailState
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_save_failed
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_share_failed
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
@@ -50,6 +56,33 @@ class DayDetailViewModel(
         DayDetailIntent.OpenPrayer -> openPrayer()
         DayDetailIntent.NavigateToEventForm -> navigateToEventForm()
         DayDetailIntent.ReloadDay -> reloadDay()
+        DayDetailIntent.ShowShareDay -> showShareDay()
+        DayDetailIntent.DismissShareDay -> updateState { copy(showShareDay = false, isPreparingImage = false) }
+        DayDetailIntent.ShareImage -> prepareImage(ACTION_SHARE)
+        DayDetailIntent.SaveImage -> prepareImage(ACTION_SAVE)
+        is DayDetailIntent.ShareImageResult -> imageShareResult(intent.isSuccess)
+        is DayDetailIntent.SaveImageResult -> imageSaved(intent.isSuccess)
+    }
+
+    private fun showShareDay() {
+        if (state.value.leaf != null) updateState { copy(showShareDay = true) }
+    }
+
+    private fun prepareImage(action: String) {
+        if (!state.value.showShareDay || state.value.isPreparingImage) return
+        updateState { copy(isPreparingImage = true) }
+        analytics.track(EVENT_SHARE_DAY, mapOf("kind" to ShareKindValue.DAY.id, "action" to action))
+        send(if (action == ACTION_SHARE) DayDetailEffect.ShareImage else DayDetailEffect.SaveImage)
+    }
+
+    private fun imageShareResult(isSuccess: Boolean) {
+        updateState { copy(showShareDay = showShareDay && isSuccess, isPreparingImage = false) }
+        if (!isSuccess) send(DayDetailEffect.ShowMessage(Res.string.today_image_share_failed))
+    }
+
+    private fun imageSaved(isSuccess: Boolean) {
+        updateState { copy(showShareDay = false, isPreparingImage = false) }
+        send(DayDetailEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
     }
 
     private fun reloadDay() {
@@ -71,13 +104,15 @@ class DayDetailViewModel(
                     } else {
                         null
                     }
+                    val currentHour = if (isToday) LunarCalendar.hourChi(now.time) else null
                     updateState {
                         copy(
                             isLoading = false,
                             hasError = false,
+                            leaf = info.toDayLeafUiModel(currentHour),
                             header = info.toDayDetailHeader(isToday),
                             goodHours = info.almanac.toHourUiModels(),
-                            currentHour = if (isToday) LunarCalendar.hourChi(now.time).toCurrentHourUiModel() else null,
+                            currentHour = currentHour?.toCurrentHourUiModel(),
                             prayerShortcut = prayerId?.let { PrayerShortcutUiModel(it, isFullMoon = lunarDay == 15) },
                         )
                     }
@@ -107,5 +142,8 @@ class DayDetailViewModel(
     companion object {
         const val EVENT_DAY_VIEW = "day_view"
         const val SOURCE_DETAIL = "detail"
+        const val EVENT_SHARE_DAY = "share_day"
+        const val ACTION_SHARE = "share"
+        const val ACTION_SAVE = "save"
     }
 }

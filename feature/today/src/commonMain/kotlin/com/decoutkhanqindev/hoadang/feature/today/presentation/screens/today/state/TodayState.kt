@@ -14,6 +14,7 @@ data class TodayState(
     val day: TodayDayState = TodayDayState(),
     val picker: TodayPickerState = TodayPickerState(),
     val upcoming: TodayUpcomingState = TodayUpcomingState(),
+    val share: TodayShareState = TodayShareState(),
 )
 
 data class TodayDayState(
@@ -33,4 +34,10 @@ data class TodayPickerState(
 
 data class TodayUpcomingState(
     val items: List<UpcomingUiModel> = emptyList(),
+)
+
+data class TodayShareState(
+    val showShareDay: Boolean = false,
+    val showShareQuote: Boolean = false,
+    val isPreparingImage: Boolean = false,
 )

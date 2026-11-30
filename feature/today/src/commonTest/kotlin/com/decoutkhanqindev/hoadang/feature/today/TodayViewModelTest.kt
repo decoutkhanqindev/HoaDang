@@ -9,11 +9,17 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGri
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerModeValue
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayShareState
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_save_failed
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_saved
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_image_share_failed
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -355,6 +361,77 @@ class TodayViewModelTest {
             assertEquals(12, back.displayMonth)
             assertEquals(LocalDate(2026, 12, 8), back.selected)
         }
+
+    @Test
+    fun `sharing the day image asks the screen once and reports share_day`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        val effects = mutableListOf<TodayEffect>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+        send(subject, TodayIntent.Share.ShowShareDay)
+        send(subject, TodayIntent.Share.ShareImage)
+        send(subject, TodayIntent.Share.ShareImage)
+
+        assertTrue(subject.viewModel.state.value.share.showShareDay)
+        assertTrue(subject.viewModel.state.value.share.isPreparingImage)
+        assertEquals(listOf<TodayEffect>(TodayEffect.Share.ShareImage(ShareKindValue.DAY)), effects)
+        assertEquals(
+            listOf("share_day" to mapOf<String, Any?>("kind" to "day", "action" to "share")),
+            subject.analytics.events,
+        )
+
+        send(subject, TodayIntent.Share.ShareImageResult(isSuccess = true))
+
+        assertFalse(subject.viewModel.state.value.share.isPreparingImage)
+        assertTrue(subject.viewModel.state.value.share.showShareDay)
+        assertEquals(1, effects.size)
+    }
+
+    @Test
+    fun `saving the quote image closes the sheet and shows the result`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        val effects = mutableListOf<TodayEffect>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+        send(subject, TodayIntent.Share.ShowShareQuote)
+        send(subject, TodayIntent.Share.SaveImage)
+        send(subject, TodayIntent.Share.SaveImageResult(isSuccess = true))
+        send(subject, TodayIntent.Share.ShowShareQuote)
+        send(subject, TodayIntent.Share.SaveImage)
+        send(subject, TodayIntent.Share.SaveImageResult(isSuccess = false))
+
+        assertEquals(TodayShareState(), subject.viewModel.state.value.share)
+        assertEquals(
+            listOf(
+                TodayEffect.Share.SaveImage(ShareKindValue.QUOTE),
+                TodayEffect.ShowMessage(Res.string.today_image_saved),
+                TodayEffect.Share.SaveImage(ShareKindValue.QUOTE),
+                TodayEffect.ShowMessage(Res.string.today_image_save_failed),
+            ),
+            effects,
+        )
+        assertEquals("quote", subject.analytics.events.first().second["kind"])
+        assertEquals("save", subject.analytics.events.first().second["action"])
+    }
+
+    @Test
+    fun `a failed share shows a message and closing drops the busy state`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        val effects = mutableListOf<TodayEffect>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { subject.viewModel.effect.toList(effects) }
+
+        send(subject, TodayIntent.Share.ShowShareDay)
+        send(subject, TodayIntent.Share.ShareImage)
+        send(subject, TodayIntent.Share.ShareImageResult(isSuccess = false))
+
+        assertEquals(TodayShareState(), subject.viewModel.state.value.share)
+        assertEquals(TodayEffect.ShowMessage(Res.string.today_image_share_failed), effects.last())
+    }
+
+    @Test
+    fun `sharing without an open sheet does nothing`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        send(subject, TodayIntent.Share.ShareImage)
+
+        assertFalse(subject.viewModel.state.value.share.isPreparingImage)
+        assertTrue(subject.analytics.events.isEmpty())
+    }
 
     @Test
     fun `opening items and shortcuts sends the matching navigation`() = todayTest(start = "2026-12-08T08:00") { subject ->

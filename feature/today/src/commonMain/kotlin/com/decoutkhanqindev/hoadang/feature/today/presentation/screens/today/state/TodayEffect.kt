@@ -1,6 +1,17 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state
 
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
+import org.jetbrains.compose.resources.StringResource
+
 sealed interface TodayEffect {
+    data class ShowMessage(val message: StringResource) : TodayEffect
+
+    sealed interface Share : TodayEffect {
+        data class ShareImage(val kind: ShareKindValue) : Share
+
+        data class SaveImage(val kind: ShareKindValue) : Share
+    }
+
     sealed interface Day : TodayEffect {
         data class NavigateToDayDetail(val dateIso: String) : Day
     }

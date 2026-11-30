@@ -4,6 +4,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
@@ -11,16 +13,26 @@ import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.image.toPngBytes
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
+import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day_text
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_quote_text
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -33,9 +45,44 @@ fun TodayScreen(
     val tag = LocalTag.current
     val scrollState = rememberScrollState()
     val isScrollAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
+    val shareManager = koinInject<ShareManager>()
+    val shareLayer = rememberGraphicsLayer()
+    val toastState = rememberAppToastState()
+    val dayShareText = state.day.leaf
+        ?.let { stringResource(Res.string.today_share_day_text, it.shareDate, it.lunarShort, it.dayCanChi) }
+        .orEmpty()
+    val quoteShareText = state.quote?.let { stringResource(Res.string.today_share_quote_text, it.text, it.source) }.orEmpty()
+    val latestDayShareText by rememberUpdatedState(dayShareText)
+    val latestQuoteShareText by rememberUpdatedState(quoteShareText)
 
     LaunchedWithLifecycleEffect {
         coroutineScope {
+            val screenScope = this
+            launch {
+                viewModel.effect.filterIsInstance<TodayEffect.Share>().collectCatching(
+                    block = { effect ->
+                        val png = shareLayer.toPngBytes()
+                            .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }
+                            .getOrNull()
+                        when (effect) {
+                            is TodayEffect.Share.ShareImage -> {
+                                val text = if (effect.kind == ShareKindValue.QUOTE) latestQuoteShareText else latestDayShareText
+                                if (png != null) shareManager.shareImage(png, text)
+                                viewModel.onIntent(TodayIntent.Share.ShareImageResult(isSuccess = png != null))
+                            }
+                            is TodayEffect.Share.SaveImage ->
+                                viewModel.onIntent(TodayIntent.Share.SaveImageResult(isSuccess = png != null && shareManager.saveImage(png)))
+                        }
+                    },
+                    catch = { e -> log(tag).e(e) { "Share effect failed" } },
+                )
+            }
+            launch {
+                viewModel.effect.filterIsInstance<TodayEffect.ShowMessage>().collectCatching(
+                    block = { effect -> screenScope.launch { toastState.show(getString(effect.message)) } },
+                    catch = { e -> log(tag).e(e) { "Message effect failed" } },
+                )
+            }
             launch {
                 viewModel.effect.filterIsInstance<TodayEffect.Day>().collectCatching(
                     block = { effect ->
@@ -74,6 +121,8 @@ fun TodayScreen(
         state = state,
         onIntent = viewModel::onIntent,
         scrollState = scrollState,
+        shareLayer = shareLayer,
+        toastState = toastState,
     )
 }
 

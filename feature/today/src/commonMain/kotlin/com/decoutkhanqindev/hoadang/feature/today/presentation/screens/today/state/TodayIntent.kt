@@ -34,6 +34,24 @@ sealed interface TodayIntent {
         data object ConfirmPickerDate : Picker
     }
 
+    sealed interface Share : TodayIntent {
+        data object ShowShareDay : Share
+
+        data object DismissShareDay : Share
+
+        data object ShowShareQuote : Share
+
+        data object DismissShareQuote : Share
+
+        data object ShareImage : Share
+
+        data object SaveImage : Share
+
+        data class ShareImageResult(val isSuccess: Boolean) : Share
+
+        data class SaveImageResult(val isSuccess: Boolean) : Share
+    }
+
     sealed interface Upcoming : TodayIntent {
         data class OpenUpcomingItem(val item: UpcomingUiModel) : Upcoming
 

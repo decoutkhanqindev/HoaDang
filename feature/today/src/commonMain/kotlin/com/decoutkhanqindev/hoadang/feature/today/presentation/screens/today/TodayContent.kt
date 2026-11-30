@@ -8,6 +8,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,7 +30,10 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,8 +49,13 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareCard
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTieTag
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
@@ -56,9 +65,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
@@ -98,6 +109,10 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.today_retry
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_lunar
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_ram
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_settings
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_quote
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_quote_date
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_quote_title
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_title
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_anniversary
@@ -123,6 +138,8 @@ fun TodayContent(
     onIntent: (TodayIntent) -> Unit,
     modifier: Modifier = Modifier,
     scrollState: ScrollState = rememberScrollState(),
+    shareLayer: GraphicsLayer = rememberGraphicsLayer(),
+    toastState: AppToastState = rememberAppToastState(),
 ) {
     val c = LocalAppColors.current
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
@@ -164,7 +181,7 @@ fun TodayContent(
                     UpcomingSection(upcoming = state.upcoming, onIntent = onIntent)
                     PracticeSection(onIntent = onIntent)
                 }
-                state.quote?.let { QuoteSection(quote = it) }
+                state.quote?.let { QuoteSection(quote = it, onIntent = onIntent) }
             }
         }
 
@@ -180,6 +197,62 @@ fun TodayContent(
             picker = state.picker.picker,
             onIntent = onIntent,
         )
+        ShareSheets(state = state, shareLayer = shareLayer, onIntent = onIntent)
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(16.dp),
+        )
+    }
+}
+
+@Composable
+private fun ShareSheets(
+    state: TodayState,
+    shareLayer: GraphicsLayer,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val share = state.share
+    val leaf = state.day.leaf
+    val quote = state.quote
+
+    AppShareSheet(
+        isVisible = share.showShareDay && leaf != null,
+        title = stringResource(Res.string.today_share_day),
+        onShare = { onIntent(TodayIntent.Share.ShareImage) },
+        onSave = { onIntent(TodayIntent.Share.SaveImage) },
+        onDismiss = { onIntent(TodayIntent.Share.DismissShareDay) },
+        isBusy = share.isPreparingImage,
+    ) {
+        if (leaf != null) {
+            AppShareCard(exportLayer = shareLayer) { DayLeaf(leaf = leaf) }
+        }
+    }
+    AppShareSheet(
+        isVisible = share.showShareQuote && quote != null && leaf != null,
+        title = stringResource(Res.string.today_share_quote_title),
+        onShare = { onIntent(TodayIntent.Share.ShareImage) },
+        onSave = { onIntent(TodayIntent.Share.SaveImage) },
+        onDismiss = { onIntent(TodayIntent.Share.DismissShareQuote) },
+        isBusy = share.isPreparingImage,
+    ) {
+        if (quote != null && leaf != null) {
+            AppShareCard(
+                exportLayer = shareLayer,
+                contentWidth = 300.dp,
+                footer = {
+                    BasicText(
+                        text = stringResource(Res.string.today_share_quote_date, leaf.shareDate, leaf.lunarText),
+                        color = { c.primaryDeep },
+                        style = LabelLargeSemiBold,
+                    )
+                },
+            ) {
+                QuoteCard(quote = quote)
+            }
+        }
     }
 }
 
@@ -209,6 +282,11 @@ private fun TodayTopBar(
             )
         }
         AppIconButton(
+            icon = DesignRes.drawable.ic_share_network,
+            contentDescription = stringResource(Res.string.today_share_day),
+            onClick = { onIntent(TodayIntent.Share.ShowShareDay) },
+        )
+        AppIconButton(
             icon = DesignRes.drawable.ic_gear_six,
             contentDescription = stringResource(Res.string.today_settings),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToSettings) },
@@ -230,7 +308,7 @@ private fun DayLeafSection(
             onSwipeNext = { onIntent(TodayIntent.Day.SelectNextDay) },
             canTear = !state.day.isLeafFading,
         ) { shownLeaf, leafModifier ->
-            DayLeaf(leaf = shownLeaf, onIntent = onIntent, modifier = leafModifier)
+            DayLeaf(leaf = shownLeaf, modifier = leafModifier, onIntent = onIntent)
         }
 
         else -> LoadingSkeleton()
@@ -240,8 +318,8 @@ private fun DayLeafSection(
 @Composable
 private fun DayLeaf(
     leaf: DayLeafUiModel,
-    onIntent: (TodayIntent) -> Unit,
     modifier: Modifier = Modifier,
+    onIntent: ((TodayIntent) -> Unit)? = null,
 ) {
     val muted = LocalAppColors.current.textMuted
     val hourLabels = remember { Chi.entries.map(::chiName) }
@@ -271,24 +349,26 @@ private fun DayLeaf(
             leaf.solarTerm,
         ),
         modifier = modifier,
-        onSolarDayClick = { onIntent(TodayIntent.Picker.ShowDatePicker) },
-        actions = {
-            AppTextButton(
-                text = stringResource(Res.string.today_previous_day),
-                onClick = { onIntent(TodayIntent.Day.SelectPreviousDay) },
-                color = muted,
-                leadingIcon = DesignRes.drawable.ic_caret_left,
-            )
-            AppTextButton(
-                text = stringResource(Res.string.today_day_detail),
-                onClick = { onIntent(TodayIntent.Day.NavigateToDayDetail) },
-            )
-            AppTextButton(
-                text = stringResource(Res.string.today_next_day),
-                onClick = { onIntent(TodayIntent.Day.SelectNextDay) },
-                color = muted,
-                trailingIcon = DesignRes.drawable.ic_caret_right,
-            )
+        onSolarDayClick = onIntent?.let { { it(TodayIntent.Picker.ShowDatePicker) } },
+        actions = onIntent?.let { send ->
+            {
+                AppTextButton(
+                    text = stringResource(Res.string.today_previous_day),
+                    onClick = { send(TodayIntent.Day.SelectPreviousDay) },
+                    color = muted,
+                    leadingIcon = DesignRes.drawable.ic_caret_left,
+                )
+                AppTextButton(
+                    text = stringResource(Res.string.today_day_detail),
+                    onClick = { send(TodayIntent.Day.NavigateToDayDetail) },
+                )
+                AppTextButton(
+                    text = stringResource(Res.string.today_next_day),
+                    onClick = { send(TodayIntent.Day.SelectNextDay) },
+                    color = muted,
+                    trailingIcon = DesignRes.drawable.ic_caret_right,
+                )
+            }
         },
     )
 }
@@ -462,12 +542,32 @@ private fun PracticeSection(onIntent: (TodayIntent) -> Unit) {
 }
 
 @Composable
-private fun QuoteSection(quote: QuoteUiModel) {
+private fun QuoteSection(
+    quote: QuoteUiModel,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    SectionTitle(text = stringResource(Res.string.today_quote))
+    QuoteCard(quote = quote) {
+        AppIconButton(
+            icon = DesignRes.drawable.ic_share_network,
+            contentDescription = stringResource(Res.string.today_share_quote),
+            onClick = { onIntent(TodayIntent.Share.ShowShareQuote) },
+            modifier = Modifier.align(Alignment.BottomEnd),
+            iconSize = 22.dp,
+        )
+    }
+}
+
+@Composable
+private fun QuoteCard(
+    quote: QuoteUiModel,
+    modifier: Modifier = Modifier,
+    action: @Composable BoxScope.() -> Unit = {},
+) {
     val c = LocalAppColors.current
 
-    SectionTitle(text = stringResource(Res.string.today_quote))
     AppGlass(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
         Column(
@@ -478,6 +578,7 @@ private fun QuoteSection(quote: QuoteUiModel) {
             BasicText(text = quote.text, color = { c.textPrimary }, style = ReadingMedium)
             BasicText(text = quote.source, color = { c.textMuted }, style = BodySmallSemiBold)
         }
+        action()
     }
 }
 
@@ -486,6 +587,9 @@ private fun previewLeaf(date: LocalDate, isToday: Boolean, hasHours: Boolean = t
     weekday = if (date.day == 8) "Thứ Ba" else "Thứ Tư",
     monthYear = "Tháng 12 · 2026",
     dayMonth = "${date.day} tháng 12",
+    shareDate = "Thứ Ba, ${date.day}/12/2026",
+    lunarShort = "30/10",
+    lunarText = "30 tháng 10",
     solarDay = date.day.toString(),
     sealLabel = if (date.day == 23) Res.string.today_seal_ram else Res.string.today_seal_lunar,
     lunarDay = if (date.day == 23) "15" else "30",
