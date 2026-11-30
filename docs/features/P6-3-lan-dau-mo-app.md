@@ -23,7 +23,7 @@ Tối đa 5 bước, bước nào cũng bỏ qua được, không đăng ký; ch
 
 ### `SplashScreen` (1.1, ở `shared`)
 
-`SplashViewModel` đọc song song: `AppShellPrefs`, `MeditationPrefs.activeSession`, `LaunchTarget` đang chờ (nếu có), và nạp trước dữ liệu hôm nay (`GetCalendarDayUseCase(today)`). Hết hoạt cảnh 960 ms và có đủ dữ liệu (hoặc quá 1,6 giây) thì phát Effect `NavigateTo(backStack)` theo bảng đích của flow-01 mục 1.1.
+`SplashViewModel` đọc song song: `AppShellPrefs`, `MeditationPrefs.activeSession`, `LaunchTarget` đang chờ (nếu có), và nạp trước dữ liệu hôm nay (`GetCalendarDayUseCase(today)`). Màn báo trình tự 960 ms đã chạy xong (`SplashIntent.EntranceShown`), đợi thêm 500 ms, và có đủ dữ liệu (hoặc quá 1,6 giây) thì phát Effect `NavigateTo(backStack)` theo bảng đích của flow-01 mục 1.1.
 
 ```kotlin
 data class SplashState(
@@ -128,7 +128,7 @@ data class OnboardingReminderState(
 | # | Lớp | Ca | Kỳ vọng |
 |---|---|---|---|
 | P63-1 | `Unit` (Splash ViewModel) | Chưa xong lần đầu; đã xong; đã xong + `LaunchTarget.Prayer`; chưa xong + `LaunchTarget`; có `activeSession` | 1.2; `[Main(TODAY)]`; back stack của đích; 1.2; `[Main(PRACTICE), Meditation]` |
-| P63-2 | `Unit` (đồng hồ coroutine giả) | Dữ liệu về sau 50 ms; sau 3 giây | Đi ở 960 ms; đi ở 1,6 giây |
+| P63-2 | `Unit` (đồng hồ coroutine giả) | Chưa báo xong trình tự; dữ liệu về sau 50 ms, báo xong ở 960 ms; dữ liệu về sau 3 giây | Không đi; đi 500 ms sau khi báo xong; đi ở 1,6 giây |
 | P63-3 | `Unit` (ViewModel) | "Bỏ qua" ở từng bước | 1.2 → Hôm nay, `isOnboardingDone`; 1.3 → 1.4; 1.4 → 1.5; 1.5 → 1.6 không hỏi quyền; 1.6 → Hôm nay |
 | P63-4 | `Unit` (ViewModel) | "Bật nhắc" khi cho; từ chối; Android 12 | `PlanRemindersUseCase` gọi, sang 1.6 sau 600 ms; sang 1.6 ngay, không gọi; gọi, không hỏi quyền |
 | P63-5 | `UI JVM` (`FakeAnalytics`) | Đi hết 5 bước, bỏ qua bước 4 | `onboarding_step` 5 lần đúng `step` / `action`; `onboarding_complete` một lần với `notif_granted = false` |

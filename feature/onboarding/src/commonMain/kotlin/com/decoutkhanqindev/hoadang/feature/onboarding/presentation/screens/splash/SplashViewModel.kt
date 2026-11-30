@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.spla
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashState
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashTarget
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
@@ -17,11 +18,17 @@ import kotlinx.coroutines.withTimeoutOrNull
 class SplashViewModel(
     private val dataStoreManager: DataStoreManager,
 ) : BaseViewModel<SplashState, SplashIntent, SplashEffect>(SplashState()) {
+    private val entranceShown = CompletableDeferred<Unit>()
+
     init {
         chooseTarget()
     }
 
-    override fun onIntent(intent: SplashIntent) = Unit
+    override fun onIntent(intent: SplashIntent) {
+        when (intent) {
+            SplashIntent.EntranceShown -> entranceShown.complete(Unit)
+        }
+    }
 
     private fun chooseTarget() {
         viewModelScope.launch {
@@ -31,7 +38,8 @@ class SplashViewModel(
                     dataStoreManager.meditation.filterNotNull().first()
                 }
             }
-            delay(MIN_SHOW_MILLIS)
+            entranceShown.await()
+            delay(HOLD_AFTER_ENTRANCE_MILLIS)
             prefsReady.await()
             val isOnboardingDone = dataStoreManager.appShell.value?.isOnboardingDone ?: false
             val hasActiveSession = dataStoreManager.meditation.value?.activeSession != null
@@ -45,7 +53,7 @@ class SplashViewModel(
     }
 
     companion object {
-        const val MIN_SHOW_MILLIS = 960L
+        const val HOLD_AFTER_ENTRANCE_MILLIS = 500L
         const val MAX_WAIT_MILLIS = 1_600L
     }
 }

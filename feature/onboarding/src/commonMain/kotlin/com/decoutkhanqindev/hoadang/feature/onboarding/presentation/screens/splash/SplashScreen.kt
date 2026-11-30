@@ -32,5 +32,5 @@ fun SplashScreen(
         }
     }
 
-    SplashContent()
+    SplashContent(onIntent = viewModel::onIntent)
 }

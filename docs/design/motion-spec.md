@@ -128,8 +128,8 @@ Mở app (1.1):
   | 360–700 ms | Dấu app phóng 0,86 → 1 (`spring.press`) |
   | 560–860 ms | Tên app hiện |
   | 680–960 ms | Dòng phụ hiện |
-  | 960 ms về sau | Đứng yên tới khi dữ liệu ngày hôm nay sẵn sàng |
-- Đọc dữ liệu thường chỉ vài chục ms. Hoạt cảnh không kéo dài thêm để chờ: xong 960 ms là đi tiếp. Dữ liệu chưa sẵn thì đứng yên, hoa sen trôi rất chậm (mục dưới), tối đa 1,6 giây rồi vẫn sang màn sau, phần còn thiếu hiện khung xương.
+  | 960–1 460 ms | Đứng yên 500 ms sau khi trình tự chạy xong (Khang chốt 30/11/2026) |
+- Chỉ sang màn sau khi trình tự đã chạy xong, rồi đứng yên thêm 500 ms (Khang chốt 30/11/2026); mức Giảm / Tối thiểu không có trình tự nên chỉ đứng 500 ms. Đọc dữ liệu thường chỉ vài chục ms. Dữ liệu chưa sẵn thì đứng yên, hoa sen trôi rất chậm (mục dưới), tối đa 1,6 giây tính từ lúc mở rồi vẫn sang màn sau, phần còn thiếu hiện khung xương.
 - Sang màn sau:
   - tấm kính co lại và mờ đi, `motion.base`;
   - hoa sen trôi sang chỗ của màn Chào (1.2) hoặc Hôm nay (2.1);

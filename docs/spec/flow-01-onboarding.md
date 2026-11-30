@@ -39,7 +39,7 @@
 
 - Tấm kính 260 ở giữa (y 250): `AppLogo` 96 (tờ lịch có đèn hoa sen), "Hoa Đăng" (tiêu đề 30), "Lịch âm · Lễ Việt · Tu tập". Hai hoa sen nền.
 - Màn chờ của hệ thống trước đó (Android 12+: splash của hệ thống; iOS: launch screen tĩnh) dùng nền `Background/Ground` và dấu app ở giữa để nối liền (motion-spec mục 6).
-- Trình tự hiện 0–960 ms theo motion-spec mục 6; xong là đi tiếp, dữ liệu chưa sẵn thì chờ tối đa 1,6 giây rồi vẫn đi.
+- Trình tự hiện 0–960 ms theo motion-spec mục 6; xong thì đứng thêm 500 ms rồi đi tiếp (Khang chốt 30/11/2026), dữ liệu chưa sẵn thì chờ tối đa 1,6 giây rồi vẫn đi.
 - Đích:
 
   | Điều kiện | Đi tới |

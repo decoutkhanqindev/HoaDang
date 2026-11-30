@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashTarget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -68,29 +69,40 @@ class SplashViewModelTest {
         return viewModel.state.value.target
     }
 
+    private suspend fun TestScope.targetAfterEntrance(viewModel: SplashViewModel, millis: Long): SplashTarget? {
+        viewModel.onIntent(SplashIntent.EntranceShown)
+        return targetAfter(viewModel, millis)
+    }
+
     @Test
     fun `first open goes to onboarding`() = splashTest(prefs(isOnboardingDone = false, hasActiveSession = false)) {
-        assertEquals(SplashTarget.ONBOARDING, targetAfter(it, 2_000))
+        assertEquals(SplashTarget.ONBOARDING, targetAfterEntrance(it, 2_000))
     }
 
     @Test
     fun `a later open goes to the main tabs`() = splashTest(prefs(isOnboardingDone = true, hasActiveSession = false)) {
-        assertEquals(SplashTarget.MAIN, targetAfter(it, 2_000))
+        assertEquals(SplashTarget.MAIN, targetAfterEntrance(it, 2_000))
     }
 
     @Test
     fun `a running meditation reopens the meditation`() = splashTest(prefs(isOnboardingDone = true, hasActiveSession = true)) {
-        assertEquals(SplashTarget.MEDITATION, targetAfter(it, 2_000))
+        assertEquals(SplashTarget.MEDITATION, targetAfterEntrance(it, 2_000))
     }
 
     @Test
     fun `onboarding comes before a running meditation`() = splashTest(prefs(isOnboardingDone = false, hasActiveSession = true)) {
-        assertEquals(SplashTarget.ONBOARDING, targetAfter(it, 2_000))
+        assertEquals(SplashTarget.ONBOARDING, targetAfterEntrance(it, 2_000))
     }
 
     @Test
-    fun `fast data still waits for the 960 ms entrance`() = splashTest(prefs(isOnboardingDone = true, hasActiveSession = false)) {
-        assertNull(targetAfter(it, SplashViewModel.MIN_SHOW_MILLIS - 1))
+    fun `the splash stays until the entrance animation ends`() = splashTest(prefs(isOnboardingDone = true, hasActiveSession = false)) {
+        assertNull(targetAfter(it, 5_000))
+    }
+
+    @Test
+    fun `fast data still waits 500 ms after the entrance animation`() = splashTest(prefs(isOnboardingDone = true, hasActiveSession = false)) {
+        assertNull(targetAfter(it, 960))
+        assertNull(targetAfterEntrance(it, SplashViewModel.HOLD_AFTER_ENTRANCE_MILLIS - 1))
         assertEquals(SplashTarget.MAIN, targetAfter(it, 1))
     }
 
@@ -99,7 +111,7 @@ class SplashViewModelTest {
         prefs = prefs(isOnboardingDone = true, hasActiveSession = false),
         dataDelayMillis = 3_000,
     ) {
-        assertNull(targetAfter(it, SplashViewModel.MAX_WAIT_MILLIS - 1))
+        assertNull(targetAfterEntrance(it, SplashViewModel.MAX_WAIT_MILLIS - 1))
         assertEquals(SplashTarget.ONBOARDING, targetAfter(it, 1))
     }
 }

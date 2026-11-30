@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -33,26 +35,33 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLogo
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape30dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.splash_hoa_dang
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.splash_lich_am_le_viet_tu_tap
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun SplashContent(modifier: Modifier = Modifier) {
+fun SplashContent(
+    onIntent: (SplashIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val c = LocalAppColors.current
     val isAnimated = LocalMotionLevel.current == MotionLevel.FULL && !LocalInspectionMode.current
     val elapsed = remember { Animatable(if (isAnimated) 0f else 960f) }
+    val currentOnIntent by rememberUpdatedState(onIntent)
 
     LaunchedEffect(elapsed) {
         elapsed.animateTo(960f, tween(durationMillis = 960, easing = LinearEasing))
+        currentOnIntent(SplashIntent.EntranceShown)
     }
 
     Box(
@@ -67,20 +76,20 @@ fun SplashContent(modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center,
         ) {
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_blue,
                 modifier = Modifier
                     .offset(x = (-115).dp, y = (-130).dp)
                     .bloom { elapsed.value },
                 size = 150.dp,
-                tint = c.primaryMain,
+                alpha = c.lotusAlpha,
             )
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_red,
                 modifier = Modifier
                     .offset(x = 108.dp, y = 72.dp)
                     .bloom { elapsed.value },
                 size = 156.dp,
-                tint = c.accentRed,
+                alpha = c.lotusAlpha,
             )
         }
         AppGlass(
@@ -145,17 +154,17 @@ private fun phase(elapsedMillis: Float, startMillis: Float, endMillis: Float, ea
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SplashContentPreview() {
-    Theme { SplashContent() }
+    Theme { SplashContent(onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SplashContentDarkPreview() {
-    Theme(isDark = true) { SplashContent() }
+    Theme(isDark = true) { SplashContent(onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun SplashContentLargeFontPreview() {
-    Theme { SplashContent() }
+    Theme { SplashContent(onIntent = {}) }
 }
