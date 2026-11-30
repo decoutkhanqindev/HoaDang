@@ -11,15 +11,14 @@ import kotlin.test.assertEquals
 
 class TypographyTest {
     private val fonts = AppFonts(
-        spectral = FontFamily.Serif,
         archivo = FontFamily.SansSerif,
-        anton = FontFamily.Monospace,
+        archivoExtraCondensed = FontFamily.Monospace,
     )
     private val typography = appTypography(fonts)
 
     @Test
-    fun `appTypography DisplayLarge has correct Spectral 700 38 48`() {
-        assertEquals(fonts.spectral, typography.displayLarge.fontFamily)
+    fun `appTypography DisplayLarge has correct Archivo 700 38 48`() {
+        assertEquals(fonts.archivo, typography.displayLarge.fontFamily)
         assertEquals(FontWeight.Bold, typography.displayLarge.fontWeight)
         assertEquals(38.sp, typography.displayLarge.fontSize)
         assertEquals(48.sp, typography.displayLarge.lineHeight)
@@ -35,7 +34,8 @@ class TypographyTest {
 
     @Test
     fun `appTypography Number150 is the biggest Number row`() {
-        assertEquals(fonts.anton, typography.number150.fontFamily)
+        assertEquals(fonts.archivoExtraCondensed, typography.number150.fontFamily)
+        assertEquals(FontWeight.ExtraBold, typography.number150.fontWeight)
         assertEquals(150.sp, typography.number150.fontSize)
         assertEquals(132.sp, typography.number150.lineHeight)
     }
