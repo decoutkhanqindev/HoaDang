@@ -43,4 +43,27 @@
     <string name="today_picker_lunar_subtitle">Dương lịch %1$s – %2$s</string>
     <string name="today_picker_selected">%1$s · %2$s, %3$s</string>
     <string name="today_picker_cell">%1$s %2$s, %3$s</string>
+    <string name="day_detail_title">Chi tiết ngày</string>
+    <string name="day_detail_today_line">%1$s · HÔM NAY</string>
+    <string name="day_detail_date">%1$d tháng %2$d, %3$d</string>
+    <string name="day_detail_day">NGÀY</string>
+    <string name="day_detail_month">THÁNG</string>
+    <string name="day_detail_year">NĂM</string>
+    <string name="day_detail_solar_term">TIẾT KHÍ</string>
+    <string name="day_detail_good_hours">Giờ hoàng đạo</string>
+    <string name="day_detail_current_hour">Viền đỏ là giờ đang tới: giờ %1$s, %2$s %3$s.</string>
+    <string name="day_detail_period_morning">sáng</string>
+    <string name="day_detail_period_noon">trưa</string>
+    <string name="day_detail_period_afternoon">chiều</string>
+    <string name="day_detail_period_evening">tối</string>
+    <string name="day_detail_period_night">đêm</string>
+    <string name="day_detail_good_for">Nên làm</string>
+    <string name="day_detail_avoid_for">Nên tránh</string>
+    <string name="day_detail_stars">Sao tốt, sao xấu</string>
+    <string name="day_detail_good_stars">SAO TỐT</string>
+    <string name="day_detail_bad_stars">SAO XẤU</string>
+    <string name="day_detail_clashing_ages">Tuổi xung với ngày</string>
+    <string name="day_detail_reference">Nội dung mang tính tham khảo, theo sách lịch vạn sự cổ truyền.</string>
+    <string name="day_detail_prayer_mung1">Văn khấn mùng 1</string>
+    <string name="day_detail_prayer_ram">Văn khấn rằm</string>
 </resources>

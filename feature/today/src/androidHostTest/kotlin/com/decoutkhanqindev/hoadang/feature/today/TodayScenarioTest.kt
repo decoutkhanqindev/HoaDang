@@ -20,6 +20,11 @@ class TodayScenarioTest {
     }
 
     @Test
+    fun `F01-10 day detail hides the blocks without rules`() = runComposeUiTest {
+        detailShowsOnlyKnownBlocksScenario()
+    }
+
+    @Test
     fun `F01-14 the leaf reads as one sentence`() = runComposeUiTest {
         leafReadsAsOneSentenceScenario()
     }

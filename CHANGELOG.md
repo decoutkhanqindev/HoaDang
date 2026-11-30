@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M6-3: chi tiết ngày 2.5 (máy nhà)
+
+- Màn "Chi tiết ngày" thật: ngày dương, âm, can chi ngày / tháng / năm, tiết khí, giờ hoàng đạo kèm khung giờ và giờ đang tới, nút "Văn khấn mùng 1 / rằm" (kể cả khi trùng dịp lễ), "Tạo sự kiện ngày này"; khối lịch vạn sự chưa có quy tắc thì ẩn; gửi `day_view` nguồn `detail` (`plans/build-log.md`, dòng "M6-3"; quyết định flow-02 mục 20–23).
+
 ### M6-2: chọn ngày 2.4 (máy nhà)
 
 - Chạm số ngày trên tờ lịch mở sheet "Chọn ngày": theo dương lịch hoặc âm lịch (có tháng nhuận), nút tháng trước / sau tắt ở biên 1900 / 2100, "Hôm nay", "Xem ngày này" đổi tờ lịch bằng mờ chéo; gửi `day_view` nguồn `picker` (`plans/build-log.md`, dòng "M6-2"; quyết định flow-02 mục 15–19).

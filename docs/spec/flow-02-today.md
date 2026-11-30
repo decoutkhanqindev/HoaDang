@@ -1697,3 +1697,7 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
 | 17 | Dòng phụ dưới tiêu đề 2.4 | Dương: `Tháng 10 và 11 âm lịch, năm Bính Ngọ` (khác năm âm: `Tháng 12 năm Bính Ngọ và tháng 1 năm Đinh Mùi âm lịch`); âm: `Dương lịch 9/11 – 8/12/2026` | Bản vẽ chỉ có chế độ dương |
 | 18 | Chuyển chế độ dương / âm | Lưới về tháng chứa ngày đang chọn ở chế độ mới; mỗi lần mở sheet bắt đầu ở chế độ dương với ngày đang xem | |
 | 19 | Biên 1900 / 2100 | Nút tháng tắt khi tháng trước / sau nằm ngoài 1900-01-31 … 2100-12-31; ô ngoài khoảng không chọn được | F01-8 |
+| 20 | Bài khấn của nút "Văn khấn mùng 1 / rằm" ở 2.5 | `GetMoonDayPrayerUseCase(lunarDay)` (UseCase mới ở `core:domain`): bài của dịp `LunarMonthly` cùng ngày âm, kể cả khi rằm trùng dịp lễ (Rằm tháng Giêng, Vu Lan) | `ObserveDayItemsUseCase` bỏ thẻ rằm khi trùng dịp lễ nên không dùng được |
+| 21 | Khối lịch vạn sự ở 2.5 khi gói nội dung chưa có quy tắc | `AlmanacDay` mới có giờ hoàng đạo: nhãn hoàng đạo / trực, "Nên làm / tránh", "Sao", "Tuổi xung" có sẵn trong State và Content nhưng ViewModel để rỗng nên ẩn (quyết định 3); dòng "tham khảo" chỉ hiện khi có ít nhất một khối | F01-10 |
+| 22 | Vào màn 2.5 | Chưa có shared element (quyết định 14); các thẻ vào so le 60 ms, trôi lên 16 dp (`motion.enter`); mức giảm: cùng mờ dần 150 ms; tối thiểu: hiện ngay | motion-spec mục 10 |
+| 23 | Câu "giờ đang tới" ở 2.5 | Tính một lần khi mở màn, không chạy đồng hồ như 2.1 | Màn xem nhanh, quay về 2.1 thì có đồng hồ |

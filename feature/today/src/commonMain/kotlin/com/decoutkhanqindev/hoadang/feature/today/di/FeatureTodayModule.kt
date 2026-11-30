@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.today.di
 
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import kotlinx.datetime.TimeZone
 import org.koin.core.module.dsl.viewModel
@@ -14,6 +15,16 @@ val featureTodayModule = module {
             observeMonthGridUseCase = get(),
             dataStoreManager = get(),
             permissionManager = get(),
+            analytics = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel { (dateIso: String) ->
+        DayDetailViewModel(
+            dateIso = dateIso,
+            getCalendarDayUseCase = get(),
+            getMoonDayPrayerUseCase = get(),
             analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },

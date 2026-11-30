@@ -29,6 +29,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingI
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgressUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayersByCategoryUseCase
@@ -80,6 +81,7 @@ val domainModule = module {
     factoryOf(::ObserveInProgressUseCase)
     factoryOf(::ObserveTodayPracticeUseCase)
     factoryOf(::RecordPracticeSessionUseCase)
+    factoryOf(::GetMoonDayPrayerUseCase)
     factoryOf(::GetPrayerCategoriesUseCase)
     factoryOf(::GetPrayerUseCase)
     factoryOf(::GetPrayersByCategoryUseCase)
