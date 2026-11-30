@@ -1,0 +1,592 @@
+package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.calendar.chiName
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateStub
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDayLeaf
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTieTag
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayState
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayUpcomingState
+import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_chip_today
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_create_event
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_day_detail
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_day_items
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_error
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_leaf_description
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_lunar_year
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_next_day
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_practice
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_practice_instrument
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_practice_meditation
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_practice_sutras
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_previous_day
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_quote
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_quote_mark
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_retry
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_lunar
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_ram
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_settings
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_title
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_anniversary
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_days_ago
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_days_left
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_lunar
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_month
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_moon_today
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_moon_tomorrow
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_prayer_mung1
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_prayer_ram
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_today
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_tomorrow
+import com.decoutkhanqindev.hoadang.feature.today.resources.today_upcoming_with_reminder
+import kotlinx.coroutines.delay
+import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.stringResource
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
+
+@Composable
+fun TodayContent(
+    state: TodayState,
+    onIntent: (TodayIntent) -> Unit,
+    modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState(),
+) {
+    val c = LocalAppColors.current
+    val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
+    val day = state.day
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(c.ground),
+    ) {
+        AppIllustration(
+            image = DesignRes.drawable.ill_lotus,
+            modifier = Modifier.offset(x = 214.dp, y = 96.dp),
+            size = 200.dp,
+            tint = c.lotusRed,
+        )
+        AppIllustration(
+            image = DesignRes.drawable.ill_lotus,
+            modifier = Modifier.offset(x = (-120).dp, y = 566.dp),
+            size = 250.dp,
+            tint = c.lotusBlue,
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .padding(start = 16.dp, top = 58.dp, end = 16.dp, bottom = 24.dp),
+        ) {
+            DayLeafSection(state = state, onIntent = onIntent)
+            if (day.isOtherDay) {
+                DayItemsSection(day = day, onIntent = onIntent)
+            } else {
+                if (state.isPracticeFirst) {
+                    PracticeSection(onIntent = onIntent)
+                    UpcomingSection(upcoming = state.upcoming, onIntent = onIntent)
+                } else {
+                    UpcomingSection(upcoming = state.upcoming, onIntent = onIntent)
+                    PracticeSection(onIntent = onIntent)
+                }
+                state.quote?.let { QuoteSection(quote = it) }
+            }
+        }
+
+        TodayTopBar(
+            title = if (day.isOtherDay) day.leaf?.dayMonth.orEmpty() else stringResource(Res.string.today_title),
+            isOtherDay = day.isOtherDay,
+            isScrolled = isScrolled,
+            onIntent = onIntent,
+        )
+    }
+}
+
+@Composable
+private fun TodayTopBar(
+    title: String,
+    isOtherDay: Boolean,
+    isScrolled: Boolean,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    val fadeMillis = if (LocalMotionLevel.current == MotionLevel.MINIMAL) 0 else 150
+
+    AppTopBar(
+        title = title,
+        isLarge = !isScrolled,
+        isScrolled = isScrolled,
+    ) {
+        AnimatedVisibility(
+            visible = isOtherDay,
+            enter = fadeIn(tween(fadeMillis)),
+            exit = fadeOut(tween(fadeMillis)),
+        ) {
+            AppChip(
+                text = stringResource(Res.string.today_chip_today),
+                isSelected = false,
+                onClick = { onIntent(TodayIntent.Day.SelectToday) },
+            )
+        }
+        AppIconButton(
+            icon = DesignRes.drawable.ic_gear_six,
+            contentDescription = stringResource(Res.string.today_settings),
+            onClick = { onIntent(TodayIntent.Upcoming.NavigateToSettings) },
+        )
+    }
+}
+
+@Composable
+private fun DayLeafSection(
+    state: TodayState,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    val leaf = state.day.leaf
+    when {
+        state.hasError -> ErrorCard(onRetry = { onIntent(TodayIntent.Day.ReloadDay) })
+        leaf != null -> TearableDayLeaf(
+            leaf = leaf,
+            onSwipePrevious = { onIntent(TodayIntent.Day.SelectPreviousDay) },
+            onSwipeNext = { onIntent(TodayIntent.Day.SelectNextDay) },
+        ) { shownLeaf, leafModifier ->
+            DayLeaf(leaf = shownLeaf, onIntent = onIntent, modifier = leafModifier)
+        }
+
+        else -> LoadingSkeleton()
+    }
+}
+
+@Composable
+private fun DayLeaf(
+    leaf: DayLeafUiModel,
+    onIntent: (TodayIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val muted = LocalAppColors.current.textMuted
+    val hourLabels = remember { Chi.entries.map(::chiName) }
+
+    AppDayLeaf(
+        weekday = leaf.weekday,
+        monthYear = leaf.monthYear,
+        solarDay = leaf.solarDay,
+        sealLabel = stringResource(leaf.sealLabel),
+        lunarDay = leaf.lunarDay,
+        lunarMonth = leaf.lunarMonth,
+        lunarYear = stringResource(Res.string.today_lunar_year, leaf.lunarYear),
+        dayCanChi = leaf.dayCanChi,
+        monthCanChi = leaf.monthCanChi,
+        solarTerm = leaf.solarTerm,
+        hourLabels = hourLabels,
+        goodHourIndexes = leaf.goodHourIndexes,
+        currentHourIndex = leaf.currentHourIndex,
+        contentDescription = stringResource(
+            Res.string.today_leaf_description,
+            leaf.weekday,
+            leaf.dayMonth,
+            leaf.date.year,
+            leaf.lunarFull,
+            leaf.dayCanChi,
+            leaf.monthCanChi,
+            leaf.solarTerm,
+        ),
+        modifier = modifier,
+        actions = {
+            AppTextButton(
+                text = stringResource(Res.string.today_previous_day),
+                onClick = { onIntent(TodayIntent.Day.SelectPreviousDay) },
+                color = muted,
+                leadingIcon = DesignRes.drawable.ic_caret_left,
+            )
+            AppTextButton(
+                text = stringResource(Res.string.today_day_detail),
+                onClick = { onIntent(TodayIntent.Day.NavigateToDayDetail) },
+            )
+            AppTextButton(
+                text = stringResource(Res.string.today_next_day),
+                onClick = { onIntent(TodayIntent.Day.SelectNextDay) },
+                color = muted,
+                trailingIcon = DesignRes.drawable.ic_caret_right,
+            )
+        },
+    )
+}
+
+@Composable
+private fun LoadingSkeleton() {
+    val c = LocalAppColors.current
+    val isShimmering = LocalMotionLevel.current == MotionLevel.FULL
+    var isVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        delay(300)
+        isVisible = true
+    }
+
+    if (isVisible) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(402.dp)
+                    .shimmerLoading(backgroundColor = c.glass72, shape = RoundedCornerShape18dp, isEnable = isShimmering),
+            )
+            repeat(2) {
+                Box(
+                    modifier = Modifier
+                        .padding(top = if (it == 0) 48.dp else 0.dp)
+                        .fillMaxWidth()
+                        .height(88.dp)
+                        .shimmerLoading(backgroundColor = c.glass72, shape = RoundedCornerShape16dp, isEnable = isShimmering),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ErrorCard(onRetry: () -> Unit) {
+    val c = LocalAppColors.current
+
+    AppGlass(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape18dp,
+    ) {
+        Column(
+            modifier = Modifier.padding(start = 18.dp, top = 18.dp, end = 8.dp, bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            BasicText(text = stringResource(Res.string.today_error), color = { c.textPrimary }, style = BodyMediumBold)
+            AppTextButton(text = stringResource(Res.string.today_retry), onClick = onRetry)
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    val c = LocalAppColors.current
+
+    BasicText(
+        text = text,
+        modifier = Modifier
+            .padding(top = 20.dp, bottom = 10.dp)
+            .semantics { heading() },
+        color = { c.textPrimary },
+        style = TitleLarge,
+    )
+}
+
+@Composable
+private fun UpcomingSection(
+    upcoming: TodayUpcomingState,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    if (upcoming.items.isEmpty()) return
+
+    SectionTitle(text = stringResource(Res.string.today_upcoming))
+    UpcomingStubs(items = upcoming.items, onIntent = onIntent)
+}
+
+@Composable
+private fun DayItemsSection(
+    day: TodayDayState,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    SectionTitle(text = stringResource(Res.string.today_day_items))
+    UpcomingStubs(items = day.dayItems, onIntent = onIntent)
+    AppSecondaryButton(
+        text = stringResource(Res.string.today_create_event),
+        onClick = { onIntent(TodayIntent.Upcoming.NavigateToEventForm) },
+        modifier = Modifier
+            .padding(top = if (day.dayItems.isEmpty()) 0.dp else 8.dp)
+            .fillMaxWidth(),
+        icon = DesignRes.drawable.ic_calendar_plus,
+        height = 50.dp,
+    )
+}
+
+@Composable
+private fun UpcomingStubs(
+    items: List<UpcomingUiModel>,
+    onIntent: (TodayIntent) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        items.forEach { item ->
+            key(item.key) {
+                AppDateStub(
+                    weekday = item.weekday.uppercase(),
+                    day = item.day.toString(),
+                    month = stringResource(Res.string.today_upcoming_month, item.month),
+                    title = upcomingTitle(item),
+                    subtitle = upcomingSubtitle(item),
+                    onClick = { onIntent(TodayIntent.Upcoming.OpenUpcomingItem(item)) },
+                    tone = if (item.kind.isRed) AppGlassTint.RED else AppGlassTint.PRIMARY,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun upcomingTitle(item: UpcomingUiModel): String {
+    if (item.kind.isMoonDay && item.daysLeft == 0) return stringResource(Res.string.today_upcoming_moon_today, item.name)
+    if (item.kind.isMoonDay && item.daysLeft == 1) return stringResource(Res.string.today_upcoming_moon_tomorrow, item.name)
+    val name = if (item.kind == UpcomingKindValue.ANNIVERSARY) {
+        stringResource(Res.string.today_upcoming_anniversary, item.name)
+    } else {
+        item.name.replaceFirstChar { it.uppercase() }
+    }
+    return when {
+        item.daysLeft == 0 -> stringResource(Res.string.today_upcoming_today, name)
+        item.daysLeft == 1 -> stringResource(Res.string.today_upcoming_tomorrow, name)
+        item.daysLeft < 0 -> stringResource(Res.string.today_upcoming_days_ago, name, -item.daysLeft)
+        else -> stringResource(Res.string.today_upcoming_days_left, name, item.daysLeft)
+    }
+}
+
+@Composable
+private fun upcomingSubtitle(item: UpcomingUiModel): String {
+    val base = when (item.kind) {
+        UpcomingKindValue.MUNG1 -> stringResource(Res.string.today_upcoming_prayer_mung1)
+        UpcomingKindValue.RAM -> stringResource(Res.string.today_upcoming_prayer_ram)
+        else -> stringResource(Res.string.today_upcoming_lunar, item.lunarText)
+    }
+    val reminderTime = item.reminderTime ?: return base
+    return stringResource(Res.string.today_upcoming_with_reminder, base, reminderTime)
+}
+
+@Composable
+private fun PracticeSection(onIntent: (TodayIntent) -> Unit) {
+    SectionTitle(text = stringResource(Res.string.today_practice))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        AppTieTag(
+            icon = DesignRes.drawable.ic_hd_mo,
+            text = stringResource(Res.string.today_practice_instrument),
+            onClick = { onIntent(TodayIntent.Upcoming.NavigateToInstrument) },
+            modifier = Modifier.weight(1f),
+        )
+        AppTieTag(
+            icon = DesignRes.drawable.ic_hd_sutra,
+            text = stringResource(Res.string.today_practice_sutras),
+            onClick = { onIntent(TodayIntent.Upcoming.NavigateToSutras) },
+            modifier = Modifier.weight(1f),
+        )
+        AppTieTag(
+            icon = DesignRes.drawable.ic_hd_bodhi,
+            text = stringResource(Res.string.today_practice_meditation),
+            onClick = { onIntent(TodayIntent.Upcoming.NavigateToMeditationSetup) },
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun QuoteSection(quote: QuoteUiModel) {
+    val c = LocalAppColors.current
+
+    SectionTitle(text = stringResource(Res.string.today_quote))
+    AppGlass(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape20dp,
+    ) {
+        Column(
+            modifier = Modifier.padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            BasicText(text = stringResource(Res.string.today_quote_mark), color = { c.accentRed }, style = Number44)
+            BasicText(text = quote.text, color = { c.textPrimary }, style = ReadingMedium)
+            BasicText(text = quote.source, color = { c.textMuted }, style = BodySmallSemiBold)
+        }
+    }
+}
+
+private fun previewLeaf(date: LocalDate, isToday: Boolean, hasHours: Boolean = true): DayLeafUiModel = DayLeafUiModel(
+    date = date,
+    weekday = if (date.day == 8) "Thứ Ba" else "Thứ Tư",
+    monthYear = "Tháng 12 · 2026",
+    dayMonth = "${date.day} tháng 12",
+    solarDay = date.day.toString(),
+    sealLabel = if (date.day == 23) Res.string.today_seal_ram else Res.string.today_seal_lunar,
+    lunarDay = if (date.day == 23) "15" else "30",
+    lunarMonth = if (date.day == 23) "tháng 11" else "tháng 10",
+    lunarYear = "Bính Ngọ",
+    lunarFull = "30 tháng 10 năm Bính Ngọ",
+    dayCanChi = if (date.day == 23) "Tân Mùi" else "Bính Thìn",
+    monthCanChi = if (date.day == 23) "Canh Tý" else "Kỷ Hợi",
+    solarTerm = if (date.day == 23) "Đông chí" else "Đại tuyết",
+    goodHourIndexes = if (hasHours) setOf(2, 4, 5, 8, 9, 11) else null,
+    currentHourIndex = if (isToday) 3 else null,
+)
+
+private fun previewUpcoming(): List<UpcomingUiModel> = listOf(
+    UpcomingUiModel(
+        kind = UpcomingKindValue.MUNG1,
+        date = LocalDate(2026, 12, 9),
+        targetId = "p_mung1",
+        weekday = "Thứ Tư",
+        day = 9,
+        month = 12,
+        name = "mùng 1 tháng 11",
+        lunarText = "",
+        daysLeft = 1,
+        reminderTime = "18:00",
+    ),
+    UpcomingUiModel(
+        kind = UpcomingKindValue.ANNIVERSARY,
+        date = LocalDate(2026, 12, 16),
+        targetId = "1",
+        weekday = "Thứ Tư",
+        day = 16,
+        month = 12,
+        name = "bà nội",
+        lunarText = "8 tháng 11",
+        daysLeft = 8,
+        reminderTime = null,
+    ),
+)
+
+private fun previewState(
+    isOtherDay: Boolean = false,
+    isPracticeFirst: Boolean = false,
+    hasHours: Boolean = true,
+): TodayState {
+    val today = LocalDate(2026, 12, 8)
+    val selected = if (isOtherDay) LocalDate(2026, 12, 23) else today
+    return TodayState(
+        isLoading = false,
+        quote = QuoteUiModel(text = "Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.", source = "Ca dao"),
+        isPracticeFirst = isPracticeFirst,
+        day = TodayDayState(
+            today = today,
+            selectedDate = selected,
+            leaf = previewLeaf(selected, isToday = !isOtherDay, hasHours = hasHours),
+            dayItems = if (isOtherDay) {
+                listOf(
+                    UpcomingUiModel(
+                        kind = UpcomingKindValue.RAM,
+                        date = selected,
+                        targetId = "p_ram",
+                        weekday = "Thứ Tư",
+                        day = 23,
+                        month = 12,
+                        name = "rằm tháng 11",
+                        lunarText = "",
+                        daysLeft = 15,
+                        reminderTime = null,
+                    ),
+                )
+            } else {
+                emptyList()
+            },
+        ),
+        upcoming = TodayUpcomingState(items = previewUpcoming()),
+    )
+}
+
+@Preview(widthDp = 360, heightDp = 1100)
+@Composable
+private fun TodayContentPreview() {
+    Theme { TodayContent(state = previewState(), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1100)
+@Composable
+private fun TodayContentDarkPreview() {
+    Theme(isDark = true) { TodayContent(state = previewState(), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1600, fontScale = 2f)
+@Composable
+private fun TodayContentLargeFontPreview() {
+    Theme { TodayContent(state = previewState(), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun TodayContentOtherDayPreview() {
+    Theme { TodayContent(state = previewState(isOtherDay = true), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1100)
+@Composable
+private fun TodayContentPracticeFirstNoHoursPreview() {
+    Theme { TodayContent(state = previewState(isPracticeFirst = true, hasHours = false), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun TodayContentErrorPreview() {
+    Theme { TodayContent(state = TodayState(isLoading = false, hasError = true), onIntent = {}) }
+}

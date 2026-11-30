@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="today_title">Hôm nay</string>
+    <string name="today_chip_today">Hôm nay</string>
+    <string name="today_settings">Cài đặt</string>
+    <string name="today_seal_lunar">ÂM LỊCH</string>
+    <string name="today_seal_mung1">MÙNG 1</string>
+    <string name="today_seal_ram">NGÀY RẰM</string>
+    <string name="today_lunar_year">năm %1$s</string>
+    <string name="today_leaf_description">%1$s, %2$s năm %3$d. Âm lịch %4$s. Ngày %5$s, tháng %6$s, tiết %7$s.</string>
+    <string name="today_previous_day">Hôm qua</string>
+    <string name="today_day_detail">Chi tiết ngày</string>
+    <string name="today_next_day">Ngày mai</string>
+    <string name="today_upcoming">Sắp tới</string>
+    <string name="today_day_items">Ngày này</string>
+    <string name="today_create_event">Tạo sự kiện ngày này</string>
+    <string name="today_practice">Tu tập hôm nay</string>
+    <string name="today_practice_instrument">Gõ mõ</string>
+    <string name="today_practice_sutras">Tụng kinh</string>
+    <string name="today_practice_meditation">Thiền</string>
+    <string name="today_quote">Câu mỗi ngày</string>
+    <string name="today_quote_mark">“</string>
+    <string name="today_upcoming_month">tháng %1$d</string>
+    <string name="today_upcoming_moon_today">Hôm nay là %1$s</string>
+    <string name="today_upcoming_moon_tomorrow">Mai là %1$s</string>
+    <string name="today_upcoming_today">%1$s · hôm nay</string>
+    <string name="today_upcoming_tomorrow">%1$s · ngày mai</string>
+    <string name="today_upcoming_days_left">%1$s · còn %2$d ngày</string>
+    <string name="today_upcoming_days_ago">%1$s · %2$d ngày trước</string>
+    <string name="today_upcoming_anniversary">Giỗ %1$s</string>
+    <string name="today_upcoming_prayer_mung1">Văn khấn mùng 1</string>
+    <string name="today_upcoming_prayer_ram">Văn khấn rằm</string>
+    <string name="today_upcoming_with_reminder">%1$s · nhắc %2$s</string>
+    <string name="today_upcoming_lunar">%1$s âm</string>
+    <string name="today_error">Chưa mở được nội dung này</string>
+    <string name="today_retry">Thử lại</string>
+</resources>

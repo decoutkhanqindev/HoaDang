@@ -19,6 +19,7 @@ import org.koin.core.module.Module
 
 internal fun appModules(platformModule: Module): List<Module> = listOf(
     platformModule,
+    commonModule,
     databaseModule,
     datastoreModule,
     contentModule,

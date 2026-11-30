@@ -2,6 +2,9 @@ package com.decoutkhanqindev.hoadang.shared
 
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -13,7 +16,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
 import com.decoutkhanqindev.hoadang.shared.navigation.MainNavDisplay
 
 @OptIn(ExperimentalTestApi::class)
-fun ComposeUiTest.mainTabsScenario() {
+fun ComposeUiTest.mainTabsScenario() = withTestKoin {
     setContent {
         Theme {
             MainNavDisplay(
@@ -24,13 +27,13 @@ fun ComposeUiTest.mainTabsScenario() {
         }
     }
 
-    onNodeWithText("TodayDestination").assertExists()
+    onNodeWithContentDescription("Cài đặt").assertExists()
     onNodeWithText("Lịch").performClick()
     onNodeWithText("CalendarDestination").assertExists()
     onNodeWithText("MemorialsDestination").performClick()
     onNodeWithText("CalendarDestination").assertExists()
     onNodeWithText("Tu tập").performClick()
     onNodeWithText("PracticeDestination").assertExists()
-    onNodeWithText("Hôm nay").performClick()
-    onNodeWithText("TodayDestination").assertExists()
+    onAllNodesWithText("Hôm nay").onFirst().performClick()
+    onNodeWithContentDescription("Cài đặt").assertExists()
 }

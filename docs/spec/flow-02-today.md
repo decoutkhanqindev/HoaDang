@@ -1682,3 +1682,13 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
 | 2 | "Ẩn" thẻ 2.8 ẩn bao lâu | 30 ngày (`reminderCardHiddenUntil` thêm vào `AppShellPrefs`) | Không làm phiền mà vẫn nhắc lại được |
 | 3 | Lịch vạn sự chưa có quy tắc | Ẩn từng khối thiếu, không hiện chữ mẫu | Rule `calendar.md`: không viết cứng nội dung từng ngày |
 | 4 | Ảnh chia sẻ theo giao diện nào | Theo giao diện đang dùng | Người dùng thấy gì thì gửi đó |
+| 5 | Màu tờ nhỏ của thẻ mùng 1 / rằm | Xanh như bản vẽ 2.1, 2.3 (bảng quy tắc ghi đỏ); dịp lễ, giỗ đỏ; sự kiện xanh | Bản vẽ là nguồn số đo và màu (CLAUDE.md) |
+| 6 | Tiêu đề thẻ mùng 1 / rằm ngoài hôm nay, ngày mai | `Rằm tháng 11 · còn N ngày` (như 2.3); ngày đã qua ở 2.3: `· N ngày trước` | Cửa sổ "Sắp tới" của mùng 1 / rằm là 14 ngày (shared-data quyết định 10) |
+| 7 | Dòng phụ | Mùng 1 / rằm: `Văn khấn mùng 1` / `Văn khấn rằm`, thêm `· nhắc 18:00` khi nhắc mùng 1, rằm đang bật, đã có quyền thông báo và giờ nhắc còn ở phía trước; giỗ, dịp lễ, sự kiện: `<ngày âm> âm` (chưa có "giỗ thường" vì `UpcomingItem` không mang loại giỗ) | Không hiện giờ nhắc sẽ không reo |
+| 8 | "Ngày này" ở 2.3 có mùng 1 / rằm | `ObserveDayItemsUseCase(date, includeMoonDays = true)`; mặc định `false` giữ nguyên 3.1 và T17; trùng dịp lễ thì chỉ giữ dịp lễ | Bản vẽ 2.3 có thẻ rằm |
+| 9 | `source` của `day_view` khi bấm "Hôm qua" / "Ngày mai" | `swipe` (nút là cách thay cho vuốt); chip "Hôm nay" và chạm lại tab: `today` | Đo lường chỉ có 5 nguồn |
+| 10 | Đồng hồ khi app ở nền / máy ngủ | Ngoài bộ hẹn giờ tới mốc giờ và 0:00, `TodayScreen` gửi `Day.TickClock` ở mỗi lần `RESUMED`; múi giờ đọc lại mỗi lần tính | `delay` không chạy khi máy ngủ sâu; đổi múi giờ lúc app đang mở |
+| 11 | Chạm lại tab Hôm nay | `MainNavDisplay` phát tín hiệu cho `TodayScreen`: cuộn lên đầu (350 ms, mức tối thiểu thì nhảy) rồi về hôm nay | motion-spec mục 5 |
+| 12 | Vuốt tờ lịch | Tờ đi theo tay, nghiêng tới 4°; nhả quá 30% bề ngang thì đổi ngày. Sang ngày sau: tờ cũ bay sang trái phủ lên tờ mới; về ngày trước: tờ mới bay từ trái vào đè lên tờ cũ (`motion.enter`). Mức giảm: mờ chéo 150 ms; tối thiểu: đổi ngay | motion-spec mục 8 |
+| 13 | Nút chia sẻ (thanh trên, câu mỗi ngày), chạm số ngày mở 2.4 | Chưa hiện ở M6-1, thêm cùng M6-4 (2.6, 2.7) và M6-2 (2.4) | Không để nút bấm không làm gì |
+| 14 | Shared element tờ lịch → 2.5, hai hoa sen trôi giữa các màn | Làm một bước riêng sau M6, trước M7 (Khang chốt 30/11/2026); M6 dùng chuyển màn của M5, hoa sen đứng yên | Cần bọc mọi `NavDisplay` một lần cho cả app |

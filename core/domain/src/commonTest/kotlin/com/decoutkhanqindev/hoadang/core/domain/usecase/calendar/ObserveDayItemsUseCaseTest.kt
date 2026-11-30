@@ -9,6 +9,7 @@ import com.decoutkhanqindev.hoadang.core.domain.fake.SampleData
 import com.decoutkhanqindev.hoadang.core.domain.model.EventDate
 import com.decoutkhanqindev.hoadang.core.domain.model.EventReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
+import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -80,5 +81,27 @@ class ObserveDayItemsUseCaseTest {
         val result = useCase(LocalDate(2027, 2, 6)).first()
 
         assertEquals(listOf(UpcomingKind.ANNIVERSARY, UpcomingKind.EVENT, UpcomingKind.OCCASION), result.map { it.kind })
+    }
+
+    @Test
+    fun `moon days are listed last with their prayer when asked`() = runTest {
+        deceasedRepository.setDeceased(listOf(SampleData.baNoi))
+
+        val mung1 = useCase(LocalDate(2026, 12, 9), includeMoonDays = true).first()
+        val ram = useCase(LocalDate(2026, 12, 23), includeMoonDays = true).first()
+
+        assertEquals(
+            listOf(UpcomingItem(UpcomingKind.MUNG1, LocalDate(2026, 12, 9), "mùng 1 tháng 11", "", "p_mung1")),
+            mung1,
+        )
+        assertEquals(listOf(UpcomingKind.RAM), ram.map { it.kind })
+        assertEquals("rằm tháng 11", ram.single().title)
+    }
+
+    @Test
+    fun `a moon day that is an occasion lists only the occasion`() = runTest {
+        val result = useCase(LocalDate(2027, 2, 6), includeMoonDays = true).first()
+
+        assertEquals(listOf(UpcomingKind.OCCASION), result.map { it.kind })
     }
 }

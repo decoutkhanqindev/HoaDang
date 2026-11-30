@@ -1,0 +1,109 @@
+package com.decoutkhanqindev.hoadang.feature.today
+
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.test.ComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayContent
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlin.test.assertEquals
+import kotlin.time.Clock
+import kotlin.time.Instant
+
+private class FixedClock(private val instant: Instant) : Clock {
+    override fun now(): Instant = instant
+}
+
+private fun todayViewModel(analytics: FakeAnalytics): TodayViewModel {
+    val calendar = FakeCalendarRepository()
+    val content = FakeContentRepository()
+    val deceased = FakeDeceasedRepository()
+    val events = FakePersonalEventRepository()
+    val occasions = FakeOccasionRepository()
+    return TodayViewModel(
+        getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
+        observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
+        observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
+        dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences()), CoroutineScope(SupervisorJob())),
+        permissionManager = FakePermissionManager(),
+        analytics = analytics,
+        clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),
+        timeZone = { TimeZone.UTC },
+    )
+}
+
+@OptIn(ExperimentalTestApi::class)
+private fun ComposeUiTest.showToday(viewModel: TodayViewModel) {
+    setContent {
+        Theme(isDark = false) {
+            val state by viewModel.state.collectAsState()
+            TodayContent(state = state, onIntent = viewModel::onIntent)
+        }
+    }
+    waitForIdle()
+}
+
+@OptIn(ExperimentalTestApi::class)
+private fun ComposeUiTest.swipeLeafLeft(weekday: String) {
+    onNode(hasContentDescription(weekday, substring = true)).performTouchInput {
+        swipeLeft(startX = right * 0.9f, endX = right * 0.1f)
+    }
+    waitForIdle()
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.swipeTwiceThenTodayScenario() {
+    val analytics = FakeAnalytics()
+    showToday(todayViewModel(analytics))
+
+    swipeLeafLeft("Thứ Ba, 8 tháng 12 năm 2026")
+    swipeLeafLeft("Thứ Tư, 9 tháng 12 năm 2026")
+
+    onNode(hasContentDescription("Thứ Năm, 10 tháng 12 năm 2026", substring = true)).assertExists()
+    onNodeWithText("10 tháng 12").assertExists()
+
+    onNode(hasText("Hôm nay") and hasClickAction()).performClick()
+    waitForIdle()
+
+    onNode(hasContentDescription("Thứ Ba, 8 tháng 12 năm 2026", substring = true)).assertExists()
+    onNodeWithText("Hôm nay").assertExists()
+    assertEquals(
+        listOf(
+            "day_view" to mapOf<String, Any?>("source" to "swipe", "offset_days" to 1),
+            "day_view" to mapOf<String, Any?>("source" to "swipe", "offset_days" to 2),
+            "day_view" to mapOf<String, Any?>("source" to "today", "offset_days" to 0),
+        ),
+        analytics.events,
+    )
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.leafReadsAsOneSentenceScenario() {
+    showToday(todayViewModel(FakeAnalytics()))
+
+    onNode(
+        hasContentDescription(
+            "Thứ Ba, 8 tháng 12 năm 2026. Âm lịch 30 tháng 10 năm Bính Ngọ. Ngày Bính Thìn, tháng Kỷ Hợi, tiết Đại tuyết.",
+        ),
+    ).assertExists()
+    assertEquals(0, onAllNodesWithText("Bính Thìn").fetchSemanticsNodes().size)
+    assertEquals(0, onAllNodesWithText("8").fetchSemanticsNodes().size)
+}

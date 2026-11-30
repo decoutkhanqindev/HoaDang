@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
@@ -54,6 +55,7 @@ import com.decoutkhanqindev.hoadang.shared.resources.main_tab_hom_nay
 import com.decoutkhanqindev.hoadang.shared.resources.main_tab_le_viet
 import com.decoutkhanqindev.hoadang.shared.resources.main_tab_lich
 import com.decoutkhanqindev.hoadang.shared.resources.main_tab_tu_tap
+import kotlinx.coroutines.flow.MutableSharedFlow
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -66,6 +68,7 @@ fun MainNavDisplay(
     val selectedTab = MainTabValue.entries.find { it.destination == tabBackStack.lastOrNull() } ?: MainTabValue.TODAY
     val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
     val selectTab: (MainTabValue) -> Unit = { tabBackStack.selectTab(it) }
+    val todayReselections = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
 
     Column(
         modifier = Modifier
@@ -81,7 +84,7 @@ fun MainNavDisplay(
                     rememberResultEventBusNavEntryDecorator(resultEventBus),
                 ),
                 entryProvider = entryProvider {
-                    screen<TodayDestination> { TodayScreen(backStack) }
+                    screen<TodayDestination> { TodayScreen(backStack, todayReselections) }
                     screen<CalendarDestination> { CalendarScreen(backStack, selectTab) }
                     screen<MemorialsDestination> { MemorialsScreen(backStack, selectTab) }
                     screen<FestivalsDestination> { FestivalsScreen(backStack, selectTab) }
@@ -103,7 +106,14 @@ fun MainNavDisplay(
                 AppBottomBarItem(label = stringResource(Res.string.main_tab_tu_tap), icon = DesignRes.drawable.ic_hd_practice),
             ),
             selectedIndex = selectedTab.barIndex(),
-            onSelect = { index -> selectTab(barTabs()[index]) },
+            onSelect = { index ->
+                val tab = barTabs()[index]
+                if (tab == MainTabValue.TODAY && selectedTab == MainTabValue.TODAY) {
+                    todayReselections.tryEmit(Unit)
+                } else {
+                    selectTab(tab)
+                }
+            },
             modifier = Modifier.fillMaxWidth(),
         )
     }

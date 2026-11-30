@@ -2,11 +2,14 @@ package com.decoutkhanqindev.hoadang.core.domain.usecase.calendar
 
 import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
+import com.decoutkhanqindev.hoadang.core.common.lunarDayName
+import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.domain.anniversary.anniversaryDate
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind
 import com.decoutkhanqindev.hoadang.core.domain.occurrence.datesBetween
+import com.decoutkhanqindev.hoadang.core.domain.occurrence.moonDayPrayerId
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -22,7 +25,7 @@ class ObserveDayItemsUseCase(
     private val occasionRepository: OccasionRepository,
     private val contentRepository: ContentRepository,
 ) {
-    operator fun invoke(date: LocalDate): Flow<List<UpcomingItem>> {
+    operator fun invoke(date: LocalDate, includeMoonDays: Boolean = false): Flow<List<UpcomingItem>> {
         return combine(
             deceasedRepository.observeAll(),
             personalEventRepository.observeAll()
@@ -78,6 +81,22 @@ class ObserveDayItemsUseCase(
                         targetId = occasion.id
                     ))
                 }
+            }
+
+            val lunar = LunarCalendar.toLunar(date)
+            val moonKind = when (lunar.day) {
+                1 -> UpcomingKind.MUNG1
+                15 -> UpcomingKind.RAM
+                else -> null
+            }
+            if (includeMoonDays && moonKind != null && items.none { it.kind == UpcomingKind.OCCASION }) {
+                items.add(UpcomingItem(
+                    kind = moonKind,
+                    date = date,
+                    title = "${lunarDayName(lunar.day)} ${lunarMonthName(lunar.month, lunar.isLeapMonth)}",
+                    subtitle = "",
+                    targetId = occasions.moonDayPrayerId(lunar.day)
+                ))
             }
 
             items.sortedBy { it.kind.sameDayOrder }

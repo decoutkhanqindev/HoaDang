@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M6-1: màn Hôm nay 2.1–2.3 (máy nhà)
+
+- Màn Hôm nay thật: tờ lịch của ngày đang xem (vuốt xé tờ để đổi ngày, nút Hôm qua / Ngày mai, chip "Hôm nay"), "Sắp tới" tối đa 3 thẻ, "Tu tập hôm nay", "Câu mỗi ngày", khối "Ngày này" khi xem ngày khác; tự sang ngày mới lúc 0:00 và đổi giờ đang tới mỗi mốc giờ; chạm lại tab Hôm nay thì cuộn lên đầu (`plans/build-log.md`, dòng "M6-1").
+- Gửi sự kiện `day_view`. Quyết định mới ở flow-02 mục "Quyết định của luồng" 5–14.
+
 ### M4 nhóm 1: Manager Android (máy nhà)
 
 - Nhắc mùng 1, rằm, dịp lễ, giỗ, sự kiện chạy thật trên Android: đặt khi mở app, đặt lại sau khi khởi động máy, đổi giờ, đổi múi giờ, cho quyền thông báo; chữ theo bảng 11.4; 3 kênh tắt riêng được; nút "Tụng kinh"; chạm thông báo mở đúng màn kể cả khi app đang mở (`plans/build-log.md`, dòng "M4 nhóm 1").
