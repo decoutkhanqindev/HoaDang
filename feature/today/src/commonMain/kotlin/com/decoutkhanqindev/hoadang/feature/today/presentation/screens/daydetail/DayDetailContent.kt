@@ -66,7 +66,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
@@ -144,20 +145,20 @@ fun DayDetailContent(
                 .background(c.ground),
         ) {
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_red,
                 modifier = Modifier
                     .offset(x = 292.dp, y = 690.dp)
                     .graphicsLayer { translationY = -scrollState.value.toFloat() },
                 size = 200.dp,
-                tint = c.lotusRed,
+                alpha = c.lotusAlpha,
             )
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_blue,
                 modifier = Modifier
                     .offset(x = (-140).dp, y = 1010.dp)
                     .graphicsLayer { translationY = -scrollState.value.toFloat() },
                 size = 250.dp,
-                tint = c.lotusBlue,
+                alpha = c.lotusAlpha,
             )
         }
         Column(

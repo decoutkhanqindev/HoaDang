@@ -23,6 +23,7 @@ Cập nhật 30/11/2026, gói handoff 003 (máy văn phòng → máy nhà). Gói
 | M6-2: chọn ngày 2.4 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | M6-3: chi tiết ngày 2.5 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | M6-4: chia sẻ 2.6, 2.7 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
+| Bộ hoa sen mới (app) + màn chờ chờ xong trình tự | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, **chưa commit** |
 | M6-5, M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
 
 Dừng 30/11/2026 ở máy văn phòng để đóng gói 003 mang về nhà (Khang bảo). Vẫn ở M6: xong M6-1 … M6-4, chưa làm M6-5. `origin/main` vẫn là `33b40c2`; mọi việc làm ở máy văn phòng sau gói 002 **chưa commit**, Khang commit, push ở nhà (mục "Tệp đã review / chưa review"). Ngoài mốc, ở máy văn phòng đã làm: chạy thử iOS sớm (`iosApp/`, 4 Manager iOS), một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design (`CLAUDE.md`), bộ hoa sen mới (bản vẽ xong, app chưa làm). Không có việc nền nào đang chạy: đã `./gradlew --stop`, tắt simulator.
@@ -31,6 +32,7 @@ Dừng 30/11/2026 ở máy văn phòng để đóng gói 003 mang về nhà (Kha
 
 Làm trước, khi vừa nhận gói 003 ở nhà:
 
+- ~~A~~: đã commit, push (6 commit tới `cc772d0`). ~~B~~: xong, chưa commit (`build-log.md` dòng "Bộ hoa sen mới (app)"); chữ vòng giờ đã đạt tương phản, bản vẽ / ảnh / canvas bản 13 đồng bộ (`build-log.md` dòng "Chữ vòng giờ đạt tương phản"). Còn: bản tối có vài chữ ngoài vòng giờ dưới chuẩn (hoa sen lộ qua kính 0,4).
 - A. Commit, push phần làm ở máy văn phòng (Khang bảo commit ở nhà). Gợi ý tách: `docs: record handoff 002 and 003`; `feat(ios): add iosApp and iOS managers to run on simulator`; `feat(designsystem): use Archivo as the only app font`; `feat(designsystem): blur glass bars and panels at 0.4`; `docs(design): sync design, specs and canvas`; `docs(design): new lotus set and plan`. Không commit dòng Android Studio trong `gradle.properties`, `gradle/gradle-daemon-jvm.properties`.
 - B. Làm phần app của bộ hoa sen mới: `plans/lotus-redesign.md` (Khang đã chốt bản vẽ).
 - C. Xem hai thanh kính, mọi kính 0,4 có làm mờ trên Android (AVD `hoadang`), đo khung hình: Hôm nay có khoảng 10 lớp làm mờ (shared-designsystem quyết định 7).

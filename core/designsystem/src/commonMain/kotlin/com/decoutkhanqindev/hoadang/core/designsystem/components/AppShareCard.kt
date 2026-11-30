@@ -31,7 +31,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.share_card_app_name
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -67,16 +68,16 @@ fun AppShareCard(
             .background(c.ground),
     ) {
         AppIllustration(
-            image = Res.drawable.ill_lotus,
+            image = Res.drawable.ill_lotus_red,
             modifier = Modifier.offset(x = 170.dp, y = 60.dp),
             size = 150.dp,
-            tint = c.lotusRed,
+            alpha = c.lotusAlpha,
         )
         AppIllustration(
-            image = Res.drawable.ill_lotus,
+            image = Res.drawable.ill_lotus_blue,
             modifier = Modifier.offset(x = (-70).dp, y = 190.dp),
             size = 170.dp,
-            tint = c.lotusBlue,
+            alpha = c.lotusAlpha,
         )
         Column(
             modifier = Modifier

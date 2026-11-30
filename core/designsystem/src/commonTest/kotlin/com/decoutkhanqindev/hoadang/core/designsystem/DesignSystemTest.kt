@@ -6,12 +6,10 @@ import androidx.compose.animation.core.tween
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9EAlpha55
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GroundE8ECF2
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LightAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RedC62828Alpha92
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -36,9 +34,9 @@ class DesignSystemTest {
     }
 
     @Test
-    fun `lotus colors use 92 percent in light and 55 percent in dark`() {
-        assertEquals(RedC62828Alpha92, LightAppColors.lotusRed)
-        assertEquals(Blue1F4E9EAlpha55, DarkAppColors.lotusBlue)
+    fun `lotus alpha is 92 percent in light and 55 percent in dark`() {
+        assertEquals(0.92f, LightAppColors.lotusAlpha)
+        assertEquals(0.55f, DarkAppColors.lotusAlpha)
     }
 
     @Test

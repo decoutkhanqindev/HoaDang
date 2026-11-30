@@ -67,7 +67,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
@@ -156,16 +157,16 @@ fun TodayContent(
                 .background(c.ground),
         ) {
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_red,
                 modifier = Modifier.offset(x = 214.dp, y = 96.dp),
                 size = 200.dp,
-                tint = c.lotusRed,
+                alpha = c.lotusAlpha,
             )
             AppIllustration(
-                image = DesignRes.drawable.ill_lotus,
+                image = DesignRes.drawable.ill_lotus_blue,
                 modifier = Modifier.offset(x = (-120).dp, y = 566.dp),
                 size = 250.dp,
-                tint = c.lotusBlue,
+                alpha = c.lotusAlpha,
             )
         }
         Column(

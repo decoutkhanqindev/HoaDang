@@ -18,7 +18,7 @@ Vì sao không xuất ảnh PNG mdpi…xxxhdpi và @1x/@2x/@3x cho từng icon: 
 | Thư mục | Nội dung | Chép vào |
 |---|---|---|
 | `src/icons/`, `src/illustrations/`, `src/launcher/` | SVG nguồn | Giữ trong repo thiết kế |
-| `common/composeResources/drawable/` | `ic_hd_*.xml` (21 icon), `ill_lotus.xml` (thay bằng `ill_lotus_red.xml`, `ill_lotus_blue.xml`, `ill_lotus_lamp.xml` khi xuất lại, `plans/lotus-redesign.md`), `ill_portrait_lantern.xml` | `core:designsystem/src/commonMain/composeResources/drawable/` |
+| `common/composeResources/drawable/` | `ic_hd_*.xml` (21 icon), `ill_lotus_red.xml`, `ill_lotus_blue.xml`, `ill_lotus_lamp.xml` (vector có chuyển màu `aapt:attr`, cắt khung `46 86 308 308`), `ill_portrait_lantern.xml` | `core:designsystem/src/commonMain/composeResources/drawable/` |
 | `android/res/mipmap-anydpi-v26/` | `ic_launcher.xml`, `ic_launcher_round.xml` (adaptive icon) | `androidApp/src/main/res/` |
 | `android/res/drawable/` | Lớp nền, tiền cảnh, đơn sắc của icon app; `ic_splash.xml`; `ic_stat_hoadang.xml`; icon dùng trong widget Glance | `androidApp/src/main/res/` |
 | `android/res/drawable-{mdpi…xxxhdpi}/` | `widget_preview_*.png` | `androidApp/src/main/res/` |
@@ -60,8 +60,8 @@ Mã màn chính xác cho từng icon do script ghi vào `used_in` của manifest
 
 | Tài nguyên | Nội dung | Dùng ở | Tệp |
 |---|---|---|---|
-| `ill_lotus_red`, `ill_lotus_blue` | Sen hồng đỏ nhiều lớp cánh, súng xanh cánh nhọn lòng chén có nhuỵ; chuyển màu, gân, vệt sáng (Khang chốt 30/11/2026; nguồn `x-spiritual/lotus/`) | Nền sau lớp kính của mọi màn: đỏ là dương lịch, xanh là âm lịch, không tô màu; mờ hơn ở giao diện tối | `common/…/ill_lotus_red.xml`, `ill_lotus_blue.xml` (chưa xuất: `plans/lotus-redesign.md` bước 1). Bản cũ `ill_lotus` (6 cánh một màu) bỏ khi app đổi xong |
-| `ill_lotus_lamp` | Đèn hoa sen: sen hồng đỏ đỡ ngọn lửa | Dấu app, icon app, màn chờ | `common/…/ill_lotus_lamp.xml` (chưa xuất) |
+| `ill_lotus_red`, `ill_lotus_blue` | Sen hồng đỏ nhiều lớp cánh, súng xanh cánh nhọn lòng chén có nhuỵ; chuyển màu, gân, vệt sáng (Khang chốt 30/11/2026; nguồn `x-spiritual/lotus/`) | Nền sau lớp kính của mọi màn: đỏ là dương lịch, xanh là âm lịch, không tô màu; mờ hơn ở giao diện tối | `common/…/ill_lotus_red.xml`, `ill_lotus_blue.xml`; độ trong theo `lotusAlpha` (sáng 0,92, tối 0,55). Bản cũ `ill_lotus` (6 cánh một màu) đã bỏ |
+| `ill_lotus_lamp` | Đèn hoa sen: sen hồng đỏ đỡ ngọn lửa | Dấu app, icon app, màn chờ | `common/…/ill_lotus_lamp.xml` |
 | `ill_portrait_lantern` | Đèn hoa sen thắp sáng | Ảnh mặc định trong khung ảnh thờ khi chưa đặt ảnh (4.1, 4.2, 4.4, 4.12) | `common/…/ill_portrait_lantern.xml` |
 
 Ảnh chân dung trong bản vẽ (4.1, 4.7, 4.10–4.12) là hình vẽ minh hoạ, không phải người thật, và không đóng gói vào app.

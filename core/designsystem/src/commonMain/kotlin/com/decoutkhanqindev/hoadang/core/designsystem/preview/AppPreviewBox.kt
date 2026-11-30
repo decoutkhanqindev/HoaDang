@@ -12,11 +12,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
@@ -35,12 +34,12 @@ fun AppPreviewBox(
             modifier = Modifier.background(c.ground),
         ) {
             Image(
-                painter = painterResource(Res.drawable.ill_lotus),
+                painter = painterResource(Res.drawable.ill_lotus_blue),
                 contentDescription = null,
                 modifier = Modifier
                     .size(220.dp)
                     .align(Alignment.TopEnd),
-                colorFilter = ColorFilter.tint(c.lotusBlue),
+                alpha = c.lotusAlpha,
             )
 
             Column(

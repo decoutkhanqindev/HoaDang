@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "assets": [
   {
    "id": "hd-today",
@@ -410,17 +410,50 @@
    "platforms": "common"
   },
   {
-   "id": "ill-lotus",
+   "id": "ill-lotus-red",
    "kind": "illustration",
-   "desc": "Hoa sen sau lớp kính (nền mọi màn), một màu, độ trong theo từng cánh; tô màu đỏ / xanh theo token khi vẽ",
+   "desc": "Sen hồng đỏ sau lớp kính (dương lịch), vẽ đủ màu, không tô; độ trong theo token lotusAlpha",
    "used_in": [
     "mọi màn có nền hoa sen",
-    "1.1"
+    "1.1",
+    "2.6",
+    "2.7"
    ],
    "platforms": "common",
    "files": {
-    "src": "src/illustrations/lotus.svg",
-    "common": "common/composeResources/drawable/ill_lotus.xml"
+    "src": "src/illustrations/lotus_red.svg",
+    "common": "common/composeResources/drawable/ill_lotus_red.xml"
+   }
+  },
+  {
+   "id": "ill-lotus-blue",
+   "kind": "illustration",
+   "desc": "Súng xanh sau lớp kính (âm lịch), vẽ đủ màu, không tô; độ trong theo token lotusAlpha",
+   "used_in": [
+    "mọi màn có nền hoa sen",
+    "1.1",
+    "2.6",
+    "2.7"
+   ],
+   "platforms": "common",
+   "files": {
+    "src": "src/illustrations/lotus_blue.svg",
+    "common": "common/composeResources/drawable/ill_lotus_blue.xml"
+   }
+  },
+  {
+   "id": "ill-lotus-lamp",
+   "kind": "illustration",
+   "desc": "Đèn hoa sen: sen hồng đỏ đỡ ngọn lửa; dấu app (AppLogo), icon app, màn chờ",
+   "used_in": [
+    "dấu app",
+    "icon app",
+    "màn chờ"
+   ],
+   "platforms": "common",
+   "files": {
+    "src": "src/illustrations/lotus_lamp.svg",
+    "common": "common/composeResources/drawable/ill_lotus_lamp.xml"
    }
   },
   {

@@ -8,3 +8,6 @@ note 30/11/2026 bản 10 (máy văn phòng, cùng link): một font Archivo (s�
 note 30/11/2026 bản 11 (máy văn phòng, cùng link): mọi tấm kính 0,4 có làm mờ như hai thanh; sheet, toast, trang đọc giữ độ đục riêng (0,78 / 0,8).
 
 note 30/11/2026 bản 12 (máy văn phòng, cùng link): bộ hoa sen mới Khang chốt: sen hồng đỏ (dương lịch), súng xanh (âm lịch) vẽ chân thực đủ màu; logo, icon app dùng đèn hoa sen mới; vòng giờ hoàng đạo thành một bông sen liền có nhị và gương sen. Canvas duyệt riêng: https://claude.ai/artifact/5NMADDsxgMRMBwfKychfZW (tài khoản văn phòng, riêng tư). App chưa đổi: plans/lotus-redesign.md.
+
+https://claude.ai/artifact/DACd9Xpo335XFQKrAfUD8d
+published: 2026-11-30 (+07), tài khoản máy nhà, bản 13 (canvas mới, riêng tư, 103 bảng vẽ). Dựng bằng gen.py từ context/canvas/. Khác bản 12: chữ giờ hoàng đạo trắng ở cả hai giao diện, gân và vệt sáng của cánh dừng trước dải chữ, cánh xanh đậm hơn ở dải chữ (điểm giữa 0,45 -> 0,35), chữ giờ thường bản tối dùng màu chữ thân bài; đo tương phản: chữ vòng giờ đạt AA ở sáng và tối. Link văn phòng ở trên giữ nguyên, chưa có bản 13.

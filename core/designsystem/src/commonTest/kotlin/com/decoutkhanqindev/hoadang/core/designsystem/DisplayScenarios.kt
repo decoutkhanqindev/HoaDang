@@ -23,7 +23,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppHourDial
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLottie
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlin.test.assertEquals
 
@@ -101,7 +101,7 @@ fun ComposeUiTest.emptyStateHeadingScenario() {
 fun ComposeUiTest.lottieFallbackScenario() {
     setContent {
         Theme {
-            AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus, contentDescription = "Hoa sen")
+            AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus_red, contentDescription = "Hoa sen")
         }
     }
 

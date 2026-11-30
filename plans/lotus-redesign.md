@@ -2,7 +2,7 @@
 
 Khang chốt bộ hoa sen ngày 30/11/2026 (máy văn phòng). Bản duyệt: canvas [Hoa Đăng · Hoa sen mới](https://claude.ai/artifact/5NMADDsxgMRMBwfKychfZW) của tài khoản văn phòng, riêng tư. Ở máy nhà, xem bản vẽ ở `docs/design/screens/` và canvas chính (`CANVAS_LINK.txt`) sau khi publish lại.
 
-Đã xong ở máy văn phòng: nguồn bản vẽ (`x-spiritual`), ảnh màn, user flow, spec tự trích, canvas chính. Phần app chưa làm: làm ở máy nhà theo các bước dưới.
+Đã xong ở máy văn phòng: nguồn bản vẽ (`x-spiritual`), ảnh màn, user flow, spec tự trích, canvas chính. Phần app: xong ở máy nhà 30/11/2026 (bước 1–5, 7, 8; `build-log.md` dòng "Bộ hoa sen mới (app)"), trừ asset catalog iOS (để M-iOS). Sau đó (Khang chốt 30/11/2026): chữ giờ hoàng đạo trắng ở cả hai giao diện, gân và vệt sáng cắt ở dải chữ, điểm giữa dải màu cánh xanh 0,35, chữ giờ thường dùng màu chữ thân bài, để đạt tương phản.
 
 ## Đã chốt
 

@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### Bộ hoa sen mới (app, máy nhà)
+
+- App dùng bộ hoa sen mới: hai hoa đủ màu sau kính (sen hồng đỏ, súng xanh), logo và icon app, màn splash Android, icon thông báo là đèn hoa sen; vòng giờ hoàng đạo vẽ thành một bông sen liền. Màn chờ đợi trình tự chạy xong rồi đứng thêm 500 ms mới sang màn sau. Chữ giờ hoàng đạo trắng, gân cánh dừng trước dải chữ: đạt tương phản ở cả hai giao diện; bản vẽ, ảnh màn, user flow, icon PNG, canvas (bản 13, tài khoản nhà) đã đồng bộ (`plans/build-log.md`, dòng "Bộ hoa sen mới (app)", "Chữ vòng giờ đạt tương phản").
+
 ### Gói handoff 003: máy văn phòng → máy nhà
 
 - Ở máy văn phòng sau gói 002 (chưa commit, Khang commit ở nhà): chạy thử iOS sớm, một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design, bộ hoa sen mới (bản vẽ xong, app chưa làm). Điểm dừng: `plans/resume.md`; việc làm app của bộ hoa sen: `plans/lotus-redesign.md`; ghi chú phiên: `context/notes/may-van-phong-2026-11-30.md`.

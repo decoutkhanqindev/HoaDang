@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import io.github.alexzhirkevich.compottie.LottieComposition
 import io.github.alexzhirkevich.compottie.rememberLottiePainter
@@ -47,7 +47,7 @@ fun AppLottie(
 @Composable
 private fun AppLottiePreview() {
     AppPreviewBox {
-        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus, modifier = Modifier.size(120.dp))
+        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus_red, modifier = Modifier.size(120.dp))
     }
 }
 
@@ -55,7 +55,7 @@ private fun AppLottiePreview() {
 @Composable
 private fun AppLottieDarkPreview() {
     AppPreviewBox(isDark = true) {
-        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus, modifier = Modifier.size(120.dp))
+        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus_red, modifier = Modifier.size(120.dp))
     }
 }
 
@@ -63,6 +63,6 @@ private fun AppLottieDarkPreview() {
 @Composable
 private fun AppLottieLargeFontPreview() {
     AppPreviewBox {
-        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus, modifier = Modifier.size(120.dp))
+        AppLottie(composition = null, progress = { 1f }, fallback = Res.drawable.ill_lotus_red, modifier = Modifier.size(120.dp))
     }
 }

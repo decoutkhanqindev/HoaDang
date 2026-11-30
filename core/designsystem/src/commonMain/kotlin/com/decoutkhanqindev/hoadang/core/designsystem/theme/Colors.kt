@@ -44,6 +44,19 @@ val FlameF5B041 = Color(0xFFF5B041)
 val FlameFFF3D1 = Color(0xFFFFF3D1)
 val GlowFFC45C = Color(0xFFFFC45C)
 val KnobEEF2F8 = Color(0xFFEEF2F8)
+val Blue9DB9EC = Color(0xFF9DB9EC)
+val Blue3F6FC4 = Color(0xFF3F6FC4)
+val Blue1B448C = Color(0xFF1B448C)
+val BlueF1F5FC = Color(0xFFF1F5FC)
+val BlueD8E3F5 = Color(0xFFD8E3F5)
+val BlueC9D8F2 = Color(0xFFC9D8F2)
+val GlowF6A93B = Color(0xFFF6A93B)
+val StamenEE9A2E = Color(0xFFEE9A2E)
+val StamenF4B43C = Color(0xFFF4B43C)
+val AntherFFD866 = Color(0xFFFFD866)
+val PodEEF0B8 = Color(0xFFEEF0B8)
+val PodC3CC72 = Color(0xFFC3CC72)
+val PodE0C25A = Color(0xFFE0C25A)
 
 val WhiteAlpha72 = Color(0xB8FFFFFF)
 val WhiteAlpha78 = Color(0xC7FFFFFF)
@@ -59,12 +72,10 @@ val Blue1F4E9EAlpha14 = Color(0x241F4E9E)
 val Blue1F4E9EAlpha20 = Color(0x331F4E9E)
 val Blue1F4E9EAlpha30 = Color(0x4D1F4E9E)
 val Blue1F4E9EAlpha55 = Color(0x8C1F4E9E)
-val Blue1F4E9EAlpha92 = Color(0xEB1F4E9E)
 val BlueC8DCFFAlpha20 = Color(0x33C8DCFF)
 val RedC62828Alpha10 = Color(0x1AC62828)
 val RedC62828Alpha20 = Color(0x33C62828)
 val RedC62828Alpha55 = Color(0x8CC62828)
-val RedC62828Alpha92 = Color(0xEBC62828)
 val Scrim0F141EAlpha35 = Color(0x590F141E)
 val Scrim080C16Alpha66 = Color(0xA8080C16)
 val Glass1A2436Alpha40 = Color(0x661A2436)
@@ -101,14 +112,11 @@ val Scrim0F141EAlpha16 = Color(0x290F141E)
 val Scrim0F141EAlpha18 = Color(0x2E0F141E)
 val Scrim0F141EAlpha25 = Color(0x400F141E)
 val BlackAlpha35 = Color(0x59000000)
-val Blue1F4E9EAlpha08 = Color(0x141F4E9E)
 val Blue1F4E9EAlpha16 = Color(0x291F4E9E)
 val Blue1F4E9EAlpha18 = Color(0x2E1F4E9E)
 val Blue1F4E9EAlpha22 = Color(0x381F4E9E)
 val Blue1F4E9EAlpha24 = Color(0x3D1F4E9E)
 val Blue1F4E9EAlpha25 = Color(0x401F4E9E)
-val Blue1F4E9EAlpha28 = Color(0x471F4E9E)
-val Blue1F4E9EAlpha32 = Color(0x521F4E9E)
 val Blue1F4E9EAlpha34 = Color(0x571F4E9E)
 val Blue1F4E9EAlpha35 = Color(0x591F4E9E)
 val Blue1F4E9EAlpha85 = Color(0xD91F4E9E)
@@ -124,7 +132,6 @@ val Blue86AAEEAlpha30 = Color(0x4D86AAEE)
 val Blue86AAEEAlpha45 = Color(0x7386AAEE)
 val Blue86AAEEAlpha55 = Color(0x8C86AAEE)
 val Blue86AAEEAlpha85 = Color(0xD986AAEE)
-val Blue86AAEEAlpha92 = Color(0xEB86AAEE)
 val Blue86AAEEAlpha94 = Color(0xF086AAEE)
 val BlueA9C3F4Alpha94 = Color(0xF0A9C3F4)
 val RedC62828Alpha85 = Color(0xD9C62828)
@@ -138,7 +145,6 @@ val RedF29384Alpha25 = Color(0x40F29384)
 val RedF29384Alpha90 = Color(0xE6F29384)
 val GroundE8ECF2Alpha45 = Color(0x73E8ECF2)
 val Ground0E1522Alpha45 = Color(0x730E1522)
-val GlowFFC860Alpha30 = Color(0x4DFFC860)
 val RedC62828Alpha80 = Color(0xCCC62828)
 val RedC62828Alpha90 = Color(0xE6C62828)
 val RedF2867EAlpha80 = Color(0xCCF2867E)
@@ -159,6 +165,12 @@ val Night0D1524Alpha90 = Color(0xE60D1524)
 val NightDDE5F2Alpha14 = Color(0x24DDE5F2)
 val NightDDE5F2Alpha16 = Color(0x29DDE5F2)
 val NightDDE5F2Alpha78 = Color(0xC7DDE5F2)
+val WhiteAlpha00 = Color(0x00FFFFFF)
+val WhiteAlpha05 = Color(0x0DFFFFFF)
+val WhiteAlpha09 = Color(0x17FFFFFF)
+val Blue9DB9ECAlpha55 = Color(0x8C9DB9EC)
+val GlowF6A93BAlpha00 = Color(0x00F6A93B)
+val Pod9AA645Alpha80 = Color(0xCC9AA645)
 
 data class AppColors(
     val ground: Color,
@@ -179,8 +191,7 @@ data class AppColors(
     val statusDanger: Color,
     val glassFill: Color,
     val glassBorder: Color,
-    val lotusRed: Color,
-    val lotusBlue: Color,
+    val lotusAlpha: Float,
     val readerPaper: Color,
     val readerText: Color,
     val readerSub: Color,
@@ -232,12 +243,13 @@ data class AppColors(
     val sealRedInner: Color,
     val sealPrimaryBorder: Color,
     val sealPrimaryInner: Color,
-    val dialOnFill: Color,
-    val dialOnEdge: Color,
-    val dialOffFill: Color,
+    val dialOffFillStart: Color,
+    val dialOffFillMid: Color,
+    val dialOffFillEnd: Color,
     val dialOffEdge: Color,
-    val dialCenterFill: Color,
-    val dialCenterEdge: Color,
+    val dialOffVein: Color,
+    val dialInnerFillStart: Color,
+    val dialInnerFillEnd: Color,
     val dialOffLabel: Color,
     val portraitRing: Color,
     val navBorder: Color,
@@ -270,8 +282,7 @@ val LightAppColors = AppColors(
     statusDanger = RedA63A2C,
     glassFill = White,
     glassBorder = WhiteAlpha85,
-    lotusRed = RedC62828Alpha92,
-    lotusBlue = Blue1F4E9EAlpha92,
+    lotusAlpha = 0.92f,
     readerPaper = PaperF7F1E2,
     readerText = Brown2E2414,
     readerSub = Brown6E5E46,
@@ -323,12 +334,13 @@ val LightAppColors = AppColors(
     sealRedInner = RedC62828Alpha55,
     sealPrimaryBorder = Blue1F4E9EAlpha85,
     sealPrimaryInner = Blue1F4E9EAlpha55,
-    dialOnFill = Blue1F4E9EAlpha92,
-    dialOnEdge = WhiteAlpha90,
-    dialOffFill = Blue1F4E9EAlpha10,
-    dialOffEdge = Blue1F4E9EAlpha32,
-    dialCenterFill = Blue1F4E9EAlpha08,
-    dialCenterEdge = Blue1F4E9EAlpha28,
+    dialOffFillStart = White,
+    dialOffFillMid = BlueF1F5FC,
+    dialOffFillEnd = BlueD8E3F5,
+    dialOffEdge = Blue1F4E9EAlpha30,
+    dialOffVein = Blue1F4E9EAlpha18,
+    dialInnerFillStart = White,
+    dialInnerFillEnd = BlueC9D8F2,
     dialOffLabel = Slate2D3546,
     portraitRing = WhiteAlpha85,
     navBorder = WhiteAlpha85,
@@ -361,8 +373,7 @@ val DarkAppColors = AppColors(
     statusDanger = RedF29384,
     glassFill = Glass1A2436,
     glassBorder = BlueC8DCFFAlpha20,
-    lotusRed = RedC62828Alpha55,
-    lotusBlue = Blue1F4E9EAlpha55,
+    lotusAlpha = 0.55f,
     readerPaper = PaperF7F1E2,
     readerText = Brown2E2414,
     readerSub = Brown6E5E46,
@@ -414,13 +425,14 @@ val DarkAppColors = AppColors(
     sealRedInner = RedF2867EAlpha55,
     sealPrimaryBorder = Blue86AAEEAlpha85,
     sealPrimaryInner = Blue86AAEEAlpha55,
-    dialOnFill = Blue86AAEEAlpha92,
-    dialOnEdge = WhiteAlpha35,
-    dialOffFill = WhiteAlpha08,
+    dialOffFillStart = WhiteAlpha16,
+    dialOffFillMid = WhiteAlpha09,
+    dialOffFillEnd = WhiteAlpha05,
     dialOffEdge = WhiteAlpha28,
-    dialCenterFill = WhiteAlpha08,
-    dialCenterEdge = WhiteAlpha28,
-    dialOffLabel = Grey9CA8BB,
+    dialOffVein = Blue86AAEEAlpha18,
+    dialInnerFillStart = WhiteAlpha30,
+    dialInnerFillEnd = Blue9DB9ECAlpha55,
+    dialOffLabel = GreyCDD6E4,
     portraitRing = WhiteAlpha22,
     navBorder = Glass1A2436Alpha85,
     navRing = Blue86AAEEAlpha14,
