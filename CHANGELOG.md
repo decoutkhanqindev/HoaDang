@@ -7,6 +7,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 30/11/2026
 
+### M5: khung app `shared` (máy nhà)
+
+- App chạy được trên Android: màn chờ 1.1 (hoạt ảnh vào theo motion-spec), lần đầu vào onboarding tạm, các lần sau vào thẳng Hôm nay; thanh tab 4 mục cho 6 tab, màn chi tiết che thanh tab, Back đúng bảng shared-architecture mục 2.2; mở từ thông báo / widget qua `LaunchTarget`; giữ được back stack khi Android tắt tiến trình (`plans/build-log.md`, dòng "M5").
+- Koin nối đủ: Room, DataStore, gói nội dung, 13 Repository, 47 UseCase; kiểm trên AVD bằng test dựng đồ thị thật.
+- 39 màn tạm có sẵn chữ ký cuối, để làn feature (M6, M7) chỉ sửa trong module của mình.
+
 ### M3c: `core:data` (máy nhà)
 
 - 13 Repository Impl, mapper (T2), bộ đệm lịch 24 tháng (T15), chỉ mục tìm kiếm dựng lại khi gói nội dung đổi bản, sao lưu `.zip` gồm `backup.json` và ảnh (T14 trên AVD `hoadang`), Koin module cho 4 module dữ liệu (`plans/build-log.md`, dòng "M3c").

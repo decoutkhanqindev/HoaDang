@@ -7,7 +7,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(libs.navigation3.ui)
+                api(libs.navigation3.ui)
                 implementation(libs.kotlinx.serialization.json)
             }
         }

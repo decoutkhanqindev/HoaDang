@@ -1,0 +1,173 @@
+package com.decoutkhanqindev.hoadang.shared.navigation
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberDecoratedNavEntries
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.rememberResultEventBus
+import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
+import androidx.navigation3.ui.NavDisplay
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.AboutDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.BackupDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.ContentInfoDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.DateConverterDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.DayDetailDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.DeceasedFormDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.DevoteeInfoDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.DisplaySettingsDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.EventFormDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.ExactAlarmDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.FestivalDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.FestivalRemindersDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.HolidaysDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.InstrumentDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MainDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MalaDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MeditationDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MeditationDoneDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MeditationPrepareDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MeditationSetupDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MemorialDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.MindfulnessBellDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.NotificationSettingsDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.OnboardingDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PortraitCropDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PrayerCategoryDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PrayerDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PrayerSearchDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.ReaderDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SettingsDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SplashDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutraDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutraListDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutraSearchDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.SutrasDestination
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.WidgetSettingsDestination
+import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
+import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
+import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
+import com.decoutkhanqindev.hoadang.core.ui.AppTagProvider
+import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.DateConverterScreen
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.DeceasedFormScreen
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventform.EventFormScreen
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.HolidaysScreen
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.MemorialScreen
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.portraitcrop.PortraitCropScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.exactalarm.ExactAlarmScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.MeditationScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationdone.MeditationDoneScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationprepare.MeditationPrepareScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.MeditationSetupScreen
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.MindfulnessBellScreen
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.FestivalScreen
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersScreen
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.OnboardingScreen
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashScreen
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.InstrumentScreen
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.MalaScreen
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerScreen
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.PrayerCategoryScreen
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.PrayerSearchScreen
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.ReaderScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.AboutScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.DevoteeInfoScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsScreen
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.WidgetSettingsScreen
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.SutraScreen
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutralist.SutraListScreen
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras.SutrasScreen
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasearch.SutraSearchScreen
+import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailScreen
+
+@Composable
+fun AppNavDisplay(launchTarget: LaunchTarget?) {
+    val backStack = rememberNavBackStack(appSavedStateConfiguration, SplashDestination)
+    val resultEventBus = rememberResultEventBus()
+
+    NavDisplay(
+        entries = rememberDecoratedNavEntries(
+            backStack = backStack,
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator(),
+                rememberResultEventBusNavEntryDecorator(resultEventBus),
+            ),
+            entryProvider = entryProvider {
+                screen<SplashDestination> { SplashScreen(backStack, mainStack = launchBackStack(launchTarget)) }
+                screen<OnboardingDestination> { OnboardingScreen(backStack) }
+                screen<MainDestination> { dest ->
+                    MainNavDisplay(
+                        backStack = backStack,
+                        initialTab = MainTabValue.entries.firstOrNull { it.name == dest.initialTab } ?: MainTabValue.TODAY,
+                        resultEventBus = resultEventBus,
+                    )
+                }
+                screen<DayDetailDestination> { dest -> DayDetailScreen(backStack, dest.dateIso) }
+                screen<DateConverterDestination> { dest -> DateConverterScreen(backStack, dest.direction) }
+                screen<HolidaysDestination> { HolidaysScreen(backStack) }
+                screen<DeceasedFormDestination> { dest ->
+                    DeceasedFormScreen(
+                        backStack = backStack,
+                        deceasedId = dest.deceasedId,
+                        lunarDay = dest.lunarDay,
+                        lunarMonth = dest.lunarMonth,
+                        lunarYear = dest.lunarYear,
+                        isLeapMonth = dest.isLeapMonth,
+                    )
+                }
+                screen<MemorialDestination> { dest -> MemorialScreen(backStack, dest.deceasedId) }
+                screen<EventFormDestination> { dest -> EventFormScreen(backStack, dest.eventId, dest.dateIso) }
+                screen<PortraitCropDestination> { dest -> PortraitCropScreen(backStack, dest.sourcePath, dest.deceasedId) }
+                screen<FestivalDestination> { dest -> FestivalScreen(backStack, dest.occasionId) }
+                screen<PrayerSearchDestination> { PrayerSearchScreen(backStack) }
+                screen<PrayerCategoryDestination> { dest -> PrayerCategoryScreen(backStack, dest.categoryId) }
+                screen<PrayerDestination> { dest ->
+                    PrayerScreen(backStack, dest.prayerId, dest.dateIso, dest.deceasedId, dest.source)
+                }
+                screen<ReaderDestination> { dest -> ReaderScreen(backStack, dest.contentType, dest.contentId) }
+                screen<InstrumentDestination> { InstrumentScreen(backStack) }
+                screen<MalaDestination> { MalaScreen(backStack) }
+                screen<SutrasDestination> { SutrasScreen(backStack) }
+                screen<SutraListDestination> { dest -> SutraListScreen(backStack, dest.categoryId) }
+                screen<SutraDestination> { dest -> SutraScreen(backStack, dest.sutraId) }
+                screen<SutraSearchDestination> { SutraSearchScreen(backStack) }
+                screen<MeditationSetupDestination> { MeditationSetupScreen(backStack) }
+                screen<MeditationPrepareDestination> { MeditationPrepareScreen(backStack) }
+                screen<MeditationDestination> { MeditationScreen(backStack) }
+                screen<MeditationDoneDestination> { dest -> MeditationDoneScreen(backStack, dest.actualMinutes) }
+                screen<MindfulnessBellDestination> { MindfulnessBellScreen(backStack) }
+                screen<ExactAlarmDestination> { ExactAlarmScreen(backStack) }
+                screen<SettingsDestination> { SettingsScreen(backStack) }
+                screen<DisplaySettingsDestination> { DisplaySettingsScreen(backStack) }
+                screen<NotificationSettingsDestination> { NotificationSettingsScreen(backStack) }
+                screen<FestivalRemindersDestination> { FestivalRemindersScreen(backStack) }
+                screen<DevoteeInfoDestination> { DevoteeInfoScreen(backStack) }
+                screen<BackupDestination> { BackupScreen(backStack) }
+                screen<ContentInfoDestination> { ContentInfoScreen(backStack) }
+                screen<AboutDestination> { AboutScreen(backStack) }
+                screen<WidgetSettingsDestination> { WidgetSettingsScreen(backStack) }
+            },
+        ),
+        modifier = Modifier.fillMaxSize(),
+        onBack = { backStack.navigateBack() },
+    )
+}
+
+internal inline fun <reified K : NavKey> EntryProviderScope<NavKey>.screen(
+    crossinline content: @Composable (K) -> Unit,
+) {
+    entry<K> { dest ->
+        AppTagProvider(tag = K::class.simpleName.orEmpty()) { content(dest) }
+    }
+}

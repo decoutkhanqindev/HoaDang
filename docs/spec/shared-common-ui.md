@@ -117,5 +117,5 @@ Không phụ thuộc module nào của app.
 | U8 | `Unit` | `navigateBack` | `[A]` → `[A]`; `[A, B]` → `[A]` | Không bao giờ rỗng |
 | U9 | `Unit` | `selectTab` (ở `shared`) | `[Today]` + CALENDAR → `[Today, Calendar]`; + MEMORIALS → `[Today, Memorials]`; + TODAY → `[Today]`; chọn lại tab đang mở → không đổi | Đúng stack |
 | U10 | `Unit` | `BaseViewModel` | `updateState` đổi state; `sendEffect` khi không có ai collect thì mất (bộ đệm 1) | Đúng hành vi Aodamn |
-| U11 | `Unit` (hàm thuần `LaunchTarget` → back stack); mở thật từ thông báo, widget ở luồng 11 (`Máy ảo · drive`) | `LaunchTarget` (ở `shared`) | Mỗi dòng bảng shared-architecture mục 2.3; đích không còn tồn tại; chưa xong onboarding | Back stack và tab đúng; toast "Mục này không còn"; vào onboarding |
+| U11 | `Unit` (hàm thuần `LaunchTarget` → back stack); mở thật từ thông báo, widget ở luồng 11 (`Máy ảo · drive`) | `LaunchTarget` (ở `shared`) | Mỗi dòng bảng shared-architecture mục 2.3; chưa xong onboarding (P63-1). Ca "đích không còn tồn tại" do màn đích kiểm ở M7 (shared-architecture quyết định 10) | Back stack và tab đúng; vào onboarding; toast "Mục này không còn" (M7) |
 | U12 | `Kiểm rule` | `Analytics` | Event có `params` chứa tên người | Không có trong danh sách PRD mục 13 nên review chặn (kiểm bằng `tools/check-rules.sh` nếu grep được) |

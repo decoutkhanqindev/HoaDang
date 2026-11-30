@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="main_tab_hom_nay">Hôm nay</string>
+    <string name="main_tab_lich">Lịch</string>
+    <string name="main_tab_le_viet">Lễ Việt</string>
+    <string name="main_tab_tu_tap">Tu tập</string>
+</resources>

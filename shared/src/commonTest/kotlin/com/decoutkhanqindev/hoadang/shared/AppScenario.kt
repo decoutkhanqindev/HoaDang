@@ -1,12 +1,36 @@
 package com.decoutkhanqindev.hoadang.shared
 
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.ComposeUiTest
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.result.rememberResultEventBus
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
+import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
+import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
+import com.decoutkhanqindev.hoadang.shared.navigation.MainNavDisplay
 
 @OptIn(ExperimentalTestApi::class)
-fun ComposeUiTest.appShowsScenario() {
-    setContent { App() }
-    onRoot().assertIsDisplayed()
+fun ComposeUiTest.mainTabsScenario() {
+    setContent {
+        Theme {
+            MainNavDisplay(
+                backStack = rememberNavBackStack(appSavedStateConfiguration, AppDestination.MainDestination()),
+                initialTab = MainTabValue.TODAY,
+                resultEventBus = rememberResultEventBus(),
+            )
+        }
+    }
+
+    onNodeWithText("TodayDestination").assertExists()
+    onNodeWithText("Lịch").performClick()
+    onNodeWithText("CalendarDestination").assertExists()
+    onNodeWithText("MemorialsDestination").performClick()
+    onNodeWithText("CalendarDestination").assertExists()
+    onNodeWithText("Tu tập").performClick()
+    onNodeWithText("PracticeDestination").assertExists()
+    onNodeWithText("Hôm nay").performClick()
+    onNodeWithText("TodayDestination").assertExists()
 }

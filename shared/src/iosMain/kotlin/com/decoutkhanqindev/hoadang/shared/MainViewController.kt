@@ -1,5 +1,40 @@
 package com.decoutkhanqindev.hoadang.shared
 
 import androidx.compose.ui.window.ComposeUIViewController
+import com.decoutkhanqindev.hoadang.core.data.di.filesDirQualifier
+import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
+import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
+import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
+import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
+import com.decoutkhanqindev.hoadang.shared.di.initKoin
+import kotlinx.cinterop.ExperimentalForeignApi
+import org.koin.core.module.Module
+import org.koin.dsl.module
+import platform.Foundation.NSDocumentDirectory
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSUserDomainMask
 
-fun MainViewController() = ComposeUIViewController { App() }
+fun initKoinIos() {
+    initKoin(iosPlatformModule())
+}
+
+fun MainViewController(launchTarget: String? = null) = ComposeUIViewController {
+    App(launchTarget?.let(LaunchTarget::decode))
+}
+
+@OptIn(ExperimentalForeignApi::class)
+private fun iosPlatformModule(): Module = module {
+    single { appDatabaseBuilder() }
+    single { createPreferencesDataStore() }
+    single(filesDirQualifier) {
+        val documents = NSFileManager.defaultManager.URLForDirectory(
+            directory = NSDocumentDirectory,
+            inDomain = NSUserDomainMask,
+            appropriateForURL = null,
+            create = false,
+            error = null,
+        )
+        requireNotNull(documents?.path)
+    }
+    single { NotificationLimits(horizonDays = 400, pendingBudget = 64, repeatingBellBudget = 32) }
+}

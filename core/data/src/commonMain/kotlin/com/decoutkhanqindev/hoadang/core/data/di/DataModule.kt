@@ -28,6 +28,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepos
 import com.decoutkhanqindev.hoadang.core.domain.repository.SutraRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsRepository
 import okio.FileSystem
+import okio.Path.Companion.toPath
 import okio.SYSTEM
 import org.koin.core.qualifier.Qualifier
 import org.koin.core.qualifier.named
@@ -46,7 +47,7 @@ val dataModule = module {
     single<ReadingStateRepository> { ReadingStateRepositoryImpl(get()) }
     single<PracticeRepository> { PracticeRepositoryImpl(get(), get()) }
     single<ContentRepository> { ContentRepositoryImpl(get()) }
-    single<BackupRepository> { BackupRepositoryImpl(get(), get(), FileSystem.SYSTEM, get(filesDirQualifier)) }
+    single<BackupRepository> { BackupRepositoryImpl(get(), get(), FileSystem.SYSTEM, get<String>(filesDirQualifier).toPath()) }
     single<ReminderSettingsRepository> { ReminderSettingsRepositoryImpl(get()) }
     single<MindfulnessSettingsRepository> { MindfulnessSettingsRepositoryImpl(get()) }
     single<WidgetSettingsRepository> { WidgetSettingsRepositoryImpl(get()) }
