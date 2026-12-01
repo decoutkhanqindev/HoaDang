@@ -23,6 +23,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -99,6 +100,11 @@ class DayDetailViewModelTest {
         assertEquals(Chi.CAT.ordinal, state.currentHour?.index)
         assertEquals("5–7 giờ", state.currentHour?.range)
         assertEquals(DayPeriodValue.MORNING, state.currentHour?.period)
+    }
+
+    @Test
+    fun `the detail keeps the opened date in its state`() = detailTest("2026-12-23") { viewModel, _ ->
+        assertEquals(LocalDate(2026, 12, 23), viewModel.state.value.date)
     }
 
     @Test

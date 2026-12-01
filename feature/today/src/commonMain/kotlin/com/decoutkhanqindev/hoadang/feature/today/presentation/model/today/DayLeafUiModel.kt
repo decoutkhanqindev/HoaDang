@@ -68,3 +68,5 @@ fun DayInfo.toDayLeafUiModel(currentHour: Chi?): DayLeafUiModel {
         currentHourIndex = currentHour?.ordinal,
     )
 }
+
+fun dayLeafSharedKey(date: LocalDate): String = "day_leaf_$date"

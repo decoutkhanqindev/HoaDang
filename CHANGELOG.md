@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 01/12/2026
+
+### Shared element, bước 2: tờ lịch bay sang Chi tiết ngày (máy nhà)
+
+- Bấm "Chi tiết ngày" thì tờ lịch co lại thành thẻ đầu của màn Chi tiết ngày; quay lại thì thẻ nở lại thành tờ lịch. Sửa lỗi ngày của màn Chi tiết ngày không được ghi vào trạng thái (`plans/build-log.md`, dòng "SE-2").
+
 ## 30/11/2026
 
 ### Shared element, bước 1: chuyển màn (máy nhà)

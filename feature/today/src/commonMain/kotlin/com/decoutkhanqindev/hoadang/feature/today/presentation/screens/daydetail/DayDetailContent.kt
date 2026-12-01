@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -80,12 +82,16 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.ui.LocalScreenAnimatedScope
+import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
+import com.decoutkhanqindev.hoadang.core.ui.appSharedBounds
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.CurrentHourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayDetailHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayPeriodValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.HourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.PrayerShortcutUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.dayLeafSharedKey
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailState
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
@@ -134,6 +140,7 @@ fun DayDetailContent(
 ) {
     val c = LocalAppColors.current
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
+    val date = state.date
     val header = state.header
     val leaf = state.leaf
 
@@ -172,7 +179,7 @@ fun DayDetailContent(
         ) {
             when {
                 state.hasError -> ErrorCard(onRetry = { onIntent(DayDetailIntent.ReloadDay) })
-                header != null -> DayDetailCards(state = state, header = header, onIntent = onIntent)
+                date != null -> DayDetailCards(state = state, date = date, header = header, onIntent = onIntent)
             }
         }
 
@@ -245,20 +252,32 @@ private fun ShareLeaf(leaf: DayLeafUiModel) {
 @Composable
 private fun DayDetailCards(
     state: DayDetailState,
-    header: DayDetailHeaderUiModel,
+    date: LocalDate,
+    header: DayDetailHeaderUiModel?,
     onIntent: (DayDetailIntent) -> Unit,
 ) {
     val motionLevel = LocalMotionLevel.current
     val isAnimated = motionLevel != MotionLevel.MINIMAL && !LocalInspectionMode.current
     val elapsed = remember { Animatable(if (isAnimated) 0f else 800f) }
     val isStaggered = motionLevel == MotionLevel.FULL
+    val isHeaderShared = isStaggered && LocalSharedTransitionScope.current != null && LocalScreenAnimatedScope.current != null
+    val isLoaded = header != null
 
-    LaunchedEffect(elapsed) {
-        elapsed.animateTo(800f, tween(800, easing = LinearEasing))
+    LaunchedEffect(isLoaded) {
+        if (isLoaded) elapsed.animateTo(800f, tween(800, easing = LinearEasing))
     }
 
     var index = 0
-    HeaderCard(header = header, modifier = Modifier.entrance(index++, isStaggered) { elapsed.value })
+    HeaderCard(
+        header = header,
+        modifier = if (isHeaderShared) {
+            Modifier.appSharedBounds(key = dayLeafSharedKey(date), shape = RoundedCornerShape20dp)
+        } else {
+            Modifier.entrance(index, isStaggered) { elapsed.value }
+        },
+    )
+    index++
+    if (header == null) return
     if (state.goodHours.isNotEmpty()) {
         HoursCard(
             hours = state.goodHours,
@@ -304,13 +323,21 @@ private fun DayDetailCards(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeaderCard(
-    header: DayDetailHeaderUiModel,
+    header: DayDetailHeaderUiModel?,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
-    val weekday = header.weekday.uppercase()
 
     DetailCard(modifier = modifier) {
+        if (header == null) {
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(160.dp),
+            )
+            return@DetailCard
+        }
+        val weekday = header.weekday.uppercase()
         BasicText(
             text = if (header.isToday) stringResource(Res.string.day_detail_today_line, weekday) else weekday,
             color = { c.textMuted },

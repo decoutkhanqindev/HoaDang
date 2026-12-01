@@ -44,7 +44,7 @@ class DayDetailViewModel(
             log(tag).w { "Invalid day $dateIso" }
             updateState { copy(isLoading = false, hasError = true) }
         } else {
-            updateState { copy(date = date) }
+            updateState { copy(date = this@DayDetailViewModel.date) }
             loadDay(date)
             val today = clock.now().toLocalDateTime(timeZone()).date
             analytics.track(EVENT_DAY_VIEW, mapOf("source" to SOURCE_DETAIL, "offset_days" to today.daysUntil(date)))

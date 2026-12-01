@@ -96,6 +96,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLe
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.dayLeafSharedKey
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
@@ -151,6 +152,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
+import com.decoutkhanqindev.hoadang.core.ui.appSharedBounds
 
 @Composable
 fun TodayContent(
@@ -330,6 +332,7 @@ private fun DayLeafSection(
             leaf = leaf,
             onSwipePrevious = { onIntent(TodayIntent.Day.SelectPreviousDay) },
             onSwipeNext = { onIntent(TodayIntent.Day.SelectNextDay) },
+            modifier = Modifier.appSharedBounds(key = dayLeafSharedKey(leaf.date), shape = RoundedCornerShape18dp),
             canTear = !state.day.isLeafFading,
         ) { shownLeaf, leafModifier ->
             DayLeaf(leaf = shownLeaf, modifier = leafModifier, onIntent = onIntent)
