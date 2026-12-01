@@ -8,10 +8,12 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationTarget
+import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
@@ -78,6 +80,8 @@ class KoinGraphTest {
         koin.get<ContentRepository>()
         koin.get<BackupRepository>()
         koin.get<ReminderSettingsRepository>()
+        koin.get<AppShellSettingsRepository>()
+        koin.get<MeditationSettingsRepository>()
         koin.get<MindfulnessSettingsRepository>()
         koin.get<WidgetSettingsRepository>()
         koin.get<PlanRemindersUseCase>()

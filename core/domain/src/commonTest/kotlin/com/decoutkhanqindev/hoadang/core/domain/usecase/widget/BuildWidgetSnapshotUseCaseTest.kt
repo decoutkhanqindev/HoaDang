@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.widget
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeCalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeDeceasedRepository

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.today
 
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayPeriodValue

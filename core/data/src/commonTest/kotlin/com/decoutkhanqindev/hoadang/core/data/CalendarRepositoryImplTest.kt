@@ -1,14 +1,21 @@
 package com.decoutkhanqindev.hoadang.core.data
 
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.data.repository.CalendarRepositoryImpl
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 class CalendarRepositoryImplTest {
     private val repository = CalendarRepositoryImpl(TestContentPack.loader())
@@ -48,5 +55,29 @@ class CalendarRepositoryImplTest {
         val ratDay = (1..31).map { LocalDate(2026, 12, it) }.first { LunarCalendar.dayCanChi(it).chi == Chi.RAT }
 
         assertEquals(listOf(Chi.RAT, Chi.OX, Chi.DRAGON), repository.almanac(ratDay).goodHours)
+    }
+
+    @Test
+    fun `lunar month grid matches dayOf across the monday to sunday weeks`() = runTest {
+        listOf(LocalDate(2026, 12, 8), LocalDate(2025, 8, 1)).forEach { date ->
+            val grid = repository.lunarMonthGrid(date)
+            val lunar = LunarCalendar.toLunar(date)
+            val month = LunarCalendar.lunarYearMonths(lunar.year)
+                .first { it.month == lunar.month && it.isLeapMonth == lunar.isLeapMonth }
+            val lastDay = month.firstDay.plus(month.lengthDays - 1, DateTimeUnit.DAY)
+            val gridStart = month.firstDay.minus(month.firstDay.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
+            val gridEnd = lastDay.plus(7 - lastDay.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
+            val expected = (0..gridStart.daysUntil(gridEnd)).map { offset ->
+                LunarCalendar.dayOf(gridStart.plus(offset, DateTimeUnit.DAY))
+            }
+
+            assertEquals(month, grid.month)
+            assertEquals(expected, grid.days)
+            assertEquals(DayOfWeek.MONDAY, grid.days.first().date.dayOfWeek)
+            assertEquals(DayOfWeek.SUNDAY, grid.days.last().date.dayOfWeek)
+            assertEquals(0, grid.days.size % 7)
+            assertTrue(grid.days.any { it.date == month.firstDay })
+            assertSame(repository.day(grid.days.first().date), grid.days.first())
+        }
     }
 }

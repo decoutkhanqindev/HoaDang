@@ -1,7 +1,0 @@
-package com.decoutkhanqindev.hoadang.core.calendar
-
-enum class SolarTerm {
-    XUAN_PHAN, THANH_MINH, COC_VU, LAP_HA, TIEU_MAN, MANG_CHUNG, HA_CHI, TIEU_THU, DAI_THU,
-    LAP_THU, XU_THU, BACH_LO, THU_PHAN, HAN_LO, SUONG_GIANG, LAP_DONG, TIEU_TUYET, DAI_TUYET, DONG_CHI,
-    TIEU_HAN, DAI_HAN, LAP_XUAN, VU_THUY, KINH_TRAP,
-}

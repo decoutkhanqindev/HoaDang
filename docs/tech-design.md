@@ -74,8 +74,7 @@ Khi dùng AGP 9.0 trở lên, plugin Kotlin Multiplatform không dùng chung đ�
 ├── build-logic/         convention plugin Gradle
 ├── core/
 │   ├── common/          tiện ích Kotlin thuần: CoroutineExt, Tag + log, thời gian, chuẩn hoá chuỗi
-│   ├── calendar/        âm lịch, can chi, tiết khí, lịch vạn sự (Kotlin thuần)
-│   ├── domain/          model nghiệp vụ, interface Repository, UseCase
+│   ├── domain/          model nghiệp vụ, interface Repository, UseCase; calendar/: âm lịch, can chi, tiết khí, lịch vạn sự
 │   ├── database/        Room 3: entity, DAO, migration
 │   ├── datastore/       DataStoreManager + XxxPrefs
 │   ├── content/         gói nội dung (văn khấn, kinh, dịp lễ, ngày nghỉ, câu mỗi ngày, quy tắc lịch vạn sự)
@@ -110,16 +109,15 @@ Tên module chốt lúc khởi tạo; bảng này để chia việc, không ph�
 | Module | Được phụ thuộc vào |
 |---|---|
 | `core:common` | Không module nào của app |
-| `core:calendar` | `core:common` |
-| `core:domain` | `core:common`, `core:calendar` |
+| `core:domain` | `core:common` |
 | `core:database`, `core:datastore` | `core:common` |
-| `core:content` | `core:common`, `core:calendar` |
-| `core:data` | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:calendar`, `core:common` |
+| `core:content` | `core:common` |
+| `core:data` | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:common` |
 | `core:platform` | `core:domain`, `core:common` |
 | `core:designsystem` | `core:common` |
 | `core:ui` | `core:designsystem`, `core:navigation`, `core:common` |
 | `core:navigation` | Không module nào của app |
-| `feature:*` | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`; Manager của `core:datastore` và `core:platform` (inject thẳng như Aodamn). **Không** `core:data`, `core:database`, `core:content`, không feature khác |
+| `feature:*` | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`; Manager của `core:platform` (inject thẳng như Aodamn). **Không** `core:data`, `core:database`, `core:content`, không feature khác |
 | `shared` | Mọi module ở trên |
 | `androidApp` | `shared`; thêm `core:data`, `core:platform` cho receiver và widget |
 
@@ -134,8 +132,8 @@ Content (UI thuần) ──onIntent──▶ ViewModel ──▶ UseCase ──�
 ```
 
 - **Dữ liệu nghiệp vụ** (âm lịch, ngày giỗ, sự kiện, nội dung, phiên tu tập): ViewModel → UseCase → Repository. Interface ở `core:domain`, bản cài đặt ở `core:data`, nối bằng Koin.
-- **Hạ tầng** (cài đặt, lần đầu mở, nhắc, âm thanh, rung, chia sẻ, widget): đi qua `XxxManager`, inject thẳng vào nơi dùng, không bọc UseCase / Repository (như Aodamn).
-- **Cài đặt không có model domain** (như Aodamn): nơi dùng inject `DataStoreManager`, presentation map thẳng `XxxPrefs.toUiModel()`.
+- **Hạ tầng** (nhắc, âm thanh, rung, chia sẻ, mở cài đặt hệ thống, quyền, widget): đi qua `XxxManager`, inject thẳng vào nơi dùng, không bọc UseCase / Repository (như Aodamn).
+- **Cài đặt** (khác Aodamn từ 01/12/2026, ADR-002 trong `plans/architecture-review-2026-12-01.md`): domain khai `XxxSettingsRepository` (đọc bằng `Flow` / `suspend`, ghi bằng hàm `suspend` theo việc), Impl ở `core:data` dùng `DataStoreManager`; presentation đi qua UseCase. Feature không phụ thuộc `core:datastore`.
 - **Qua biên layer phải map**: entity / DTO / nội dung → model domain (mapper ở `core:data`) → `XxxUiModel` (`toUiModel()` ở `feature:*/presentation/model/`).
 - **Manager phụ thuộc nền tảng (khác Aodamn):** Aodamn dùng một class `XxxManager`, không tách interface + Impl. Với KMP, Manager cần API của từng nền tảng thì khai interface `XxxManager` ở commonMain, viết bản Android ở androidMain và bản iOS ở iosMain, nối bằng Koin. Lý do: tài liệu Kotlin khuyên dùng interface với DI thay cho `expect` / `actual` class, vì `expect` / `actual` class còn Beta ([Kotlin](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html)). Manager không phụ thuộc nền tảng (vd `DataStoreManager`) vẫn là một class như Aodamn.
 
@@ -163,7 +161,7 @@ Mỗi màn mới có đủ: `XxxScreen.kt`, `XxxContent.kt`, `XxxViewModel.kt`, 
 
 ## 7. Dependency injection (Koin)
 
-- Mỗi module Gradle có một Koin module tên `xxxModule`, trừ module không có gì để nối (`core:common`; `core:calendar` vì `LunarCalendar` là `object`) và `core:domain` (rule `architecture.md` cấm Koin ở đây): factory của UseCase khai ở `domainModule` trong `shared` (mục 18 việc 12). `shared` gom tất cả trong `initKoin(platformModule)`. Android gọi trong `Application.onCreate` (kèm `androidContext`), iOS gọi từ Swift trước khi hiện UI ([Koin](https://insert-koin.io/docs/reference/koin-mp/kmp)).
+- Mỗi module Gradle có một Koin module tên `xxxModule`, trừ module không có gì để nối (`core:common`) và `core:domain` (rule `architecture.md` cấm Koin ở đây): factory của UseCase khai ở `domainModule` trong `shared` (mục 18 việc 12). `shared` gom tất cả trong `initKoin(platformModule)`. Android gọi trong `Application.onCreate` (kèm `androidContext`), iOS gọi từ Swift trước khi hiện UI ([Koin](https://insert-koin.io/docs/reference/koin-mp/kmp)).
 - Như Aodamn: Manager là `single`, UseCase là `factory`, Repository là `single<XxxRepository> { XxxRepositoryImpl(...) }`, ViewModel là `viewModel { (arg) -> ... }` và lấy bằng `koinViewModel { parametersOf(arg) }`.
 - Manager theo nền tảng khai ở `platformModule` (androidMain / iosMain).
 
@@ -198,7 +196,9 @@ Mỗi màn mới có đủ: `XxxScreen.kt`, `XxxContent.kt`, `XxxViewModel.kt`, 
 - Xuất / nhập file JSON có phiên bản schema, dùng để chuyển máy giữa Android và iOS (PRD F12).
 - Android Auto Backup cho tối đa 25 MB mỗi app ([Android](https://developer.android.com/identity/data/autobackup)).
 
-## 9. Âm lịch và lịch vạn sự (`core:calendar`)
+## 9. Âm lịch và lịch vạn sự (package `calendar` của `core:domain`)
+
+Trước 01/12/2026 là module riêng `core:calendar`; gộp vào `core:domain` vì domain đã lộ trọn API của nó và không bên nào cần âm lịch mà không cần domain (`plans/architecture-review-2026-12-01.md`, ADR-001).
 
 - Thuật toán Hồ Ngọc Đức: lịch Việt Nam tính theo kinh tuyến 105° Đông (`timeZone = 7.0`); lịch Trung Quốc tính theo GMT+8 nên có tháng lệch một ngày ([Hồ Ngọc Đức](https://www.xemamlich.uhm.vn/calrules.html)). Không dùng thư viện âm lịch Trung Quốc.
 - Code Kotlin thuần trong commonMain, không phụ thuộc nền tảng; dùng `LocalDate` của kotlinx-datetime.
@@ -429,7 +429,7 @@ Link trỏ tới commit `1815a6c`.
    - độ trễ âm thanh gõ mõ trên máy tầm trung;
    - Room 3 với driver đóng gói trên iOS;
    - render `@Preview` của module KMP.
-5. `core:calendar` cùng bộ test 1900–2100.
+5. Âm lịch (lúc đó là `core:calendar`, nay là package `calendar` của `core:domain`) cùng bộ test 1900–2100.
 6. Làm tính năng theo PRD; mỗi tính năng có spec riêng ở `docs/features/` (khung ở `docs/features/README.md`).
 
 ## 18. Quyết định chờ chốt

@@ -1,12 +1,12 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail
 
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacDay
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.canChiName
-import com.decoutkhanqindev.hoadang.core.calendar.chiHourRange
-import com.decoutkhanqindev.hoadang.core.calendar.chiName
-import com.decoutkhanqindev.hoadang.core.calendar.lunarFull
-import com.decoutkhanqindev.hoadang.core.calendar.solarTermName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.chiHourRange
+import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.lunarFull
+import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.domain.model.DayInfo
 import kotlinx.datetime.number

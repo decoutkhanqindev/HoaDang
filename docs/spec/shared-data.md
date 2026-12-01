@@ -4,7 +4,7 @@ Tài liệu "sẵn sàng để code", chưa hiện thực. Bám rule [`data.md`]
 
 ## 1. Model domain (`core:domain`)
 
-`data class` bất biến, không annotation Room / serialization (rule `data.md`). Kiểu ngày dùng `LocalDate` / `LocalTime` / `LocalDateTime`; ngày âm dùng `LunarDate` của `core:calendar`.
+`data class` bất biến, không annotation Room / serialization (rule `data.md`). Kiểu ngày dùng `LocalDate` / `LocalTime` / `LocalDateTime`; ngày âm dùng `LunarDate` của package `calendar` trong `core:domain`.
 
 | Model | Trường | Ghi chú |
 |---|---|---|
@@ -95,7 +95,7 @@ Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `ar
 | `ExportBackupUseCase(includePhotos)`, `ReadBackupSummaryUseCase(bytes)`, `ImportBackupUseCase(bytes)` | 10.6, 10.7 | `ReadBackupSummaryUseCase` đọc `backup.json` (ngày xuất, số ngày giỗ, số sự kiện, `schemaVersion`) để hiện 10.7 mà chưa ghi gì; `ImportBackupUseCase` thay toàn bộ trong một giao dịch, rồi đặt lại lịch nhắc, chuông, widget qua `ReminderScheduler`, `BellScheduler`, `WidgetUpdater` |
 | `CheckContentUpdateUseCase`, `GetContentInfoUseCase` | 3.7, 10.8 | `GetContentInfoUseCase` trả `Result<ContentInfo>` |
 
-Cài đặt không có model domain: nơi dùng inject `DataStoreManager`, presentation map thẳng `XxxPrefs.toUiModel()` (rule `architecture.md`). Ngoại lệ: UseCase cần cài đặt làm đầu vào đọc qua `XxxSettingsRepository` chỉ đọc ở bảng trên.
+Cài đặt đi qua `XxxSettingsRepository` của domain (đọc bằng `Flow` / `suspend`, ghi bằng hàm `suspend` theo việc), Impl ở `core:data` dùng `DataStoreManager`; presentation đi qua UseCase, không thấy `XxxPrefs` (rule `architecture.md`, ADR-002 ngày 01/12/2026). Đã có: `ReminderSettingsRepository`, `MindfulnessSettingsRepository`, `WidgetSettingsRepository`, `AppShellSettingsRepository`, `MeditationSettingsRepository`.
 
 ## 3. Room 3 (`core:database`)
 
@@ -222,7 +222,7 @@ Theo tech-design mục 10 và PRD mục 8. `ReminderPlanner.plan(input): List<Pl
 | 14 | Chuông iOS | Thưa bớt `k` nhỏ nhất sao cho `ceil(số mốc / k) × số ngày ≤ 32`; mốc sau 0:00 thuộc thứ kế tiếp; `skipUntil` không áp vào `dailyMarks` | Không vượt 32 chỗ lặp; chuông đúng ngày |
 | 15 | Văn khấn ở màn đọc | `ReadableContent` của văn khấn không có `parts`, thân lấy qua `GetPrayerUseCase`; dòng ngày âm dạng "mùng 1 tháng 11 năm Bính Ngọ" | Thân có chỗ điền theo tín chủ, người đã khuất (F07, T9) |
 | 16 | Đếm ngược widget | `countdownTarget`: `auto`, `moon_day`, `deceased:<id>`, `occasion:<id>`; `auto` lấy mốc gần nhất, cùng ngày thì giỗ trước | Tech-design mục 11 |
-| 17 | Phụ thuộc của `core:domain` | `api` cho `core:calendar`, coroutines, kotlinx-datetime | Kiểu của chúng nằm trong API công khai của domain |
+| 17 | Phụ thuộc của `core:domain` | `api` cho coroutines, kotlinx-datetime (âm lịch đã là package `calendar` của domain từ 01/12/2026) | Kiểu của chúng nằm trong API công khai của domain |
 | 18 | Gói nội dung đóng gói ở đâu | `core:content` giữ JSON trong `composeResources/files/content/`, có plugin Compose + compose compiler + Compose runtime + `components-resources` chỉ để đọc tệp | Khang chốt 29/11/2026; khớp tech-design 8.3; rule `architecture.md` sửa thành "không Compose UI" |
 | 19 | SHA-256 của gói tải về | okio `ByteString.sha256()` | Khang chốt 29/11/2026; Kotlin common không có SHA-256; okio đã có trong app qua DataStore |
 | 20 | Cột vị trí đọc | `reading_state.char_offset` thay `offset` | OFFSET là từ khoá SQL |

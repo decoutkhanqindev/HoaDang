@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.database.entity.DeceasedEntity
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.Deceased

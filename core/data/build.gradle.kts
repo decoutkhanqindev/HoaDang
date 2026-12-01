@@ -17,7 +17,6 @@ kotlin {
                 implementation(project(":core:database"))
                 implementation(project(":core:datastore"))
                 implementation(project(":core:content"))
-                implementation(project(":core:calendar"))
                 implementation(project(":core:common"))
                 implementation(libs.koin.core)
                 implementation(libs.kotlinx.coroutines.core)

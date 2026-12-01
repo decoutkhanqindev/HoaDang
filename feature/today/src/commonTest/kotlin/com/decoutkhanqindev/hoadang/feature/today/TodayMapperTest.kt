@@ -1,21 +1,30 @@
 package com.decoutkhanqindev.hoadang.feature.today
 
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacDay
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarMonth
 import com.decoutkhanqindev.hoadang.core.domain.model.DayInfo
+import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toDayLeafUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.lastDay
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toPickerCells
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.toUiModel
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_lunar
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_mung1
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_seal_ram
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -71,9 +80,16 @@ class TodayMapperTest {
 
     @Test
     fun `F01-8 the lunar grid of month 12 2026 has 29 days from Monday`() {
-        val month = LunarCalendar.lunarYearMonths(2026).single { it.month == 12 && !it.isLeapMonth }
+        val first = LunarCalendar.toSolar(LunarDate(1, 12, 2026, false))!!
+        val month = LunarMonth(month = 12, year = 2026, isLeapMonth = false, firstDay = first, lengthDays = 29)
+        val last = month.lastDay()
+        val gridStart = first.minus(first.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
+        val gridEnd = last.plus(7 - last.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
+        val days = (0..gridStart.daysUntil(gridEnd)).map { offset ->
+            LunarCalendar.dayOf(gridStart.plus(offset, DateTimeUnit.DAY))
+        }
 
-        val cells = month.toPickerCells()
+        val cells = LunarMonthGrid(month, days).toPickerCells()
 
         assertEquals(29, cells.count { it.isInMonth })
         assertEquals(0, cells.size % 7)

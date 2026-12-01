@@ -148,17 +148,23 @@ check "commonMain import API nền tảng" \
   "đưa sang androidMain / iosMain, nối bằng interface + Koin" \
   'grep -rnE "^import (android|java|platform)\." $COMMON --include="*.kt"'
 check "core:domain import thư viện ngoài Kotlin thuần" \
-  "domain chỉ Kotlin thuần, không import module khác ngoài core:common / core:calendar" \
+  "domain chỉ Kotlin thuần, không import module khác ngoài core:common" \
   'grep -rnE "^import (androidx\.|org\.koin|io\.ktor|kotlinx\.serialization|[a-z0-9_.]+\.core\.(data|database|datastore|content|platform|ui|designsystem|navigation)\.)" ./core/domain --include="*.kt"'
-check "XxxSettingsRepository của domain có hàm ghi" \
-  "chỉ đọc; ghi cài đặt qua DataStoreManager (architecture.md)" \
-  'grep -rnE "fun (save|set|update|write|toggle|clear|delete)" ./core/domain --include="*SettingsRepository.kt"'
-check "feature import data / database / content" \
-  "UseCase (nghiệp vụ) hoặc Manager (hạ tầng)" \
-  'grep -rnE "^import [a-z0-9_.]+\.core\.(data|database|content)\." ./feature --include="*.kt"'
-check "feature phụ thuộc feature khác hoặc core:data / database / content" \
+check "package calendar import phần khác của domain" \
+  "âm lịch chỉ dùng thư viện chuẩn, kotlinx-datetime, core:common (calendar.md)" \
+  'grep -rn "^import com\.decoutkhanqindev\.hoadang\.core\.domain\." ./core/domain/src/*/kotlin/com/decoutkhanqindev/hoadang/core/domain/calendar --include="*.kt" | grep -v "core\.domain\.calendar\."'
+check "XxxSettingsRepository của domain lộ XxxPrefs" \
+  "trả model domain tối thiểu, map từ XxxPrefs ở core:data (architecture.md)" \
+  'grep -rn "Prefs\b" ./core/domain --include="*SettingsRepository.kt"'
+check "feature import data / database / content / datastore" \
+  "UseCase (nghiệp vụ, cả cài đặt) hoặc Manager (hạ tầng)" \
+  'grep -rnE "^import [a-z0-9_.]+\.core\.(data|database|content|datastore)\." ./feature --include="*.kt"'
+check "feature phụ thuộc feature khác hoặc core:data / database / content / datastore" \
   "phát Effect, Screen đẩy AppDestination; dữ liệu qua UseCase" \
-  'grep -nHE "projects\.feature\.|\":feature:|projects\.core\.(data|database|content)\b|\":core:(data|database|content)\"" ./feature/*/build.gradle.kts'
+  'grep -nHE "projects\.feature\.|\":feature:|projects\.core\.(data|database|content|datastore)\b|\":core:(data|database|content|datastore)\"" ./feature/*/build.gradle.kts build-logic/convention/src/main/kotlin/KmpFeatureConventionPlugin.kt'
+check "feature tự dựng lưới / tra tháng âm lịch" \
+  "lưới tháng, tra tháng âm qua UseCase (GetLunarMonthGridUseCase, ObserveMonthGridUseCase) (architecture.md)" \
+  'grep -rnE "LunarCalendar\.(monthDays|lunarYearMonths|toLunar|lunarMonthContaining)" ./feature/*/src/commonMain --include="*.kt"'
 check "ViewModel import Repository" \
   "UseCase hoặc Manager" \
   'grep -rn "import .*\.domain\.repository\.\|import .*RepositoryImpl$" $SRC --include="*ViewModel.kt"'

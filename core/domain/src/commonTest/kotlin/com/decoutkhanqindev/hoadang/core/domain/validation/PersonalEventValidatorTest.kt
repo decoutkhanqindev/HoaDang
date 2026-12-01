@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.validation
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.model.EventDate
 import com.decoutkhanqindev.hoadang.core.domain.model.EventReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEventError

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.model
 
-import com.decoutkhanqindev.hoadang.core.calendar.SolarTerm
+import com.decoutkhanqindev.hoadang.core.domain.calendar.SolarTerm
 
 sealed interface OccasionDateRule {
     data class LunarYearly(val month: Int, val day: Int) : OccasionDateRule

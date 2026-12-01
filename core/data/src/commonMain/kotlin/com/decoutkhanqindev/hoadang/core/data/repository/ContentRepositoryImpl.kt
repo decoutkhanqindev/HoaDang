@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data.repository
 
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacRules
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.common.Tag
 import com.decoutkhanqindev.hoadang.core.content.ContentPackLoader
 import com.decoutkhanqindev.hoadang.core.data.mapper.toContentInfo

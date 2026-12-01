@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.data
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
-import com.decoutkhanqindev.hoadang.core.calendar.SolarTerm
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.SolarTerm
 import com.decoutkhanqindev.hoadang.core.content.dto.OccasionRuleContentDto
 import com.decoutkhanqindev.hoadang.core.data.mapper.prayerBlocks
 import com.decoutkhanqindev.hoadang.core.data.mapper.prayerPlainText

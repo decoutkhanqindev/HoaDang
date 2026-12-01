@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.calendar
 
-import com.decoutkhanqindev.hoadang.core.calendar.CalendarDay
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.domain.anniversary.anniversaryDate
 import com.decoutkhanqindev.hoadang.core.domain.model.MonthCell
 import com.decoutkhanqindev.hoadang.core.domain.model.MonthGrid

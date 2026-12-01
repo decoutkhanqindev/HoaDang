@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data
 
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.data.repository.ContentRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
 import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule

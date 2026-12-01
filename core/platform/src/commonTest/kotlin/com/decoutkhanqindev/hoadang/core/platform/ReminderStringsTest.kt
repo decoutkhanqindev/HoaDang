@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.platform
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationKind
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationTarget
 import com.decoutkhanqindev.hoadang.core.domain.model.PlannedNotification

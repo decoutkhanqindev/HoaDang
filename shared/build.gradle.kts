@@ -13,7 +13,6 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(project(":core:common"))
-                implementation(project(":core:calendar"))
                 implementation(project(":core:domain"))
                 implementation(project(":core:database"))
                 implementation(project(":core:datastore"))

@@ -1,12 +1,15 @@
 package com.decoutkhanqindev.hoadang.feature.today
 
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetLunarMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerModeValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
@@ -63,7 +66,7 @@ class TodayViewModelTest {
         val analytics: FakeAnalytics,
         val calendar: FakeCalendarRepository,
         val permission: FakePermissionManager,
-        val dataStoreManager: DataStoreManager,
+        val appShell: FakeAppShellSettingsRepository,
     )
 
     private fun todayTest(
@@ -86,14 +89,20 @@ class TodayViewModelTest {
             val events = FakePersonalEventRepository()
             val occasions = FakeOccasionRepository()
             val permissionManager = FakePermissionManager(permission)
-            val preferences = todayPreferences(interest, reminderCardHiddenUntil, isMoonDaysEnabled)
-            val dataStoreManager = DataStoreManager(FakePreferencesDataStore(preferences), backgroundScope)
+            val appShell = FakeAppShellSettingsRepository(
+                isPracticeFirst = interest == "practice",
+                reminderCardHiddenUntil = reminderCardHiddenUntil?.let(LocalDate::parse),
+            )
+            val reminders = FakeReminderSettingsRepository(isMoonDaysEnabled = isMoonDaysEnabled)
             val viewModel = TodayViewModel(
                 getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
                 observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
                 observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
                 observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
-                dataStoreManager = dataStoreManager,
+                getLunarMonthGridUseCase = GetLunarMonthGridUseCase(calendar),
+                observeAppShellSettingsUseCase = ObserveAppShellSettingsUseCase(appShell),
+                hideReminderCardUseCase = HideReminderCardUseCase(appShell),
+                observeReminderSettingsUseCase = ObserveReminderSettingsUseCase(reminders),
                 permissionManager = permissionManager,
                 analytics = analytics,
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
@@ -101,7 +110,7 @@ class TodayViewModelTest {
             )
             try {
                 runCurrent()
-                block(Subject(viewModel, analytics, calendar, permissionManager, dataStoreManager))
+                block(Subject(viewModel, analytics, calendar, permissionManager, appShell))
             } finally {
                 viewModel.viewModelScope.cancel()
             }
@@ -528,7 +537,7 @@ class TodayViewModelTest {
             send(subject, TodayIntent.Reminder.DismissReminderCard)
 
             assertFalse(subject.viewModel.state.value.reminder.showReminderCard)
-            assertEquals(LocalDate(2027, 1, 7), subject.dataStoreManager.appShell.value?.reminderCardHiddenUntil)
+            assertEquals(LocalDate(2027, 1, 7), subject.appShell.settings.value.reminderCardHiddenUntil)
 
             advanceTimeBy(29.days)
             runCurrent()

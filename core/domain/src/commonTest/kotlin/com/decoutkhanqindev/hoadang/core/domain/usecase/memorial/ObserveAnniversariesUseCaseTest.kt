@@ -21,17 +21,17 @@ class ObserveAnniversariesUseCaseTest {
         val today = LocalDate(2026, 12, 8)
         val deceased1 = SampleData.baNoi.copy(
             id = 1,
-            deathDate = com.decoutkhanqindev.hoadang.core.calendar.LunarDate(30, 10, 2024, false)
+            deathDate = com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate(30, 10, 2024, false)
         )
         val deceased2 = SampleData.baNoi.copy(
             id = 2,
             fullName = "Nguyễn Văn Minh",
-            deathDate = com.decoutkhanqindev.hoadang.core.calendar.LunarDate(15, 5, 2020, false)
+            deathDate = com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate(15, 5, 2020, false)
         )
         val deceased3 = SampleData.baNoi.copy(
             id = 3,
             fullName = "Trần Thị Hồng",
-            deathDate = com.decoutkhanqindev.hoadang.core.calendar.LunarDate(1, 1, 2015, false)
+            deathDate = com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate(1, 1, 2015, false)
         )
         deceasedRepository.setDeceased(listOf(deceased1, deceased2, deceased3))
 
@@ -52,7 +52,7 @@ class ObserveAnniversariesUseCaseTest {
         val newDeceased = SampleData.baNoi.copy(
             id = 2,
             fullName = "Nguyễn Văn An",
-            deathDate = com.decoutkhanqindev.hoadang.core.calendar.LunarDate(10, 6, 2018, false)
+            deathDate = com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate(10, 6, 2018, false)
         )
         deceasedRepository.save(newDeceased)
 

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.occasion
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionInstance
 import com.decoutkhanqindev.hoadang.core.domain.occurrence.datesBetween

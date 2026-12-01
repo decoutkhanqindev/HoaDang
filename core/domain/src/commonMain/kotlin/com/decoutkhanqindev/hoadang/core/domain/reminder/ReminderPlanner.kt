@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.reminder
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.domain.anniversary.anniversaryDate
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules

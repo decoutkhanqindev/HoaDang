@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.prayer
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.calendar.lunarFullSpoken
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.lunarFullSpoken
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.model.Deceased

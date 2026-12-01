@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.model
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarMonth
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarMonth
 
 data class MonthGrid(
     val year: Int,

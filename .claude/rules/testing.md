@@ -17,7 +17,7 @@ paths:
   test.
 - Ưu tiên: UseCase, ViewModel (Intent → State / Effect), mapper, `XxxPrefs` (mặc định, đọc ghi hai chiều, JSON hỏng).
 - Bắt buộc riêng của dự án:
-  - `core:calendar`: so mọi ngày 1900–2100 với fixture;
+  - âm lịch (`core:domain`, package `calendar`): so mọi ngày 1900–2100 với fixture;
   - bộ tính lịch nhắc: thứ tự ưu tiên, ngân sách 64 thông báo iOS, khoảng cách chuông;
   - Room: test migration cho mọi phiên bản schema;
   - sao lưu: xuất rồi nhập ra đủ dữ liệu.

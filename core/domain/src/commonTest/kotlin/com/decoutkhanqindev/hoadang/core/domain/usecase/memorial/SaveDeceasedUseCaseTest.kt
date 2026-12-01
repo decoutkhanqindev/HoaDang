@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.memorial
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeDeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder

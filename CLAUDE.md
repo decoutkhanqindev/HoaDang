@@ -53,7 +53,7 @@ Chi tiết và bảng phụ thuộc: `.claude/rules/architecture.md`, `docs/tech
 
 - `androidApp` (điểm vào Android) · `iosApp` (Xcode) · `shared` (composition root: `App()`, `AppNavDisplay`,
   `initKoin()`, framework iOS) · `build-logic` (convention plugin).
-- `core:common` · `core:calendar` · `core:domain` · `core:database` · `core:datastore` · `core:content` · `core:data` ·
+- `core:common` · `core:domain` (gồm package `calendar`: âm lịch) · `core:database` · `core:datastore` · `core:content` · `core:data` ·
   `core:platform` · `core:designsystem` · `core:ui` · `core:navigation`.
 - `feature:*`: mỗi module là phần presentation (MVI) của một nhóm màn; không phụ thuộc feature khác, không phụ thuộc
   `core:data` / `core:database` / `core:content`.
@@ -72,7 +72,7 @@ Chi tiết và bảng phụ thuộc: `.claude/rules/architecture.md`, `docs/tech
 | `navigation.md` | Sửa `core/navigation/`, `shared/`, `*Screen.kt` | Navigation 3 trên KMP |
 | `coroutines.md` | Sửa file `.kt` | Helper `-Catching`, dispatcher, Flow |
 | `data.md` | Sửa `core/domain`, `core/data`, `core/database`, `core/datastore`, `core/content` | Repository, Room, DataStore, gói nội dung |
-| `calendar.md` | Sửa `core/calendar/` | Âm lịch, lịch vạn sự |
+| `calendar.md` | Sửa package `calendar` của `core:domain` | Âm lịch, lịch vạn sự |
 | `platform.md` | Sửa `androidMain`, `iosMain`, `androidApp`, `iosApp`, `core/platform/` | Thông báo, báo thức, widget, âm thanh |
 | `testing.md` | Sửa test | Cách test |
 | `dependencies.md` | Sửa Gradle, version catalog | Thư viện, plugin, convention plugin |

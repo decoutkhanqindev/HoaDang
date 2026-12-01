@@ -1,14 +1,24 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
+import com.decoutkhanqindev.hoadang.core.datastore.model.AppShellPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.MeditationPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.NotificationPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetStylePrefs
+import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetStyle
 import kotlinx.datetime.DayOfWeek
+
+private const val INTEREST_PRACTICE = "practice"
+
+internal fun AppShellPrefs.toDomain(): AppShellSettings = AppShellSettings(
+    isOnboardingDone = isOnboardingDone,
+    isPracticeFirst = interest == INTEREST_PRACTICE,
+    reminderCardHiddenUntil = reminderCardHiddenUntil,
+)
 
 internal fun NotificationPrefs.toDomain(): ReminderSettings = ReminderSettings(
     isMoonDaysEnabled = isMoonDaysEnabled,

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
-import com.decoutkhanqindev.hoadang.core.calendar.SolarTerm
+import com.decoutkhanqindev.hoadang.core.domain.calendar.SolarTerm
 import com.decoutkhanqindev.hoadang.core.content.dto.OccasionContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.OccasionRuleContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.OfferingItemContentDto

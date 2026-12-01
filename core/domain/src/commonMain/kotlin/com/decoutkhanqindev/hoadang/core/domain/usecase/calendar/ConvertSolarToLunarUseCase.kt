@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.calendar
 
-import com.decoutkhanqindev.hoadang.core.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import kotlinx.datetime.LocalDate

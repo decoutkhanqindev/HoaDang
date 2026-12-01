@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacRules
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.content.ContentPack
 import com.decoutkhanqindev.hoadang.core.content.dto.AlmanacContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.AnniversaryRulesContentDto

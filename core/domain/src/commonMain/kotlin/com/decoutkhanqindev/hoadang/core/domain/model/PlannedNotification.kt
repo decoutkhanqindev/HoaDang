@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.model
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.widget
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.common.lunarDayName
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching

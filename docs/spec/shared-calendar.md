@@ -1,4 +1,6 @@
-# `core:calendar`: âm lịch, can chi, tiết khí, lịch vạn sự
+# Âm lịch, can chi, tiết khí, lịch vạn sự (package `calendar` của `core:domain`)
+
+Viết lúc âm lịch còn là module `core:calendar`; từ 01/12/2026 là package `com.decoutkhanqindev.hoadang.core.domain.calendar` (ADR-001 trong `plans/architecture-review-2026-12-01.md`). Chỗ nào ghi "module này" hiểu là package này.
 
 Tài liệu "sẵn sàng để code", chưa hiện thực. Bám rule [`.claude/rules/calendar.md`](../../.claude/rules/calendar.md), tech-design mục 9, PRD mục 11.3 và 9.4.
 

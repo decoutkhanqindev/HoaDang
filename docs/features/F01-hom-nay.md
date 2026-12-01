@@ -4,7 +4,7 @@
 |---|---|
 | PRD | docs/prd.md, mục 6.4 và F01 |
 | Bản | 1 |
-| Module | `feature:today` (+ `core:calendar`, UseCase ở `core:domain`) |
+| Module | `feature:today` (+ `core:domain`: âm lịch ở package `calendar`, UseCase) |
 | Design | [`spec/flow-02-today.md`](../spec/flow-02-today.md) (màn 2.1–2.8, khung 360dp) |
 | Trạng thái | Nháp, chờ Khang duyệt |
 
@@ -164,7 +164,7 @@ data class DayDetailState(
 
 | Bước | Việc | Phụ thuộc | Test | Review cuối ([test-plan](../spec/test-plan.md) mục 9) |
 |---|---|---|---|---|
-| 1 | Mapper `CalendarDay` + `AlmanacDay` → `DayLeafUiModel`, `DayDetailHeaderUiModel` | `core:calendar`, `core:common` (`VnFormat`) | F01-1 | `/code-review`, `/simplify` |
+| 1 | Mapper `CalendarDay` + `AlmanacDay` → `DayLeafUiModel`, `DayDetailHeaderUiModel` | `core:domain` (package `calendar`), `core:common` (`VnFormat`) | F01-1 | `/code-review`, `/simplify` |
 | 2 | `AppDayLeaf` ở `core:designsystem` (dùng ở 2.1 và ảnh 2.6 của hai màn) + preview (sáng, tối, cỡ chữ 200%, ngày rằm, tháng nhuận, thiếu giờ hoàng đạo) | `AppHourDial`, `AppSeal` | F01-13, F01-17 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose) |
 | 3 | `TodayViewModel` + `TodayScreen` / `TodayContent` (2.1, 2.2, 2.3) | 1, 2, `ObserveUpcomingUseCase` | F01-2 … F01-6, F01-9, F01-11, F01-14, F01-16 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose), ANR (bộ hẹn giờ nửa đêm, tính lịch không chạy trên luồng chính) |
 | 4 | `DatePickerSheet` (2.4): nối `AppDatePickerSheet` (dùng `AppMonthGrid` bản gọn, README quyết định 17) với State của `TodayScreen` | `ObserveMonthGridUseCase`, `AppDatePickerSheet`, `AppMonthGrid`, `AppSegmentedTabs` | F01-8, F01-12 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose) |

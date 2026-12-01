@@ -1,39 +1,46 @@
 package com.decoutkhanqindev.hoadang.feature.today
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.mutablePreferencesOf
-import androidx.datastore.preferences.core.stringPreferencesKey
-import com.decoutkhanqindev.hoadang.core.calendar.Almanac
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacDay
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacRules
-import com.decoutkhanqindev.hoadang.core.calendar.CalendarDay
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Almanac
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
+import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
+import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
 import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
 import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
+import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
+import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
+import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 
 class FakeCalendarRepository : CalendarRepository {
     var isFailing = false
@@ -46,6 +53,17 @@ class FakeCalendarRepository : CalendarRepository {
     override suspend fun month(year: Int, month: Int): List<CalendarDay> = LunarCalendar.monthDays(year, month)
 
     override suspend fun almanac(date: LocalDate): AlmanacDay = Almanac.evaluate(day(date), ALMANAC_RULES)
+
+    override suspend fun lunarMonthGrid(date: LocalDate): LunarMonthGrid {
+        val month = LunarCalendar.lunarMonthContaining(date)
+        val lastDay = month.firstDay.plus(month.lengthDays - 1, DateTimeUnit.DAY)
+        val gridStart = month.firstDay.minus(month.firstDay.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
+        val gridEnd = lastDay.plus(7 - lastDay.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
+        val days = (0..gridStart.daysUntil(gridEnd)).map { offset ->
+            day(gridStart.plus(offset, DateTimeUnit.DAY))
+        }
+        return LunarMonthGrid(month, days)
+    }
 
     companion object {
         val ALMANAC_RULES = AlmanacRules(
@@ -145,24 +163,47 @@ class FakeAnalytics : Analytics {
     }
 }
 
-class FakePreferencesDataStore(initial: Preferences) : DataStore<Preferences> {
-    private val state = MutableStateFlow(initial)
+class FakeAppShellSettingsRepository(
+    isPracticeFirst: Boolean = false,
+    reminderCardHiddenUntil: LocalDate? = null,
+) : AppShellSettingsRepository {
+    private val state = MutableStateFlow(
+        AppShellSettings(
+            isOnboardingDone = true,
+            isPracticeFirst = isPracticeFirst,
+            reminderCardHiddenUntil = reminderCardHiddenUntil,
+        ),
+    )
+    val settings: StateFlow<AppShellSettings> = state
 
-    override val data: Flow<Preferences> = state
+    override fun observeAppShellSettings(): Flow<AppShellSettings> = state
 
-    override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
-        transform(state.value).also { state.value = it }
+    override suspend fun hideReminderCardUntil(date: LocalDate) {
+        state.value = state.value.copy(reminderCardHiddenUntil = date)
+    }
+
+    override suspend fun completeOnboarding() {
+        state.value = state.value.copy(isOnboardingDone = true)
+    }
 }
 
-fun todayPreferences(
-    interest: String = "both",
-    reminderCardHiddenUntil: String? = null,
+class FakeReminderSettingsRepository(
     isMoonDaysEnabled: Boolean = true,
-): Preferences = mutablePreferencesOf(
-    stringPreferencesKey("app_shell") to buildString {
-        append("""{"isOnboardingDone":true,"interest":"$interest"""")
-        if (reminderCardHiddenUntil != null) append(""","reminderCardHiddenUntil":"$reminderCardHiddenUntil"""")
-        append("}")
-    },
-    stringPreferencesKey("notification") to """{"isMoonDaysEnabled":$isMoonDaysEnabled}""",
-)
+) : ReminderSettingsRepository {
+    private val state = MutableStateFlow(
+        ReminderSettings(
+            isMoonDaysEnabled = isMoonDaysEnabled,
+            moonDayTime = LocalTime(18, 0),
+            isMoonDayMorningEnabled = false,
+            isOccasionsEnabled = true,
+            occasionEnabled = emptyMap(),
+            occasionDaysBefore = listOf(7, 1),
+            occasionTime = LocalTime(9, 0),
+            isAnniversariesEnabled = true,
+        ),
+    )
+
+    override suspend fun reminderSettings(): ReminderSettings = state.value
+
+    override fun observeReminderSettings(): Flow<ReminderSettings> = state
+}

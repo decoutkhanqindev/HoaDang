@@ -8,17 +8,16 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 | Module | Chứa | Được phụ thuộc vào |
 |---|---|---|
 | `core:common` | `CoroutineExt`, `Tag` + log, thời gian, bỏ dấu tiếng Việt, interface analytics, `HapticToken` và `MotionLevel` (token rung, mức chuyển động dùng chung của `core:designsystem` và `core:platform`) | Không module nào của app |
-| `core:calendar` | Âm lịch, can chi, tiết khí, bộ tính lịch vạn sự | `core:common` |
-| `core:domain` | Model nghiệp vụ, interface `XxxRepository`, `XxxUseCase`, bộ tính lịch nhắc | `core:common`, `core:calendar` |
+| `core:domain` | Model nghiệp vụ, interface `XxxRepository`, `XxxUseCase`, bộ tính lịch nhắc; package `calendar`: âm lịch, can chi, tiết khí, bộ tính lịch vạn sự | `core:common` |
 | `core:database` | Room 3: entity, DAO, migration | `core:common` |
 | `core:datastore` | `DataStoreManager`, `XxxPrefs` | `core:common` |
-| `core:content` | Đọc gói nội dung đóng gói và bản cập nhật, chỉ mục tìm kiếm | `core:common`, `core:calendar` |
-| `core:data` | `XxxRepositoryImpl`, mapper, dựng dữ liệu cho widget | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:calendar`, `core:common` |
+| `core:content` | Đọc gói nội dung đóng gói và bản cập nhật, chỉ mục tìm kiếm | `core:common` |
+| `core:data` | `XxxRepositoryImpl`, mapper, dựng dữ liệu cho widget | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:common` |
 | `core:platform` | Manager phụ thuộc nền tảng (nhắc, âm thanh, rung, chia sẻ, mở cài đặt, quyền thông báo, widget) | `core:domain`, `core:common` |
 | `core:designsystem` | Theme, `AppXxx`, `AppModifiers`, icon, font | `core:common` |
 | `core:ui` | `BaseViewModel`, `LaunchedWithLifecycleEffect`, `LocalTag` / `AppTagProvider`, `NavExt` | `core:designsystem`, `core:navigation`, `core:common` |
 | `core:navigation` | `AppDestination` (sealed, mọi màn) | Không module nào của app |
-| `feature:*` | Presentation của một nhóm màn | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`, Manager của `core:datastore` / `core:platform` |
+| `feature:*` | Presentation của một nhóm màn | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`, Manager của `core:platform` |
 | `shared` | `App()`, `AppNavDisplay`, `initKoin()`, framework iOS | Mọi module trên |
 | `androidApp` | `Application`, `MainActivity`, receiver, widget Glance | `shared`, `core:data`, `core:platform` |
 | `iosApp` | SwiftUI App, Widget Extension | Framework của `shared` |
@@ -43,16 +42,20 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 
 - Dữ liệu nghiệp vụ (âm lịch, ngày giỗ, sự kiện, nội dung, phiên tu tập): ViewModel → UseCase → Repository. Interface ở
   `core:domain`, Impl ở `core:data`, nối ở Koin module của `core:data`.
-- Hạ tầng app-shell (cài đặt, lần đầu mở, nhắc, âm thanh, rung, chia sẻ, widget): đi qua `XxxManager`, inject thẳng nơi
-  dùng, không bọc UseCase / Repository.
-- Cài đặt không có model domain / UseCase: nơi dùng inject `DataStoreManager`, presentation map thẳng
-  `XxxPrefs.toUiModel()`.
-- Ngoại lệ, khi logic ở `core:domain` cần cài đặt làm đầu vào mà nơi gọi không truyền được (lập lịch nhắc, chuông chánh
-  niệm, widget: Manager của nền tảng cũng gọi, mà Manager không đọc được DataStore): domain khai interface chỉ đọc `XxxSettingsRepository` trả model đầu vào tối thiểu (vd `ReminderSettings`),
-  Impl ở `core:data` map từ `XxxPrefs`. Không có hàm ghi; màn cài đặt vẫn đọc, ghi qua `DataStoreManager`.
+- Hạ tầng app-shell (nhắc, âm thanh, rung, chia sẻ, mở cài đặt hệ thống, quyền, widget): đi qua `XxxManager`, inject
+  thẳng nơi dùng, không bọc UseCase / Repository.
+- Cài đặt (presentation đọc / ghi, hoặc UseCase cần làm đầu vào): domain khai `XxxSettingsRepository` trả model
+  domain tối thiểu (vd `AppShellSettings`, `ReminderSettings`): đọc bằng `Flow` (màn theo dõi) hoặc hàm `suspend` (UseCase
+  một lần); ghi bằng hàm `suspend` đặt theo việc (vd `hideReminderCardUntil`), không lộ `XxxPrefs`. Impl ở `core:data` map
+  từ `XxxPrefs` qua `DataStoreManager`; presentation đi qua UseCase như dữ liệu nghiệp vụ. Feature không phụ thuộc
+  `core:datastore`; chỉ `core:data` và `shared` dùng `DataStoreManager` (ADR-002, `plans/architecture-review-2026-12-01.md`;
+  Khang duyệt 01/12/2026).
 - UseCase cần kích hạ tầng sau khi ghi (đặt lại nhắc, chuông, widget, chuyển ảnh) thì gọi interface do `core:domain` khai
   (vd `ReminderScheduler`); Manager ở `core:platform` cài interface đó, nối trong `platformModule`. Domain không nhắc tới
   tên nào của vòng ngoài (quy tắc phụ thuộc của Clean Architecture; Khang chốt 28/11/2026).
+- Âm lịch (package `calendar` của `core:domain`): ViewModel được gọi hàm thuần rẻ cho một ngày hoặc một giá trị
+  (`hourChi`, `yearCanChi`, `dayOf`, tên can chi); lưới tháng / năm và tra tháng âm đi qua UseCase để dùng bộ đệm
+  của `CalendarRepositoryImpl` và chạy ngoài luồng chính (ADR-001).
 - Qua biên layer phải map: entity / DTO / nội dung → model domain (mapper ở `core:data`) → `XxxUiModel` (`toUiModel()` ở
   `feature:*/presentation/model/`).
 

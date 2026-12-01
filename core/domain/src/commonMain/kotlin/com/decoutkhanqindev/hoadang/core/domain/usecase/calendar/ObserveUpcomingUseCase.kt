@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.calendar
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
 import com.decoutkhanqindev.hoadang.core.common.lunarDayName
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName

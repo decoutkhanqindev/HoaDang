@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.data
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.common.foldVietnamese
 import com.decoutkhanqindev.hoadang.core.content.ContentPackLoader
 import com.decoutkhanqindev.hoadang.core.data.repository.DeceasedRepositoryImpl

@@ -126,7 +126,6 @@ Mỗi module một `xxxModule` (rule `conventions.md`), gom ở `initKoin()` c�
 | Module Koin | Nội dung |
 |---|---|
 | `commonModule` | Không có (Kotlin thuần) |
-| `calendarModule` | Không có: `LunarCalendar` là `object` không trạng thái; bộ đệm theo tháng ở `CalendarRepositoryImpl` (shared-calendar quyết định 1) |
 | `databaseModule` | Database Room, các DAO |
 | `datastoreModule` | `DataStoreManager` (`single`, một instance) |
 | `contentModule` | Bộ đọc gói nội dung, chỉ mục tìm |
@@ -141,7 +140,7 @@ Hạ tầng app-shell đi qua `XxxManager` inject thẳng nơi dùng (rule `arch
 
 | Manager | Module | Dùng ở |
 |---|---|---|
-| `DataStoreManager` | `core:datastore` | Mọi cài đặt (`XxxPrefs`) |
+| `DataStoreManager` | `core:datastore` | Mọi cài đặt (`XxxPrefs`); chỉ Impl của `XxxSettingsRepository` ở `core:data` và `shared` dùng |
 | `HapticManager` | `core:platform` | Token `haptic.*` |
 | `MotionManager` | `core:platform` | Mức chuyển động (Đầy đủ / Giảm / Tối thiểu) |
 | `SoundManager` | `core:platform` | Tiếng pháp khí, chuông |

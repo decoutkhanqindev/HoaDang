@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.fake
 
-import com.decoutkhanqindev.hoadang.core.calendar.AlmanacRules
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote

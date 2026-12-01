@@ -4,7 +4,7 @@
 |---|---|
 | PRD | docs/prd.md, F02; NFR-04 (vùng chạm, cỡ chữ), NFR-09 (giờ Việt Nam) |
 | Bản | 1 |
-| Module | `feature:calendar` (+ `core:calendar`; UseCase ở `core:domain`; `holidays.json`, `occasions.json` ở `core:content`) |
+| Module | `feature:calendar` (+ `core:domain`: âm lịch ở package `calendar`, UseCase; `holidays.json`, `occasions.json` ở `core:content`) |
 | Design | [`spec/flow-03-calendar.md`](../spec/flow-03-calendar.md) (màn 3.1–3.7, khung 360dp) |
 | Trạng thái | Nháp, chờ Khang duyệt |
 
@@ -193,7 +193,7 @@ data class HolidaysState(
 
 | Bước | Việc | Phụ thuộc | Test | Review cuối ([test-plan](../spec/test-plan.md) mục 9) |
 |---|---|---|---|---|
-| 1 | `anniversaryDate`, `ObserveMonthGridUseCase`, `ObserveDayItemsUseCase`, `kinds` của `ObserveUpcomingUseCase`, `GetHolidaysUseCase`, `ConvertSolarToLunarUseCase`, `ConvertLunarToSolarUseCase` | `core:calendar`, `core:data` (repository) | T6, T7, T16–T18, F02-1 | `/code-review`, `/simplify`; tuỳ chọn: ANR (đọc Room, gói nội dung) |
+| 1 | `anniversaryDate`, `ObserveMonthGridUseCase`, `ObserveDayItemsUseCase`, `kinds` của `ObserveUpcomingUseCase`, `GetHolidaysUseCase`, `ConvertSolarToLunarUseCase`, `ConvertLunarToSolarUseCase` | `core:domain` (package `calendar`), `core:data` (repository) | T6, T7, T16–T18, F02-1 | `/code-review`, `/simplify`; tuỳ chọn: ANR (đọc Room, gói nội dung) |
 | 2 | Mapper domain → `MonthGridUiModel`, `DayStubUiModel`, `MemorialCardUiModel`, `HolidayRowUiModel`, `ConvertResultUiModel` | 1, `VnFormat` | F02-2, F02-3 | `/code-review`, `/simplify` |
 | 3 | Khối tháng của 3.1: `AppMonthGrid` (ô ngày, dấu; ở `core:designsystem`, dùng cả 2.4, README quyết định 17), chú thích (chỉ 3.1, ở feature) + preview; `AppMemorialCard` ở `core:designsystem` (dùng cả 4.1) | `AppGlass`, `AppMonthGrid`, `AppDateStub`, `AppPortraitFrame` | F02-12, F02-13 | `/code-review`, `/simplify`; tuỳ chọn: perf (42 ô, vẽ dấu, kính chọn trượt) |
 | 4 | `CalendarViewModel` + `CalendarScreen` / `CalendarContent` (3.1, 3.2), vuốt đổi tháng | 1–3 | F02-4 … F02-7, F02-14, F02-15, F02-18, F02-19 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose), ANR (đổi tháng liên tục, tính lịch không chạy trên luồng chính) |

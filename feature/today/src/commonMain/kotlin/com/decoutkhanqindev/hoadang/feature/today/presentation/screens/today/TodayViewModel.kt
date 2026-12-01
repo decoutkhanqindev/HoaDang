@@ -1,19 +1,22 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today
 
 import androidx.lifecycle.viewModelScope
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.calendar.LunarMonth
-import com.decoutkhanqindev.hoadang.core.calendar.canChiName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarMonth
+import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.time24
-import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetLunarMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
@@ -45,7 +48,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
@@ -68,7 +70,10 @@ class TodayViewModel(
     private val observeUpcomingUseCase: ObserveUpcomingUseCase,
     private val observeDayItemsUseCase: ObserveDayItemsUseCase,
     private val observeMonthGridUseCase: ObserveMonthGridUseCase,
-    private val dataStoreManager: DataStoreManager,
+    private val getLunarMonthGridUseCase: GetLunarMonthGridUseCase,
+    private val observeAppShellSettingsUseCase: ObserveAppShellSettingsUseCase,
+    private val hideReminderCardUseCase: HideReminderCardUseCase,
+    private val observeReminderSettingsUseCase: ObserveReminderSettingsUseCase,
     private val permissionManager: PermissionManager,
     private val analytics: Analytics,
     private val clock: Clock,
@@ -79,6 +84,7 @@ class TodayViewModel(
     private var dayItemsJob: Job? = null
     private var upcomingJob: Job? = null
     private var pickerJob: Job? = null
+    private var pickerLunarMonth: LunarMonth? = null
     private var reminderCardJob: Job? = null
 
     init {
@@ -198,15 +204,16 @@ class TodayViewModel(
     private fun dismissReminderCard() {
         val today = state.value.day.today ?: return
         updateState { copy(reminder = reminder.copy(showReminderCard = false)) }
-        dataStoreManager.updateAppShell {
-            it.copy(reminderCardHiddenUntil = today.plus(REMINDER_CARD_HIDDEN_DAYS, DateTimeUnit.DAY))
+        viewModelScope.launch {
+            hideReminderCardUseCase(today.plus(REMINDER_CARD_HIDDEN_DAYS, DateTimeUnit.DAY))
+                .onFailure { e -> log(tag).w(e) { "Hide reminder card failed" } }
         }
     }
 
     private fun selectDate(offsetDays: Int, source: String) {
         val selected = state.value.day.selectedDate ?: return
         val date = selected.plus(offsetDays, DateTimeUnit.DAY)
-        if (date < MIN_DATE || date > MAX_DATE) return
+        if (date !in MIN_DATE..MAX_DATE) return
         showDate(date, source)
     }
 
@@ -233,7 +240,7 @@ class TodayViewModel(
 
     private fun changePickerMode(isLunar: Boolean) {
         val selected = state.value.picker.picker.selected ?: return
-        if (isLunar) displayLunarMonth(lunarMonthOf(selected)) else displaySolarMonth(selected.year, selected.month.number)
+        if (isLunar) displayLunarMonth(selected) else displaySolarMonth(selected.year, selected.month.number)
     }
 
     private fun changePickerMonth(offset: Int) {
@@ -245,26 +252,25 @@ class TodayViewModel(
                 displaySolarMonth(month.year, month.month.number)
             }
             DatePickerModeValue.LUNAR -> {
-                val current = LunarCalendar.lunarYearMonths(picker.displayYear)
-                    .first { it.month == picker.displayMonth && it.isLeapMonth == picker.isLeapMonth }
+                val current = pickerLunarMonth ?: return
                 val date = if (offset > 0) {
                     current.lastDay().plus(1, DateTimeUnit.DAY)
                 } else {
                     current.firstDay.minus(1, DateTimeUnit.DAY)
                 }
-                displayLunarMonth(lunarMonthOf(date))
+                displayLunarMonth(date)
             }
         }
     }
 
     private fun selectPickerDate(date: LocalDate) {
-        if (date < MIN_DATE || date > MAX_DATE) return
+        if (date !in MIN_DATE..MAX_DATE) return
         val picker = state.value.picker.picker
         updateState { copy(picker = this.picker.copy(picker = this.picker.picker.withSelected(date))) }
         if (picker.cells.any { it.date == date && it.isInMonth }) return
         when (picker.mode) {
             DatePickerModeValue.SOLAR -> displaySolarMonth(date.year, date.month.number)
-            DatePickerModeValue.LUNAR -> displayLunarMonth(lunarMonthOf(date))
+            DatePickerModeValue.LUNAR -> displayLunarMonth(date)
         }
     }
 
@@ -313,32 +319,36 @@ class TodayViewModel(
         }
     }
 
-    private fun displayLunarMonth(month: LunarMonth) {
+    private fun displayLunarMonth(date: LocalDate) {
         pickerJob?.cancel()
-        updateState {
-            copy(
-                picker = picker.copy(
-                    picker = picker.picker.copy(
-                        mode = DatePickerModeValue.LUNAR,
-                        displayYear = month.year,
-                        displayMonth = month.month,
-                        isLeapMonth = month.isLeapMonth,
-                        lunarYearName = canChiName(LunarCalendar.yearCanChi(month.year)),
-                        firstDayText = month.firstDayText(),
-                        lastDayText = month.lastDayText(),
-                        cells = month.toPickerCells(),
-                        isPreviousEnabled = month.firstDay > MIN_DATE,
-                        isNextEnabled = month.lastDay() < MAX_DATE,
-                    ),
-                ),
-            )
+        pickerLunarMonth = null
+        updateState { copy(picker = picker.copy(picker = picker.picker.copy(mode = DatePickerModeValue.LUNAR))) }
+        pickerJob = viewModelScope.launch {
+            getLunarMonthGridUseCase(date)
+                .onSuccess { grid ->
+                    val month = grid.month
+                    pickerLunarMonth = month
+                    updateState {
+                        copy(
+                            picker = picker.copy(
+                                picker = picker.picker.copy(
+                                    mode = DatePickerModeValue.LUNAR,
+                                    displayYear = month.year,
+                                    displayMonth = month.month,
+                                    isLeapMonth = month.isLeapMonth,
+                                    lunarYearName = canChiName(LunarCalendar.yearCanChi(month.year)),
+                                    firstDayText = month.firstDayText(),
+                                    lastDayText = month.lastDayText(),
+                                    cells = grid.toPickerCells(),
+                                    isPreviousEnabled = month.firstDay > MIN_DATE,
+                                    isNextEnabled = month.lastDay() < MAX_DATE,
+                                ),
+                            ),
+                        )
+                    }
+                }
+                .onFailure { e -> log(tag).w(e) { "Read lunar month of $date failed" } }
         }
-    }
-
-    private fun lunarMonthOf(date: LocalDate): LunarMonth {
-        val lunar = LunarCalendar.toLunar(date)
-        return LunarCalendar.lunarYearMonths(lunar.year)
-            .first { it.month == lunar.month && it.isLeapMonth == lunar.isLeapMonth }
     }
 
     private fun reloadDay() {
@@ -396,8 +406,8 @@ class TodayViewModel(
     }
 
     private fun moonReminderTime(): Flow<String?> =
-        combine(dataStoreManager.notification.filterNotNull(), permissionManager.notification) { prefs, status ->
-            prefs.moonDayTime.takeIf { prefs.isMoonDaysEnabled && status == PermissionStatus.GRANTED }?.let(::time24)
+        combine(observeReminderSettingsUseCase(), permissionManager.notification) { settings, status ->
+            settings.moonDayTime.takeIf { settings.isMoonDaysEnabled && status == PermissionStatus.GRANTED }?.let(::time24)
         }.distinctUntilChanged()
 
     private fun observeReminderCard(today: LocalDate) {
@@ -405,11 +415,11 @@ class TodayViewModel(
         reminderCardJob = viewModelScope.launch {
             combine(
                 permissionManager.notification,
-                dataStoreManager.notification.filterNotNull(),
-                dataStoreManager.appShell.filterNotNull(),
-            ) { status, notification, appShell ->
+                observeReminderSettingsUseCase(),
+                observeAppShellSettingsUseCase(),
+            ) { status, reminder, appShell ->
                 val hiddenUntil = appShell.reminderCardHiddenUntil
-                status != PermissionStatus.GRANTED && notification.isMoonDaysEnabled &&
+                status != PermissionStatus.GRANTED && reminder.isMoonDaysEnabled &&
                     (hiddenUntil == null || today >= hiddenUntil)
             }.distinctUntilChanged().collectCatching(
                 block = { isShown -> updateState { copy(reminder = reminder.copy(showReminderCard = isShown)) } },
@@ -420,9 +430,8 @@ class TodayViewModel(
 
     private fun observePracticeFirst() {
         viewModelScope.launch {
-            dataStoreManager.appShell
-                .filterNotNull()
-                .map { it.interest == INTEREST_PRACTICE }
+            observeAppShellSettingsUseCase()
+                .map { it.isPracticeFirst }
                 .distinctUntilChanged()
                 .collectCatching(
                     block = { isPracticeFirst -> updateState { copy(isPracticeFirst = isPracticeFirst) } },
@@ -512,7 +521,6 @@ class TodayViewModel(
         const val EVENT_SHARE_DAY = "share_day"
         const val ACTION_SHARE = "share"
         const val ACTION_SAVE = "save"
-        private const val INTEREST_PRACTICE = "practice"
         private const val HOURS_PER_DAY = 24
     }
 }

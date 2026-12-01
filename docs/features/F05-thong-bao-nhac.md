@@ -75,7 +75,7 @@ Nhắc mùng 1, rằm lúc 18:00 hôm trước (tuỳ chọn thêm 6:00 trong ng
 
 | Bước | Việc | Phụ thuộc | Test | Review cuối ([test-plan](../spec/test-plan.md) mục 9) |
 |---|---|---|---|---|
-| 1 | `ReminderPlanner`, `PlanRemindersUseCase` | `core:calendar`, Repository, `occasions.json` | T11, F05-1 … F05-4 | `/code-review`, `/simplify` |
+| 1 | `ReminderPlanner`, `PlanRemindersUseCase` | `core:domain` (package `calendar`), Repository, `occasions.json` | T11, F05-1 … F05-4 | `/code-review`, `/simplify` |
 | 2 | `ReminderManager` Android (receiver, kênh, khởi động lại) và iOS | `core:platform`, `androidApp`, `iosApp` | P1–P4, F05-5, F05-6 | `/code-review`, `/simplify`; tuỳ chọn: ANR (receiver, đặt lịch); skill `android-intent-security`, `android-permissions-security` cho `androidApp` |
 | 3 | Chạm thông báo → `LaunchTarget`, `notification_open` | `shared` | U11, F05-7 | `/code-review`, `/simplify` |
 

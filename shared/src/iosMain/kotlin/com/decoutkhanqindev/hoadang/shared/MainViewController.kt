@@ -12,6 +12,8 @@ import com.decoutkhanqindev.hoadang.core.platform.motion.IosMotionManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.IosPermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.settings.IosSystemSettingsManager
+import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.IosShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
@@ -33,7 +35,7 @@ fun MainViewController(launchTarget: String? = null) = ComposeUIViewController {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private fun iosPlatformModule(): Module = module {
+internal fun iosPlatformModule(): Module = module {
     single { appDatabaseBuilder() }
     single { createPreferencesDataStore() }
     single(filesDirQualifier) {
@@ -50,5 +52,6 @@ private fun iosPlatformModule(): Module = module {
     single<HapticManager> { IosHapticManager() }
     single<MotionManager> { IosMotionManager() }
     single<PermissionManager> { IosPermissionManager() }
+    single<SystemSettingsManager> { IosSystemSettingsManager() }
     single<ShareManager> { IosShareManager() }
 }

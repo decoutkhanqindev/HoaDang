@@ -13,17 +13,18 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
-import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetLunarMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayContent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.SupervisorJob
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -44,12 +45,17 @@ private fun todayViewModel(
     val deceased = FakeDeceasedRepository()
     val events = FakePersonalEventRepository()
     val occasions = FakeOccasionRepository()
+    val appShell = FakeAppShellSettingsRepository()
+    val reminders = FakeReminderSettingsRepository()
     return TodayViewModel(
         getCalendarDayUseCase = GetCalendarDayUseCase(calendar, content),
         observeUpcomingUseCase = ObserveUpcomingUseCase(deceased, events, occasions, content),
         observeDayItemsUseCase = ObserveDayItemsUseCase(deceased, events, occasions, content),
         observeMonthGridUseCase = ObserveMonthGridUseCase(calendar, deceased, occasions, content),
-        dataStoreManager = DataStoreManager(FakePreferencesDataStore(todayPreferences()), CoroutineScope(SupervisorJob())),
+        getLunarMonthGridUseCase = GetLunarMonthGridUseCase(calendar),
+        observeAppShellSettingsUseCase = ObserveAppShellSettingsUseCase(appShell),
+        hideReminderCardUseCase = HideReminderCardUseCase(appShell),
+        observeReminderSettingsUseCase = ObserveReminderSettingsUseCase(reminders),
         permissionManager = FakePermissionManager(permission),
         analytics = analytics,
         clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),

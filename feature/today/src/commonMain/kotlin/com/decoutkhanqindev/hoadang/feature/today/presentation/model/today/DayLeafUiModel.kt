@@ -1,9 +1,9 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.model.today
 
-import com.decoutkhanqindev.hoadang.core.calendar.Chi
-import com.decoutkhanqindev.hoadang.core.calendar.canChiName
-import com.decoutkhanqindev.hoadang.core.calendar.lunarFull
-import com.decoutkhanqindev.hoadang.core.calendar.solarTermName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.lunarFull
+import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.common.dayMonthName
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
 import com.decoutkhanqindev.hoadang.core.common.lunarDayMonth

@@ -280,7 +280,7 @@ Không gửi tên, quan hệ, ghi chú (PRD mục 13).
 
 | Bước | Việc | Phụ thuộc | Test | Review cuối ([test-plan](../spec/test-plan.md) mục 9) |
 |---|---|---|---|---|
-| 1 | `anniversaryDate`, quy tắc loại giỗ, `ObserveAnniversariesUseCase`, `ObserveMemorialUseCase`, `ObservePersonalEventsUseCase` | `core:calendar`, `anniversary_rules.json` | F04-1, F04-2, T4, T16 | `/code-review`, `/simplify` |
+| 1 | `anniversaryDate`, quy tắc loại giỗ, `ObserveAnniversariesUseCase`, `ObserveMemorialUseCase`, `ObservePersonalEventsUseCase` | `core:domain` (package `calendar`), `anniversary_rules.json` | F04-1, F04-2, T4, T16 | `/code-review`, `/simplify` |
 | 2 | Room `deceased`, `personal_event`, `offering_check`; Save / Delete / Restore; kiểm hợp lệ; gọi `PlanRemindersUseCase` | 1, `core:database` | F04-3, F04-8, T3, T5 | `/code-review`, `/simplify`; tuỳ chọn: ANR (Room, đặt báo thức) |
 | 3 | `PortraitManager` Android / iOS: chọn, nạp thu nhỏ, cắt, ghi, `commit`, thùng tạm, `cleanTemp` | `core:platform` | F04-12, F04-18, P10 | `/code-review`, `/simplify`; tuỳ chọn: ANR (giải mã, mã hoá ảnh, ghi tệp ngoài luồng chính) |
 | 4 | Component: `AppMemorialCard`, `AppLunarDateSheet`, `AppReminderSheet` + preview | `core:designsystem` (`AppPortraitFrame`, `AppSeal`, `AppDateWheel`, `AppTimeWheel`, `AppStepper`) | F04-13, F04-14 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose) |

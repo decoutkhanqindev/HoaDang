@@ -89,7 +89,7 @@ Chạm widget: bảng `LaunchTarget` (shared-architecture mục 2.3): ngày nh�
 
 | Bước | Việc | Phụ thuộc | Test | Review cuối ([test-plan](../spec/test-plan.md) mục 9) |
 |---|---|---|---|---|
-| 1 | `BuildWidgetSnapshotUseCase` | `core:calendar`, Repository | F03-1, F03-2 | `/code-review`, `/simplify` |
+| 1 | `BuildWidgetSnapshotUseCase` | `core:domain` (package `calendar`), Repository | F03-1, F03-2 | `/code-review`, `/simplify` |
 | 2 | `WidgetManager` Android + 4 widget Glance + lịch cập nhật 0:00 | 1, `androidApp` | F03-5, F03-6, F03-8 | `/code-review`, `/simplify`; tuỳ chọn: ANR (receiver, cập nhật nền); khi làm dùng skill `glance-appwidget-updates-and-memory`, `glance-canonical-layouts` (spec/skills-kmp-cmp.md) |
 | 3 | `WidgetManager` iOS + Widget Extension (SwiftUI) + App Group | 1, `iosApp` | F03-7, F03-9 | `/code-review`, `/simplify` (Swift: review tay; perf, ANR là skill Android, không áp) |
 | 4 | `WidgetSettingsScreen` (11.1), `AppWidgetHowTo` | 1, 2 | F03-3, F03-4 | `/code-review`, `/simplify`; tuỳ chọn: perf (khi diff đổi Compose) |

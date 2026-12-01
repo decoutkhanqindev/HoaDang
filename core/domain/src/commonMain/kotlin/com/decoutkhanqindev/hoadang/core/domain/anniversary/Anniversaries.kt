@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.anniversary
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.model.Anniversary
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules

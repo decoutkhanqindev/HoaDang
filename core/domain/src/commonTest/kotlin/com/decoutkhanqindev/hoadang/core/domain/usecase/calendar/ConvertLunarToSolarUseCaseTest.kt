@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.calendar
 
-import com.decoutkhanqindev.hoadang.core.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeCalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.model.LunarConversion
 import kotlinx.coroutines.flow.first

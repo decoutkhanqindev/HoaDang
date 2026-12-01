@@ -16,7 +16,6 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(project(":core:common"))
-                implementation(project(":core:calendar"))
                 api(libs.kotlinx.datetime)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.components.resources)

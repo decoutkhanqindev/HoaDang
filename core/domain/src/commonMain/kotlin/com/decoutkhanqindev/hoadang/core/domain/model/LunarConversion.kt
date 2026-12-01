@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.model
 
-import com.decoutkhanqindev.hoadang.core.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
 
 sealed interface LunarConversion {
     data class Found(val day: CalendarDay) : LunarConversion

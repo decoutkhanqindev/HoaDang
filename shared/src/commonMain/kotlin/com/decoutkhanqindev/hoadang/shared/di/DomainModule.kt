@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertLunarToS
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertSolarToLunarUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetHolidaysUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetLunarMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
@@ -40,8 +41,13 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.GetReadableUseCa
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReadingStateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPositionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategoryUseCase
@@ -59,6 +65,7 @@ val domainModule = module {
     factoryOf(::ConvertSolarToLunarUseCase)
     factoryOf(::GetCalendarDayUseCase)
     factoryOf(::GetHolidaysUseCase)
+    factoryOf(::GetLunarMonthGridUseCase)
     factoryOf(::ObserveDayItemsUseCase)
     factoryOf(::ObserveMonthGridUseCase)
     factoryOf(::ObserveUpcomingUseCase)
@@ -92,8 +99,13 @@ val domainModule = module {
     factoryOf(::ObserveReadingStateUseCase)
     factoryOf(::SaveReadingPositionUseCase)
     factoryOf(::ToggleFavoriteUseCase)
+    factoryOf(::ObserveReminderSettingsUseCase)
     factoryOf(::PlanBellsUseCase)
     factoryOf(::PlanRemindersUseCase)
+    factoryOf(::CompleteOnboardingUseCase)
+    factoryOf(::HideReminderCardUseCase)
+    factoryOf(::ObserveAppShellSettingsUseCase)
+    factoryOf(::ObserveLaunchStateUseCase)
     factoryOf(::GetSutraCategoriesUseCase)
     factoryOf(::GetSutraUseCase)
     factoryOf(::GetSutrasByCategoryUseCase)

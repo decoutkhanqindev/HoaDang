@@ -1,9 +1,9 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.model.today
 
-import com.decoutkhanqindev.hoadang.core.calendar.CalendarDay
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.calendar.LunarMonth
-import com.decoutkhanqindev.hoadang.core.calendar.canChiName
+import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarMonth
+import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.common.dayMonth
 import com.decoutkhanqindev.hoadang.core.common.dayMonthName
 import com.decoutkhanqindev.hoadang.core.common.lunarDayName
@@ -11,13 +11,11 @@ import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.common.solarDateWithWeekday
 import com.decoutkhanqindev.hoadang.core.common.weekdayName
+import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MonthGrid
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.daysUntil
-import kotlinx.datetime.isoDayNumber
-import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 
 enum class DatePickerModeValue { SOLAR, LUNAR }
@@ -83,13 +81,10 @@ fun MonthGrid.toPickerLunarMonths(): List<PickerLunarMonthUiModel> = lunarMonths
     PickerLunarMonthUiModel(it.month, it.isLeapMonth, canChiName(LunarCalendar.yearCanChi(it.year)))
 }
 
-fun LunarMonth.toPickerCells(): List<PickerCellUiModel> {
-    val lastDay = lastDay()
-    val gridStart = firstDay.minus(firstDay.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
-    val gridEnd = lastDay.plus(7 - lastDay.dayOfWeek.isoDayNumber, DateTimeUnit.DAY)
-    return (0..gridStart.daysUntil(gridEnd)).map { offset ->
-        val day = LunarCalendar.dayOf(gridStart.plus(offset, DateTimeUnit.DAY))
-        val isInMonth = day.date in firstDay..lastDay
+fun LunarMonthGrid.toPickerCells(): List<PickerCellUiModel> {
+    val lastDay = month.lastDay()
+    return days.map { day ->
+        val isInMonth = day.date in month.firstDay..lastDay
         day.toPickerCell(
             primary = day.lunar.day.toString(),
             secondary = if (day.date.day == 1) dayMonth(day.date) else day.date.day.toString(),

@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail
 
 import androidx.lifecycle.viewModelScope
-import com.decoutkhanqindev.hoadang.core.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase

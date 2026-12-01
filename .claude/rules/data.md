@@ -36,7 +36,8 @@ paths:
   thường.
 - Expose `StateFlow<XxxPrefs?>` + `updateXxx { it.copy(…) }` (đọc – sửa – ghi trong một `edit`). `null` = chưa đọc xong:
   đọc một lần bằng `.value ?: XxxPrefs.DEFAULT` hoặc `filterNotNull().first()`.
-- Ghi chạy trên scope của manager. `DataStoreManager` chỉ có một instance.
+- Ghi chạy trên scope của manager. `DataStoreManager` chỉ có một instance, chỉ `core:data` (Impl của
+  `XxxSettingsRepository`) và `shared` dùng; feature không thấy `core:datastore` (rule `architecture.md`).
 - DataStore tạo bằng API đa nền tảng, đường dẫn file do androidMain / iosMain cấp.
 
 ## Gói nội dung (`core:content`)

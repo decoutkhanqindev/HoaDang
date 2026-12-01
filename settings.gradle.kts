@@ -20,7 +20,6 @@ rootProject.name = "HoaDang"
 include(":androidApp")
 include(":shared")
 include(":core:common")
-include(":core:calendar")
 include(":core:domain")
 include(":core:database")
 include(":core:datastore")
