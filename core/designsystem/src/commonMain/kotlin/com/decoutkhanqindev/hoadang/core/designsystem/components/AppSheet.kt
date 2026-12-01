@@ -1,44 +1,82 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableFloatState
+import androidx.compose.runtime.currentCompositionLocalContext
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.common.HapticToken
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_close
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppSheetHost
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha35
-import dev.chrisbanes.haze.blur.HazeBlurDefaults
+import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T : Any> AppSheet(
     value: T?,
@@ -48,43 +86,41 @@ fun <T : Any> AppSheet(
     scrimColor: Color = Scrim0F141EAlpha35,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var shown by remember { mutableStateOf(value) }
-    val c = LocalAppColors.current
-    val isBlurEnabled = HazeBlurDefaults.isBlurEnabledByDefault()
+    val lastValue = remember { AppSheetLastValue<T>() }
+    val visibleState = remember { MutableTransitionState(false) }
+    val dragOffset = remember { mutableFloatStateOf(0f) }
 
-    LaunchedEffect(value) {
-        if (value != null) {
-            shown = value
-        } else if (shown != null) {
-            sheetState.hide()
-            shown = null
+    val isRequested = value != null
+    if (isRequested && !lastValue.isRequested) dragOffset.floatValue = 0f
+    lastValue.isRequested = isRequested
+    if (value != null) lastValue.value = value
+    visibleState.targetState = isRequested
+    val shown = lastValue.value
+    if (shown == null || (!visibleState.currentState && !visibleState.targetState)) return
+
+    val currentOnDismiss by rememberUpdatedState(onDismissRequest)
+    val layer: @Composable () -> Unit = {
+        AppSheetLayer(
+            visibleState = visibleState,
+            dragOffset = dragOffset,
+            onDismissRequest = { currentOnDismiss() },
+            modifier = modifier,
+            isDragEnabled = isDragEnabled,
+            scrimColor = scrimColor,
+        ) {
+            content(shown)
         }
     }
-
-    shown?.let { current ->
-        ModalBottomSheet(
-            onDismissRequest = onDismissRequest,
-            modifier = modifier,
-            sheetState = sheetState,
-            sheetGesturesEnabled = isDragEnabled,
-            shape = RoundedCornerTopShape28dp,
-            containerColor = if (isBlurEnabled) c.glass78 else c.glassOpaque,
-            contentColor = c.textPrimary,
-            scrimColor = scrimColor,
-            tonalElevation = 0.dp,
-            dragHandle = { AppSheetHandle() },
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 24.dp),
-            ) {
-                content(current)
-            }
-        }
+    val host = LocalAppSheetHost.current
+    if (host == null) {
+        layer()
+    } else {
+        AppSheetPortal(
+            host = host,
+            visibleState = visibleState,
+            onDismissRequest = { currentOnDismiss() },
+            content = layer,
+        )
     }
 }
 
@@ -153,6 +189,197 @@ fun AppSheetHeader(
                 isEnabled = isActionEnabled,
             )
         }
+    }
+}
+
+private class AppSheetLastValue<T : Any> {
+    var value: T? = null
+    var isRequested: Boolean = false
+}
+
+private class AppSheetMetrics {
+    var heightPx: Int = 0
+    var isPastThreshold: Boolean = false
+}
+
+@Composable
+private fun AppSheetPortal(
+    host: AppSheetHostState,
+    visibleState: MutableTransitionState<Boolean>,
+    onDismissRequest: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val entry = remember { AppSheetEntry(visibleState) }
+    entry.onDismissRequest = onDismissRequest
+    entry.locals = currentCompositionLocalContext
+    entry.content = content
+
+    DisposableEffect(host, entry) {
+        host.sheets.add(entry)
+        onDispose { host.sheets.remove(entry) }
+    }
+}
+
+@Composable
+private fun AppSheetLayer(
+    visibleState: MutableTransitionState<Boolean>,
+    dragOffset: MutableFloatState,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier,
+    isDragEnabled: Boolean,
+    scrimColor: Color,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = LocalAppColors.current
+    val haptic = LocalHaptic.current
+    val motionLevel = LocalMotionLevel.current
+    val metrics = remember { AppSheetMetrics() }
+    val closeLabel = stringResource(Res.string.action_close)
+    val closingVelocity = with(LocalDensity.current) { 1000.dp.toPx() }
+    val transition = rememberTransition(visibleState, label = "AppSheet")
+    val sheetProgress = transition.animateFloat(
+        transitionSpec = {
+            when {
+                motionLevel == MotionLevel.MINIMAL -> snap()
+                motionLevel == MotionLevel.REDUCED -> tween(AppMotion.DurationMillis.Quick)
+                targetState -> tween(AppMotion.DurationMillis.Enter, easing = AppMotion.Easing.Enter)
+                else -> tween(AppMotion.DurationMillis.Base, easing = AppMotion.Easing.Exit)
+            }
+        },
+        label = "AppSheetProgress",
+    ) { isVisible -> if (isVisible) 1f else 0f }
+    val scrimProgress = transition.animateFloat(
+        transitionSpec = {
+            when (motionLevel) {
+                MotionLevel.MINIMAL -> snap()
+                MotionLevel.REDUCED -> tween(AppMotion.DurationMillis.Quick)
+                MotionLevel.FULL -> tween(AppMotion.DurationMillis.Base)
+            }
+        },
+        label = "AppSheetScrim",
+    ) { isVisible -> if (isVisible) 1f else 0f }
+    val isSliding = motionLevel == MotionLevel.FULL
+    val drag = remember(haptic, closingVelocity) {
+        AppSheetDrag(dragOffset, metrics, closingVelocity, onThreshold = { haptic(HapticToken.THRESHOLD) })
+    }
+    val currentOnDismiss by rememberUpdatedState(onDismissRequest)
+    val nestedScroll = remember(drag) {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset =
+                if (available.y < 0f && dragOffset.floatValue > 0f) Offset(0f, drag.dragBy(available.y)) else Offset.Zero
+
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset =
+                if (available.y > 0f && source == NestedScrollSource.UserInput) Offset(0f, drag.dragBy(available.y)) else Offset.Zero
+
+            override suspend fun onPreFling(available: Velocity): Velocity {
+                if (dragOffset.floatValue <= 0f) return Velocity.Zero
+                drag.settle(available.y) { currentOnDismiss() }
+                return available
+            }
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .drawBehind {
+                    val dragFraction = if (metrics.heightPx > 0) dragOffset.floatValue / metrics.heightPx else 0f
+                    drawRect(scrimColor, alpha = scrimProgress.value * (1f - dragFraction).coerceIn(0f, 1f))
+                }
+                .pointerInput(Unit) { detectTapGestures { if (visibleState.targetState) currentOnDismiss() } }
+                .clearAndSetSemantics {
+                    contentDescription = closeLabel
+                    onClick {
+                        if (visibleState.targetState) currentOnDismiss()
+                        true
+                    }
+                },
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.statusBars),
+        ) {
+            Column(
+                modifier = modifier
+                    .align(Alignment.BottomCenter)
+                    .widthIn(max = 640.dp)
+                    .fillMaxWidth()
+                    .onSizeChanged { metrics.heightPx = it.height }
+                    .graphicsLayer {
+                        val progress = sheetProgress.value
+                        if (isSliding) {
+                            translationY = (1f - progress) * size.height + dragOffset.floatValue
+                        } else {
+                            alpha = progress
+                            translationY = dragOffset.floatValue
+                        }
+                    }
+                    .appGlass(shape = RoundedCornerTopShape28dp, fill = c.glass78)
+                    .pointerInput(Unit) { detectTapGestures { } }
+                    .then(
+                        if (isDragEnabled) {
+                            Modifier
+                                .nestedScroll(nestedScroll)
+                                .draggable(
+                                    state = rememberDraggableState { delta -> drag.dragBy(delta) },
+                                    orientation = Orientation.Vertical,
+                                    onDragStopped = { velocity -> drag.settle(velocity) { currentOnDismiss() } },
+                                )
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .semantics { isTraversalGroup = true }
+                    .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                AppSheetHandle()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp)
+                        .padding(bottom = 24.dp),
+                    content = content,
+                )
+            }
+        }
+    }
+}
+
+private class AppSheetDrag(
+    private val offset: MutableFloatState,
+    private val metrics: AppSheetMetrics,
+    private val closingVelocity: Float,
+    private val onThreshold: () -> Unit,
+) {
+    fun dragBy(delta: Float): Float {
+        val old = offset.floatValue
+        val new = (old + delta).coerceAtLeast(0f)
+        offset.floatValue = new
+        val isPast = metrics.heightPx > 0 && new > metrics.heightPx * CLOSE_FRACTION
+        if (isPast && !metrics.isPastThreshold) onThreshold()
+        metrics.isPastThreshold = isPast
+        return new - old
+    }
+
+    suspend fun settle(velocity: Float, onClose: () -> Unit) {
+        val start = offset.floatValue
+        if (start <= 0f) return
+        if (velocity > closingVelocity || (metrics.heightPx > 0 && start > metrics.heightPx * CLOSE_FRACTION)) {
+            onClose()
+            return
+        }
+        animate(start, 0f, animationSpec = tween(AppMotion.DurationMillis.Base, easing = AppMotion.Easing.Standard)) { value, _ ->
+            offset.floatValue = value
+        }
+        metrics.isPastThreshold = false
+    }
+
+    companion object {
+        const val CLOSE_FRACTION = 0.3f
     }
 }
 

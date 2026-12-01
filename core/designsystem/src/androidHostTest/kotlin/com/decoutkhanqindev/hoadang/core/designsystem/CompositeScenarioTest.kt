@@ -55,6 +55,21 @@ class CompositeScenarioTest {
     }
 
     @Test
+    fun `sheet closes only when dragged past the threshold and by the scrim`() = runComposeUiTest {
+        sheetClosesOnlyPastTheDragThresholdScenario()
+    }
+
+    @Test
+    fun `sheet host shows the sheet at the root and closes the top one`() = runComposeUiTest {
+        sheetHostShowsTheSheetAndClosesTheTopOneScenario()
+    }
+
+    @Test
+    fun `date picker swipes to the next or previous month past the threshold`() = runComposeUiTest {
+        datePickerSwipesMonthsPastThresholdScenario()
+    }
+
+    @Test
     fun `stepper repeats while the button is held`() = runComposeUiTest {
         stepperRepeatsWhileHeldScenario()
     }

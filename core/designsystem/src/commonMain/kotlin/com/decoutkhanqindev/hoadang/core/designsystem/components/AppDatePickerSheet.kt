@@ -1,5 +1,10 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,12 +14,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.date_picker_confirm
@@ -30,6 +45,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -96,6 +112,25 @@ private fun AppDatePickerSheetContent(
     isNextEnabled: Boolean,
 ) {
     val c = LocalAppColors.current
+    val isSliding = LocalMotionLevel.current == MotionLevel.FULL
+    val swipe = remember { AppMonthSwipe() }
+    val offset = remember { mutableFloatStateOf(0f) }
+    val currentOnPrevious by rememberUpdatedState(onPreviousMonth)
+    val currentOnNext by rememberUpdatedState(onNextMonth)
+
+    LaunchedEffect(cells.firstOrNull()?.contentDescription) {
+        val direction = swipe.pendingDirection
+        swipe.pendingDirection = 0
+        if (direction == 0 || !isSliding || swipe.widthPx == 0) {
+            offset.floatValue = 0f
+            return@LaunchedEffect
+        }
+        animate(
+            initialValue = direction * swipe.widthPx.toFloat(),
+            targetValue = 0f,
+            animationSpec = tween(AppMotion.DurationMillis.Enter, easing = AppMotion.Easing.Enter),
+        ) { value, _ -> offset.floatValue = value }
+    }
 
     AppSheetHeader(
         title = stringResource(Res.string.date_picker_title),
@@ -126,14 +161,20 @@ private fun AppDatePickerSheetContent(
         AppIconButton(
             icon = Res.drawable.ic_caret_left,
             contentDescription = stringResource(Res.string.date_picker_previous_month),
-            onClick = onPreviousMonth,
+            onClick = {
+                swipe.pendingDirection = -1
+                onPreviousMonth()
+            },
             iconSize = 22.dp,
             isEnabled = isPreviousEnabled,
         )
         AppIconButton(
             icon = Res.drawable.ic_caret_right,
             contentDescription = stringResource(Res.string.date_picker_next_month),
-            onClick = onNextMonth,
+            onClick = {
+                swipe.pendingDirection = 1
+                onNextMonth()
+            },
             iconSize = 22.dp,
             isEnabled = isNextEnabled,
         )
@@ -142,6 +183,40 @@ private fun AppDatePickerSheetContent(
         cells = cells,
         selectedIndex = selectedIndex,
         onSelect = onSelect,
+        modifier = Modifier
+            .clipToBounds()
+            .onSizeChanged { swipe.widthPx = it.width }
+            .draggable(
+                state = rememberDraggableState { delta ->
+                    val next = offset.floatValue + delta
+                    offset.floatValue = when {
+                        next < 0f && !isNextEnabled -> 0f
+                        next > 0f && !isPreviousEnabled -> 0f
+                        else -> next
+                    }
+                },
+                orientation = Orientation.Horizontal,
+                onDragStopped = {
+                    val width = swipe.widthPx.toFloat()
+                    val start = offset.floatValue
+                    val direction = when {
+                        width > 0f && start < -width * AppMonthSwipe.CHANGE_FRACTION -> 1
+                        width > 0f && start > width * AppMonthSwipe.CHANGE_FRACTION -> -1
+                        else -> 0
+                    }
+                    val target = if (direction == 0 || !isSliding) 0f else -direction * width
+                    animate(
+                        initialValue = start,
+                        targetValue = target,
+                        animationSpec = tween(AppMotion.DurationMillis.Base, easing = AppMotion.Easing.Exit),
+                    ) { value, _ -> offset.floatValue = value }
+                    if (direction != 0) {
+                        swipe.pendingDirection = direction
+                        if (direction > 0) currentOnNext() else currentOnPrevious()
+                    }
+                },
+            )
+            .graphicsLayer { translationX = offset.floatValue },
         isCompact = true,
     )
     Row(
@@ -164,6 +239,15 @@ private fun AppDatePickerSheetContent(
         onClick = onConfirm,
         modifier = Modifier.fillMaxWidth(),
     )
+}
+
+private class AppMonthSwipe {
+    var widthPx: Int = 0
+    var pendingDirection: Int = 0
+
+    companion object {
+        const val CHANGE_FRACTION = 0.3f
+    }
 }
 
 private fun sampleDatePickerCells(): List<AppMonthGridCell> = (0 until 35).map { index ->

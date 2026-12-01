@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 01/12/2026
 
+### Shared element, bước 4: sheet làm mờ nền, vuốt lưới tháng (máy nhà)
+
+- Sheet (chọn ngày, chia sẻ) giờ vẽ trong cùng cửa sổ: nền phía sau mờ qua kính như bản vẽ, sheet phủ cả thanh tab; kéo theo tay để đóng, chạm lớp tối hay Back cũng đóng. Lưới tháng ở sheet chọn ngày vuốt ngang được để sang tháng trước / sau. Bước shared element xong cả 4 (`plans/build-log.md`, dòng "SE-4").
+
 ### Shared element, bước 3: hai hoa sen trôi giữa các màn (máy nhà)
 
 - Hai hoa sen nền giờ là một nền chung: đổi màn, đổi tab hay vuốt back thì hoa trôi từ chỗ của màn cũ sang chỗ của màn mới, nền liền giữa hai màn. Màn tạm dùng chỗ mặc định của bản vẽ. Màn cũ tối nhẹ khi màn mới trượt lên (`plans/build-log.md`, dòng "SE-3").
