@@ -1,6 +1,6 @@
 # Điểm dừng (resume)
 
-Cập nhật 30/11/2026, gói handoff 003 (máy văn phòng → máy nhà). Gói trước: 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
+Cập nhật 01/12/2026, gói handoff 005 (máy văn phòng → máy nhà). Gói trước: 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu
 
@@ -26,18 +26,21 @@ Cập nhật 30/11/2026, gói handoff 003 (máy văn phòng → máy nhà). Gói
 | Bộ hoa sen mới (app) + màn chờ chờ xong trình tự | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | M6-5: thẻ nhắc 2.8 | Xong ở máy nhà 30/11/2026, đã review (`/code-review` medium, skill perf, ANR), chạy trên AVD `hoadang`, đã commit |
 | Bước shared element: SE-1 khung chuyển màn, SE-2 tờ lịch → 2.5, SE-3 hai hoa sen trôi, SE-4 sheet làm mờ + vuốt lưới tháng | SE-1, SE-2, SE-3 đã commit; SE-4 xong ở máy nhà 01/12/2026, đã review, chạy trên AVD `hoadang`, đã commit; xong cả 4 bước (flow-02 quyết định 32) |
+| Đổi kiến trúc theo review (ADR-001 gộp `core:calendar` vào `core:domain`, ADR-002 cài đặt qua domain, ADR-004 test đồ thị Koin, sửa crash iOS màn Hôm nay) | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
+| Effect của ViewModel qua `Channel(BUFFERED)` | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR; `/simplify` ở máy nhà), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
 | M4 nhóm 2 + spike, M7, M8, M-iOS | Chưa làm |
 
-Dừng 30/11/2026 ở máy văn phòng để đóng gói 003 mang về nhà (Khang bảo). Vẫn ở M6: xong M6-1 … M6-4, chưa làm M6-5. `origin/main` vẫn là `33b40c2`; mọi việc làm ở máy văn phòng sau gói 002 **chưa commit**, Khang commit, push ở nhà (mục "Tệp đã review / chưa review"). Ngoài mốc, ở máy văn phòng đã làm: chạy thử iOS sớm (`iosApp/`, 4 Manager iOS), một font Archivo, hai thanh kính tràn viền, mọi kính 0,4 có làm mờ, rule đồng bộ design (`CLAUDE.md`), bộ hoa sen mới (bản vẽ xong, app chưa làm). Không có việc nền nào đang chạy: đã `./gradlew --stop`, tắt simulator.
+Dừng 01/12/2026 ở máy văn phòng để đóng gói 005 mang về máy nhà (Khang bảo). Sau khi nhận gói 004, máy văn phòng làm hai việc ngoài kế hoạch, cả hai chưa commit: đổi kiến trúc theo `plans/architecture-review-2026-12-01.md` (`build-log.md` dòng "Đổi kiến trúc theo review 01/12") và effect qua Channel (dòng "Effect qua Channel"). `HEAD` = `origin/main` = `33b1459`. Kế tiếp vẫn là M4 nhóm 2 + spike Android (mục 14 dưới đây), sau khi commit hai việc trên. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang` và simulator iOS.
 
 ## Việc kế tiếp (theo thứ tự)
 
-Làm trước, khi vừa nhận gói 003 ở nhà:
+Làm trước, khi vừa nhận gói 005 ở máy nhà:
 
-- ~~A~~: đã commit, push (6 commit tới `cc772d0`). ~~B~~: xong, chưa commit (`build-log.md` dòng "Bộ hoa sen mới (app)"); chữ vòng giờ đã đạt tương phản, bản vẽ / ảnh / canvas bản 13 đồng bộ (`build-log.md` dòng "Chữ vòng giờ đạt tương phản"). Còn: bản tối có vài chữ ngoài vòng giờ dưới chuẩn (hoa sen lộ qua kính 0,4).
-- A. Commit, push phần làm ở máy văn phòng (Khang bảo commit ở nhà). Gợi ý tách: `docs: record handoff 002 and 003`; `feat(ios): add iosApp and iOS managers to run on simulator`; `feat(designsystem): use Archivo as the only app font`; `feat(designsystem): blur glass bars and panels at 0.4`; `docs(design): sync design, specs and canvas`; `docs(design): new lotus set and plan`. Không commit dòng Android Studio trong `gradle.properties`, `gradle/gradle-daemon-jvm.properties`.
-- B. Làm phần app của bộ hoa sen mới: `plans/lotus-redesign.md` (Khang đã chốt bản vẽ).
-- ~~C~~: xong 30/11/2026 (`build-log.md` dòng "Việc C"): làm mờ đúng thiết kế; khung giật khoảng 6% trên AVD, tắt làm mờ 3,5%; làm mờ có chọn lọc không đỡ. Chưa đổi, chờ đo máy thật (M8).
+- Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 01/12/2026, trước khi đóng gói 005)". Module `core:calendar` đã gỡ khỏi `settings.gradle.kts`: Android Studio cần sync lại.
+- ~~Commit~~: xong ở máy nhà 01/12/2026 (Khang bảo), 3 commit: đổi kiến trúc theo review; effect qua Channel (chạy `/simplify` trước, `build-log.md` dòng "Effect qua Channel"; hunk lẫn của `TodayViewModel.kt`, `DayDetailViewModel.kt`, `docs/tech-design.md` tách theo việc); tệp chuyển máy 004, 005; đã push. Commit đổi kiến trúc build riêng trong worktree tạm đạt (`assembleDebug`, compile iOS, test host 13 module 469 test); cây sau commit effect đạt `assembleDebug`, compile iOS, test `core:ui`, `feature:today`, `feature:onboarding`, `shared`.
+- Chạy app thật cho hai việc trên chưa làm: Khang bảo chưa cần test trên máy ảo (01/12/2026). Gom vào lượt chạy máy chung trên AVD `hoadang`: Splash vào đúng màn, Hôm nay (chia sẻ, lưu ảnh, toast, thẻ nhắc xin quyền và mở cài đặt), bộ chọn ngày âm lịch, Chi tiết ngày, mở màn khác từ Hôm nay.
+- Phần xem trên iPhone khi nhận gói 004 (bộ hoa sen, chuyển màn và shared element, sheet làm mờ, vuốt lưới tháng) chưa làm: để lần lên máy văn phòng sau hoặc M-iOS. Test iOS trên simulator đã chạy (mục "Kiểm lần cuối" dưới).
+- Canvas ở tài khoản văn phòng còn bản 12; bản 13 ở tài khoản nhà. Bản vẽ không đổi từ gói 004.
 
 1. ~~Review M2a~~: xong 28/11/2026 ở máy nhà, chi tiết trong `build-log.md` (mốc M2).
 2. ~~Review M2c-1~~: xong 28/11/2026 ở máy nhà, D3 đã viết lại thành UI test; chi tiết trong `build-log.md`.
@@ -59,7 +62,9 @@ Làm trước, khi vừa nhận gói 003 ở nhà:
 13. ~~M4 nhóm 1~~: xong 30/11/2026, chi tiết `build-log.md` dòng "M4 nhóm 1"; đã commit, push.
 14. Đang làm M6 (luồng 2 Hôm nay, F01), chia 5 bước (Khang chốt 30/11/2026): ~~M6-1~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-1"); ~~M6-2~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-2"); ~~M6-3~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-3"); ~~M6-4~~ xong 30/11/2026 (đã commit, push, `build-log.md` dòng "M6-4"); ~~M6-5~~ xong 30/11/2026 (`build-log.md` dòng "M6-5"), M6 xong; sau M6 là bước shared element + hoa sen trôi, trước M7: ~~SE-1…SE-4~~ xong 01/12/2026 (`build-log.md` dòng "SE-1" … "SE-4"; nền `AppSheet` đã làm mờ, lưới 2.4 đã vuốt ngang); kế tiếp M4 nhóm 2 + spike. M4 nhóm 2 (`SoundManager`, `BellManager`, `ScreenAwakeManager`, `PortraitManager`, `FileTransferManager`, `WidgetManager`) và spike Android chạy song song với M6, phải xong trước M7. Ghi nhớ:
     - `BellScheduler`, `WidgetUpdater`, `PortraitStorage` chưa có bản cài (nhóm 2): UseCase dùng chúng chưa lấy được từ Koin;
-    - iOS: `iosPlatformModule` có 4 Manager (rung, mức chuyển động, quyền thông báo, chia sẻ; `build-log.md` dòng "iOS sớm"), còn thiếu `ReminderManager`, `SystemSettingsManager` và nhóm 2 tới M-iOS;
+    - iOS: `iosPlatformModule` có 5 Manager (rung, mức chuyển động, quyền thông báo, chia sẻ; `build-log.md` dòng "iOS sớm"; mở cài đặt thêm 01/12/2026), còn thiếu `ReminderManager` và nhóm 2 tới M-iOS;
+    - `KoinGraphHostTest`, `KoinGraphIosTest` ghi danh sách UseCase "chưa cài": làm nhóm 2, M-iOS thì xoá khỏi danh sách đó;
+    - màn Onboarding tạm gọi UseCase từ Screen: thay bằng `OnboardingViewModel` khi làm onboarding thật;
     - `LogAnalytics` đã nối Koin (`commonModule`), `day_view` đã gửi; `notification_open`, `app_open` làm ở M8;
     - hộp xin quyền thật (P6), chia sẻ / lưu ảnh (P11) kiểm khi có màn 1.5, 2.8, 2.6;
     - xoá dòng `offering_check` cũ hơn 1 năm khi mở app (`OfferingCheckDao.deleteBefore`) chưa có nơi gọi;
@@ -76,11 +81,47 @@ Làm trước, khi vừa nhận gói 003 ở nhà:
 
 - Ai review phần Swift (build-plan mục 10 câu 9). Máy văn phòng đã có Xcode 27.2 (30/11/2026); Khang chưa muốn làm M-iOS sớm.
 - Tải system image Android 11 (API 30) cho ca D11, khoảng cuối M2 (hỏi trước khi tải).
-- Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; tạm dùng bảng ở build-plan mục 7.
-- Commit phần làm ở máy văn phòng: Khang commit, push ở nhà (việc A ở trên).
+- Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; máy văn phòng chạy Kiro bằng `grok-4.7` (01/12/2026).
 - Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
-- Kiro hết hạn mức tháng (kiểm lại 30/11/2026, `UsageLimitReachedError`): ở máy văn phòng thử lại `kiro-cli`; còn hạn mức thì giao Kiro theo `CLAUDE.md`.
+- Kiro ở máy nhà hết hạn mức tháng (kiểm 30/11/2026, `UsageLimitReachedError`); máy văn phòng dùng được 01/12/2026. Ở máy nhà thử lại `kiro-cli`; còn hạn mức thì giao Kiro theo `CLAUDE.md`.
+- Commit hai việc 01/12/2026 (mục "Việc kế tiếp"): chờ Khang bảo.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
+
+## Kiểm lần cuối (máy văn phòng, 01/12/2026, trước khi đóng gói 005)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue` (Xcode 27.2) | Đạt, 5 phút 23 giây |
+| Test host 13 module | Đạt: 469 test, 0 fail (`core:common` 38, `core:domain` 168, `core:database` 7, `core:datastore` 7, `core:content` 21, `core:data` 37, `core:platform` 10, `core:designsystem` 74, `core:ui` 18, `core:navigation` 4, `feature:onboarding` 8, `feature:today` 57, `shared` 20) |
+| Test iOS `iosSimulatorArm64Test` 13 module | Đạt: 410 test, 0 fail (`core:common` 38, `core:domain` 168, `core:database` 7, `core:datastore` 7, `core:content` 17, `core:data` 37, `core:platform` 10, `core:designsystem` 25, `core:ui` 18, `core:navigation` 4, `feature:onboarding` 8, `feature:today` 52, `shared` 19) |
+| `bash tools/check-rules.sh` | 0 vi phạm (49 rule) |
+| Chạy app trên AVD `hoadang`, simulator iOS | Không chạy (Khang bảo chưa cần, 01/12/2026) |
+
+`core:ui`, `feature:today` lấy kết quả lần chạy 18:35 ngay sau lần sửa cuối (lần chạy chung báo đã cập nhật). `core:domain` 168 gồm 29 test âm lịch chuyển từ `core:calendar`.
+
+Khi nhận ở máy nhà:
+
+- `HEAD` = `origin/main` = `33b1459`; `git status` có khoảng 150 mục chưa commit của hai việc ở máy văn phòng cùng tệp chuyển máy 004, 005. Lệch thì `git diff` trước khi sửa.
+- Máy nhà là Windows: chạy lại bảng trên trừ test iOS; sync Gradle trong Android Studio vì đã gỡ `core:calendar`.
+- Đã nhận ở máy nhà 01/12/2026: `MANIFEST.sha256` khớp; `git status` trùng `git status` trong gói; `:androidApp:assembleDebug`, `:shared:compileKotlinIosSimulatorArm64`, test host 13 module (`--rerun-tasks`) đạt 469 test, 0 fail, cùng số với bảng trên; check-rules 0 (49 rule).
+
+## Kiểm lần cuối (máy nhà, 01/12/2026, trước khi đóng gói 004)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug`, `:shared:compileKotlinIosSimulatorArm64` | Đạt |
+| Test host 14 module (như bảng dưới, chạy `--rerun-tasks`) | Đạt: 463 test, 0 fail (`core:common` 38, `core:calendar` 29, `core:domain` 139, `core:database` 7, `core:datastore` 7, `core:content` 21, `core:data` 33, `core:platform` 10, `core:designsystem` 74, `core:ui` 18, `core:navigation` 4, `feature:onboarding` 7, `feature:today` 57, `shared` 19) |
+| `bash tools/check-rules.sh` | 0 vi phạm (47 rule) |
+| AVD `hoadang` (Android 37.0 x86_64) | Mỗi việc từ gói 003 đều chạy và xem trên máy ảo (từng dòng `build-log.md`); `:shared:connectedAndroidDeviceTest` không chạy lại lần này |
+| iOS: `iosSimulatorArm64Test`, `xcodebuild` `iosApp` | Không chạy được ở máy nhà (Windows); chỉ compile Kotlin cho iOS |
+
+Khi nhận ở máy văn phòng:
+
+- `git status` phải sạch trừ 4 tệp chuyển máy chưa commit (`HANDOFF.md`, `CHANGELOG.md`, `plans/resume.md`, `plans/build-log.md`). Gói giữ đuôi dòng LF, `gradle.properties` bản đã commit và quyền 755 như trong index; còn lệch thì `git diff` trước khi sửa.
+- `git fetch` rồi so `origin/main` với `33b1459`: khớp thì repo trong gói đủ code.
+- Chạy lại bảng trên, thêm `iosSimulatorArm64Test` và `xcodebuild` `iosApp`, rồi xem trên iPhone những phần mới chỉ xem trên Android: bộ hoa sen và vòng giờ, màn chờ, thẻ nhắc 2.8, chuyển màn (tờ lịch bay sang Chi tiết ngày, hai hoa sen trôi, màn dưới tối nhẹ), sheet làm mờ nền (kéo xuống, chạm lớp tối, Back đều đóng), vuốt ngang lưới tháng 2.4.
+- Build có cảnh báo cần opt-in `ExperimentalSerializationApi` ở `core/navigation/.../AppSavedStateConfiguration.kt:11` (có từ M2a, chưa sửa).
+
 ## Kiểm lần cuối (máy văn phòng, 30/11/2026, trước khi đóng gói 003)
 
 | Lệnh | Kết quả |
@@ -198,4 +239,5 @@ Cảnh báo lúc build, soát khi review:
 ## Tệp đã review / chưa review
 
 - Đã review: mọi tệp đã commit (`git log`).
-- Chưa commit (máy văn phòng 30/11/2026, đã review theo từng dòng của `build-log.md`: "iOS sớm", "Một font Archivo", "Thanh tab nổi, làm mờ", "Thanh trên, thanh tab cùng kính", "Đồng bộ bản vẽ, canvas bản 10", "Mọi kính 0,4 có làm mờ", "Bộ hoa sen mới (bản vẽ)"): xem `git status --short`. Không commit `gradle.properties` (dòng Android Studio) và `gradle/gradle-daemon-jvm.properties`.
+- Việc đổi kiến trúc theo review, effect qua Channel và tệp chuyển máy 004, 005: đã commit, push ở máy nhà 01/12/2026.
+- Không commit `gradle.properties` (dòng Android Studio) và `gradle/gradle-daemon-jvm.properties`. Git báo `tools/handoff/pack.sh`, `unpack.sh` đổi quyền 644 → 755: bản trong index mất bit thực thi khi commit ở máy nhà, nội dung không đổi.

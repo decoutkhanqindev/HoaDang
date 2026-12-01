@@ -7,6 +7,23 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 01/12/2026
 
+### Gói handoff 005: máy văn phòng → máy nhà
+
+- Máy văn phòng làm từ lúc nhận gói 004 tới 01/12/2026: đổi kiến trúc theo review và effect của ViewModel qua Channel (hai mục dưới). Cả hai chưa commit; `HEAD` = `origin/main` = `33b1459`. Điểm dừng, lệnh kiểm cuối, việc cần làm khi nhận (nhất là tách commit): `plans/resume.md`. Lịch sử chuyển: `HANDOFF.md` mục 8. Ghi chú phiên: `context/notes/may-van-phong-2026-12-01.md`.
+
+### Effect của ViewModel qua Channel (máy văn phòng, chưa commit)
+
+- Effect (điều hướng, toast, xin quyền…) phát lúc màn chưa nhận, như khi app đang ở nền, giờ được giữ lại tới khi màn nhận, không mất. Mỗi màn nhận effect bằng một bộ collect duy nhất, xử lý lần lượt; một effect lỗi không làm dừng các effect sau (`plans/build-log.md`, dòng "Effect qua Channel").
+
+### Đổi kiến trúc theo review (máy văn phòng, chưa commit)
+
+- Âm lịch thành package `calendar` của `core:domain` (bỏ module `core:calendar`). Cài đặt mà màn dùng đi qua Repository + UseCase của domain; feature không còn phụ thuộc `core:datastore`. Bộ chọn ngày âm lịch lấy lưới qua UseCase, có bộ đệm. Sửa màn Hôm nay crash trên iOS (thiếu `SystemSettingsManager`). Thêm test đồ thị Koin cho Android và iOS. Chi tiết: `plans/architecture-review-2026-12-01.md`, `plans/build-log.md` dòng "Đổi kiến trúc theo review 01/12".
+
+### Gói handoff 004: máy nhà → máy văn phòng
+
+- Máy nhà làm từ lúc nhận gói 003 (tối 30/11) tới 01/12/2026: commit phần làm ở máy văn phòng (việc A), bộ hoa sen mới trong app và màn chờ (việc B), chữ vòng giờ đạt tương phản (bản vẽ, canvas bản 13), kiểm làm mờ trên Android (việc C), M6-5 (M6 xong), bước shared element SE-1 … SE-4. Mọi việc đã commit, push (`origin/main` = `33b1459`); chi tiết từng việc ở `plans/build-log.md`.
+- Điểm dừng, lệnh kiểm cuối và việc cần làm khi nhận (nhất là kiểm iOS): `plans/resume.md`. Lịch sử chuyển: `HANDOFF.md` mục 8. Ghi chú phiên máy nhà: `context/notes/may-nha-2026-11-30-12-01.md`.
+
 ### Shared element, bước 4: sheet làm mờ nền, vuốt lưới tháng (máy nhà)
 
 - Sheet (chọn ngày, chia sẻ) giờ vẽ trong cùng cửa sổ: nền phía sau mờ qua kính như bản vẽ, sheet phủ cả thanh tab; kéo theo tay để đóng, chạm lớp tối hay Back cũng đóng. Lưới tháng ở sheet chọn ngày vuốt ngang được để sang tháng trước / sau. Bước shared element xong cả 4 (`plans/build-log.md`, dòng "SE-4").
