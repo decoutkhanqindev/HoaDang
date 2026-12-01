@@ -75,6 +75,7 @@ fun MainNavDisplay(
     val tabBackStack = rememberNavBackStack(appSavedStateConfiguration, *tabStackOf(initialTab).toTypedArray())
     val selectedTab = MainTabValue.entries.find { it.destination == tabBackStack.lastOrNull() } ?: MainTabValue.TODAY
     val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
+    val screenMotion = remember { ScreenMotion(predictiveDurationMillis = 220) }
     val selectTab: (MainTabValue) -> Unit = { tabBackStack.selectTab(it) }
     val todayReselections = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     val bottomBarInset = 68.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -92,6 +93,7 @@ fun MainNavDisplay(
                         rememberSaveableStateHolderNavEntryDecorator(),
                         rememberViewModelStoreNavEntryDecorator(),
                         rememberResultEventBusNavEntryDecorator(resultEventBus),
+                        rememberScreenVisibilityNavEntryDecorator(screenMotion),
                     ),
                     entryProvider = entryProvider {
                         screen<TodayDestination> { TodayScreen(backStack, todayReselections) }
@@ -104,9 +106,18 @@ fun MainNavDisplay(
                 ),
                 modifier = Modifier.fillMaxSize(),
                 sharedTransitionScope = LocalSharedTransitionScope.current,
-                transitionSpec = { tabTransition(isAnimated) },
-                popTransitionSpec = { tabTransition(isAnimated) },
-                predictivePopTransitionSpec = { tabTransition(isAnimated) },
+                transitionSpec = {
+                    screenMotion.onPush(isDimmed = false)
+                    tabTransition(isAnimated)
+                },
+                popTransitionSpec = {
+                    screenMotion.onPop(isPredictive = false, isDimmed = false)
+                    tabTransition(isAnimated)
+                },
+                predictivePopTransitionSpec = {
+                    screenMotion.onPop(isPredictive = true, isDimmed = false)
+                    tabTransition(isAnimated)
+                },
                 onBack = { tabBackStack.navigateBack() },
             )
         }

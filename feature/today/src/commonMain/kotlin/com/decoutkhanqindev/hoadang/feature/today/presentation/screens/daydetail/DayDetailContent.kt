@@ -6,7 +6,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -50,7 +48,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppHourDial
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareCard
@@ -68,8 +65,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
@@ -84,6 +79,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalScreenAnimatedScope
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
+import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
+import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.core.ui.appSharedBounds
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.CurrentHourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayDetailHeaderUiModel
@@ -145,29 +142,17 @@ fun DayDetailContent(
     val leaf = state.leaf
 
     Box(modifier = modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .appBlurSource()
-                .background(c.ground),
-        ) {
-            AppIllustration(
-                image = DesignRes.drawable.ill_lotus_red,
-                modifier = Modifier
-                    .offset(x = 292.dp, y = 690.dp)
-                    .graphicsLayer { translationY = -scrollState.value.toFloat() },
-                size = 200.dp,
-                alpha = c.lotusAlpha,
-            )
-            AppIllustration(
-                image = DesignRes.drawable.ill_lotus_blue,
-                modifier = Modifier
-                    .offset(x = (-140).dp, y = 1010.dp)
-                    .graphicsLayer { translationY = -scrollState.value.toFloat() },
-                size = 250.dp,
-                alpha = c.lotusAlpha,
-            )
-        }
+        LotusBackdrop(
+            spot = LotusSpot(
+                redX = 292.dp,
+                redY = 690.dp,
+                redSize = 200.dp,
+                blueX = (-140).dp,
+                blueY = 1010.dp,
+                blueSize = 250.dp,
+            ),
+            scrollY = { scrollState.value },
+        )
         Column(
             modifier = Modifier
                 .fillMaxSize()

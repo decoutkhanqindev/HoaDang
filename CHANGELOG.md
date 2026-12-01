@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 01/12/2026
 
+### Shared element, bước 3: hai hoa sen trôi giữa các màn (máy nhà)
+
+- Hai hoa sen nền giờ là một nền chung: đổi màn, đổi tab hay vuốt back thì hoa trôi từ chỗ của màn cũ sang chỗ của màn mới, nền liền giữa hai màn. Màn tạm dùng chỗ mặc định của bản vẽ. Màn cũ tối nhẹ khi màn mới trượt lên (`plans/build-log.md`, dòng "SE-3").
+
 ### Shared element, bước 2: tờ lịch bay sang Chi tiết ngày (máy nhà)
 
 - Bấm "Chi tiết ngày" thì tờ lịch co lại thành thẻ đầu của màn Chi tiết ngày; quay lại thì thẻ nở lại thành tờ lịch. Sửa lỗi ngày của màn Chi tiết ngày không được ghi vào trạng thái (`plans/build-log.md`, dòng "SE-2").

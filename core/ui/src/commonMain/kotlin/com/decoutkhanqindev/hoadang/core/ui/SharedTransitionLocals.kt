@@ -7,3 +7,5 @@ import androidx.compose.runtime.staticCompositionLocalOf
 val LocalSharedTransitionScope = staticCompositionLocalOf<SharedTransitionScope?> { null }
 
 val LocalScreenAnimatedScope = staticCompositionLocalOf<AnimatedVisibilityScope?> { null }
+
+val LocalScreenVisibility = staticCompositionLocalOf<() -> Float> { { 1f } }

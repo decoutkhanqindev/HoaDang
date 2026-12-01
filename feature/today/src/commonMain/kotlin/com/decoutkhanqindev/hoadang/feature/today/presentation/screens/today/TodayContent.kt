@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -52,7 +50,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDayLeaf
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIllustration
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppShareCard
@@ -76,8 +73,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -92,6 +87,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
+import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
@@ -169,25 +166,16 @@ fun TodayContent(
     val day = state.day
 
     Box(modifier = modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .appBlurSource()
-                .background(c.ground),
-        ) {
-            AppIllustration(
-                image = DesignRes.drawable.ill_lotus_red,
-                modifier = Modifier.offset(x = 214.dp, y = 96.dp),
-                size = 200.dp,
-                alpha = c.lotusAlpha,
-            )
-            AppIllustration(
-                image = DesignRes.drawable.ill_lotus_blue,
-                modifier = Modifier.offset(x = (-120).dp, y = 566.dp),
-                size = 250.dp,
-                alpha = c.lotusAlpha,
-            )
-        }
+        LotusBackdrop(
+            spot = LotusSpot(
+                redX = 214.dp,
+                redY = 96.dp,
+                redSize = 200.dp,
+                blueX = (-120).dp,
+                blueY = 566.dp,
+                blueSize = 250.dp,
+            ),
+        )
         Column(
             modifier = Modifier
                 .fillMaxSize()

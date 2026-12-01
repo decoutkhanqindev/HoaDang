@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.shared.navigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
@@ -14,6 +15,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.AboutDestination
@@ -101,6 +104,7 @@ fun AppNavDisplay(
     val backStack = rememberNavBackStack(appSavedStateConfiguration, SplashDestination)
     val resultEventBus = rememberResultEventBus()
     val motionLevel = LocalMotionLevel.current
+    val screenMotion = remember { ScreenMotion(predictiveDurationMillis = AppMotion.DurationMillis.Base) }
 
     SideEffect(launchRequest) {
         if (launchRequest == null) return@SideEffect
@@ -121,7 +125,7 @@ fun AppNavDisplay(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(),
                 rememberResultEventBusNavEntryDecorator(resultEventBus),
-                rememberScreenAnimatedScopeNavEntryDecorator(),
+                rememberScreenAnimatedScopeNavEntryDecorator(screenMotion),
             ),
             entryProvider = entryProvider {
                 screen<SplashDestination>(metadata = ScreenTransitions.crossfadeMetadata) { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
@@ -182,10 +186,18 @@ fun AppNavDisplay(
         modifier = Modifier.fillMaxSize(),
         sharedTransitionScope = LocalSharedTransitionScope.current,
         transitionSpec = {
-            ScreenTransitions.push(motionLevel, isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull()))
+            val isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull())
+            screenMotion.onPush(isDimmed = motionLevel == MotionLevel.FULL && !isCrossfade)
+            ScreenTransitions.push(motionLevel, isCrossfade)
         },
-        popTransitionSpec = { ScreenTransitions.pop(motionLevel) },
-        predictivePopTransitionSpec = { ScreenTransitions.predictivePop(motionLevel) },
+        popTransitionSpec = {
+            screenMotion.onPop(isPredictive = false, isDimmed = motionLevel == MotionLevel.FULL)
+            ScreenTransitions.pop(motionLevel)
+        },
+        predictivePopTransitionSpec = {
+            screenMotion.onPop(isPredictive = true, isDimmed = motionLevel == MotionLevel.FULL)
+            ScreenTransitions.predictivePop(motionLevel)
+        },
         onBack = { backStack.navigateBack() },
     )
 }

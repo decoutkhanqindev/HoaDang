@@ -86,7 +86,7 @@ Mỗi token rung gọi một API của nền tảng qua một `HapticManager` �
 
 | Loại | Đầy đủ | Mức Giảm |
 |---|---|---|
-| Đẩy màn mới | Màn mới trượt vào từ phải, `motion.enter`, `ease.enter`; màn cũ lùi 25% chiều rộng và tối nhẹ | Mờ dần 150 ms |
+| Đẩy màn mới | Màn mới trượt vào từ phải, `motion.enter`, `ease.enter`; màn cũ lùi 25% chiều rộng và tối nhẹ (lớp `0F141E` 12%, đậm dần theo màn mới) | Mờ dần 150 ms |
 | Quay lại | Ngược lại: màn trên trượt ra phải, `motion.base`, `ease.exit` | Mờ dần 150 ms |
 | Vuốt back (Android) | Màn hiện tại thu còn 90% và lệch theo ngón tay, thấy màn phía sau; nhả qua ngưỡng thì quay lại, chưa qua thì về chỗ bằng `spring.sheet` | Không thu nhỏ; nhả thì mờ dần |
 | Vuốt back (iOS) | Màn hiện tại đi theo ngón tay từ mép trái, màn phía sau lộ dần | Như Đầy đủ (cử chỉ đi theo tay, không tự chạy) |
@@ -110,7 +110,7 @@ Phần tử đi xuyên màn (shared element; Compose Multiplatform có từ 1.7.
 | Thẻ treo trên Hôm nay, Tu tập | 7.2, 7.7, 8.1, 9.1 | Icon của thẻ thành đầu màn đích |
 
 Hai hoa sen nền:
-- Mỗi màn có chỗ riêng cho hai hoa sen (đã đặt trong thiết kế). Khi đổi màn, chúng trôi từ chỗ cũ sang chỗ mới (`motion.calm`, `ease.calm`), cùng lúc với chuyển màn, không mờ đi, nên nền nối liền giữa hai màn; quay lại thì trôi ngược.
+- Mỗi màn có chỗ riêng cho hai hoa sen (đã đặt trong thiết kế). Khi đổi màn, chúng trôi từ chỗ cũ sang chỗ mới (`motion.calm`, `ease.calm`), cùng lúc với chuyển màn, không mờ đi, nên nền nối liền giữa hai màn; quay lại thì trôi ngược. Vuốt back thì hoa đi theo tay; mức Giảm / Tối thiểu: hoa nhảy ngay sang chỗ mới. Màn chưa có bản vẽ dùng chỗ mặc định: đỏ 212,-60 cỡ 230; xanh -110,560 cỡ 240 (flow-02 quyết định 35).
 - Sang màn đêm (thiền), hoa sen chìm xuống 40 dp và mờ đi, mặt trăng hiện ra; ra khỏi màn đêm thì ngược lại.
 
 ## 6. Mở app và các bước lần đầu (1.1–1.6)

@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -29,29 +29,40 @@ fun TemporaryScreen(
     val title = destination::class.simpleName.orEmpty()
     val details = destination.toString()
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(c.ground)
-            .verticalScroll(rememberScrollState()),
-    ) {
-        AppTopBar(
-            title = title,
-            onNavigateBack = onNavigateBack,
+    Box(modifier = modifier.fillMaxSize()) {
+        LotusBackdrop(
+            spot = LotusSpot(
+                redX = 212.dp,
+                redY = (-60).dp,
+                redSize = 230.dp,
+                blueX = (-110).dp,
+                blueY = 560.dp,
+                blueSize = 240.dp,
+            ),
         )
-        if (details != title) {
-            BasicText(
-                text = details,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                style = BodySmall.copy(color = c.textMuted),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+        ) {
+            AppTopBar(
+                title = title,
+                onNavigateBack = onNavigateBack,
             )
-        }
-        links.forEach { link ->
-            AppTextButton(
-                text = link::class.simpleName.orEmpty(),
-                onClick = { onOpen(link) },
-                modifier = Modifier.padding(horizontal = 12.dp),
-            )
+            if (details != title) {
+                BasicText(
+                    text = details,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                    style = BodySmall.copy(color = c.textMuted),
+                )
+            }
+            links.forEach { link ->
+                AppTextButton(
+                    text = link::class.simpleName.orEmpty(),
+                    onClick = { onOpen(link) },
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                )
+            }
         }
     }
 }
