@@ -7,11 +7,12 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.CoroutineScope
 
 @Composable
 fun LaunchedWithLifecycleEffect(
     state: Lifecycle.State = Lifecycle.State.STARTED,
-    block: suspend () -> Unit,
+    block: suspend CoroutineScope.() -> Unit,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val latestBlock by rememberUpdatedState(block)

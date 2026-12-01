@@ -9,6 +9,7 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.image.toPngBytes
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
@@ -20,7 +21,6 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day_text
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -45,10 +45,9 @@ fun DayDetailScreen(
     val latestShareText by rememberUpdatedState(shareText)
 
     LaunchedWithLifecycleEffect {
-        coroutineScope {
-            val screenScope = this
-            viewModel.effect.collectCatching(
-                block = { effect ->
+        viewModel.effect.collectCatching(
+            block = { effect ->
+                suspendRunCatching {
                     when (effect) {
                         DayDetailEffect.NavigateBack -> backStack.navigateBack()
                         is DayDetailEffect.NavigateToPrayer -> backStack.add(
@@ -69,12 +68,12 @@ fun DayDetailScreen(
                                 .getOrNull()
                             viewModel.onIntent(DayDetailIntent.SaveImageResult(isSuccess = png != null && shareManager.saveImage(png)))
                         }
-                        is DayDetailEffect.ShowMessage -> screenScope.launch { toastState.show(getString(effect.message)) }
+                        is DayDetailEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                     }
-                },
-                catch = { e -> log(tag).e(e) { "Day detail effect failed" } },
-            )
-        }
+                }.onFailure { e -> log(tag).e(e) { "Day detail effect failed: $effect" } }
+            },
+            catch = { e -> log(tag).e(e) { "Day detail effect collection failed" } },
+        )
     }
 
     DayDetailContent(

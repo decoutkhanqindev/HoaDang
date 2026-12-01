@@ -2,7 +2,6 @@ package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -14,6 +13,7 @@ import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.image.toPngBytes
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
@@ -30,9 +30,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.sta
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_day_text
 import com.decoutkhanqindev.hoadang.feature.today.resources.today_share_quote_text
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -63,75 +61,58 @@ fun TodayScreen(
     val latestQuoteShareText by rememberUpdatedState(quoteShareText)
 
     LaunchedWithLifecycleEffect {
-        coroutineScope {
-            val screenScope = this
-            launch {
-                viewModel.effect.filterIsInstance<TodayEffect.Share>().collectCatching(
-                    block = { effect ->
-                        val png = shareLayer.toPngBytes()
-                            .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }
-                            .getOrNull()
-                        when (effect) {
-                            is TodayEffect.Share.ShareImage -> {
-                                val text = if (effect.kind == ShareKindValue.QUOTE) latestQuoteShareText else latestDayShareText
-                                if (png != null) shareManager.shareImage(png, text)
-                                viewModel.onIntent(TodayIntent.Share.ShareImageResult(isSuccess = png != null))
-                            }
-                            is TodayEffect.Share.SaveImage ->
-                                viewModel.onIntent(TodayIntent.Share.SaveImageResult(isSuccess = png != null && shareManager.saveImage(png)))
-                        }
-                    },
-                    catch = { e -> log(tag).e(e) { "Share effect failed" } },
-                )
+        suspend fun onShare(effect: TodayEffect.Share) {
+            val png = shareLayer.toPngBytes()
+                .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }
+                .getOrNull()
+            when (effect) {
+                is TodayEffect.Share.ShareImage -> {
+                    val text = if (effect.kind == ShareKindValue.QUOTE) latestQuoteShareText else latestDayShareText
+                    if (png != null) shareManager.shareImage(png, text)
+                    viewModel.onIntent(TodayIntent.Share.ShareImageResult(isSuccess = png != null))
+                }
+                is TodayEffect.Share.SaveImage ->
+                    viewModel.onIntent(TodayIntent.Share.SaveImageResult(isSuccess = png != null && shareManager.saveImage(png)))
             }
-            launch {
-                viewModel.effect.filterIsInstance<TodayEffect.ShowMessage>().collectCatching(
-                    block = { effect -> screenScope.launch { toastState.show(getString(effect.message)) } },
-                    catch = { e -> log(tag).e(e) { "Message effect failed" } },
-                )
+        }
+
+        fun onReminder(effect: TodayEffect.Reminder) {
+            when (effect) {
+                TodayEffect.Reminder.RequestNotificationPermission -> scope.launch {
+                    val status = permissionManager.requestNotification()
+                    viewModel.onIntent(
+                        TodayIntent.Reminder.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED),
+                    )
+                }
+                TodayEffect.Reminder.OpenNotificationSettings -> systemSettingsManager.openNotificationSettings()
             }
-            launch {
-                viewModel.effect.filterIsInstance<TodayEffect.Reminder>().collectCatching(
-                    block = { effect ->
+        }
+
+        launch {
+            viewModel.effect.collectCatching(
+                block = { effect ->
+                    suspendRunCatching {
                         when (effect) {
-                            TodayEffect.Reminder.RequestNotificationPermission -> scope.launch {
-                                val status = permissionManager.requestNotification()
-                                viewModel.onIntent(
-                                    TodayIntent.Reminder.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED),
-                                )
-                            }
-                            TodayEffect.Reminder.OpenNotificationSettings -> systemSettingsManager.openNotificationSettings()
-                        }
-                    },
-                    catch = { e -> log(tag).e(e) { "Reminder effect failed" } },
-                )
-            }
-            launch {
-                viewModel.effect.filterIsInstance<TodayEffect.Day>().collectCatching(
-                    block = { effect ->
-                        when (effect) {
+                            is TodayEffect.Share -> onShare(effect)
+                            is TodayEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
+                            is TodayEffect.Reminder -> onReminder(effect)
                             is TodayEffect.Day.NavigateToDayDetail ->
                                 backStack.add(AppDestination.DayDetailDestination(effect.dateIso))
+                            is TodayEffect.Upcoming -> backStack.add(effect.destination())
                         }
-                    },
-                    catch = { e -> log(tag).e(e) { "Day effect failed" } },
-                )
-            }
-            launch {
-                viewModel.effect.filterIsInstance<TodayEffect.Upcoming>().collectCatching(
-                    block = { effect -> backStack.add(effect.destination()) },
-                    catch = { e -> log(tag).e(e) { "Upcoming effect failed" } },
-                )
-            }
-            launch {
-                reselections.collectCatching(
-                    block = {
-                        if (isScrollAnimated) scrollState.animateScrollTo(0) else scrollState.scrollTo(0)
-                        viewModel.onIntent(TodayIntent.Day.SelectToday)
-                    },
-                    catch = { e -> log(tag).e(e) { "Tab reselection failed" } },
-                )
-            }
+                    }.onFailure { e -> log(tag).e(e) { "Today effect failed: $effect" } }
+                },
+                catch = { e -> log(tag).e(e) { "Today effect collection failed" } },
+            )
+        }
+        launch {
+            reselections.collectCatching(
+                block = {
+                    if (isScrollAnimated) scrollState.animateScrollTo(0) else scrollState.scrollTo(0)
+                    viewModel.onIntent(TodayIntent.Day.SelectToday)
+                },
+                catch = { e -> log(tag).e(e) { "Tab reselection failed" } },
+            )
         }
     }
 

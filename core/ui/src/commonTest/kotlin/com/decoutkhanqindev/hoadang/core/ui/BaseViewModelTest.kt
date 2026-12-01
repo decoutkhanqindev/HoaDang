@@ -1,6 +1,5 @@
 package com.decoutkhanqindev.hoadang.core.ui
 
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -28,7 +27,7 @@ private class TestViewModel : BaseViewModel<TestState, TestIntent, TestEffect>(T
         when (intent) {
             TestIntent.Increment -> updateState { copy(value = value + 1) }
             is TestIntent.SetValue -> updateState { copy(value = intent.newValue) }
-            is TestIntent.Notify -> viewModelScope.launch { sendEffect(TestEffect(intent.message)) }
+            is TestIntent.Notify -> sendEffect(TestEffect(intent.message))
         }
     }
 }
@@ -79,15 +78,15 @@ class BaseViewModelTest {
     }
 
     @Test
-    fun `sendEffect without a collector is dropped`() = runTest(UnconfinedTestDispatcher()) {
+    fun `sendEffect before a collector is kept until collected`() = runTest(UnconfinedTestDispatcher()) {
         val viewModel = TestViewModel()
-        viewModel.onIntent(TestIntent.Notify("lost"))
+        viewModel.onIntent(TestIntent.Notify("early"))
 
         val received = mutableListOf<TestEffect>()
         val job = launch { viewModel.effect.collect { received.add(it) } }
-        viewModel.onIntent(TestIntent.Notify("kept"))
+        viewModel.onIntent(TestIntent.Notify("late"))
 
-        assertEquals(listOf(TestEffect("kept")), received)
+        assertEquals(listOf(TestEffect("early"), TestEffect("late")), received)
         job.cancel()
     }
 }

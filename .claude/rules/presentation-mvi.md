@@ -20,6 +20,8 @@ Theo Aodamn (`screens/language/` của Aodamn là khung mẫu). Mỗi màn có: 
 - Screen collect effect:
   `LaunchedWithLifecycleEffect { viewModel.effect.collectCatching(block = { … }, catch = { e -> log(tag).e(e) { … } }) }`
   với `val tag = LocalTag.current`. Không `repeatOnLifecycle` thô; việc gắn với RESUMED dùng `LifecycleResumeEffect`.
+  `block` của `LaunchedWithLifecycleEffect` có receiver `CoroutineScope`: cần chạy song song (collector khác, toast) thì
+  gọi thẳng `launch { }`, không bọc thêm `coroutineScope { }`.
 
 ## ViewModel
 
@@ -35,8 +37,9 @@ Theo Aodamn (`screens/language/` của Aodamn là khung mẫu). Mỗi màn có: 
 - State là `data class` có mặc định cho mọi field; danh sách là `List` thường, không gắn `@Immutable` / `@Stable`, không
   `ImmutableList` (khác Aodamn; skill `jetpack-compose-performance` mục 1, tech-design mục 5). Dialog / sheet đang mở là field
   (`showXxx`) + cặp Intent `ShowXxx` / `DismissXxx`.
-- Effect chỉ cho việc một lần (điều hướng, toast, mở cài đặt hệ thống, xin quyền) và **mất** nếu lúc phát không có ai
-  collect; thứ người dùng bắt buộc phải thấy thì đưa vào State.
+- Effect chỉ cho việc một lần (điều hướng, toast, mở cài đặt hệ thống, xin quyền). `BaseViewModel` giữ effect trong
+  `Channel(BUFFERED)` tới khi Screen collect, mỗi effect chỉ tới một collector; ViewModel phát bằng `sendEffect(...)`,
+  không bọc `viewModelScope.launch`.
 - Đang xử lý (`isSaving`…) phải có trạng thái loading ở UI: chặn thao tác thì dùng lớp phủ chặn chạm + Back; chỉ ảnh
   hưởng một dòng thì đổi chữ / vòng xoay tại chỗ.
 - Tên Intent: động từ đứng đầu, có đối tượng, theo hành động của người dùng: `Toggle<X>(isEnabled)` · `Change<X>(value)`
@@ -47,8 +50,9 @@ Theo Aodamn (`screens/language/` của Aodamn là khung mẫu). Mỗi màn có: 
   `confirmSetup()`). Không dùng danh từ trơn, nhãn nút (`Done`), thì quá khứ (`Picked` → `PickerResult`), thiếu đối
   tượng (`Close` → `ClosePrayer`).
 - Màn có ≥ 3 cụm thao tác độc lập hoặc ≥ 15 Intent thì chia cụm: `sealed interface <Cụm> : XxxIntent` / `: XxxEffect`
-  lồng trong cha; `onIntent` chỉ `when` theo cụm rồi giao `on<Cụm>Intent`; State chia `Xxx<Cụm>State`. Screen thu effect
-  theo cụm bằng `filterIsInstance<XxxEffect.<Cụm>>()`. Màn nhỏ giữ phẳng.
+  lồng trong cha; `onIntent` chỉ `when` theo cụm rồi giao `on<Cụm>Intent`; State chia `Xxx<Cụm>State`. Screen chỉ
+  collect effect một lần, `when` theo cụm rồi giao hàm `on<Cụm>(effect)`; không tách collector theo cụm bằng
+  `filterIsInstance` (Channel chia mỗi effect cho một collector, rơi vào collector sai cụm là mất). Màn nhỏ giữ phẳng.
 
 ## Component
 

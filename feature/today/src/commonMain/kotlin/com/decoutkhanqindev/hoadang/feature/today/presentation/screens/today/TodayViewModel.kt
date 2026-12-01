@@ -151,7 +151,7 @@ class TodayViewModel(
         val kind = if (share.showShareQuote) ShareKindValue.QUOTE else ShareKindValue.DAY
         updateState { copy(share = this.share.copy(isPreparingImage = true)) }
         analytics.track(EVENT_SHARE_DAY, mapOf("kind" to kind.id, "action" to action))
-        send(
+        sendEffect(
             if (action == ACTION_SHARE) TodayEffect.Share.ShareImage(kind) else TodayEffect.Share.SaveImage(kind),
         )
     }
@@ -161,22 +161,22 @@ class TodayViewModel(
             updateState { copy(share = share.copy(isPreparingImage = false)) }
         } else {
             updateState { copy(share = TodayShareState()) }
-            send(TodayEffect.ShowMessage(Res.string.today_image_share_failed))
+            sendEffect(TodayEffect.ShowMessage(Res.string.today_image_share_failed))
         }
     }
 
     private fun imageSaved(isSuccess: Boolean) {
         updateState { copy(share = TodayShareState()) }
-        send(TodayEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
+        sendEffect(TodayEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
     }
 
     private fun onUpcomingIntent(intent: TodayIntent.Upcoming) {
         when (intent) {
             is TodayIntent.Upcoming.OpenUpcomingItem -> openUpcomingItem(intent.item)
-            TodayIntent.Upcoming.NavigateToInstrument -> send(TodayEffect.Upcoming.NavigateToInstrument)
-            TodayIntent.Upcoming.NavigateToSutras -> send(TodayEffect.Upcoming.NavigateToSutras)
-            TodayIntent.Upcoming.NavigateToMeditationSetup -> send(TodayEffect.Upcoming.NavigateToMeditationSetup)
-            TodayIntent.Upcoming.NavigateToSettings -> send(TodayEffect.Upcoming.NavigateToSettings)
+            TodayIntent.Upcoming.NavigateToInstrument -> sendEffect(TodayEffect.Upcoming.NavigateToInstrument)
+            TodayIntent.Upcoming.NavigateToSutras -> sendEffect(TodayEffect.Upcoming.NavigateToSutras)
+            TodayIntent.Upcoming.NavigateToMeditationSetup -> sendEffect(TodayEffect.Upcoming.NavigateToMeditationSetup)
+            TodayIntent.Upcoming.NavigateToSettings -> sendEffect(TodayEffect.Upcoming.NavigateToSettings)
             TodayIntent.Upcoming.NavigateToEventForm -> navigateToEventForm()
         }
     }
@@ -191,14 +191,14 @@ class TodayViewModel(
 
     private fun confirmEnableReminders() {
         when (permissionManager.notification.value) {
-            PermissionStatus.DENIED -> send(TodayEffect.Reminder.RequestNotificationPermission)
-            PermissionStatus.BLOCKED -> send(TodayEffect.Reminder.OpenNotificationSettings)
+            PermissionStatus.DENIED -> sendEffect(TodayEffect.Reminder.RequestNotificationPermission)
+            PermissionStatus.BLOCKED -> sendEffect(TodayEffect.Reminder.OpenNotificationSettings)
             PermissionStatus.GRANTED -> updateState { copy(reminder = reminder.copy(showReminderCard = false)) }
         }
     }
 
     private fun notificationPermissionResult(isGranted: Boolean) {
-        if (isGranted) send(TodayEffect.ShowMessage(Res.string.today_reminders_enabled))
+        if (isGranted) sendEffect(TodayEffect.ShowMessage(Res.string.today_reminders_enabled))
     }
 
     private fun dismissReminderCard() {
@@ -481,12 +481,12 @@ class TodayViewModel(
 
     private fun navigateToDayDetail() {
         val date = state.value.day.selectedDate ?: return
-        send(TodayEffect.Day.NavigateToDayDetail(date.toString()))
+        sendEffect(TodayEffect.Day.NavigateToDayDetail(date.toString()))
     }
 
     private fun navigateToEventForm() {
         val date = state.value.day.selectedDate ?: return
-        send(TodayEffect.Upcoming.NavigateToEventForm(eventId = null, dateIso = date.toString()))
+        sendEffect(TodayEffect.Upcoming.NavigateToEventForm(eventId = null, dateIso = date.toString()))
     }
 
     private fun openUpcomingItem(item: UpcomingUiModel) {
@@ -500,11 +500,7 @@ class TodayViewModel(
             UpcomingKindValue.EVENT ->
                 targetId.toLongOrNull()?.let { TodayEffect.Upcoming.NavigateToEventForm(eventId = it, dateIso = null) }
         }
-        if (effect != null) send(effect)
-    }
-
-    private fun send(effect: TodayEffect) {
-        viewModelScope.launch { sendEffect(effect) }
+        if (effect != null) sendEffect(effect)
     }
 
     private fun now(): LocalDateTime = clock.now().toLocalDateTime(timeZone())

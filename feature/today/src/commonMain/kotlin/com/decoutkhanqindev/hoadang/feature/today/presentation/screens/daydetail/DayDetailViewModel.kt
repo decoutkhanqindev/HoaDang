@@ -52,7 +52,7 @@ class DayDetailViewModel(
     }
 
     override fun onIntent(intent: DayDetailIntent) = when (intent) {
-        DayDetailIntent.NavigateBack -> send(DayDetailEffect.NavigateBack)
+        DayDetailIntent.NavigateBack -> sendEffect(DayDetailEffect.NavigateBack)
         DayDetailIntent.OpenPrayer -> openPrayer()
         DayDetailIntent.NavigateToEventForm -> navigateToEventForm()
         DayDetailIntent.ReloadDay -> reloadDay()
@@ -72,17 +72,17 @@ class DayDetailViewModel(
         if (!state.value.showShareDay || state.value.isPreparingImage) return
         updateState { copy(isPreparingImage = true) }
         analytics.track(EVENT_SHARE_DAY, mapOf("kind" to ShareKindValue.DAY.id, "action" to action))
-        send(if (action == ACTION_SHARE) DayDetailEffect.ShareImage else DayDetailEffect.SaveImage)
+        sendEffect(if (action == ACTION_SHARE) DayDetailEffect.ShareImage else DayDetailEffect.SaveImage)
     }
 
     private fun imageShareResult(isSuccess: Boolean) {
         updateState { copy(showShareDay = showShareDay && isSuccess, isPreparingImage = false) }
-        if (!isSuccess) send(DayDetailEffect.ShowMessage(Res.string.today_image_share_failed))
+        if (!isSuccess) sendEffect(DayDetailEffect.ShowMessage(Res.string.today_image_share_failed))
     }
 
     private fun imageSaved(isSuccess: Boolean) {
         updateState { copy(showShareDay = false, isPreparingImage = false) }
-        send(DayDetailEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
+        sendEffect(DayDetailEffect.ShowMessage(if (isSuccess) Res.string.today_image_saved else Res.string.today_image_save_failed))
     }
 
     private fun reloadDay() {
@@ -127,16 +127,12 @@ class DayDetailViewModel(
     private fun openPrayer() {
         val prayer = state.value.prayerShortcut ?: return
         val date = date ?: return
-        send(DayDetailEffect.NavigateToPrayer(prayer.prayerId, date.toString()))
+        sendEffect(DayDetailEffect.NavigateToPrayer(prayer.prayerId, date.toString()))
     }
 
     private fun navigateToEventForm() {
         val date = date ?: return
-        send(DayDetailEffect.NavigateToEventForm(date.toString()))
-    }
-
-    private fun send(effect: DayDetailEffect) {
-        viewModelScope.launch { sendEffect(effect) }
+        sendEffect(DayDetailEffect.NavigateToEventForm(date.toString()))
     }
 
     companion object {
