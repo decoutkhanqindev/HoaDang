@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instr
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
+import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.model.InstrumentSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.PracticeSession
 import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
@@ -21,14 +22,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Duration
 import kotlin.time.Instant
 
 class InstrumentViewModel(
@@ -297,16 +294,10 @@ class InstrumentViewModel(
     private fun runClock() {
         viewModelScope.launch {
             while (true) {
-                delay(untilMidnight())
+                delay(clock.untilMidnight(timeZone()))
                 tickClock()
             }
         }
-    }
-
-    private fun untilMidnight(): Duration {
-        val instant = clock.now()
-        val zone = timeZone()
-        return instant.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - instant
     }
 
     private fun currentDate(): LocalDate = clock.now().toLocalDateTime(timeZone()).date

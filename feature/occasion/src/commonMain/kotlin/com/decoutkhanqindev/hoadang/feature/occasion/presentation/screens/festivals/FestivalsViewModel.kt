@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festi
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsEffect
@@ -14,17 +15,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Duration
 
 class FestivalsViewModel(
     private val observeOccasionsUseCase: ObserveOccasionsUseCase,
@@ -85,18 +82,10 @@ class FestivalsViewModel(
         clockJob?.cancel()
         clockJob = viewModelScope.launch {
             while (true) {
-                delay(untilMidnight())
+                delay(clock.untilMidnight(timeZone()))
                 loadOccasions(now().date, isRetry = false)
             }
         }
-    }
-
-    private fun untilMidnight(): Duration {
-        val instant = clock.now()
-        val zone = timeZone()
-        val local = instant.toLocalDateTime(zone)
-        val midnight = local.date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone)
-        return midnight - instant
     }
 
     private fun now(): LocalDateTime = clock.now().toLocalDateTime(timeZone())

@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionInstance
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
@@ -33,14 +34,10 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Duration
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FestivalViewModel(
@@ -209,16 +206,10 @@ class FestivalViewModel(
     private fun runClock() {
         viewModelScope.launch {
             while (true) {
-                delay(untilMidnight())
+                delay(clock.untilMidnight(timeZone()))
                 today.value = currentDate()
             }
         }
-    }
-
-    private fun untilMidnight(): Duration {
-        val instant = clock.now()
-        val zone = timeZone()
-        return instant.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - instant
     }
 
     private fun currentDate(): LocalDate = clock.now().toLocalDateTime(timeZone()).date

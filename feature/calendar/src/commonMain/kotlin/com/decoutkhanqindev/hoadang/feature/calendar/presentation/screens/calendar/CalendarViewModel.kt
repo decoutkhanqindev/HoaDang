@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.lunarDayName
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
+import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.domain.model.DayInfo
@@ -42,13 +43,11 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.number
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Duration
 
 class CalendarViewModel(
     private val observeMonthGridUseCase: ObserveMonthGridUseCase,
@@ -293,7 +292,7 @@ class CalendarViewModel(
     private fun runClock() {
         viewModelScope.launch {
             while (true) {
-                delay(untilMidnight())
+                delay(clock.untilMidnight(timeZone()))
                 tickClock()
             }
         }
@@ -308,12 +307,6 @@ class CalendarViewModel(
         updateState { copy(month = this.month.copy(today = today)) }
         showMonth(selected.year, selected.month.number, selected)
         observeNearest(today)
-    }
-
-    private fun untilMidnight(): Duration {
-        val instant = clock.now()
-        val zone = timeZone()
-        return instant.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - instant
     }
 
     private fun isInRange(year: Int, month: Int): Boolean =

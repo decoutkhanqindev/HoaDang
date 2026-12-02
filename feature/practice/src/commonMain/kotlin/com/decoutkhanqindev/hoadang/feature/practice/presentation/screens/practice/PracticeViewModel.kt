@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.pract
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgressUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePracticeSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
@@ -21,14 +22,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
-import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
-import kotlin.time.Duration
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PracticeViewModel(
@@ -111,16 +108,10 @@ class PracticeViewModel(
     private fun runClock() {
         viewModelScope.launch {
             while (true) {
-                delay(untilMidnight())
+                delay(clock.untilMidnight(timeZone()))
                 today.value = currentDate()
             }
         }
-    }
-
-    private fun untilMidnight(): Duration {
-        val instant = clock.now()
-        val zone = timeZone()
-        return instant.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone) - instant
     }
 
     private fun currentDate(): LocalDate = clock.now().toLocalDateTime(timeZone()).date
