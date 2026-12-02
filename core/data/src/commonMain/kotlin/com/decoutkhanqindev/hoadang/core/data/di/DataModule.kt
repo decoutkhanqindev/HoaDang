@@ -7,6 +7,8 @@ import com.decoutkhanqindev.hoadang.core.data.repository.ContentRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.DeceasedRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.PracticeSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeSettingsRepository
 import com.decoutkhanqindev.hoadang.core.data.repository.OccasionRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.PersonalEventRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.PracticeRepositoryImpl
@@ -56,5 +58,6 @@ val dataModule = module {
     single<AppShellSettingsRepository> { AppShellSettingsRepositoryImpl(get()) }
     single<MeditationSettingsRepository> { MeditationSettingsRepositoryImpl(get()) }
     single<MindfulnessSettingsRepository> { MindfulnessSettingsRepositoryImpl(get()) }
+    single<PracticeSettingsRepository> { PracticeSettingsRepositoryImpl(get()) }
     single<WidgetSettingsRepository> { WidgetSettingsRepositoryImpl(get()) }
 }

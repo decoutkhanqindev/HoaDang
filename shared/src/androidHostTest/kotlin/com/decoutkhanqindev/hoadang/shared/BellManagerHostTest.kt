@@ -1,5 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.Flow
 import android.Manifest
 import android.app.AlarmManager
 import android.app.Application
@@ -44,6 +46,8 @@ class BellManagerHostTest {
     }
 
     private class Settings(var value: MindfulnessSettings) : MindfulnessSettingsRepository {
+        override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = flow { emit(mindfulnessSettings()) }
+
         override suspend fun mindfulnessSettings(): MindfulnessSettings = value
 
         override suspend fun skipMindfulnessUntil(date: LocalDate) {

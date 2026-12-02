@@ -1,5 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.data
 
+import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
+import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
+import com.decoutkhanqindev.hoadang.core.data.repository.PracticeSettingsRepositoryImpl
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
@@ -106,5 +109,30 @@ class SettingsRepositoriesTest {
         repository.skipMindfulnessUntil(LocalDate(2026, 12, 2))
 
         assertEquals(LocalDate(2026, 12, 2), repository.mindfulnessSettings().skipUntil)
+    }
+
+    @Test
+    fun `practice settings read the defaults and store each group`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = PracticeSettingsRepositoryImpl(manager)
+        val initial = repository.observePracticeSettings().first()
+
+        assertEquals("mo", initial.instrument.instrument)
+        assertEquals(108, initial.instrument.goal)
+        assertEquals(108, initial.mala.beadsPerRound)
+
+        repository.saveInstrumentSettings(initial.instrument.copy(instrument = "bell", goal = 500, isMuted = true))
+        repository.saveStrikeCount(StrikeCount(date = LocalDate(2026, 12, 2), today = 12, allTime = 1200))
+        repository.saveMalaSettings(initial.mala.copy(beadsPerRound = 54, phraseId = "custom", customPhrase = "Câu riêng"))
+        repository.saveMalaProgress(MalaProgress(bead = 20, round = 2, isInProgress = true))
+
+        val saved = repository.observePracticeSettings().first()
+        assertEquals("bell", saved.instrument.instrument)
+        assertEquals(500, saved.instrument.goal)
+        assertEquals(true, saved.instrument.isMuted)
+        assertEquals(StrikeCount(LocalDate(2026, 12, 2), 12, 1200), saved.strikes)
+        assertEquals(54, saved.mala.beadsPerRound)
+        assertEquals("Câu riêng", saved.mala.customPhrase)
+        assertEquals(MalaProgress(20, 2, true), saved.malaProgress)
     }
 }

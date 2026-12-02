@@ -1,5 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.Flow
 import android.Manifest
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
@@ -37,6 +39,8 @@ import kotlin.time.Duration.Companion.seconds
 @RunWith(AndroidJUnit4::class)
 class BellManagerDeviceTest {
     private class NoMindfulness : MindfulnessSettingsRepository {
+        override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = flow { emit(mindfulnessSettings()) }
+
         override suspend fun mindfulnessSettings(): MindfulnessSettings = MindfulnessSettings(
             isEnabled = false,
             intervalMinutes = 30,

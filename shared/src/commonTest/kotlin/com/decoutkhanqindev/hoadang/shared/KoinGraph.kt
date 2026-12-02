@@ -48,6 +48,12 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingI
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgressUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePracticeSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaProgressUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
@@ -151,6 +157,12 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveInProgressUseCase::class,
     ObserveTodayPracticeUseCase::class,
     RecordPracticeSessionUseCase::class,
+    ObservePracticeSettingsUseCase::class,
+    SaveInstrumentSettingsUseCase::class,
+    SaveStrikeCountUseCase::class,
+    SaveMalaSettingsUseCase::class,
+    SaveMalaProgressUseCase::class,
+    ObserveMindfulnessSettingsUseCase::class,
     GetMoonDayPrayerUseCase::class,
     GetPrayerCategoriesUseCase::class,
     GetPrayerUseCase::class,

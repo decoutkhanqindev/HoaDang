@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 02/12/2026
 
+### M7 bước 7-8a (máy nhà): Tu tập, gõ mõ
+
+- `feature:practice`: 7.1 Tu tập, 7.2–7.6 gõ mõ / thỉnh chuông / gõ khánh (đếm, tự gõ, chọn tiếng, mục tiêu). `core:domain` thêm cài đặt tu tập qua domain. Chi tiết `plans/build-log.md` dòng "M7-8a".
+
 ### M7 bước 7-2 (máy nhà): chọn tháng năm, đổi ngày, ngày lễ
 
 - `feature:calendar`: sheet 3.3 chọn tháng, năm; màn 3.4–3.6 đổi ngày dương ⇄ âm (tháng nhuận, ngày âm không có, tạo ngày giỗ / sự kiện từ kết quả); màn 3.7 ngày lễ trong 12 tháng tới. Luồng 3 xong phần Android. Chi tiết `plans/build-log.md` dòng "M7-2".

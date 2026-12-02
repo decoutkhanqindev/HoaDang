@@ -1,5 +1,23 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.core.domain.repository.SutraRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.ReadingStateRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.model.Sutra
+import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
+import com.decoutkhanqindev.hoadang.core.domain.model.ReadingState
+import com.decoutkhanqindev.hoadang.core.domain.model.PracticeStats
+import com.decoutkhanqindev.hoadang.core.domain.model.PracticeSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.PracticeSession
+import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.MalaSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
+import com.decoutkhanqindev.hoadang.core.domain.model.InstrumentSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
+import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
+import com.decoutkhanqindev.hoadang.feature.practice.di.featurePracticeModule
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
@@ -223,6 +241,65 @@ private class EmptyPortraitManager : PortraitManager {
     override suspend fun restoreFromTrash(trashPath: String): String? = null
 }
 
+private class EmptyPracticeSettingsRepository : PracticeSettingsRepository {
+    private val state = MutableStateFlow(
+        PracticeSettings(
+            instrument = InstrumentSettings("mo", emptyMap(), 0.7f, false, true, 108, 60),
+            strikes = StrikeCount(null, 0, 0),
+            mala = MalaSettings(108, true, false, true, 0.6f, true, true, "a_di_da", ""),
+            malaProgress = MalaProgress(0, 1, false),
+        ),
+    )
+
+    override fun observePracticeSettings(): Flow<PracticeSettings> = state
+
+    override suspend fun saveInstrumentSettings(settings: InstrumentSettings) = Unit
+
+    override suspend fun saveStrikeCount(count: StrikeCount) = Unit
+
+    override suspend fun saveMalaSettings(settings: MalaSettings) = Unit
+
+    override suspend fun saveMalaProgress(progress: MalaProgress) = Unit
+}
+
+private class EmptyPracticeRepository : PracticeRepository {
+    override suspend fun record(session: PracticeSession) = Unit
+
+    override fun observeToday(today: LocalDate): Flow<PracticeStats> = flowOf(PracticeStats(0, 0, 0, 0, 0))
+}
+
+private class EmptyReadingStateRepository : ReadingStateRepository {
+    override fun observe(contentType: ContentType, contentId: String): Flow<ReadingState?> = flowOf(null)
+
+    override suspend fun savePosition(contentType: ContentType, contentId: String, partIndex: Int, offset: Int) = Unit
+
+    override suspend fun toggleFavorite(contentType: ContentType, contentId: String) = Unit
+
+    override fun observeInProgress(): Flow<ReadingState?> = flowOf(null)
+}
+
+private class EmptySutraRepository : SutraRepository {
+    override suspend fun categories(): List<ContentCategory> = emptyList()
+
+    override suspend fun byCategory(categoryId: String): List<Sutra> = emptyList()
+
+    override suspend fun search(foldedQuery: String): List<Sutra> = emptyList()
+
+    override suspend fun get(id: String): Sutra? = null
+
+    override fun observeFavorites(): Flow<List<Sutra>> = flowOf(emptyList())
+}
+
+private class OffMindfulnessSettingsRepository : MindfulnessSettingsRepository {
+    private val settings = MindfulnessSettings(false, 30, LocalTime(7, 0), LocalTime(21, 0), emptySet(), "bell_small", null)
+
+    override suspend fun mindfulnessSettings(): MindfulnessSettings = settings
+
+    override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = flowOf(settings)
+
+    override suspend fun skipMindfulnessUntil(date: LocalDate) = Unit
+}
+
 fun <T> withTestKoin(block: () -> T): T {
     startKoin {
         modules(
@@ -230,6 +307,7 @@ fun <T> withTestKoin(block: () -> T): T {
             domainModule,
             featureTodayModule,
             featureCalendarModule,
+            featurePracticeModule,
             module {
                 single<CalendarRepository> { SolarCalendarRepository() }
                 single<ContentRepository> { EmptyContentRepository() }
@@ -242,6 +320,11 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<ShareManager> { SilentShareManager() }
                 single<SystemSettingsManager> { SilentSystemSettingsManager() }
                 single<PortraitManager> { EmptyPortraitManager() }
+                single<PracticeSettingsRepository> { EmptyPracticeSettingsRepository() }
+                single<PracticeRepository> { EmptyPracticeRepository() }
+                single<ReadingStateRepository> { EmptyReadingStateRepository() }
+                single<SutraRepository> { EmptySutraRepository() }
+                single<MindfulnessSettingsRepository> { OffMindfulnessSettingsRepository() }
                 single { DataStoreManager(EmptyPreferencesDataStore(), CoroutineScope(SupervisorJob())) }
             },
         )
