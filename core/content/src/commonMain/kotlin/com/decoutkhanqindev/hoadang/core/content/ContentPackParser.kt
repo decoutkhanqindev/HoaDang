@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.content.dto.AnniversaryRulesContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.CategoryContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.HolidaysContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.ManifestContentDto
+import com.decoutkhanqindev.hoadang.core.content.dto.PhraseContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.OccasionContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.PrayerContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.QuoteContentDto
@@ -26,6 +27,7 @@ object ContentPackParser {
     private const val QUOTES_FILE = "quotes.json"
     private const val ALMANAC_FILE = "almanac.json"
     private const val ANNIVERSARY_RULES_FILE = "anniversary_rules.json"
+    private const val PHRASES_FILE = "phrases.json"
 
     val DATA_FILES = listOf(
         PRAYER_CATEGORIES_FILE,
@@ -38,6 +40,8 @@ object ContentPackParser {
         ALMANAC_FILE,
         ANNIVERSARY_RULES_FILE
     )
+
+    val OPTIONAL_FILES = listOf(PHRASES_FILE)
     const val MAX_DROP_PERCENT = 10
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -61,7 +65,7 @@ object ContentPackParser {
 
         val fileShaMap = manifest.files.associate { it.name to it.sha256 }
 
-        for (name in DATA_FILES) {
+        for (name in DATA_FILES + OPTIONAL_FILES.filter { it in files }) {
             val bytes = files[name] ?: return invalid(ContentPackProblem.MissingFile(name))
             if (current != null) {
                 val expectedSha = fileShaMap[name] ?: return invalid(ContentPackProblem.MissingFile(name))
@@ -98,6 +102,10 @@ object ContentPackParser {
         val anniversaryRules = decode<AnniversaryRulesContentDto>(files.getValue(ANNIVERSARY_RULES_FILE))
             ?: return invalid(ContentPackProblem.ParseFailed(ANNIVERSARY_RULES_FILE))
 
+        val phrases = files[PHRASES_FILE]?.let {
+            decode<List<PhraseContentDto>>(it) ?: return invalid(ContentPackProblem.ParseFailed(PHRASES_FILE))
+        }.orEmpty()
+
         val pack = ContentPack(
             manifest = manifest,
             prayerCategories = prayerCategories,
@@ -108,7 +116,8 @@ object ContentPackParser {
             holidays = holidays,
             quotes = quotes,
             almanac = almanac,
-            anniversaryRules = anniversaryRules
+            anniversaryRules = anniversaryRules,
+            phrases = phrases,
         )
 
         if (current != null) {

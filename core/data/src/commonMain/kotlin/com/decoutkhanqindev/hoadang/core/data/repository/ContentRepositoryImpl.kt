@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data.repository
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.common.Tag
 import com.decoutkhanqindev.hoadang.core.content.ContentPackLoader
@@ -31,6 +32,10 @@ internal class ContentRepositoryImpl(private val contentPackLoader: ContentPackL
 
     override suspend fun quote(date: LocalDate): DailyQuote? = readPack(contentPackLoader, null) { pack ->
         pack.quotes.takeIf { it.isNotEmpty() }?.let { quotes -> quotes[(date.dayOfYear - 1) % quotes.size].toDomain() }
+    }
+
+    override suspend fun phrases(): List<ChantPhrase> = readPack(contentPackLoader, emptyList()) { pack ->
+        pack.phrases.map { ChantPhrase(id = it.id, text = it.text, note = it.note) }
     }
 
     override suspend fun anniversaryRules(): AnniversaryRules =

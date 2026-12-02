@@ -1,0 +1,539 @@
+package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.common.count
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number80
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
+import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaPhraseSheet
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaSettingsSheet
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaIntent
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaState
+import com.decoutkhanqindev.hoadang.feature.practice.resources.Res
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_beads_per_round_note
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_beads_suffix
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_change_phrase
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_count_one
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_end_session
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_hint
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_new_string_confirm
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_new_string_title
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_next_round
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_pause
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_paused_note
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_paused_title
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_phrase_label
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_phrase_title
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_progress
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_progress_paused
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_progress_round_done
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_reset
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_reset_description
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_reset_title
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_resume
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_round_done
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_settings_title
+import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_title
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_pause
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_play
+
+@Composable
+fun MalaContent(
+    state: MalaState,
+    onIntent: (MalaIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalAppColors.current
+
+    Box(modifier = modifier.fillMaxSize()) {
+        LotusBackdrop(
+            spot = LotusSpot(redX = 238.dp, redY = 612.dp, redSize = 190.dp, blueX = (-110).dp, blueY = 650.dp, blueSize = 190.dp),
+        )
+        if (!state.isLoading) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(top = 68.dp, bottom = 16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                PhraseBlock(state = state, onIntent = onIntent)
+                Row(modifier = Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
+                    BasicText(text = state.bead.toString(), color = { c.primaryDeep }, style = Number80)
+                    BasicText(
+                        text = stringResource(Res.string.mala_beads_suffix, state.beadsPerRound),
+                        color = { c.textMuted },
+                        style = BodyXLargeBold,
+                        modifier = Modifier.padding(start = 6.dp, bottom = 14.dp),
+                    )
+                }
+                BasicText(
+                    text = progressLine(state),
+                    color = { c.textMuted },
+                    style = BodySmallMedium.copy(textAlign = TextAlign.Center),
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                Box(modifier = Modifier.fillMaxWidth().padding(top = 46.dp), contentAlignment = Alignment.Center) {
+                    MalaString(state = state, colors = c, onCount = { onIntent(MalaIntent.Bead.Count) })
+                    PausedCard(state = state, onIntent = onIntent)
+                }
+                if (!state.isPaused) {
+                    Column(
+                        modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        if (state.isRoundComplete) {
+                            BasicText(text = stringResource(Res.string.mala_round_done), color = { c.accentRedDeep }, style = HeadlineMedium)
+                            BasicText(text = stringResource(Res.string.mala_next_round, state.round + 1), color = { c.textMuted }, style = BodySmall)
+                        } else {
+                            BasicText(
+                                text = stringResource(Res.string.mala_hint),
+                                color = { c.textMuted },
+                                style = BodySmallMedium.copy(textAlign = TextAlign.Center),
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 24.dp, end = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        AppSecondaryButton(
+                            text = stringResource(Res.string.mala_pause),
+                            onClick = { onIntent(MalaIntent.Session.Pause) },
+                            icon = DesignRes.drawable.ic_pause,
+                            modifier = Modifier.weight(1f),
+                        )
+                        AppSecondaryButton(
+                            text = stringResource(Res.string.mala_reset),
+                            onClick = { onIntent(MalaIntent.Session.RequestReset) },
+                            icon = DesignRes.drawable.ic_arrow_counter_clockwise,
+                            color = c.textMuted,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+        }
+        AppTopBar(
+            title = stringResource(Res.string.mala_title),
+            onNavigateBack = { onIntent(MalaIntent.NavigateBack) },
+        ) {
+            AppIconButton(
+                icon = DesignRes.drawable.ic_hd_scroll,
+                contentDescription = stringResource(Res.string.mala_phrase_title),
+                onClick = { onIntent(MalaIntent.Phrase.ShowPhraseSheet) },
+            )
+            AppIconButton(
+                icon = DesignRes.drawable.ic_gear_six,
+                contentDescription = stringResource(Res.string.mala_settings_title),
+                onClick = { onIntent(MalaIntent.Settings.ShowSettingsSheet) },
+            )
+        }
+        MalaSettingsSheet(state = state, onIntent = onIntent)
+        MalaPhraseSheet(phrase = state.phrase, onIntent = onIntent)
+        AppConfirmSheet(
+            isVisible = state.showResetConfirm,
+            title = stringResource(Res.string.mala_reset_title),
+            description = stringResource(Res.string.mala_reset_description),
+            confirmLabel = stringResource(Res.string.mala_reset),
+            onConfirm = { onIntent(MalaIntent.Session.ConfirmReset) },
+            onDismiss = { onIntent(MalaIntent.Session.DismissReset) },
+        )
+        AppConfirmSheet(
+            isVisible = state.settings.pendingBeadsPerRound != null,
+            title = stringResource(Res.string.mala_new_string_title, state.settings.pendingBeadsPerRound ?: state.beadsPerRound),
+            description = stringResource(Res.string.mala_beads_per_round_note),
+            confirmLabel = stringResource(Res.string.mala_new_string_confirm),
+            onConfirm = { onIntent(MalaIntent.Settings.ConfirmBeadsPerRound) },
+            onDismiss = { onIntent(MalaIntent.Settings.DismissBeadsPerRound) },
+            isDestructive = false,
+        )
+    }
+}
+
+@Composable
+private fun PhraseBlock(
+    state: MalaState,
+    onIntent: (MalaIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val phrase = state.phrase.phraseText ?: return
+    val label = stringResource(Res.string.mala_change_phrase)
+
+    Column(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .heightIn(min = 48.dp)
+            .semantics(mergeDescendants = true) { contentDescription = label }
+            .onClick { onIntent(MalaIntent.Phrase.ShowPhraseSheet) },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BasicText(text = stringResource(Res.string.mala_phrase_label), color = { c.textMuted }, style = Eyebrow)
+        BasicText(text = phrase, color = { c.textPrimary }, style = HeadlineMedium.copy(textAlign = TextAlign.Center))
+    }
+}
+
+@Composable
+private fun MalaString(
+    state: MalaState,
+    colors: AppColors,
+    onCount: () -> Unit,
+) {
+    val shift = remember { Animatable(0f) }
+    val press = remember { Animatable(1f) }
+    var drag by remember { mutableFloatStateOf(0f) }
+    val position = remember { intArrayOf(state.round * state.beadsPerRound + state.bead) }
+    val scope = rememberCoroutineScope()
+    val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
+    val latestOnCount by rememberUpdatedState(onCount)
+    val beadAlpha by animateFloatAsState(
+        targetValue = if (state.isPaused) 0.38f else 1f,
+        animationSpec = tween(if (isAnimated) AppMotion.DurationMillis.Base else 0),
+    )
+    val label = stringResource(Res.string.mala_count_one)
+    val announced = if (state.isRoundComplete) state.bead else state.bead - state.bead % MalaViewModel.ANNOUNCE_EVERY
+    val bead = state.bead
+    val remaining = state.beadsPerRound - state.bead
+    val isRoundComplete = state.isRoundComplete
+    val current = state.round * state.beadsPerRound + state.bead
+
+    LaunchedEffect(current) {
+        val delta = current - position[0]
+        position[0] = current
+        if (delta == 1 && isAnimated) {
+            shift.snapTo(shift.value + 1f)
+            shift.animateTo(0f, AppMotion.Spring.bead())
+        } else {
+            shift.snapTo(0f)
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(250.dp)
+            .graphicsLayer { alpha = beadAlpha }
+            .drawWithCache {
+                val radius = 300.dp.toPx()
+                val center = Offset(size.width / 2f, size.height * 0.74f - radius)
+                val beadRadius = 14.dp.toPx()
+                val highlight = Offset(-beadRadius * 0.35f, -beadRadius * 0.35f)
+                val passed = Brush.radialGradient(listOf(colors.primaryLight, colors.primaryDeep), highlight, beadRadius * 1.4f)
+                val upcoming = Brush.radialGradient(listOf(colors.glassHighlight, colors.glassOpaque), highlight, beadRadius * 1.4f)
+                val guru = Brush.radialGradient(listOf(colors.accentRed, colors.accentRedDeep), highlight, beadRadius * 1.4f)
+                val string = Stroke(1.5.dp.toPx())
+                val ring = Stroke(1.dp.toPx())
+                val haloRadius = 33.dp.toPx()
+                val tassel = beadRadius + AppMotion.Physics.TasselLengthDp.dp.toPx()
+                val tasselWidth = 4.dp.toPx()
+                val innerRipple = 35.dp.toPx()
+                val outerRipple = 70.dp.toPx()
+                fun point(distance: Float): Offset {
+                    val angle = (90f - distance * 7f) * PI / 180
+                    return Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
+                }
+                fun DrawScope.drawBead(brush: Brush, at: Offset, factor: Float) {
+                    translate(at.x, at.y) {
+                        scale(factor, pivot = Offset.Zero) {
+                            drawCircle(brush, beadRadius, Offset.Zero)
+                            drawCircle(colors.glassBorder, beadRadius, Offset.Zero, style = ring)
+                        }
+                    }
+                }
+                onDrawBehind {
+                    val offset = shift.value + drag
+                    val pressed = press.value
+                    drawArc(
+                        color = colors.divider,
+                        startAngle = 20f,
+                        sweepAngle = 140f,
+                        useCenter = false,
+                        topLeft = Offset(center.x - radius, center.y - radius),
+                        size = Size(radius * 2f, radius * 2f),
+                        style = string,
+                    )
+                    val slot = point(0f)
+                    if (isRoundComplete) {
+                        drawCircle(colors.sealRedInner, innerRipple, slot, style = ring)
+                        drawCircle(colors.dangerShadow, outerRipple, slot, style = ring)
+                    } else {
+                        drawCircle(colors.glass72, haloRadius, slot)
+                        drawCircle(colors.glassBorder, haloRadius, slot, style = ring)
+                    }
+                    for (distance in -9..9) {
+                        val at = point(distance + offset)
+                        val near = 1f - abs(distance + offset).coerceAtMost(1f)
+                        when {
+                            distance == remaining || distance == -bead -> {
+                                drawLine(colors.accentRedDeep, at, at + Offset(0f, tassel), tasselWidth)
+                                drawBead(guru, at, 1.36f * (1f - near * (1f - pressed)))
+                            }
+                            distance == 0 || (distance < 0 && -distance < bead) -> drawBead(passed, at, (1f + 0.43f * near) * (1f - near * (1f - pressed)))
+                            else -> drawBead(upcoming, at, 1f + 0.43f * near)
+                        }
+                    }
+                }
+            }
+            .semantics(mergeDescendants = true) {
+                contentDescription = label
+                role = Role.Button
+                stateDescription = announced.toString()
+                liveRegion = LiveRegionMode.Polite
+                onClick {
+                    latestOnCount()
+                    true
+                }
+            }
+            .pointerInput(isAnimated, state.isPaused) {
+                if (state.isPaused) return@pointerInput
+                val threshold = 24.dp.toPx()
+                val notch = 300.dp.toPx() * 7f * PI.toFloat() / 180f
+                val slop = viewConfiguration.touchSlop
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    if (isAnimated) scope.launch { press.animateTo(0.94f, AppMotion.Spring.press()) }
+                    var dx = 0f
+                    var dy = 0f
+                    var isMulti = false
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        if (event.changes.count { it.pressed } > 1) isMulti = true
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        val delta = change.positionChange()
+                        dx += delta.x
+                        dy += delta.y
+                        if (isAnimated && !isMulti) drag = (dx / notch).coerceIn(-1f, 0f)
+                        if (!change.pressed) break
+                    }
+                    val isSwipe = -dx > minOf(threshold, notch * 0.4f) && abs(dy) < abs(dx)
+                    val isTap = abs(dx) < slop && abs(dy) < slop
+                    if (!isMulti && (isSwipe || isTap)) latestOnCount()
+                    scope.launch { press.animateTo(1f, AppMotion.Spring.press()) }
+                    scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                        shift.snapTo(shift.value + drag)
+                        drag = 0f
+                        if (isAnimated) shift.animateTo(0f, AppMotion.Spring.bead()) else shift.snapTo(0f)
+                    }
+                }
+            },
+    )
+}
+
+@Composable
+private fun PausedCard(
+    state: MalaState,
+    onIntent: (MalaIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val rise = with(LocalDensity.current) { 16.dp.roundToPx() }
+    val duration = if (LocalMotionLevel.current != MotionLevel.MINIMAL) 300 else 0
+
+    AnimatedVisibility(
+        visible = state.isPaused,
+        enter = fadeIn(tween(duration)) + slideInVertically(tween(duration)) { rise },
+        exit = fadeOut(tween(duration)) + slideOutVertically(tween(duration)) { rise },
+        modifier = Modifier.padding(horizontal = 30.dp),
+    ) {
+        AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Image(
+                    painter = painterResource(DesignRes.drawable.ic_pause),
+                    contentDescription = null,
+                    modifier = Modifier.size(30.dp),
+                    colorFilter = ColorFilter.tint(c.primaryMain),
+                )
+                BasicText(text = stringResource(Res.string.mala_paused_title), color = { c.textPrimary }, style = HeadlineMedium)
+                BasicText(
+                    text = stringResource(Res.string.mala_paused_note, state.bead, state.round),
+                    color = { c.textMuted },
+                    style = BodySmall.copy(textAlign = TextAlign.Center),
+                )
+                AppPrimaryButton(
+                    text = stringResource(Res.string.mala_resume),
+                    onClick = { onIntent(MalaIntent.Session.Resume) },
+                    icon = DesignRes.drawable.ic_play,
+                    height = 50.dp,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                )
+                AppTextButton(
+                    text = stringResource(Res.string.mala_end_session),
+                    onClick = { onIntent(MalaIntent.Session.EndSession) },
+                    color = c.textMuted,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun progressLine(state: MalaState): String = when {
+    state.isPaused -> stringResource(Res.string.mala_progress_paused, state.round, state.sessionMinutes)
+    state.isRoundComplete -> stringResource(Res.string.mala_progress_round_done, state.round, count(state.todayBeads))
+    else -> stringResource(Res.string.mala_progress, state.round, count(state.todayBeads), state.todayMinutes)
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun MalaContentPreview() {
+    Theme(isDark = false) {
+        MalaContent(
+            state = MalaState(
+                isLoading = false,
+                bead = 42,
+                round = 2,
+                todayBeads = 258,
+                todayMinutes = 14,
+                phrase = MalaState().phrase.copy(phraseText = "Câu niệm mẫu 1"),
+            ),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun MalaContentDarkPreview() {
+    Theme(isDark = true) {
+        MalaContent(
+            state = MalaState(isLoading = false, bead = 5, todayBeads = 5, phrase = MalaState().phrase.copy(phraseText = "Câu niệm mẫu 1")),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun MalaContentRoundDonePreview() {
+    Theme(isDark = false) {
+        MalaContent(
+            state = MalaState(isLoading = false, bead = 108, round = 2, isRoundComplete = true, todayBeads = 216),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 800)
+@Composable
+private fun MalaContentPausedPreview() {
+    Theme(isDark = false) {
+        MalaContent(state = MalaState(isLoading = false, bead = 42, round = 2, isPaused = true, sessionMinutes = 14), onIntent = {})
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
+@Composable
+private fun MalaContentLargeFontPreview() {
+    Theme(isDark = false) {
+        MalaContent(
+            state = MalaState(
+                isLoading = false,
+                bead = 42,
+                round = 2,
+                todayBeads = 258,
+                todayMinutes = 14,
+                phrase = MalaState().phrase.copy(phraseText = "Câu niệm mẫu 1"),
+            ),
+            onIntent = {},
+        )
+    }
+}

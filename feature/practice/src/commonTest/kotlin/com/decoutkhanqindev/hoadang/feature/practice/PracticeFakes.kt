@@ -1,5 +1,12 @@
 package com.decoutkhanqindev.hoadang.feature.practice
 
+import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
+import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
+import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
+import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
+import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.InstrumentSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
 import com.decoutkhanqindev.hoadang.core.domain.model.MalaSettings
@@ -101,4 +108,22 @@ class FakeScreenAwakeManager : ScreenAwakeManager {
     override fun setKeepAwake(owner: String, isEnabled: Boolean) {
         if (isEnabled) owners += owner else owners -= owner
     }
+}
+
+class PhraseContentRepository : ContentRepository {
+    override suspend fun info(): ContentInfo = error("Not used")
+
+    override fun observeInfo(): Flow<ContentInfo> = error("Not used")
+
+    override suspend fun checkForUpdate(): Boolean = false
+
+    override suspend fun holidays(year: Int): List<Holiday> = emptyList()
+
+    override suspend fun quote(date: LocalDate): DailyQuote? = null
+
+    override suspend fun anniversaryRules(): AnniversaryRules = error("Not used")
+
+    override suspend fun almanacRules(): AlmanacRules = error("Not used")
+
+    override suspend fun phrases(): List<ChantPhrase> = listOf(ChantPhrase("a_di_da", "Câu niệm mẫu 1", null))
 }

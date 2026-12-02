@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.repository
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
@@ -22,4 +23,6 @@ interface ContentRepository {
     suspend fun anniversaryRules(): AnniversaryRules
 
     suspend fun almanacRules(): AlmanacRules
+
+    suspend fun phrases(): List<ChantPhrase>
 }

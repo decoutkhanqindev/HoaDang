@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.calendar
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Almanac
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
@@ -72,6 +73,8 @@ class FakeContentRepository(
     private val holidayList: List<Holiday> = emptyList(),
     private val holidayYears: List<Int> = emptyList(),
 ) : ContentRepository {
+    override suspend fun phrases(): List<ChantPhrase> = emptyList()
+
     override suspend fun info(): ContentInfo =
         ContentInfo(1, "1.0", LocalDate(2026, 1, 1), LocalDate(2026, 12, 1), holidayYears)
 

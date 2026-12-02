@@ -36,7 +36,7 @@ class ContentPackLoader(
     }
 
     private suspend fun ContentFiles.readAll(): Map<String, ByteArray> =
-        (listOf(ContentPackParser.MANIFEST_FILE) + ContentPackParser.DATA_FILES)
+        (listOf(ContentPackParser.MANIFEST_FILE) + ContentPackParser.DATA_FILES + ContentPackParser.OPTIONAL_FILES)
             .mapNotNull { name -> read(name)?.let { name to it } }
             .toMap()
 

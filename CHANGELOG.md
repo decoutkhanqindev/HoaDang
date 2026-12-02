@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 02/12/2026
 
+### M7 bước 7-8b (máy nhà): chuỗi hạt
+
+- `feature:practice`: 7.7–7.11 chuỗi hạt (đếm chạm / vuốt, tròn chuỗi, tạm dừng và mở lại, cài đặt, câu niệm). `core:content` thêm tệp tuỳ chọn `phrases.json` (chữ mẫu). Chi tiết `plans/build-log.md` dòng "M7-8b".
+
 ### M7 bước 7-8a (máy nhà): Tu tập, gõ mõ
 
 - `feature:practice`: 7.1 Tu tập, 7.2–7.6 gõ mõ / thỉnh chuông / gõ khánh (đếm, tự gõ, chọn tiếng, mục tiêu). `core:domain` thêm cài đặt tu tập qua domain. Chi tiết `plans/build-log.md` dòng "M7-8a".

@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.repository.SutraRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReadingStateRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeSettingsRepository
@@ -105,6 +106,8 @@ private class SolarCalendarRepository : CalendarRepository {
 }
 
 private class EmptyContentRepository : ContentRepository {
+    override suspend fun phrases(): List<ChantPhrase> = emptyList()
+
     override suspend fun info(): ContentInfo = error("Not used")
 
     override fun observeInfo(): Flow<ContentInfo> = emptyFlow()

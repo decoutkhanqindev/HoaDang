@@ -40,6 +40,10 @@
     {
       "name": "anniversary_rules.json",
       "sha256": "20212c37b8a7f25075016618d245e82c4ad721ccef5700ee0bba3b1a4d157a5e"
+    },
+    {
+      "name": "phrases.json",
+      "sha256": "2657f08f6137b996743d44b05f93df43fed981dbf04a5cdae582e98031699873"
     }
   ]
 }

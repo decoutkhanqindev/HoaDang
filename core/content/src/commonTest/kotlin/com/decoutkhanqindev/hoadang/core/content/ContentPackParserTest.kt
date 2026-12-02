@@ -207,4 +207,37 @@ class ContentPackParserTest {
         assertIs<ContentPackCheck.Valid>(result)
         assertEquals(2, result.pack.manifest.packVersion)
     }
+
+    @Test
+    fun `a pack without phrases is valid with no phrases`() = runTest {
+        val result = ContentPackParser.parse(ContentFixtures.createPack())
+
+        assertIs<ContentPackCheck.Valid>(result)
+        assertTrue(result.pack.phrases.isEmpty())
+    }
+
+    @Test
+    fun `phrases are read when the pack has them`() = runTest {
+        val files = ContentFixtures.createPack().toMutableMap()
+        files["phrases.json"] = """[{"id":"p1","text":"Câu một"},{"id":"p2","text":"Câu hai","note":"Ghi chú"}]""".encodeToByteArray()
+        ContentFixtures.updateManifest(files)
+
+        val result = ContentPackParser.parse(files)
+
+        assertIs<ContentPackCheck.Valid>(result)
+        assertEquals(listOf("p1", "p2"), result.pack.phrases.map { it.id })
+        assertEquals("Ghi chú", result.pack.phrases.last().note)
+    }
+
+    @Test
+    fun `broken phrases make the pack invalid`() = runTest {
+        val files = ContentFixtures.createPack().toMutableMap()
+        files["phrases.json"] = "not valid json".encodeToByteArray()
+        ContentFixtures.updateManifest(files)
+
+        val result = ContentPackParser.parse(files)
+
+        assertIs<ContentPackCheck.Invalid>(result)
+        assertEquals("phrases.json", (result.problem as ContentPackProblem.ParseFailed).name)
+    }
 }

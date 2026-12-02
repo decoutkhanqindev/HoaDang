@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.fake
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
@@ -18,6 +19,8 @@ class FakeContentRepository(
     private val almanacRulesValue: AlmanacRules = AlmanacRules(0, emptyMap()),
     private val isUpdateAvailable: Boolean = false,
 ) : ContentRepository {
+    override suspend fun phrases(): List<ChantPhrase> = emptyList()
+
     private val _info = MutableStateFlow(
         ContentInfo(
             packVersion = 1,

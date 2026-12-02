@@ -49,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgre
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePracticeSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.GetChantPhrasesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaSettingsUseCase
@@ -158,6 +159,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveTodayPracticeUseCase::class,
     RecordPracticeSessionUseCase::class,
     ObservePracticeSettingsUseCase::class,
+    GetChantPhrasesUseCase::class,
     SaveInstrumentSettingsUseCase::class,
     SaveStrikeCountUseCase::class,
     SaveMalaSettingsUseCase::class,

@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.occasion
 
+import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Almanac
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
@@ -80,6 +81,8 @@ class FakeCalendarRepository : CalendarRepository {
 }
 
 class FakeContentRepository(private val quotes: Map<LocalDate, DailyQuote> = emptyMap()) : ContentRepository {
+    override suspend fun phrases(): List<ChantPhrase> = emptyList()
+
     override suspend fun info(): ContentInfo = error("Not used")
 
     override fun observeInfo(): Flow<ContentInfo> =

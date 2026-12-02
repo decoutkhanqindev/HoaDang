@@ -32,6 +32,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgre
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePracticeSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.GetChantPhrasesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaSettingsUseCase
@@ -100,6 +101,7 @@ val domainModule = module {
     factoryOf(::ObserveTodayPracticeUseCase)
     factoryOf(::RecordPracticeSessionUseCase)
     factoryOf(::ObservePracticeSettingsUseCase)
+    factoryOf(::GetChantPhrasesUseCase)
     factoryOf(::SaveInstrumentSettingsUseCase)
     factoryOf(::SaveStrikeCountUseCase)
     factoryOf(::SaveMalaSettingsUseCase)

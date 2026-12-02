@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.content.dto.AnniversaryRulesContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.CategoryContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.HolidaysContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.ManifestContentDto
+import com.decoutkhanqindev.hoadang.core.content.dto.PhraseContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.OccasionContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.PrayerContentDto
 import com.decoutkhanqindev.hoadang.core.content.dto.QuoteContentDto
@@ -20,5 +21,6 @@ data class ContentPack(
     val holidays: HolidaysContentDto,
     val quotes: List<QuoteContentDto>,
     val almanac: AlmanacContentDto,
-    val anniversaryRules: AnniversaryRulesContentDto
+    val anniversaryRules: AnniversaryRulesContentDto,
+    val phrases: List<PhraseContentDto> = emptyList(),
 )
