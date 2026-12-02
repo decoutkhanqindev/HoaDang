@@ -29,9 +29,9 @@ fun ComposeUiTest.mainTabsScenario() = withTestKoin {
 
     onNodeWithContentDescription("Cài đặt").assertExists()
     onNodeWithText("Lịch").performClick()
-    onNodeWithText("CalendarDestination").assertExists()
-    onNodeWithText("MemorialsDestination").performClick()
-    onNodeWithText("CalendarDestination").assertExists()
+    onNodeWithText("Lịch tháng").assertExists()
+    onNodeWithText("Ngày giỗ & sự kiện").performClick()
+    onNodeWithText("MemorialsDestination").assertExists()
     onNodeWithText("Tu tập").performClick()
     onNodeWithText("PracticeDestination").assertExists()
     onAllNodesWithText("Hôm nay").onFirst().performClick()

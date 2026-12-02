@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 02/12/2026
 
+### M7 bước 7-1, 7-7 (máy nhà): Lịch tháng, Dịp lễ
+
+- `feature:calendar`: màn 3.1 Lịch tháng và 3.2 ngày có giỗ (lưới tháng âm dương có dấu, vuốt đổi tháng, thẻ tóm tắt ngày, thẻ giỗ / sự kiện của ngày, thẻ việc gần nhất). `feature:occasion`: 5.1 Dịp lễ (14 ngày tới, cả năm), 5.2 / 5.3 trang dịp lễ (sắm lễ mặn / chay đánh dấu tới hết ngày lễ, bài khấn, lưu ý, nhắc dịp này, chia sẻ).
+- `core:domain`: `ToggleOccasionReminderUseCase`, `GetPrayersByIdsUseCase`, `ObserveDayAnniversariesUseCase`. Kiro mất CLI giữa chừng nên Claude tự viết phần lớn. Chi tiết `plans/build-log.md` dòng "M7-1 + M7-7".
+
 ### M4 nhóm 2 (máy nhà): spike Android, Manager giữ màn sáng, sao lưu tệp, âm thanh
 
 - Spike trên AVD (`plans/spike-m4-android.md`): chuông khi màn tắt phát bằng âm thanh của kênh thông báo; khai `USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM` (Khang duyệt; khai ở bước `BellManager`); widget đổi ngày lúc 0:00 bằng báo thức chính xác.

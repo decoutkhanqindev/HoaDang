@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="occasion_title">Dịp lễ</string>
+    <string name="occasion_search">Tìm văn khấn</string>
+    <string name="occasion_tabs_festivals">Dịp lễ</string>
+    <string name="occasion_tabs_prayers">Văn khấn</string>
+    <string name="occasion_upcoming_title">Trong 14 ngày tới</string>
+    <string name="occasion_year_title">Cả năm</string>
+    <string name="occasion_highlight_today">Hôm nay</string>
+    <string name="occasion_highlight_tomorrow">Ngày mai</string>
+    <string name="occasion_highlight_chip">Còn %1$d ngày</string>
+    <string name="occasion_shopping">Sắm lễ</string>
+    <string name="occasion_row_days_left">%1$s · %2$s</string>
+    <string name="occasion_row_past">%1$s · đã qua</string>
+    <string name="occasion_empty_festivals">Chưa có dịp lễ nào</string>
+    <string name="occasion_error">Chưa mở được nội dung này</string>
+    <string name="occasion_retry">Thử lại</string>
+    <string name="occasion_header_days">%1$d ngày nữa</string>
+    <string name="occasion_header_today">Hôm nay</string>
+    <string name="occasion_offerings_section">Sắm lễ</string>
+    <string name="occasion_offerings_checked">%1$d/%2$d đã có</string>
+    <string name="occasion_offerings_keep">Đánh dấu được giữ tới hết ngày %1$d/%2$d/%3$d.</string>
+    <string name="occasion_offerings_regular">Mâm mặn</string>
+    <string name="occasion_offerings_vegetarian">Mâm chay</string>
+    <string name="occasion_prayer_section">Bài khấn</string>
+    <string name="occasion_prayer_minutes">Đọc trước mâm cúng, khoảng %1$d phút</string>
+    <string name="occasion_tips_section">Lưu ý</string>
+    <string name="occasion_reminder_section">Nhắc dịp này</string>
+    <string name="occasion_days_before_item">trước %1$d ngày</string>
+    <string name="occasion_days_before_and">%1$s và %2$s</string>
+    <string name="occasion_header_line">%1$s · %2$s</string>
+    <string name="occasion_share">Chia sẻ</string>
+    <string name="occasion_share_text">%1$s\n%2$s\n%3$s\n\nSắm lễ:\n%4$s</string>
+    <string name="occasion_reminder_needs_permission">Bật thông báo để được nhắc</string>
+    <string name="occasion_reminders_enabled">Đã bật nhắc dịp này</string>
+    <string name="occasion_enable_notification">Bật</string>
+    <string name="occasion_back">Quay lại</string>
+</resources>

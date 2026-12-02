@@ -15,4 +15,8 @@ internal class ReminderSettingsRepositoryImpl(private val dataStoreManager: Data
 
     override fun observeReminderSettings(): Flow<ReminderSettings> =
         dataStoreManager.notification.filterNotNull().map { it.toDomain() }
+
+    override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) {
+        dataStoreManager.updateNotification { it.copy(occasionEnabled = it.occasionEnabled + (occasionId to isEnabled)) }.join()
+    }
 }

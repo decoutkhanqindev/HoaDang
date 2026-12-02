@@ -29,7 +29,8 @@ Cập nhật 01/12/2026, gói handoff 005 (máy văn phòng → máy nhà). Gói
 | Đổi kiến trúc theo review (ADR-001 gộp `core:calendar` vào `core:domain`, ADR-002 cài đặt qua domain, ADR-004 test đồ thị Koin, sửa crash iOS màn Hôm nay) | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
 | Effect của ViewModel qua `Channel(BUFFERED)` | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR; `/simplify` ở máy nhà), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
 | M4 nhóm 2 + spike Android (6 bước, Khang bảo làm ở máy nhà 01/12/2026: 1 spike; 2 `ScreenAwakeManager`, `FileTransferManager`; 3 `SoundManager`; 4 `BellManager`; 5 `PortraitManager`; 6 `WidgetManager`) | Bước 1 spike xong 02/12/2026 (`plans/spike-m4-android.md`; Khang duyệt khai quyền báo thức chính xác và phương án A, shared-platform quyết định 13); bước 2 `ScreenAwakeManager`, `FileTransferManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 2"); cả hai đã commit, push; bước 3 `SoundManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 3"; tiếng tạm, shared-platform quyết định 14); bước 4 `BellManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 4"; quyết định 15); bước 3–4 đã commit, push; bước 5 `PortraitManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 5"; quyết định 16); bước 6 `WidgetManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 6"; quyết định 17). M4 nhóm 2 xong phần Android; iOS lùi sang M-iOS (danh sách nợ ở mục 14) |
-| M7, M8, M-iOS | Chưa làm; kế tiếp M7 (luồng 3–10 và luồng 1) |
+| M7: luồng 3–10 và luồng 1 (11 bước, hai làn; Khang duyệt 02/12/2026, cho tự commit, push mỗi luồng) | Đang làm ở máy nhà từ 02/12/2026: 7-1 (lịch tháng 3.1, 3.2) và 7-7 (dịp lễ 5.1–5.3) xong, đã commit, push (`build-log.md` dòng "M7-1 + M7-7"); kế tiếp 7-2 ∥ 7-8; chi tiết mục "Việc kế tiếp" số 15 |
+| M8, M-iOS | Chưa làm |
 
 Dừng 01/12/2026 ở máy văn phòng để đóng gói 005 mang về máy nhà (Khang bảo). Sau khi nhận gói 004, máy văn phòng làm hai việc ngoài kế hoạch, cả hai chưa commit: đổi kiến trúc theo `plans/architecture-review-2026-12-01.md` (`build-log.md` dòng "Đổi kiến trúc theo review 01/12") và effect qua Channel (dòng "Effect qua Channel"). `HEAD` = `origin/main` = `33b1459`. Kế tiếp vẫn là M4 nhóm 2 + spike Android (mục 14 dưới đây), sau khi commit hai việc trên. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang` và simulator iOS.
 
@@ -72,6 +73,15 @@ Làm trước, khi vừa nhận gói 005 ở máy nhà:
     - dựng sẵn chỉ mục FTS lúc mở app thì gọi trong `Dispatchers.Default`;
     - `ContentPackLoader` chưa có bản tải về (`checkForUpdate` trả `false` tới khi chốt nơi host).
 
+15. Đang làm M7 (luồng 3–10 và luồng 1). Khang duyệt kế hoạch 02/12/2026 ở máy nhà: 11 bước, hai làn song song, Kiro S2 `glm-5`; mỗi luồng đạt review (`/code-review` medium, `/simplify`, skill perf, ANR khi áp) và lượt máy ảo `hoadang` thì Claude tự commit, push rồi làm luồng sau (Khang chọn "tự commit", chỉ cho M7).
+    - Làn 1: 7-1 luồng 3 phần 1 (F02 bước 2–4: 3.1, 3.2); 7-2 luồng 3 phần 2 (F02 bước 5–7: 3.3–3.7); 7-3 luồng 4 phần 1 (F04 bước 5, 8: 4.1–4.3, 4.7, 4.9); 7-4 luồng 4 phần 2 (F04 bước 6, 7, 9: 4.4–4.6, 4.8, 4.10–4.12); 7-5 luồng 6 rồi luồng 5 phần văn khấn (F08 bước 3, F07 bước 3–5: 6.1–6.7, 5.4–5.9); 7-6 luồng 8 (F10 bước 2–3: 8.1–8.4).
+    - Làn 2: 7-7 luồng 5 phần dịp lễ (F06 bước 2–3: 5.1–5.3); 7-8 luồng 7 (F09 bước 3–5: 7.1–7.11); 7-9 luồng 9 (F11 bước 3–5: 9.1–9.10); 7-10 luồng 10 (F12 bước 2–4: 10.1–10.9); 7-11 luồng 1 (P6-3 bước 2: 1.1–1.6).
+    - Tệp dùng chung (UseCase mới, Koin của `shared`, điều hướng, design system) chỉ Claude sửa, làm trước khi giao làn cần. Đã thêm cho 7-7: `ToggleOccasionReminderUseCase` (ghi `occasionEnabled` qua `ReminderSettingsRepository` rồi đặt lại nhắc, thay việc feature ghi `NotificationPrefs` mà F06 ghi, theo ADR-002), `GetPrayersByIdsUseCase`.
+    - Kiro ở máy nhà: 02/12/2026 15:34 `kiro-cli.exe` biến mất khỏi `AppData\Local\Kiro-Cli` (hai phiên M7 dừng vì mất mạng); Khang cần cài lại. Tới khi có lại, Claude tự viết (build-plan mục 7 bước 5).
+    - Làn 2 trước 7-8, 7-9, 7-10, 7-11: domain mới có hàm đọc cài đặt tu tập, thiền, hiển thị, tín chủ; Claude thêm hàm ghi qua domain (ADR-002) trước khi làm màn.
+    - Nợ nhỏ: hàm tính nửa đêm lặp ở 4 ViewModel, gom về `core:common`; gói nội dung mẫu ghi `category` của dịp là mã (`yearly`) thay vì chữ ("Tết").
+    - Không nằm trong M7: widget Glance, giao diện thông báo (M8); iOS (M-iOS); máy thật; nội dung thật (gói mẫu, tiếng tạm).
+
 ## Quyết định chờ áp
 
 | Quyết định | Áp ở đâu |
@@ -85,7 +95,7 @@ Làm trước, khi vừa nhận gói 005 ở máy nhà:
 - Tiếng pháp khí thật (PRD: thu âm hoặc mua giấy phép) thay 9 tiếng tạm (shared-platform quyết định 14). Đo độ trễ gõ mõ (P7, F09-15) cần máy Android thật tầm trung: ở nhà có máy không.
 - Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; máy văn phòng chạy Kiro bằng `grok-4.7` (01/12/2026).
 - Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
-- Kiro ở máy nhà hết hạn mức tháng (kiểm 30/11/2026, `UsageLimitReachedError`); máy văn phòng dùng được 01/12/2026. Ở máy nhà thử lại `kiro-cli`; còn hạn mức thì giao Kiro theo `CLAUDE.md`.
+- ~~Kiro ở máy nhà hết hạn mức tháng~~: 02/12/2026 gọi lại được (tháng mới); M7 giao Kiro `glm-5` theo build-plan mục 7.
 - Commit hai việc 01/12/2026 (mục "Việc kế tiếp"): chờ Khang bảo.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
 

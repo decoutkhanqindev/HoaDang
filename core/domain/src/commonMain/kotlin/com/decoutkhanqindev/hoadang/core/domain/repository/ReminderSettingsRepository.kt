@@ -7,4 +7,6 @@ interface ReminderSettingsRepository {
     suspend fun reminderSettings(): ReminderSettings
 
     fun observeReminderSettings(): Flow<ReminderSettings>
+
+    suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean)
 }

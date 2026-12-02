@@ -18,6 +18,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeletePersonalE
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetPersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveAnniversariesUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveDayAnniversariesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveMemorialUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObservePersonalEventsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceasedUseCase
@@ -33,6 +34,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeS
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayersByIdsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayersByCategoryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObservePrayerFavoritesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObserveRecentPrayersUseCase
@@ -44,6 +46,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUs
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
@@ -77,6 +80,7 @@ val domainModule = module {
     factoryOf(::GetDeceasedUseCase)
     factoryOf(::GetPersonalEventUseCase)
     factoryOf(::ObserveAnniversariesUseCase)
+    factoryOf(::ObserveDayAnniversariesUseCase)
     factoryOf(::ObserveMemorialUseCase)
     factoryOf(::ObservePersonalEventsUseCase)
     factoryOf(::RestoreDeceasedUseCase)
@@ -92,6 +96,7 @@ val domainModule = module {
     factoryOf(::GetMoonDayPrayerUseCase)
     factoryOf(::GetPrayerCategoriesUseCase)
     factoryOf(::GetPrayerUseCase)
+    factoryOf(::GetPrayersByIdsUseCase)
     factoryOf(::GetPrayersByCategoryUseCase)
     factoryOf(::ObservePrayerFavoritesUseCase)
     factoryOf(::ObserveRecentPrayersUseCase)
@@ -103,6 +108,7 @@ val domainModule = module {
     factoryOf(::ObserveReminderSettingsUseCase)
     factoryOf(::PlanBellsUseCase)
     factoryOf(::SkipMindfulnessBellsUseCase)
+    factoryOf(::ToggleOccasionReminderUseCase)
     factoryOf(::PlanRemindersUseCase)
     factoryOf(::CompleteOnboardingUseCase)
     factoryOf(::HideReminderCardUseCase)

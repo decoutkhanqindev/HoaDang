@@ -49,3 +49,18 @@ fun nextAnniversary(deceased: Deceased, today: LocalDate, rules: AnniversaryRule
         daysLeft = daysLeft
     )
 }
+
+fun anniversaryOn(deceased: Deceased, date: LocalDate, today: LocalDate, rules: AnniversaryRules): Anniversary? {
+    val lunar = LunarCalendar.toLunar(date)
+    if (lunar.year <= deceased.deathDate.year) return null
+    if (anniversaryDate(deceased.deathDate, lunar.year, rules) != date) return null
+    val yearNumber = lunar.year - deceased.deathDate.year
+    return Anniversary(
+        deceased = deceased,
+        nextDate = date,
+        nextLunar = lunar,
+        kind = anniversaryKind(yearNumber, rules),
+        yearNumber = yearNumber,
+        daysLeft = today.daysUntil(date),
+    )
+}

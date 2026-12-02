@@ -34,6 +34,10 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.feature.today.di.featureTodayModule
+import com.decoutkhanqindev.hoadang.feature.calendar.di.featureCalendarModule
+import com.decoutkhanqindev.hoadang.core.platform.portrait.CropSpec
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
+import androidx.compose.ui.graphics.ImageBitmap
 import com.decoutkhanqindev.hoadang.shared.di.commonModule
 import com.decoutkhanqindev.hoadang.shared.di.domainModule
 import kotlinx.coroutines.CoroutineScope
@@ -168,6 +172,8 @@ private class FixedReminderSettingsRepository : ReminderSettingsRepository {
     override suspend fun reminderSettings(): ReminderSettings = settings
 
     override fun observeReminderSettings(): Flow<ReminderSettings> = MutableStateFlow(settings)
+
+    override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) = Unit
 }
 
 private class GrantedPermissionManager : PermissionManager {
@@ -197,12 +203,33 @@ private class SilentShareManager : ShareManager {
     override suspend fun saveImage(png: ByteArray): Boolean = true
 }
 
+private class EmptyPortraitManager : PortraitManager {
+    override suspend fun pickImage(): String? = null
+
+    override suspend fun loadForCrop(path: String, maxEdgePx: Int): ImageBitmap? = null
+
+    override suspend fun saveCropped(sourcePath: String, crop: CropSpec): String? = null
+
+    override suspend fun commit(tmpPath: String, deceasedId: Long): String? = null
+
+    override suspend fun delete(relativePath: String) = Unit
+
+    override suspend fun load(relativePath: String, maxEdgePx: Int): ImageBitmap? = null
+
+    override suspend fun cleanTemp() = Unit
+
+    override suspend fun moveToTrash(path: String): String? = null
+
+    override suspend fun restoreFromTrash(trashPath: String): String? = null
+}
+
 fun <T> withTestKoin(block: () -> T): T {
     startKoin {
         modules(
             commonModule,
             domainModule,
             featureTodayModule,
+            featureCalendarModule,
             module {
                 single<CalendarRepository> { SolarCalendarRepository() }
                 single<ContentRepository> { EmptyContentRepository() }
@@ -214,6 +241,7 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<PermissionManager> { GrantedPermissionManager() }
                 single<ShareManager> { SilentShareManager() }
                 single<SystemSettingsManager> { SilentSystemSettingsManager() }
+                single<PortraitManager> { EmptyPortraitManager() }
                 single { DataStoreManager(EmptyPreferencesDataStore(), CoroutineScope(SupervisorJob())) }
             },
         )
