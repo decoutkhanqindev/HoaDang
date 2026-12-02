@@ -10,7 +10,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 ### M4 nhóm 2 (máy nhà): spike Android, Manager giữ màn sáng, sao lưu tệp, âm thanh
 
 - Spike trên AVD (`plans/spike-m4-android.md`): chuông khi màn tắt phát bằng âm thanh của kênh thông báo; khai `USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM` (Khang duyệt; khai ở bước `BellManager`); widget đổi ngày lúc 0:00 bằng báo thức chính xác.
-- `ScreenAwakeManager`, `FileTransferManager` (SAF), `SoundManager` (`SoundPool`, 9 tiếng tạm tổng hợp) và `BellManager` (chuông chánh niệm, chuông buổi thiền bằng báo thức chính xác + kênh thông báo, nút "Tắt hôm nay") trên Android; khai `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM`; bản iOS để M-iOS. Chi tiết: `plans/build-log.md` dòng "M4 nhóm 2, bước 1" … "bước 4".
+- `ScreenAwakeManager`, `FileTransferManager` (SAF), `SoundManager` (`SoundPool`, 9 tiếng tạm tổng hợp) `BellManager` (chuông chánh niệm, chuông buổi thiền bằng báo thức chính xác + kênh thông báo, nút "Tắt hôm nay") và `PortraitManager` (chọn, nạp, cắt, lưu ảnh người đã khuất; trả `ImageBitmap`, `core:platform` thêm `compose-ui`) trên Android; khai `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM`; bản iOS để M-iOS. Chi tiết: `plans/build-log.md` dòng "M4 nhóm 2, bước 1" … "bước 5".
 
 ## 01/12/2026
 

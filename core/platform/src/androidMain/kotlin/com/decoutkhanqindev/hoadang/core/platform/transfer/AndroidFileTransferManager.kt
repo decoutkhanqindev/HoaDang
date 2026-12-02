@@ -8,9 +8,9 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.withContextCatching
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
+import com.decoutkhanqindev.hoadang.core.platform.copyAtMost
 import kotlinx.coroutines.Dispatchers
 import java.io.ByteArrayOutputStream
-import java.io.InputStream
 
 class AndroidFileTransferManager(
     private val context: Context,
@@ -38,7 +38,17 @@ class AndroidFileTransferManager(
         val uri = chooseFile { it.open() } ?: return null
         return withContextCatching(
             Dispatchers.IO,
-            block = { context.contentResolver.openInputStream(uri)?.use { it.readAtMost(maxBackupBytes) } },
+            block = {
+                context.contentResolver.openInputStream(uri)?.use { input ->
+                    val output = ByteArrayOutputStream()
+                    if (input.copyAtMost(output, maxBackupBytes.toLong())) {
+                        output.toByteArray()
+                    } else {
+                        log(tag).w { "Backup larger than $maxBackupBytes bytes, not read" }
+                        null
+                    }
+                }
+            },
             catch = { throwable ->
                 log(tag).w(throwable) { "Read backup failed" }
                 null
@@ -61,22 +71,7 @@ class AndroidFileTransferManager(
         )
     }
 
-    private fun InputStream.readAtMost(limit: Int): ByteArray? {
-        val output = ByteArrayOutputStream()
-        val buffer = ByteArray(BUFFER_BYTES)
-        while (true) {
-            val count = read(buffer)
-            if (count < 0) return output.toByteArray()
-            output.write(buffer, 0, count)
-            if (output.size() > limit) {
-                log(tag).w { "Backup larger than $limit bytes, not read" }
-                return null
-            }
-        }
-    }
-
     companion object {
         private const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
-        private const val BUFFER_BYTES = 64 * 1024
     }
 }

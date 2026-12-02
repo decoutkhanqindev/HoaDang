@@ -32,8 +32,9 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
   không `androidx.*` (trừ annotation thuần nếu thật cần).
 - `core:data` / `core:database` / `core:datastore` / `core:content`: KHÔNG Compose UI, không import presentation. Riêng
   `core:content` có plugin Compose + `components-resources` chỉ để đọc gói nội dung đóng gói (`Res.readBytes`), không có
-  `@Composable` (Khang chốt 29/11/2026). `core:platform` cũng vậy, chỉ để đọc chuỗi thông báo dùng chung cho Android và
-  iOS (Khang chốt 30/11/2026).
+  `@Composable` (Khang chốt 29/11/2026). `core:platform` cũng vậy: đọc chuỗi thông báo dùng chung cho Android và
+  iOS (Khang chốt 30/11/2026), và có `compose-ui` chỉ để `PortraitManager` trả `ImageBitmap` của ảnh chân dung
+  (`loadForCrop`, `load`); không có `@Composable` (Khang chốt 02/12/2026).
 - Presentation (`feature:*`, `core:ui`): dùng UseCase và Manager; KHÔNG Repository Impl, DAO, DataSource.
 - `commonMain` KHÔNG import `android.*`, `platform.*` (iOS), `java.*`. API nền tảng chỉ ở `androidMain` / `iosMain` /
   `androidApp` / `iosApp`.

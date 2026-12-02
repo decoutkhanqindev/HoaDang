@@ -8,11 +8,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
+import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
 import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
 import com.decoutkhanqindev.hoadang.shared.App
@@ -23,7 +25,7 @@ import kotlin.coroutines.suspendCoroutine
 class MainActivity : ComponentActivity() {
     private var launchIntent by mutableStateOf<Intent?>(null)
     private var permissionResult: Continuation<Boolean>? = null
-    private var backupFileResult: Continuation<Uri?>? = null
+    private var uriResult: Continuation<Uri?>? = null
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
@@ -44,19 +46,30 @@ class MainActivity : ComponentActivity() {
 
     private val createBackupLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument(BackupFileRequester.MIME_TYPE)) { uri ->
-            resumeBackupFile(uri)
+            resumeUri(uri)
         }
 
     private val openBackupLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> resumeBackupFile(uri) }
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> resumeUri(uri) }
 
     private val backupFiles = object : BackupFileRequester {
         override suspend fun create(suggestedName: String): Uri? = suspendCoroutine { continuation ->
-            awaitBackupFile(continuation) { createBackupLauncher.launch(suggestedName) }
+            awaitUri(continuation) { createBackupLauncher.launch(suggestedName) }
         }
 
         override suspend fun open(): Uri? = suspendCoroutine { continuation ->
-            awaitBackupFile(continuation) { openBackupLauncher.launch(BackupFileRequester.openMimeTypes()) }
+            awaitUri(continuation) { openBackupLauncher.launch(BackupFileRequester.openMimeTypes()) }
+        }
+    }
+
+    private val pickImageLauncher =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> resumeUri(uri) }
+
+    private val imagePicker = object : ImagePickRequester {
+        override suspend fun pickImage(): Uri? = suspendCoroutine { continuation ->
+            awaitUri(continuation) {
+                pickImageLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
         }
     }
 
@@ -67,7 +80,7 @@ class MainActivity : ComponentActivity() {
             launchIntent = intent
             AndroidEntryPoints.onAppOpened()
         }
-        AndroidEntryPoints.attachActivity(window.decorView, notificationPermission, backupFiles)
+        AndroidEntryPoints.attachActivity(window.decorView, notificationPermission, backupFiles, imagePicker)
         setContent {
             App(launchIntent = launchIntent, onLaunchIntentHandled = { launchIntent = null })
         }
@@ -88,22 +101,22 @@ class MainActivity : ComponentActivity() {
         AndroidEntryPoints.detachActivity(window.decorView)
         permissionResult?.resume(false)
         permissionResult = null
-        resumeBackupFile(null)
+        resumeUri(null)
         super.onDestroy()
     }
 
-    private fun awaitBackupFile(continuation: Continuation<Uri?>, launch: () -> Unit) {
-        resumeBackupFile(null)
-        backupFileResult = continuation
+    private fun awaitUri(continuation: Continuation<Uri?>, launch: () -> Unit) {
+        resumeUri(null)
+        uriResult = continuation
         try {
             launch()
         } catch (e: ActivityNotFoundException) {
-            resumeBackupFile(null)
+            resumeUri(null)
         }
     }
 
-    private fun resumeBackupFile(uri: Uri?) {
-        backupFileResult?.resume(uri)
-        backupFileResult = null
+    private fun resumeUri(uri: Uri?) {
+        uriResult?.resume(uri)
+        uriResult = null
     }
 }

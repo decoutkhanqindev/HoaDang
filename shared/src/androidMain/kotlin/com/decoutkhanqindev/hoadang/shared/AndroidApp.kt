@@ -9,6 +9,7 @@ import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
 import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
@@ -20,6 +21,8 @@ import com.decoutkhanqindev.hoadang.core.platform.motion.AndroidMotionManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.AndroidPermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.AndroidPortraitManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.NotificationLink
 import com.decoutkhanqindev.hoadang.core.platform.reminder.ReminderManager
@@ -75,4 +78,5 @@ internal fun androidPlatformModule(context: Context, notificationIcon: Int): Mod
         arrayOf(ReminderManager::class, ReminderScheduler::class)
     single { AndroidBellManager(context, get(), notificationIcon, get()) } binds
         arrayOf(BellManager::class, BellScheduler::class)
+    single { AndroidPortraitManager(context, get()) } binds arrayOf(PortraitManager::class, PortraitStorage::class)
 }

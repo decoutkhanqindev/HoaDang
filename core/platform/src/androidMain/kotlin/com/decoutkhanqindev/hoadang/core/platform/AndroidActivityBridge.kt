@@ -18,13 +18,23 @@ class AndroidActivityBridge {
     var backupFiles: BackupFileRequester? = null
         private set
 
+    @Volatile
+    var imagePicker: ImagePickRequester? = null
+        private set
+
     private val _resumes = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val resumes: SharedFlow<Unit> = _resumes.asSharedFlow()
 
-    fun attach(view: View, notificationPermission: NotificationPermissionRequester, backupFiles: BackupFileRequester) {
+    fun attach(
+        view: View,
+        notificationPermission: NotificationPermissionRequester,
+        backupFiles: BackupFileRequester,
+        imagePicker: ImagePickRequester,
+    ) {
         this.view = view
         this.notificationPermission = notificationPermission
         this.backupFiles = backupFiles
+        this.imagePicker = imagePicker
     }
 
     fun detach(view: View) {
@@ -32,6 +42,7 @@ class AndroidActivityBridge {
         this.view = null
         notificationPermission = null
         backupFiles = null
+        imagePicker = null
     }
 
     fun onResume() {

@@ -150,6 +150,7 @@ check "commonMain import API nền tảng" \
 check "core:domain import thư viện ngoài Kotlin thuần" \
   "domain chỉ Kotlin thuần, không import module khác ngoài core:common" \
   'grep -rnE "^import (androidx\.|org\.koin|io\.ktor|kotlinx\.serialization|[a-z0-9_.]+\.core\.(data|database|datastore|content|platform|ui|designsystem|navigation)\.)" ./core/domain --include="*.kt"'
+check "core:platform có @Composable" \n  "core:platform chỉ đọc chuỗi và trả ImageBitmap, không vẽ UI (architecture.md)" \n  'grep -rn "@Composable" ./core/platform/src --include="*.kt"'
 check "package calendar import phần khác của domain" \
   "âm lịch chỉ dùng thư viện chuẩn, kotlinx-datetime, core:common (calendar.md)" \
   'grep -rn "^import com\.decoutkhanqindev\.hoadang\.core\.domain\." ./core/domain/src/*/kotlin/com/decoutkhanqindev/hoadang/core/domain/calendar --include="*.kt" | grep -v "core\.domain\.calendar\."'

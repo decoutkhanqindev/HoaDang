@@ -5,8 +5,6 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpdateUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeleteDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceasedUseCase
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import org.junit.After
@@ -36,8 +34,6 @@ class KoinGraphHostTest {
         private val UNBUILT_ON_ANDROID = setOf(
             ImportBackupUseCase::class,
             CheckContentUpdateUseCase::class,
-            DeleteDeceasedUseCase::class,
-            RestoreDeceasedUseCase::class,
         )
     }
 }

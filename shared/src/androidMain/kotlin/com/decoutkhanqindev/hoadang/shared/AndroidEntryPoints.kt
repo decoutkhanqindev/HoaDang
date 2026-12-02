@@ -9,8 +9,10 @@ import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
+import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
 import com.decoutkhanqindev.hoadang.core.platform.bell.AndroidBellManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,8 +28,13 @@ object AndroidEntryPoints {
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
 
-    fun attachActivity(view: View, notificationPermission: NotificationPermissionRequester, backupFiles: BackupFileRequester) {
-        get<AndroidActivityBridge>().attach(view, notificationPermission, backupFiles)
+    fun attachActivity(
+        view: View,
+        notificationPermission: NotificationPermissionRequester,
+        backupFiles: BackupFileRequester,
+        imagePicker: ImagePickRequester,
+    ) {
+        get<AndroidActivityBridge>().attach(view, notificationPermission, backupFiles, imagePicker)
     }
 
     fun detachActivity(view: View) {
@@ -40,6 +47,7 @@ object AndroidEntryPoints {
 
     fun onAppOpened() {
         scope.launch { rescheduleAll() }
+        scope.launch { get<PortraitManager>().cleanTemp() }
     }
 
     fun showReminder(intent: Intent, result: BroadcastReceiver.PendingResult) {

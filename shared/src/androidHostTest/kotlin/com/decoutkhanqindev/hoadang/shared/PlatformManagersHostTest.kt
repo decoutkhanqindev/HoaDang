@@ -9,6 +9,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
+import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
 import com.decoutkhanqindev.hoadang.core.platform.R
 import com.decoutkhanqindev.hoadang.core.platform.screen.AndroidScreenAwakeManager
@@ -38,6 +39,10 @@ class PlatformManagersHostTest {
         override suspend fun request(): Boolean = false
     }
 
+    private val noImage = object : ImagePickRequester {
+        override suspend fun pickImage(): Uri? = null
+    }
+
     private class FakeBackupFiles(private val created: Uri?, private val opened: Uri?) : BackupFileRequester {
         var createdName: String? = null
 
@@ -55,7 +60,7 @@ class PlatformManagersHostTest {
 
     @Test
     fun `keep awake holds the screen on until every owner lets go`() {
-        bridge.attach(view, noPermission, FakeBackupFiles(null, null))
+        bridge.attach(view, noPermission, FakeBackupFiles(null, null), noImage)
         val manager = AndroidScreenAwakeManager(bridge)
 
         manager.setKeepAwake("reader", true)
@@ -75,7 +80,7 @@ class PlatformManagersHostTest {
         manager.setKeepAwake("reader", true)
         idleMain()
 
-        bridge.attach(view, noPermission, FakeBackupFiles(null, null))
+        bridge.attach(view, noPermission, FakeBackupFiles(null, null), noImage)
         bridge.onResume()
         idleMain()
 
@@ -86,7 +91,7 @@ class PlatformManagersHostTest {
     fun `save backup writes the bytes to the chosen file`() = runTest {
         val file = File(context.cacheDir, "save.zip")
         val files = FakeBackupFiles(created = Uri.fromFile(file), opened = null)
-        bridge.attach(view, noPermission, files)
+        bridge.attach(view, noPermission, files, noImage)
 
         val isSaved = AndroidFileTransferManager(context, bridge).saveBackup(byteArrayOf(1, 2, 3), "hoadang-20261202.zip")
 
@@ -98,7 +103,7 @@ class PlatformManagersHostTest {
     @Test
     fun `pick backup reads the chosen file and refuses one over the limit`() = runTest {
         val file = File(context.cacheDir, "pick.zip").apply { writeBytes(byteArrayOf(4, 5, 6, 7)) }
-        bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = Uri.fromFile(file)))
+        bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = Uri.fromFile(file)), noImage)
 
         assertContentEquals(byteArrayOf(4, 5, 6, 7), AndroidFileTransferManager(context, bridge).pickBackup())
         assertNull(AndroidFileTransferManager(context, bridge, maxBackupBytes = 3).pickBackup())
@@ -110,7 +115,7 @@ class PlatformManagersHostTest {
         assertFalse(manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
         assertNull(manager.pickBackup())
 
-        bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = null))
+        bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = null), noImage)
         assertFalse(manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
         assertNull(manager.pickBackup())
     }
