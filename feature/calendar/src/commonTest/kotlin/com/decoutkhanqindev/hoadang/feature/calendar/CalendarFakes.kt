@@ -68,15 +68,19 @@ class FakeCalendarRepository : CalendarRepository {
     }
 }
 
-class FakeContentRepository : ContentRepository {
-    override suspend fun info(): ContentInfo = error("Not used")
+class FakeContentRepository(
+    private val holidayList: List<Holiday> = emptyList(),
+    private val holidayYears: List<Int> = emptyList(),
+) : ContentRepository {
+    override suspend fun info(): ContentInfo =
+        ContentInfo(1, "1.0", LocalDate(2026, 1, 1), LocalDate(2026, 12, 1), holidayYears)
 
     override fun observeInfo(): Flow<ContentInfo> =
         flowOf(ContentInfo(1, "1.0", LocalDate(2026, 1, 1), LocalDate(2026, 1, 1), emptyList()))
 
     override suspend fun checkForUpdate(): Boolean = false
 
-    override suspend fun holidays(year: Int): List<Holiday> = emptyList()
+    override suspend fun holidays(year: Int): List<Holiday> = holidayList.filter { it.from.year == year }
 
     override suspend fun quote(date: LocalDate): DailyQuote? = null
 
@@ -139,8 +143,8 @@ class FakePortraitManager : PortraitManager {
     override suspend fun restoreFromTrash(trashPath: String): String? = null
 }
 
-class FakeOccasionRepository : OccasionRepository {
-    override suspend fun occasions(): List<Occasion> = emptyList()
+class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()) : OccasionRepository {
+    override suspend fun occasions(): List<Occasion> = occasions
 
     override fun offeringChecks(key: String, instanceDate: LocalDate): Flow<Set<Int>> = flowOf(emptySet())
 

@@ -20,6 +20,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.painterResource
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_down
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_pick_month_year
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.components.lunarMonthsText
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.components.MonthYearPickerSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -62,7 +76,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.DayCellUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.DayItemUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.DayStubUiModel
-import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.LunarMonthUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MemorialCardUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MonthGridUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MoonMarkValue
@@ -89,9 +102,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_kind_fin
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_kind_first
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_kind_regular
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_lunar_date
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_lunar_months
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_lunar_one_month
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_lunar_two_years
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_date_line
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_description
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_final
@@ -190,6 +200,7 @@ fun CalendarContent(
                 state.hasError -> ErrorCard(onRetry = { onIntent(CalendarIntent.Retry) })
             }
         }
+        MonthYearPickerSheet(picker = state.picker, onIntent = onIntent)
         AppTopBar(
             title = stringResource(Res.string.calendar_title),
             isLarge = true,
@@ -229,19 +240,36 @@ private fun MonthBlock(
                 modifier = Modifier.padding(start = 17.dp, end = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val pickLabel = stringResource(Res.string.calendar_pick_month_year)
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .onClick(shape = RoundedCornerShape14dp) { onIntent(CalendarIntent.Picker.ShowMonthYearPicker) }
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = pickLabel
+                            role = Role.Button
+                        },
                     verticalAlignment = Alignment.Bottom,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     BasicText(text = grid.month.toString(), color = { c.primaryDeep }, style = Number60)
                     Column(modifier = Modifier.padding(bottom = 8.dp)) {
                         BasicText(text = stringResource(monthName(grid.month)), color = { c.textPrimary }, style = TitleLarge)
-                        BasicText(
-                            text = stringResource(Res.string.calendar_year, grid.year),
-                            color = { c.textMuted },
-                            style = BodySmallSemiBold,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            BasicText(
+                                text = stringResource(Res.string.calendar_year, grid.year),
+                                color = { c.textMuted },
+                                style = BodySmallSemiBold,
+                            )
+                            Image(
+                                painter = painterResource(DesignRes.drawable.ic_caret_down),
+                                contentDescription = null,
+                                modifier = Modifier
+                                    .padding(start = 4.dp)
+                                    .size(16.dp),
+                                colorFilter = ColorFilter.tint(c.textMuted),
+                            )
+                        }
                     }
                 }
                 AppIconButton(
@@ -465,32 +493,6 @@ private fun stubSubtitle(stub: DayStubUiModel): String = when (val subtitle = st
         stringResource(Res.string.calendar_stub_days_left, subtitle.days, subtitle.solarTermName)
     } else {
         stringResource(Res.string.calendar_stub_days_ago, -subtitle.days, subtitle.solarTermName)
-    }
-}
-
-@Composable
-private fun lunarMonthsText(months: List<LunarMonthUiModel>): String {
-    val first = months.firstOrNull() ?: return ""
-    val last = months.last()
-    return when {
-        months.size == 1 -> stringResource(
-            Res.string.calendar_lunar_one_month,
-            first.monthName.replaceFirstChar { it.uppercase() },
-            first.yearCanChi,
-        )
-        first.yearCanChi == last.yearCanChi -> stringResource(
-            Res.string.calendar_lunar_months,
-            months.dropLast(1).joinToString(", ") { it.shortName },
-            last.shortName,
-            first.yearCanChi,
-        )
-        else -> stringResource(
-            Res.string.calendar_lunar_two_years,
-            first.monthName.replaceFirstChar { it.uppercase() },
-            first.yearCanChi,
-            last.monthName,
-            last.yearCanChi,
-        )
     }
 }
 

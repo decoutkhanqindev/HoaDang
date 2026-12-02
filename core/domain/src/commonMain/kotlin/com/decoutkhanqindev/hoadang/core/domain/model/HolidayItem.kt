@@ -8,6 +8,7 @@ data class HolidayItem(
     val lunar: LunarDate,
     val title: String,
     val occasionId: String?,
+    val rule: OccasionDateRule?,
     val isDayOff: Boolean,
     val dayOffCount: Int?,
     val daysLeft: Int,

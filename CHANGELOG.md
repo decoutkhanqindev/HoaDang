@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 02/12/2026
 
+### M7 bước 7-2 (máy nhà): chọn tháng năm, đổi ngày, ngày lễ
+
+- `feature:calendar`: sheet 3.3 chọn tháng, năm; màn 3.4–3.6 đổi ngày dương ⇄ âm (tháng nhuận, ngày âm không có, tạo ngày giỗ / sự kiện từ kết quả); màn 3.7 ngày lễ trong 12 tháng tới. Luồng 3 xong phần Android. Chi tiết `plans/build-log.md` dòng "M7-2".
+
 ### M7 bước 7-1, 7-7 (máy nhà): Lịch tháng, Dịp lễ
 
 - `feature:calendar`: màn 3.1 Lịch tháng và 3.2 ngày có giỗ (lưới tháng âm dương có dấu, vuốt đổi tháng, thẻ tóm tắt ngày, thẻ giỗ / sự kiện của ngày, thẻ việc gần nhất). `feature:occasion`: 5.1 Dịp lễ (14 ngày tới, cả năm), 5.2 / 5.3 trang dịp lễ (sắm lễ mặn / chay đánh dấu tới hết ngày lễ, bài khấn, lưu ý, nhắc dịp này, chia sẻ).

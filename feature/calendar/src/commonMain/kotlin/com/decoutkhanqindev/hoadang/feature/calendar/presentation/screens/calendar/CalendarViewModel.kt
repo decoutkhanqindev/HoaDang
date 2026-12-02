@@ -25,6 +25,7 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.StubSubtitleUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toDayStubUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toEventCardUiModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toLunarMonthUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toMemorialCardUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toMonthGridUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toUpcomingStubUiModel
@@ -64,6 +65,7 @@ class CalendarViewModel(
     private var gridJob: Job? = null
     private var dayJob: Job? = null
     private var nearestJob: Job? = null
+    private var pickerJob: Job? = null
     private val photos = mutableMapOf<String, ImageBitmap?>()
 
     init {
@@ -76,6 +78,7 @@ class CalendarViewModel(
 
     override fun onIntent(intent: CalendarIntent) = when (intent) {
         is CalendarIntent.Month -> onMonthIntent(intent)
+        is CalendarIntent.Picker -> onPickerIntent(intent)
         is CalendarIntent.Open -> onOpenIntent(intent)
         CalendarIntent.Retry -> retry()
     }
@@ -86,6 +89,54 @@ class CalendarViewModel(
         CalendarIntent.Month.ShowNextMonth -> showAdjacentMonth(1)
         CalendarIntent.Month.SelectToday -> selectToday()
         CalendarIntent.Month.TickClock -> tickClock()
+    }
+
+    private fun onPickerIntent(intent: CalendarIntent.Picker) = when (intent) {
+        CalendarIntent.Picker.ShowMonthYearPicker -> {
+            val month = state.value.month
+            showPicker(month.displayYear, month.displayMonth)
+        }
+        CalendarIntent.Picker.DismissMonthYearPicker -> {
+            pickerJob?.cancel()
+            updateState { copy(picker = picker.copy(showMonthYearPicker = false)) }
+        }
+        is CalendarIntent.Picker.ChangePickerMonth -> changePicker(state.value.picker.year, intent.month)
+        is CalendarIntent.Picker.ChangePickerYear -> changePicker(intent.year, state.value.picker.month)
+        CalendarIntent.Picker.SelectCurrentMonth -> state.value.month.today?.let { changePicker(it.year, it.month.number) } ?: Unit
+        CalendarIntent.Picker.ConfirmMonthYear -> confirmMonthYear()
+    }
+
+    private fun showPicker(year: Int, month: Int) {
+        updateState { copy(picker = picker.copy(showMonthYearPicker = true)) }
+        changePicker(year, month)
+    }
+
+    private fun changePicker(year: Int, month: Int) {
+        if (!isInRange(year, month)) return
+        val today = state.value.month.today ?: return
+        updateState { copy(picker = picker.copy(year = year, month = month)) }
+        pickerJob?.cancel()
+        pickerJob = viewModelScope.launch {
+            suspendRunCatching { observeMonthGridUseCase(year, month, today).first().lunarMonths }
+                .onSuccess { months ->
+                    updateState { copy(picker = picker.copy(lunarMonths = months.map { it.toLunarMonthUiModel() })) }
+                }
+                .onFailure { e -> log(tag).w(e) { "Read lunar months of $year-$month failed" } }
+        }
+    }
+
+    private fun confirmMonthYear() {
+        val picker = state.value.picker
+        val month = state.value.month
+        updateState { copy(picker = this.picker.copy(showMonthYearPicker = false)) }
+        if (picker.year == month.displayYear && picker.month == month.displayMonth) return
+        val today = month.today
+        val selected = if (today != null && today.year == picker.year && today.month.number == picker.month) {
+            today
+        } else {
+            LocalDate(picker.year, picker.month, 1)
+        }
+        showMonth(picker.year, picker.month, selected)
     }
 
     private fun onOpenIntent(intent: CalendarIntent.Open) = when (intent) {

@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.di
 
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.CalendarViewModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.DateConverterViewModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.HolidaysViewModel
 import kotlinx.datetime.TimeZone
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -16,6 +18,24 @@ val featureCalendarModule = module {
             observeAnniversariesUseCase = get(),
             portraitManager = get(),
             analytics = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel { (direction: String) ->
+        DateConverterViewModel(
+            direction = direction,
+            convertSolarToLunarUseCase = get(),
+            convertLunarToSolarUseCase = get(),
+            analytics = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel {
+        HolidaysViewModel(
+            getHolidaysUseCase = get(),
+            getContentInfoUseCase = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

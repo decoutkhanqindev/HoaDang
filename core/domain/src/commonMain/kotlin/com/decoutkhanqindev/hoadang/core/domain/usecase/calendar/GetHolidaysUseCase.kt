@@ -34,22 +34,30 @@ class GetHolidaysUseCase(
                     occasion.rule.datesBetween(from, to).map { date ->
                         val dayOff = holidays.firstOrNull { it.isDayOff && date in it.from..it.to }
                         if (dayOff != null) mergedHolidays += dayOff
-                        holidayItem(today, date, occasion.name, occasion.id, dayOff)
+                        holidayItem(today, date, occasion.name, occasion.id, occasion.rule, dayOff)
                     }
                 }
             val holidayItems = holidays
                 .filter { it.from in from..to && it !in mergedHolidays }
-                .map { holidayItem(today, it.from, it.name, null, it.takeIf { holiday -> holiday.isDayOff }) }
+                .map { holidayItem(today, it.from, it.name, null, null, it.takeIf { holiday -> holiday.isDayOff }) }
 
             (occasionItems + holidayItems).sortedWith(compareBy({ it.date }, { it.title }))
         }
 
-    private fun holidayItem(today: LocalDate, date: LocalDate, title: String, occasionId: String?, dayOff: Holiday?) =
+    private fun holidayItem(
+        today: LocalDate,
+        date: LocalDate,
+        title: String,
+        occasionId: String?,
+        rule: OccasionDateRule?,
+        dayOff: Holiday?,
+    ) =
         HolidayItem(
             date = date,
             lunar = LunarCalendar.toLunar(date),
             title = title,
             occasionId = occasionId,
+            rule = rule,
             isDayOff = dayOff != null,
             dayOffCount = dayOff?.let { it.from.daysUntil(it.to) + 1 },
             daysLeft = today.daysUntil(date),

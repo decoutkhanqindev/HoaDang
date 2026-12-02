@@ -15,6 +15,20 @@ sealed interface CalendarIntent {
         data object TickClock : Month
     }
 
+    sealed interface Picker : CalendarIntent {
+        data object ShowMonthYearPicker : Picker
+
+        data object DismissMonthYearPicker : Picker
+
+        data class ChangePickerMonth(val month: Int) : Picker
+
+        data class ChangePickerYear(val year: Int) : Picker
+
+        data object SelectCurrentMonth : Picker
+
+        data object ConfirmMonthYear : Picker
+    }
+
     sealed interface Open : CalendarIntent {
         data object NavigateToDayDetail : Open
 

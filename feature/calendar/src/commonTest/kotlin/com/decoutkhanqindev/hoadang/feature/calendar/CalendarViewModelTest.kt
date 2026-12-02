@@ -269,4 +269,39 @@ class CalendarViewModelTest {
         assertFalse(subject.month.grid?.cells?.single { it.date == LocalDate(2026, 12, 16) }?.hasAnniversary == true)
         assertTrue(subject.month.nearestItem == null)
     }
+
+    @Test
+    fun `F02-8 the picker confirms February 2027 and dismissing keeps the month`() = calendarTest { subject ->
+        send(subject, CalendarIntent.Picker.ShowMonthYearPicker)
+        assertTrue(subject.viewModel.state.value.picker.showMonthYearPicker)
+        assertEquals(12, subject.viewModel.state.value.picker.month)
+        assertEquals(2026, subject.viewModel.state.value.picker.year)
+
+        send(subject, CalendarIntent.Picker.ChangePickerYear(2027))
+        send(subject, CalendarIntent.Picker.ChangePickerMonth(2))
+        assertEquals(listOf("Chạp", "Giêng"), subject.viewModel.state.value.picker.lunarMonths.map { it.shortName })
+        send(subject, CalendarIntent.Picker.ConfirmMonthYear)
+
+        assertFalse(subject.viewModel.state.value.picker.showMonthYearPicker)
+        assertEquals(2, subject.month.displayMonth)
+        assertEquals(28, subject.month.grid?.cells?.size)
+        assertEquals(LocalDate(2027, 2, 1), subject.month.selectedDate)
+
+        send(subject, CalendarIntent.Picker.ShowMonthYearPicker)
+        send(subject, CalendarIntent.Picker.ChangePickerMonth(5))
+        send(subject, CalendarIntent.Picker.DismissMonthYearPicker)
+
+        assertFalse(subject.viewModel.state.value.picker.showMonthYearPicker)
+        assertEquals(2, subject.month.displayMonth)
+    }
+
+    @Test
+    fun `the picker goes back to this month`() = calendarTest { subject ->
+        send(subject, CalendarIntent.Picker.ShowMonthYearPicker)
+        send(subject, CalendarIntent.Picker.ChangePickerYear(2030))
+        send(subject, CalendarIntent.Picker.SelectCurrentMonth)
+
+        assertEquals(2026, subject.viewModel.state.value.picker.year)
+        assertEquals(12, subject.viewModel.state.value.picker.month)
+    }
 }
