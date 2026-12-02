@@ -1,6 +1,5 @@
 package com.decoutkhanqindev.hoadang.core.platform.reminder
 
-import android.Manifest
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -8,9 +7,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
-import android.os.Build
 import com.decoutkhanqindev.hoadang.core.common.Tag
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
@@ -79,7 +76,7 @@ class AndroidReminderManager(
         block = {
             val zone = TimeZone.currentSystemDefault()
             val strings = ReminderStrings.load()
-            val contents = if (canNotify()) plan.map { strings.contentOf(it, zone) } else emptyList()
+            val contents = if (context.canPostNotifications(notificationManager)) plan.map { strings.contentOf(it, zone) } else emptyList()
             mutex.withLock {
                 val scheduled = scheduledFingerprints().filterKeys(::isPending)
                 val diff = ReminderDiff.of(scheduled, contents.associate { it.id to it.fingerprint })
@@ -115,7 +112,7 @@ class AndroidReminderManager(
     suspend fun show(content: ReminderContent) = withContextCatching(
         context = Dispatchers.Default,
         block = {
-            if (!canNotify()) {
+            if (!context.canPostNotifications(notificationManager)) {
                 log(tag).w { "Notifications are off, reminder ${content.id} dropped" }
                 return@withContextCatching
             }
@@ -129,14 +126,14 @@ class AndroidReminderManager(
                 .setContentText(content.body)
                 .setStyle(Notification.BigTextStyle().bigText(content.body))
                 .setAutoCancel(true)
-                .setContentIntent(openIntent(openRequestCode, content.link))
+                .setContentIntent(context.openAppIntent(openRequestCode, content.link))
                 .apply {
                     if (content.hasSutraAction) {
                         addAction(
                             Notification.Action.Builder(
                                 null,
                                 getString(Res.string.reminder_action_tung_kinh),
-                                openIntent(sutrasRequestCode, NotificationLink.Sutras),
+                                context.openAppIntent(sutrasRequestCode, NotificationLink.Sutras),
                             ).build()
                         )
                     }
@@ -191,20 +188,6 @@ class AndroidReminderManager(
         .setPackage(context.packageName)
         .setData(Uri.Builder().scheme(SCHEME).authority(AUTHORITY_REMINDER).appendPath(id).build())
         .putExtra(EXTRA_ID, id)
-
-    private fun openIntent(requestCode: Int, link: NotificationLink): PendingIntent {
-        val open = (context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent())
-            .setPackage(context.packageName)
-            .putExtra(NotificationLink.EXTRA_KEY, link.encode())
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-        return PendingIntent.getActivity(context, requestCode, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    }
-
-    private fun canNotify(): Boolean {
-        val hasPermission = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        return hasPermission && notificationManager.areNotificationsEnabled()
-    }
 
     private suspend fun ensureChannels() {
         notificationManager.createNotificationChannels(

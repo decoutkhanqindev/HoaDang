@@ -466,7 +466,7 @@ Nền đêm. Góc trên: nút X "Huỷ" + "Chuẩn bị"; vòng kính 200 với 
 
 **Chuông và đồng hồ** (tech-design mục 10)
 
-- Lúc bắt đầu: `BellManager.scheduleSessionBells(endAt, intervalMinutes, soundIds)` đặt chuông giữa buổi và chuông kết thúc thành thông báo hẹn giờ (báo thức chính xác trên Android), nên vẫn kêu khi khoá máy hay tắt màn hình (PRD F11).
+- Lúc bắt đầu: `BellManager.scheduleSessionBells(endAt, durationMinutes, intervalMinutes, intervalBellId, endBellId)` (shared-platform quyết định 15) đặt chuông giữa buổi và chuông kết thúc thành thông báo hẹn giờ (báo thức chính xác trên Android), nên vẫn kêu khi khoá máy hay tắt màn hình (PRD F11).
 - Khi màn 9.5 đang hiện: app tự phát chuông bằng `SoundManager` đúng mốc, và thông báo của mốc đó không phát tiếng (Android: receiver hỏi `BellManager` màn thiền có đang hiện; iOS: `willPresent` không trả âm thanh) để không kêu hai lần.
 - Thời gian còn lại tính từ `activeSession` (giờ thật), không đếm theo vòng lặp trong app; quay lại app (từ nền, mở khoá máy) thì tính lại ngay.
 - Không giữ màn hình sáng (người dùng khoá máy khi thiền được; chuông vẫn kêu).

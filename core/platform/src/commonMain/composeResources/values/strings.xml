@@ -16,4 +16,18 @@
     <string name="reminder_anniversary_body">%1$s âm, %2$s %3$s. Chạm để xem sắm lễ.</string>
     <string name="reminder_occasion_body">%1$s, %2$s %3$s.</string>
     <string name="reminder_event_body">%1$s %2$s.</string>
+    <string name="bell_channel_mindfulness">Chuông chánh niệm · %1$s</string>
+    <string name="bell_channel_session">Chuông buổi thiền · %1$s</string>
+    <string name="bell_channel_session_silent">Chuông buổi thiền khi đang mở màn thiền</string>
+    <string name="bell_sound_bell_family">Chuông gia đình</string>
+    <string name="bell_sound_bell_temple">Chuông chùa</string>
+    <string name="bell_sound_bell_small">Chuông nhỏ</string>
+    <string name="bell_sound_khanh">Khánh</string>
+    <string name="bell_sound_mo_three">Mõ gỗ</string>
+    <string name="bell_mindfulness_title">Chuông chánh niệm · %1$s</string>
+    <string name="bell_mindfulness_body">Dừng lại một chút, thở ba hơi thật chậm.</string>
+    <string name="bell_action_skip_today">Tắt hôm nay</string>
+    <string name="bell_session_interval_title">Chuông giữa buổi thiền · %1$s</string>
+    <string name="bell_session_end_title">Hết giờ thiền · %1$s</string>
+    <string name="bell_session_body">Chạm để mở Hoa Đăng.</string>
 </resources>

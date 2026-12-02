@@ -60,6 +60,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPosit
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanBellsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
@@ -71,12 +72,14 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategor
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.ObserveSutraFavoritesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.SearchSutrasUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
+import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
@@ -92,6 +95,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ShareManager::class,
     ScreenAwakeManager::class,
     FileTransferManager::class,
+    SoundManager::class,
+    BellManager::class,
     Analytics::class,
     AppShellSettingsRepository::class,
     BackupRepository::class,
@@ -151,6 +156,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ToggleFavoriteUseCase::class,
     ObserveReminderSettingsUseCase::class,
     PlanBellsUseCase::class,
+    SkipMindfulnessBellsUseCase::class,
     PlanRemindersUseCase::class,
     CompleteOnboardingUseCase::class,
     HideReminderCardUseCase::class,

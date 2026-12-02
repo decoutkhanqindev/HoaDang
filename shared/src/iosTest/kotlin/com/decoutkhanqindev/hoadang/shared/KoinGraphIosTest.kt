@@ -8,9 +8,12 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceased
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
+import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
@@ -62,6 +65,9 @@ class KoinGraphIosTest {
             RestorePersonalEventUseCase::class,
             ScreenAwakeManager::class,
             FileTransferManager::class,
+            SoundManager::class,
+            BellManager::class,
+            SkipMindfulnessBellsUseCase::class,
         )
     }
 }

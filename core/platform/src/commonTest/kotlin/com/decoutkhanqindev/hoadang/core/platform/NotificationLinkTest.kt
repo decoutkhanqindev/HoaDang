@@ -12,6 +12,7 @@ class NotificationLinkTest {
     fun `every link round trips through the intent extra`() {
         val links = listOf(
             NotificationLink.Sutras,
+            NotificationLink.MindfulnessBell,
             NotificationLink.Target(NotificationTarget.Prayer("van_khan_mung1", LocalDate(2026, 12, 9))),
             NotificationLink.Target(NotificationTarget.Prayer(null, LocalDate(2026, 12, 23))),
             NotificationLink.Target(NotificationTarget.Festival("tet")),

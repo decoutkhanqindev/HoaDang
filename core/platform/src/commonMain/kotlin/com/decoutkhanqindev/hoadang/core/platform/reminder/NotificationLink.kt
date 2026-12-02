@@ -8,8 +8,11 @@ sealed interface NotificationLink {
 
     data object Sutras : NotificationLink
 
+    data object MindfulnessBell : NotificationLink
+
     fun encode(): String = when (this) {
         Sutras -> KIND_SUTRAS
+        MindfulnessBell -> KIND_MINDFULNESS
         is Target -> when (val target = target) {
             is NotificationTarget.Prayer -> listOf(KIND_PRAYER, target.prayerId.orEmpty(), target.date.toString())
             is NotificationTarget.Festival -> listOf(KIND_FESTIVAL, target.occasionId)
@@ -22,6 +25,7 @@ sealed interface NotificationLink {
         const val EXTRA_KEY = "notification_link"
         private const val SEPARATOR = "|"
         private const val KIND_SUTRAS = "sutras"
+        private const val KIND_MINDFULNESS = "mindfulness"
         private const val KIND_PRAYER = "prayer"
         private const val KIND_FESTIVAL = "festival"
         private const val KIND_MEMORIAL = "memorial"
@@ -31,6 +35,7 @@ sealed interface NotificationLink {
             val parts = raw.split(SEPARATOR)
             val target = when (parts.first()) {
                 KIND_SUTRAS -> return Sutras.takeIf { parts.size == 1 }
+                KIND_MINDFULNESS -> return MindfulnessBell.takeIf { parts.size == 1 }
                 KIND_PRAYER -> if (parts.size == 3) {
                     parseDateOrNull(parts[2])?.let { NotificationTarget.Prayer(parts[1].ifEmpty { null }, it) }
                 } else {

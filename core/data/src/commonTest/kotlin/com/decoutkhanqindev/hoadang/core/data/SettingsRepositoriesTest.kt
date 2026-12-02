@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.decoutkhanqindev.hoadang.core.data.repository.AppShellSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import kotlinx.coroutines.flow.Flow
@@ -95,5 +96,15 @@ class SettingsRepositoriesTest {
 
         assertEquals(true, MeditationSettingsRepositoryImpl(withSession).observeHasActiveSession().first())
         assertEquals(false, MeditationSettingsRepositoryImpl(withoutSession).observeHasActiveSession().first())
+    }
+
+    @Test
+    fun `skipping mindfulness bells stores the date`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = MindfulnessSettingsRepositoryImpl(manager)
+
+        repository.skipMindfulnessUntil(LocalDate(2026, 12, 2))
+
+        assertEquals(LocalDate(2026, 12, 2), repository.mindfulnessSettings().skipUntil)
     }
 }

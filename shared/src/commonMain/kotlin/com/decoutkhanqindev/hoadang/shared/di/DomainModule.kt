@@ -43,6 +43,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPosit
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanBellsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
@@ -101,6 +102,7 @@ val domainModule = module {
     factoryOf(::ToggleFavoriteUseCase)
     factoryOf(::ObserveReminderSettingsUseCase)
     factoryOf(::PlanBellsUseCase)
+    factoryOf(::SkipMindfulnessBellsUseCase)
     factoryOf(::PlanRemindersUseCase)
     factoryOf(::CompleteOnboardingUseCase)
     factoryOf(::HideReminderCardUseCase)

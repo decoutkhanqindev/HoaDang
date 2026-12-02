@@ -59,7 +59,7 @@ Interface `XxxRepository` theo nhu cầu nghiệp vụ, không lộ entity / Pre
 | `PracticeRepository` | `record(session)`, `observeToday(today): Flow<PracticeStats>` |
 | `ContentRepository` | `info(): ContentInfo`, `checkForUpdate(): Result<Boolean>`, `holidays(year)`, `quote(date)`, `anniversaryRules()`, `almanacRules()` |
 | `BackupRepository` | `export(includePhotos): Result<BackupFile>`, `import(file): Result<BackupSummary>` |
-| `ReminderSettingsRepository`, `MindfulnessSettingsRepository`, `WidgetSettingsRepository` | Chỉ đọc, trả model đầu vào của domain (`ReminderSettings`, `MindfulnessSettings`, `WidgetSettings`); Impl ở `core:data` map từ `NotificationPrefs`, `MeditationPrefs`, `WidgetPrefs` (rule `architecture.md`, Khang chốt 28/11/2026). Tín chủ của văn khấn không cần: ViewModel truyền `PrayerFillContext` (F07) |
+| `ReminderSettingsRepository`, `MindfulnessSettingsRepository`, `WidgetSettingsRepository` | Đọc, trả model đầu vào của domain (`ReminderSettings`, `MindfulnessSettings`, `WidgetSettings`); Impl ở `core:data` map từ `NotificationPrefs`, `MeditationPrefs`, `WidgetPrefs` (rule `architecture.md`, Khang chốt 28/11/2026). Tín chủ của văn khấn không cần: ViewModel truyền `PrayerFillContext` (F07). Ghi theo việc: `MindfulnessSettingsRepository.skipMindfulnessUntil(date)` ("Tắt hôm nay", M4 nhóm 2 bước 4) |
 
 Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `architecture.md`):
 
@@ -91,6 +91,7 @@ Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `ar
 | `RecordPracticeSessionUseCase`, `ObserveTodayPracticeUseCase`, `ObserveInProgressUseCase` | 7.x, 9.8, 2.1 | `ObserveTodayPracticeUseCase` trả `Flow<PracticeStats>` (số lần gõ, số hạt, số vòng, phút lần hạt, phút thiền của hôm nay); `ObserveInProgressUseCase` trả bài kinh đọc dở gần nhất (`reading_state` có vị trí, `contentType = sutra`) |
 | `PlanRemindersUseCase(now)` | Mở app, lưu ngày giỗ / sự kiện, đổi cài đặt nhắc, khởi động lại máy | `Result<List<PlannedNotification>>` cho `ReminderManager` (mục 6) |
 | `PlanBellsUseCase(now)` | 9.9, 9.1 | `Result<BellPlan>` cho `BellManager` |
+| `SkipMindfulnessBellsUseCase(until)` | 9.11 ("Tắt hôm nay" trên thông báo) | Ghi `skipUntil`, gọi `BellScheduler.reschedule()`; `Result<Unit>` |
 | `BuildWidgetSnapshotUseCase(today)` | Widget (11.x) | `Result<WidgetSnapshot>`: 60 ngày tới (ngày âm, can chi, mùng 1 / rằm, dịp lễ, ngày giỗ, giờ hoàng đạo, câu mỗi ngày), lưới tháng hiện tại và tháng sau, mốc đếm ngược theo `WidgetPrefs.countdownTarget`, kiểu dáng theo `WidgetPrefs.styles` (tech-design mục 11); gọi khi dữ liệu hay cài đặt widget đổi và lúc 0:00 |
 | `ExportBackupUseCase(includePhotos)`, `ReadBackupSummaryUseCase(bytes)`, `ImportBackupUseCase(bytes)` | 10.6, 10.7 | `ReadBackupSummaryUseCase` đọc `backup.json` (ngày xuất, số ngày giỗ, số sự kiện, `schemaVersion`) để hiện 10.7 mà chưa ghi gì; `ImportBackupUseCase` thay toàn bộ trong một giao dịch, rồi đặt lại lịch nhắc, chuông, widget qua `ReminderScheduler`, `BellScheduler`, `WidgetUpdater` |
 | `CheckContentUpdateUseCase`, `GetContentInfoUseCase` | 3.7, 10.8 | `GetContentInfoUseCase` trả `Result<ContentInfo>` |

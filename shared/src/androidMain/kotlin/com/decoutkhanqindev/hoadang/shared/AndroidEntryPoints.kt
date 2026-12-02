@@ -3,16 +3,23 @@ package com.decoutkhanqindev.hoadang.shared
 import android.content.BroadcastReceiver
 import android.content.Intent
 import android.view.View
+import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
+import com.decoutkhanqindev.hoadang.core.platform.bell.AndroidBellManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 import org.koin.mp.KoinPlatform
+import kotlin.time.Clock
 
 object AndroidEntryPoints {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -32,7 +39,7 @@ object AndroidEntryPoints {
     }
 
     fun onAppOpened() {
-        scope.launch { get<ReminderScheduler>().reschedule() }
+        scope.launch { rescheduleAll() }
     }
 
     fun showReminder(intent: Intent, result: BroadcastReceiver.PendingResult) {
@@ -45,13 +52,37 @@ object AndroidEntryPoints {
         }
     }
 
-    fun rescheduleReminders(result: BroadcastReceiver.PendingResult) {
+    fun rescheduleAlarms(result: BroadcastReceiver.PendingResult) {
         scope.launch {
             try {
-                get<ReminderScheduler>().reschedule()
+                rescheduleAll()
             } finally {
                 result.finish()
             }
         }
     }
+
+    fun handleBell(intent: Intent, result: BroadcastReceiver.PendingResult) {
+        scope.launch {
+            try {
+                val bells = get<AndroidBellManager>()
+                if (bells.isSkipToday(intent)) {
+                    get<SkipMindfulnessBellsUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
+                        .onSuccess { bells.dismissMindfulness() }
+                        .onFailure { throwable -> log(TAG).e(throwable) { "Skip mindfulness bells failed" } }
+                } else {
+                    bells.ring(intent)
+                }
+            } finally {
+                result.finish()
+            }
+        }
+    }
+
+    private suspend fun rescheduleAll() {
+        get<ReminderScheduler>().reschedule()
+        get<BellScheduler>().reschedule()
+    }
+
+    private const val TAG = "AndroidEntryPoints"
 }

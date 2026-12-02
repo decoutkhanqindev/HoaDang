@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.platform.reminder.NotificationLink
 
 internal fun NotificationLink.toLaunchTarget(): LaunchTarget = when (this) {
     NotificationLink.Sutras -> LaunchTarget(MainTabValue.PRACTICE, AppDestination.SutrasDestination)
+    NotificationLink.MindfulnessBell -> LaunchTarget(MainTabValue.PRACTICE, AppDestination.MindfulnessBellDestination)
     is NotificationLink.Target -> when (val target = target) {
         is NotificationTarget.Prayer -> LaunchTarget(
             tab = MainTabValue.TODAY,

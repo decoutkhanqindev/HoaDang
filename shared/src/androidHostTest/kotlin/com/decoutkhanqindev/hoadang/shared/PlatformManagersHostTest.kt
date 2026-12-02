@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
 import android.content.Context
+import android.media.SoundPool
 import android.net.Uri
 import android.os.Looper
 import android.view.View
@@ -9,8 +10,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
+import com.decoutkhanqindev.hoadang.core.platform.R
 import com.decoutkhanqindev.hoadang.core.platform.screen.AndroidScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.AndroidSoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.AndroidFileTransferManager
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -109,5 +113,47 @@ class PlatformManagersHostTest {
         bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = null))
         assertFalse(manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
         assertNull(manager.pickBackup())
+    }
+
+    @Test
+    fun `a sound plays only after its file has loaded and a failed load is retried`() {
+        val pool = SoundPool.Builder().build()
+        val manager = AndroidSoundManager(context, pool, Dispatchers.Unconfined)
+
+        manager.preload(listOf("mo_small", "bell_small", "unknown"))
+        manager.play("mo_small", 0.7f)
+        assertFalse(shadowOf(pool).wasResourcePlayed(R.raw.mo_small))
+
+        shadowOf(pool).notifyResourceLoaded(R.raw.mo_small, true)
+        shadowOf(pool).notifyResourceLoaded(R.raw.bell_small, false)
+        idleMain()
+        manager.play("mo_small", 0.7f)
+        manager.play("bell_small", 0.7f)
+        manager.play("unknown", 0.7f)
+        manager.stopAll()
+
+        assertTrue(shadowOf(pool).wasResourcePlayed(R.raw.mo_small))
+        assertFalse(shadowOf(pool).wasResourcePlayed(R.raw.bell_small))
+
+        manager.preload(listOf("bell_small"))
+        shadowOf(pool).notifyResourceLoaded(R.raw.bell_small, true)
+        idleMain()
+        manager.play("bell_small", 0.7f)
+        assertTrue(shadowOf(pool).wasResourcePlayed(R.raw.bell_small))
+    }
+
+    @Test
+    fun `a sound played before preload is loaded for the next strike`() {
+        val pool = SoundPool.Builder().build()
+        val manager = AndroidSoundManager(context, pool, Dispatchers.Unconfined)
+
+        manager.play("khanh", 1f)
+        assertFalse(shadowOf(pool).wasResourcePlayed(R.raw.khanh))
+
+        shadowOf(pool).notifyResourceLoaded(R.raw.khanh, true)
+        idleMain()
+        manager.play("khanh", 1f)
+
+        assertTrue(shadowOf(pool).wasResourcePlayed(R.raw.khanh))
     }
 }

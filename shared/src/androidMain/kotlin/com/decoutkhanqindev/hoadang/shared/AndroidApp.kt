@@ -8,9 +8,12 @@ import com.decoutkhanqindev.hoadang.core.data.di.filesDirQualifier
 import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
 import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
+import com.decoutkhanqindev.hoadang.core.platform.bell.AndroidBellManager
+import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.haptic.AndroidHapticManager
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.AndroidMotionManager
@@ -26,6 +29,8 @@ import com.decoutkhanqindev.hoadang.core.platform.settings.AndroidSystemSettings
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.AndroidShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.AndroidSoundManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.AndroidFileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
@@ -65,6 +70,9 @@ internal fun androidPlatformModule(context: Context, notificationIcon: Int): Mod
     single<ShareManager> { AndroidShareManager(context) }
     single<ScreenAwakeManager> { AndroidScreenAwakeManager(get()) }
     single<FileTransferManager> { AndroidFileTransferManager(context, get()) }
+    single<SoundManager> { AndroidSoundManager(context) }
     single { AndroidReminderManager(context, get(), notificationIcon, get()) } binds
         arrayOf(ReminderManager::class, ReminderScheduler::class)
+    single { AndroidBellManager(context, get(), notificationIcon, get()) } binds
+        arrayOf(BellManager::class, BellScheduler::class)
 }

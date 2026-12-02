@@ -5,6 +5,13 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 02/12/2026
+
+### M4 nhóm 2 (máy nhà): spike Android, Manager giữ màn sáng, sao lưu tệp, âm thanh
+
+- Spike trên AVD (`plans/spike-m4-android.md`): chuông khi màn tắt phát bằng âm thanh của kênh thông báo; khai `USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM` (Khang duyệt; khai ở bước `BellManager`); widget đổi ngày lúc 0:00 bằng báo thức chính xác.
+- `ScreenAwakeManager`, `FileTransferManager` (SAF), `SoundManager` (`SoundPool`, 9 tiếng tạm tổng hợp) và `BellManager` (chuông chánh niệm, chuông buổi thiền bằng báo thức chính xác + kênh thông báo, nút "Tắt hôm nay") trên Android; khai `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM`; bản iOS để M-iOS. Chi tiết: `plans/build-log.md` dòng "M4 nhóm 2, bước 1" … "bước 4".
+
 ## 01/12/2026
 
 ### Gói handoff 005: máy văn phòng → máy nhà

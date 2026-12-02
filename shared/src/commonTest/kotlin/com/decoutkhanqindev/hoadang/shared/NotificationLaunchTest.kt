@@ -22,6 +22,8 @@ class NotificationLaunchTest {
             NotificationLink.Target(NotificationTarget.Prayer(null, LocalDate(2026, 12, 9))) to
                 LaunchTarget(MainTabValue.TODAY, null),
             NotificationLink.Sutras to LaunchTarget(MainTabValue.PRACTICE, AppDestination.SutrasDestination),
+            NotificationLink.MindfulnessBell to
+                LaunchTarget(MainTabValue.PRACTICE, AppDestination.MindfulnessBellDestination),
             NotificationLink.Target(NotificationTarget.Festival("tet")) to
                 LaunchTarget(MainTabValue.FESTIVALS, AppDestination.FestivalDestination("tet")),
             NotificationLink.Target(NotificationTarget.Memorial(4)) to
