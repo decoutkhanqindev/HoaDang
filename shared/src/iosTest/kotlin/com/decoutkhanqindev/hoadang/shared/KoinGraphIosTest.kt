@@ -16,6 +16,7 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,6 +70,7 @@ class KoinGraphIosTest {
             SoundManager::class,
             BellManager::class,
             PortraitManager::class,
+            WidgetManager::class,
             SkipMindfulnessBellsUseCase::class,
         )
     }

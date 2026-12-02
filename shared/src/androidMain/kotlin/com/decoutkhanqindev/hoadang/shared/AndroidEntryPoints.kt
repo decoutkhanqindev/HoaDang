@@ -6,6 +6,7 @@ import android.view.View
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
@@ -90,6 +91,7 @@ object AndroidEntryPoints {
     private suspend fun rescheduleAll() {
         get<ReminderScheduler>().reschedule()
         get<BellScheduler>().reschedule()
+        get<WidgetUpdater>().refresh()
     }
 
     private const val TAG = "AndroidEntryPoints"

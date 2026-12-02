@@ -82,6 +82,7 @@ import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import kotlin.reflect.KClass
@@ -99,6 +100,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SoundManager::class,
     BellManager::class,
     PortraitManager::class,
+    WidgetManager::class,
     Analytics::class,
     AppShellSettingsRepository::class,
     BackupRepository::class,

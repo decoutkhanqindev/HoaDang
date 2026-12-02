@@ -11,6 +11,8 @@ import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.bell.AndroidBellManager
@@ -36,6 +38,8 @@ import com.decoutkhanqindev.hoadang.core.platform.sound.AndroidSoundManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.AndroidFileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.widget.AndroidWidgetManager
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -79,4 +83,6 @@ internal fun androidPlatformModule(context: Context, notificationIcon: Int): Mod
     single { AndroidBellManager(context, get(), notificationIcon, get()) } binds
         arrayOf(BellManager::class, BellScheduler::class)
     single { AndroidPortraitManager(context, get()) } binds arrayOf(PortraitManager::class, PortraitStorage::class)
+    single { AndroidWidgetManager(context, get<BuildWidgetSnapshotUseCase>()::invoke) } binds
+        arrayOf(WidgetManager::class, WidgetUpdater::class)
 }

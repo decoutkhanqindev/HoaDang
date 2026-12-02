@@ -3,8 +3,6 @@ package com.decoutkhanqindev.hoadang.shared
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpdateUseCase
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import org.junit.After
@@ -22,18 +20,11 @@ class KoinGraphHostTest {
     }
 
     @Test
-    fun `the android graph resolves everything except the ports built in M4 group 2`() {
+    fun `the android graph resolves every type with the real platform module`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val koin = initKoin(androidPlatformModule(context, android.R.drawable.ic_dialog_info)).koin
 
-        assertEquals(UNBUILT_ON_ANDROID, koin.unresolved(graphTypes))
+        assertEquals(emptySet(), koin.unresolved(graphTypes))
         koin.get<DayDetailViewModel> { parametersOf("2026-12-01") }
-    }
-
-    companion object {
-        private val UNBUILT_ON_ANDROID = setOf(
-            ImportBackupUseCase::class,
-            CheckContentUpdateUseCase::class,
-        )
     }
 }
