@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.memorial
 
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
+import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DeletedDeceased
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -13,13 +14,9 @@ class DeleteDeceasedUseCase(
     private val portraitStorage: PortraitStorage,
     private val reminderScheduler: ReminderScheduler,
 ) {
-    companion object {
-        private const val KEY_PREFIX = "deceased:"
-    }
-
     suspend operator fun invoke(id: Long): Result<DeletedDeceased> = suspendRunCatching {
         val deceased = deceasedRepository.get(id) ?: error("Deceased not found: $id")
-        val key = "$KEY_PREFIX$id"
+        val key = Deceased.offeringKey(id)
         val checks = occasionRepository.offeringChecksOf(key)
         deceasedRepository.delete(id)
         occasionRepository.deleteOfferingChecks(key)

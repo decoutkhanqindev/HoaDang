@@ -27,6 +27,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.ResultEffect
 import androidx.navigation3.runtime.result.ResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
@@ -47,6 +48,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PracticeDesti
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.PrayersDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.TodayDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
+import com.decoutkhanqindev.hoadang.core.navigation.NavResult
 import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
@@ -79,6 +81,8 @@ fun MainNavDisplay(
     val selectTab: (MainTabValue) -> Unit = { tabBackStack.selectTab(it) }
     val todayReselections = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     val bottomBarInset = 68.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+    ResultEffect<NavResult.MainTabRequested>(resultEventBus) { tabBackStack.selectTab(it.tab) }
 
     Box(
         modifier = Modifier

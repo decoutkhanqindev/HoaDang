@@ -11,4 +11,10 @@ data class Deceased(
     val photoPath: String?,
     val note: String?,
     val reminder: AnniversaryReminder,
-)
+) {
+    companion object {
+        private const val OFFERING_KEY_PREFIX = "deceased:"
+
+        fun offeringKey(id: Long): String = "$OFFERING_KEY_PREFIX$id"
+    }
+}

@@ -18,6 +18,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.navigation.NavResult
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.AboutDestination
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.BackupDestination
@@ -59,6 +60,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.navigation.appSavedStateConfiguration
 import com.decoutkhanqindev.hoadang.core.ui.AppTagProvider
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.core.ui.navigateToStack
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.DateConverterScreen
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.DeceasedFormScreen
@@ -150,7 +152,17 @@ fun AppNavDisplay(
                         isLeapMonth = dest.isLeapMonth,
                     )
                 }
-                screen<MemorialDestination> { dest -> MemorialScreen(backStack, dest.deceasedId) }
+                screen<MemorialDestination> { dest ->
+                    MemorialScreen(
+                        backStack = backStack,
+                        deceasedId = dest.deceasedId,
+                        onDeleteRequested = { deceasedId ->
+                            resultEventBus.sendResult(NavResult.DeceasedDeleteRequested(deceasedId))
+                            resultEventBus.sendResult(NavResult.MainTabRequested(MainTabValue.MEMORIALS))
+                            backStack.navigateTo(backStack.first())
+                        },
+                    )
+                }
                 screen<EventFormDestination> { dest -> EventFormScreen(backStack, dest.eventId, dest.dateIso) }
                 screen<PortraitCropDestination> { dest -> PortraitCropScreen(backStack, dest.sourcePath, dest.deceasedId) }
                 screen<FestivalDestination> { dest -> FestivalScreen(backStack, dest.occasionId) }

@@ -61,6 +61,8 @@ fun daysLeft(n: Int): String = when (n) {
 fun time24(time: LocalTime): String =
     "${time.hour.toString().padStart(2, '0')}:${time.minute.toString().padStart(2, '0')}"
 
+fun timeShort(time: LocalTime): String = "${time.hour}:${time.minute.toString().padStart(2, '0')}"
+
 fun lunarDayName(day: Int): String = when (day) {
     15 -> "rằm"
     in 1..10 -> "mùng $day"

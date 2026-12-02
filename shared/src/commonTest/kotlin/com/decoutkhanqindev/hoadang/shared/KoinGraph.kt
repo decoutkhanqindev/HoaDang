@@ -32,6 +32,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpda
 import com.decoutkhanqindev.hoadang.core.domain.usecase.content.GetContentInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeleteDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeletePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetAnniversaryPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetPersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveAnniversariesUseCase
@@ -142,6 +143,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     GetContentInfoUseCase::class,
     DeleteDeceasedUseCase::class,
     DeletePersonalEventUseCase::class,
+    GetAnniversaryPrayerUseCase::class,
     GetDeceasedUseCase::class,
     GetPersonalEventUseCase::class,
     ObserveAnniversariesUseCase::class,

@@ -18,6 +18,8 @@ import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
 import com.decoutkhanqindev.hoadang.core.domain.model.InstrumentSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.feature.practice.di.featurePracticeModule
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -75,6 +77,7 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import org.koin.dsl.binds
 import org.koin.dsl.module
 
 private class EmptyPreferencesDataStore : DataStore<Preferences> {
@@ -224,6 +227,10 @@ private class SilentShareManager : ShareManager {
     override suspend fun saveImage(png: ByteArray): Boolean = true
 }
 
+private class SilentReminderScheduler : ReminderScheduler {
+    override suspend fun reschedule() = Unit
+}
+
 private class EmptyPortraitManager : PortraitManager {
     override suspend fun pickImage(): String? = null
 
@@ -322,7 +329,8 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<PermissionManager> { GrantedPermissionManager() }
                 single<ShareManager> { SilentShareManager() }
                 single<SystemSettingsManager> { SilentSystemSettingsManager() }
-                single<PortraitManager> { EmptyPortraitManager() }
+                single { EmptyPortraitManager() } binds arrayOf(PortraitManager::class, PortraitStorage::class)
+                single<ReminderScheduler> { SilentReminderScheduler() }
                 single<PracticeSettingsRepository> { EmptyPracticeSettingsRepository() }
                 single<PracticeRepository> { EmptyPracticeRepository() }
                 single<ReadingStateRepository> { EmptyReadingStateRepository() }

@@ -37,6 +37,13 @@ import kotlinx.datetime.daysUntil
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
+import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
+import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import kotlinx.coroutines.flow.map
+import kotlin.time.Instant
 
 class FakeCalendarRepository : CalendarRepository {
     var isFailing = false
@@ -72,6 +79,7 @@ class FakeCalendarRepository : CalendarRepository {
 class FakeContentRepository(
     private val holidayList: List<Holiday> = emptyList(),
     private val holidayYears: List<Int> = emptyList(),
+    private val prayerIds: Map<AnniversaryKind, String> = emptyMap(),
 ) : ContentRepository {
     override suspend fun phrases(): List<ChantPhrase> = emptyList()
 
@@ -92,7 +100,7 @@ class FakeContentRepository(
         finalYear = 2,
         leapMonthRule = LeapMonthRule.SAME_MONTH_REGULAR,
         missingDay30Rule = MissingDay30Rule.USE_DAY_29,
-        prayerIds = emptyMap(),
+        prayerIds = prayerIds,
     )
 
     override suspend fun almanacRules(): AlmanacRules = FakeCalendarRepository.ALMANAC_RULES
@@ -105,28 +113,41 @@ class FakeDeceasedRepository(deceasedList: List<Deceased> = emptyList()) : Decea
 
     override suspend fun get(id: Long): Deceased? = all.value.find { it.id == id }
 
-    override suspend fun save(deceased: Deceased): Long = deceased.id
+    override suspend fun save(deceased: Deceased): Long {
+        all.value = all.value.filterNot { it.id == deceased.id } + deceased
+        return deceased.id
+    }
 
     override suspend fun delete(id: Long) {
         all.value = all.value.filterNot { it.id == id }
     }
 
-    override suspend fun restore(deceased: Deceased) = Unit
+    override suspend fun restore(deceased: Deceased) {
+        all.value = (all.value + deceased).sortedBy { it.id }
+    }
 }
 
-class FakePersonalEventRepository(private val events: List<PersonalEvent> = emptyList()) : PersonalEventRepository {
-    override fun observeAll(): Flow<List<PersonalEvent>> = flowOf(events)
+class FakePersonalEventRepository(events: List<PersonalEvent> = emptyList()) : PersonalEventRepository {
+    val all = MutableStateFlow(events)
 
-    override suspend fun get(id: Long): PersonalEvent? = events.find { it.id == id }
+    override fun observeAll(): Flow<List<PersonalEvent>> = all
+
+    override suspend fun get(id: Long): PersonalEvent? = all.value.find { it.id == id }
 
     override suspend fun save(event: PersonalEvent): Long = event.id
 
-    override suspend fun delete(id: Long) = Unit
+    override suspend fun delete(id: Long) {
+        all.value = all.value.filterNot { it.id == id }
+    }
 
-    override suspend fun restore(event: PersonalEvent) = Unit
+    override suspend fun restore(event: PersonalEvent) {
+        all.value = (all.value + event).sortedBy { it.id }
+    }
 }
 
 class FakePortraitManager : PortraitManager {
+    val deleted = mutableListOf<String>()
+
     override suspend fun pickImage(): String? = null
 
     override suspend fun loadForCrop(path: String, maxEdgePx: Int): ImageBitmap? = null
@@ -135,29 +156,66 @@ class FakePortraitManager : PortraitManager {
 
     override suspend fun commit(tmpPath: String, deceasedId: Long): String? = null
 
-    override suspend fun delete(relativePath: String) = Unit
+    override suspend fun delete(relativePath: String) {
+        deleted += relativePath
+    }
 
     override suspend fun load(relativePath: String, maxEdgePx: Int): ImageBitmap? = null
 
     override suspend fun cleanTemp() = Unit
 
-    override suspend fun moveToTrash(path: String): String? = null
+    override suspend fun moveToTrash(path: String): String? = "portraits/tmp/${path.substringAfterLast('/')}"
 
-    override suspend fun restoreFromTrash(trashPath: String): String? = null
+    override suspend fun restoreFromTrash(trashPath: String): String? = "portraits/${trashPath.substringAfterLast('/')}"
 }
 
 class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()) : OccasionRepository {
+    val checks = MutableStateFlow<List<OfferingCheck>>(emptyList())
+
     override suspend fun occasions(): List<Occasion> = occasions
 
-    override fun offeringChecks(key: String, instanceDate: LocalDate): Flow<Set<Int>> = flowOf(emptySet())
+    override fun offeringChecks(key: String, instanceDate: LocalDate): Flow<Set<Int>> = checks.map { list ->
+        list.filter { it.key == key && it.instanceDate == instanceDate }.map { it.itemIndex }.toSet()
+    }
 
-    override suspend fun toggleOffering(key: String, instanceDate: LocalDate, index: Int) = Unit
+    override suspend fun toggleOffering(key: String, instanceDate: LocalDate, index: Int) {
+        val current = checks.value
+        val existing = current.find { it.key == key && it.instanceDate == instanceDate && it.itemIndex == index }
+        checks.value = if (existing != null) current - existing else current + OfferingCheck(key, instanceDate, index, Instant.fromEpochSeconds(0))
+    }
 
-    override suspend fun offeringChecksOf(key: String): List<OfferingCheck> = emptyList()
+    override suspend fun offeringChecksOf(key: String): List<OfferingCheck> = checks.value.filter { it.key == key }
 
-    override suspend fun deleteOfferingChecks(key: String) = Unit
+    override suspend fun deleteOfferingChecks(key: String) {
+        checks.value = checks.value.filterNot { it.key == key }
+    }
 
-    override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = Unit
+    override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) {
+        this.checks.value = this.checks.value + checks
+    }
+}
+
+class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : PrayerRepository {
+    override suspend fun categories(): List<ContentCategory> = emptyList()
+
+    override suspend fun byCategory(categoryId: String): List<Prayer> = prayers.filter { it.categoryId == categoryId }
+
+    override suspend fun search(foldedQuery: String): List<Prayer> = emptyList()
+
+    override suspend fun get(id: String): Prayer? = prayers.find { it.id == id }
+
+    override fun observeFavorites(): Flow<List<Prayer>> = flowOf(emptyList())
+
+    override fun observeRecent(limit: Int): Flow<List<Prayer>> = flowOf(emptyList())
+}
+
+class FakeReminderScheduler : ReminderScheduler {
+    var count = 0
+        private set
+
+    override suspend fun reschedule() {
+        count++
+    }
 }
 
 class FakeAnalytics : Analytics {

@@ -87,6 +87,12 @@ class VnFormatTest {
     }
 
     @Test
+    fun `timeShort keeps the hour without a leading zero`() {
+        assertEquals("9:00", timeShort(LocalTime(9, 0)))
+        assertEquals("18:05", timeShort(LocalTime(18, 5)))
+    }
+
+    @Test
     fun `lunarDayName returns correct lunar day name`() {
         assertEquals("mùng 1", lunarDayName(1))
         assertEquals("mùng 10", lunarDayName(10))

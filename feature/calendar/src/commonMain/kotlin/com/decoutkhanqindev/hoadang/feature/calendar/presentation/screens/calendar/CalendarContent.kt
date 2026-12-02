@@ -83,6 +83,8 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.StubSubtitleUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.UpcomingStubKindValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.UpcomingStubUiModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.anniversaryKindLine
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.relationLabel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.state.CalendarIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.state.CalendarMonthState
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.state.CalendarState
@@ -104,9 +106,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_kind_reg
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_lunar_date
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_date_line
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_description
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_final
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_first
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_regular
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_month_1
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_month_10
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_month_11
@@ -127,12 +126,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_nearest_
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_nearest_tomorrow
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_next_month
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_previous_month
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_father
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_maternal_grandfather
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_maternal_grandmother
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_mother
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_paternal_grandfather
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_relation_paternal_grandmother
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_retry
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_stub_days_ago
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_stub_days_left
@@ -414,11 +407,7 @@ private fun MemorialCard(
         relationLabel = relation,
         fullName = card.fullName,
         dateLine = stringResource(Res.string.calendar_memorial_date_line, card.lunarDayMonth, card.weekdayName, card.dayMonth),
-        kindLine = when (card.kind) {
-            AnniversaryKindValue.FIRST -> stringResource(Res.string.calendar_memorial_first)
-            AnniversaryKindValue.FINAL -> stringResource(Res.string.calendar_memorial_final)
-            AnniversaryKindValue.REGULAR -> stringResource(Res.string.calendar_memorial_regular, card.yearNumber)
-        },
+        kindLine = anniversaryKindLine(card.kind, card.yearNumber),
         daysLeft = card.daysLeft.coerceAtLeast(0),
         photo = card.photo,
         contentDescription = stringResource(Res.string.calendar_memorial_description, relation),
@@ -494,17 +483,6 @@ private fun stubSubtitle(stub: DayStubUiModel): String = when (val subtitle = st
     } else {
         stringResource(Res.string.calendar_stub_days_ago, -subtitle.days, subtitle.solarTermName)
     }
-}
-
-@Composable
-private fun relationLabel(relation: RelationValue, customRelation: String?, fallback: String): String = when (relation) {
-    RelationValue.PATERNAL_GRANDFATHER -> stringResource(Res.string.calendar_relation_paternal_grandfather)
-    RelationValue.PATERNAL_GRANDMOTHER -> stringResource(Res.string.calendar_relation_paternal_grandmother)
-    RelationValue.MATERNAL_GRANDFATHER -> stringResource(Res.string.calendar_relation_maternal_grandfather)
-    RelationValue.MATERNAL_GRANDMOTHER -> stringResource(Res.string.calendar_relation_maternal_grandmother)
-    RelationValue.FATHER -> stringResource(Res.string.calendar_relation_father)
-    RelationValue.MOTHER -> stringResource(Res.string.calendar_relation_mother)
-    RelationValue.OTHER -> customRelation?.takeIf { it.isNotBlank() } ?: fallback
 }
 
 @Composable
