@@ -20,10 +20,14 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.NotificationLink
 import com.decoutkhanqindev.hoadang.core.platform.reminder.ReminderManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.AndroidScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.AndroidSystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.AndroidShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.AndroidFileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -59,6 +63,8 @@ internal fun androidPlatformModule(context: Context, notificationIcon: Int): Mod
     single<PermissionManager> { AndroidPermissionManager(context, get()) }
     single<SystemSettingsManager> { AndroidSystemSettingsManager(context) }
     single<ShareManager> { AndroidShareManager(context) }
+    single<ScreenAwakeManager> { AndroidScreenAwakeManager(get()) }
+    single<FileTransferManager> { AndroidFileTransferManager(context, get()) }
     single { AndroidReminderManager(context, get(), notificationIcon, get()) } binds
         arrayOf(ReminderManager::class, ReminderScheduler::class)
 }

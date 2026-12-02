@@ -74,8 +74,10 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapsh
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import kotlin.reflect.KClass
@@ -88,6 +90,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     PermissionManager::class,
     SystemSettingsManager::class,
     ShareManager::class,
+    ScreenAwakeManager::class,
+    FileTransferManager::class,
     Analytics::class,
     AppShellSettingsRepository::class,
     BackupRepository::class,

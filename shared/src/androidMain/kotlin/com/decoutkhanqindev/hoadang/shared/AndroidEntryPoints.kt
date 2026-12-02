@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.View
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
+import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
 import kotlinx.coroutines.CoroutineScope
@@ -18,8 +19,8 @@ object AndroidEntryPoints {
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
 
-    fun attachActivity(view: View, notificationPermission: NotificationPermissionRequester) {
-        get<AndroidActivityBridge>().attach(view, notificationPermission)
+    fun attachActivity(view: View, notificationPermission: NotificationPermissionRequester, backupFiles: BackupFileRequester) {
+        get<AndroidActivityBridge>().attach(view, notificationPermission, backupFiles)
     }
 
     fun detachActivity(view: View) {

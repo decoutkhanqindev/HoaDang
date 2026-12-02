@@ -10,6 +10,8 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUse
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,6 +60,8 @@ class KoinGraphIosTest {
             DeletePersonalEventUseCase::class,
             SavePersonalEventUseCase::class,
             RestorePersonalEventUseCase::class,
+            ScreenAwakeManager::class,
+            FileTransferManager::class,
         )
     }
 }
