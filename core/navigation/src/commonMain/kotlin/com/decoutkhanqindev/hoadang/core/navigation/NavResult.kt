@@ -6,4 +6,6 @@ sealed interface NavResult {
     data class EventDeleteRequested(val eventId: Long) : NavResult
 
     data class MainTabRequested(val tab: MainTabValue) : NavResult
+
+    data class ShowMessage(val text: String) : NavResult
 }

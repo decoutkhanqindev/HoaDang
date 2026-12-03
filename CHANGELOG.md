@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 03/12/2026
 
+### M7 bước 7-4a (máy nhà): form ngày giỗ
+
+- `feature:calendar`: 4.4 thêm / sửa ngày giỗ, 4.5 chọn ngày âm hoặc dương, 4.6 nhắc trong form. `shared`: toast chung cho thông báo của màn vừa đóng. Chi tiết `plans/build-log.md` dòng "M7-4a".
+
 ### M7 bước 7-3 (máy nhà): ngày giỗ và sự kiện
 
 - `feature:calendar`: 4.1–4.3 danh sách ngày giỗ và sự kiện (xoá có Hoàn tác), 4.7 trang ngày giỗ (văn khấn theo loại giỗ, sắm lễ, đổi nhắc 4.6), 4.9 xoá. `core:common` gom hàm tính tới nửa đêm của 5 ViewModel. Chi tiết `plans/build-log.md` dòng "M7-3".

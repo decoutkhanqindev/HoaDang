@@ -22,6 +22,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveAnnivers
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveDayAnniversariesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveMemorialUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObservePersonalEventsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.PreviewAnniversaryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
@@ -91,6 +92,7 @@ val domainModule = module {
     factoryOf(::ObserveDayAnniversariesUseCase)
     factoryOf(::ObserveMemorialUseCase)
     factoryOf(::GetAnniversaryPrayerUseCase)
+    factoryOf(::PreviewAnniversaryUseCase)
     factoryOf(::ObservePersonalEventsUseCase)
     factoryOf(::RestoreDeceasedUseCase)
     factoryOf(::RestorePersonalEventUseCase)

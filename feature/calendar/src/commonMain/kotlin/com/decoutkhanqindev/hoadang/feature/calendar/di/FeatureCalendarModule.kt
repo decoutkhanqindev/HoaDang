@@ -1,7 +1,9 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.di
 
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.calendar.CalendarViewModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.deceasedform.DeceasedFormArgs
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.DateConverterViewModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.DeceasedFormViewModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.HolidaysViewModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.MemorialViewModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorials.MemorialsViewModel
@@ -64,6 +66,19 @@ val featureCalendarModule = module {
             toggleOfferingItemUseCase = get(),
             saveDeceasedUseCase = get(),
             portraitManager = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel { (args: DeceasedFormArgs) ->
+        DeceasedFormViewModel(
+            args = args,
+            getDeceasedUseCase = get(),
+            saveDeceasedUseCase = get(),
+            previewAnniversaryUseCase = get(),
+            convertLunarToSolarUseCase = get(),
+            convertSolarToLunarUseCase = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

@@ -17,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_item_missing
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_changed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -29,6 +30,7 @@ fun MemorialScreen(
     backStack: NavBackStack<NavKey>,
     deceasedId: Long,
     onDeleteRequested: (Long) -> Unit,
+    onMessage: (String) -> Unit,
 ) {
     val viewModel = koinViewModel<MemorialViewModel> { parametersOf(deceasedId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -44,7 +46,7 @@ fun MemorialScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is MemorialEffect.Page -> onPage(effect, backStack)
+                    is MemorialEffect.Page -> onPage(effect, backStack, onMessage)
                     is MemorialEffect.Reminder -> onReminder(effect, toastState)
                     is MemorialEffect.Delete -> onDelete(effect, onDeleteRequested)
                 }
@@ -56,7 +58,7 @@ fun MemorialScreen(
     MemorialContent(state = state, onIntent = viewModel::onIntent, toastState = toastState)
 }
 
-private fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<NavKey>) {
+private suspend fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<NavKey>, onMessage: (String) -> Unit) {
     when (effect) {
         is MemorialEffect.Page.NavigateToPrayer -> backStack.add(
             AppDestination.PrayerDestination(
@@ -67,7 +69,10 @@ private fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<NavKey>)
             ),
         )
         is MemorialEffect.Page.NavigateToEdit -> backStack.add(AppDestination.DeceasedFormDestination(effect.deceasedId))
-        MemorialEffect.Page.NavigateBack -> backStack.navigateBack()
+        is MemorialEffect.Page.NavigateBack -> {
+            if (effect.isMissing) onMessage(getString(Res.string.memorial_item_missing))
+            backStack.navigateBack()
+        }
     }
 }
 

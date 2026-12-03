@@ -6,7 +6,7 @@ sealed interface MemorialEffect {
 
         data class NavigateToEdit(val deceasedId: Long) : Page
 
-        data object NavigateBack : Page
+        data class NavigateBack(val isMissing: Boolean = false) : Page
     }
 
     sealed interface Reminder : MemorialEffect {

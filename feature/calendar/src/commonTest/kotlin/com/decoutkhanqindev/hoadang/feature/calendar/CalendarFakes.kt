@@ -114,8 +114,9 @@ class FakeDeceasedRepository(deceasedList: List<Deceased> = emptyList()) : Decea
     override suspend fun get(id: Long): Deceased? = all.value.find { it.id == id }
 
     override suspend fun save(deceased: Deceased): Long {
-        all.value = all.value.filterNot { it.id == deceased.id } + deceased
-        return deceased.id
+        val id = if (deceased.id == 0L) (all.value.maxOfOrNull { it.id } ?: 0L) + 1 else deceased.id
+        all.value = all.value.filterNot { it.id == id } + deceased.copy(id = id)
+        return id
     }
 
     override suspend fun delete(id: Long) {

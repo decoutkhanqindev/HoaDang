@@ -186,7 +186,7 @@ class MemorialViewModelTest {
 
     @Test
     fun `F04-10 a deceased removed elsewhere closes the page`() = memorialTest(deceasedId = 9) { subject ->
-        assertEquals(MemorialEffect.Page.NavigateBack, subject.effects.last())
+        assertEquals(MemorialEffect.Page.NavigateBack(isMissing = true), subject.effects.last())
     }
 
     @Test
@@ -246,6 +246,16 @@ class MemorialViewModelTest {
         assertFalse(subject.state.delete.showDeleteConfirm)
         assertEquals(MemorialEffect.Delete.RequestDelete(1), subject.effects.last())
         assertEquals(2, subject.deceased.all.value.size)
+    }
+
+    @Test
+    fun `deleting from the page does not report the page as missing`() = memorialTest { subject ->
+        send(subject, MemorialIntent.Delete.ShowDeleteConfirm)
+        send(subject, MemorialIntent.Delete.ConfirmDelete)
+        subject.deceased.all.value = subject.deceased.all.value.filterNot { it.id == 1L }
+        runCurrent()
+
+        assertTrue(subject.effects.none { it is MemorialEffect.Page.NavigateBack })
     }
 
     @Test

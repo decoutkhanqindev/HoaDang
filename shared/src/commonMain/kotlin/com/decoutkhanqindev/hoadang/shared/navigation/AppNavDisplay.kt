@@ -1,10 +1,17 @@
 package com.decoutkhanqindev.hoadang.shared.navigation
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -12,10 +19,13 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.result.ResultEffect
 import androidx.navigation3.runtime.result.rememberResultEventBus
 import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.navigation.NavResult
@@ -107,6 +117,9 @@ fun AppNavDisplay(
     val resultEventBus = rememberResultEventBus()
     val motionLevel = LocalMotionLevel.current
     val screenMotion = remember { ScreenMotion(predictiveDurationMillis = AppMotion.DurationMillis.Base) }
+    val toastState = rememberAppToastState()
+
+    ResultEffect<NavResult.ShowMessage>(resultEventBus) { toastState.show(it.text) }
 
     SideEffect(launchRequest) {
         if (launchRequest == null) return@SideEffect
@@ -120,98 +133,109 @@ fun AppNavDisplay(
         }
     }
 
-    NavDisplay(
-        entries = rememberDecoratedNavEntries(
-            backStack = backStack,
-            entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator(),
-                rememberResultEventBusNavEntryDecorator(resultEventBus),
-                rememberScreenAnimatedScopeNavEntryDecorator(screenMotion),
+    Box(modifier = Modifier.fillMaxSize()) {
+        NavDisplay(
+            entries = rememberDecoratedNavEntries(
+                backStack = backStack,
+                entryDecorators = listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                    rememberResultEventBusNavEntryDecorator(resultEventBus),
+                    rememberScreenAnimatedScopeNavEntryDecorator(screenMotion),
+                ),
+                entryProvider = entryProvider {
+                    screen<SplashDestination>(metadata = ScreenTransitions.crossfadeMetadata) { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
+                    screen<OnboardingDestination>(metadata = ScreenTransitions.crossfadeMetadata) { OnboardingScreen(backStack) }
+                    screen<MainDestination> { dest ->
+                        MainNavDisplay(
+                            backStack = backStack,
+                            initialTab = MainTabValue.entries.firstOrNull { it.name == dest.initialTab } ?: MainTabValue.TODAY,
+                            resultEventBus = resultEventBus,
+                        )
+                    }
+                    screen<DayDetailDestination> { dest -> DayDetailScreen(backStack, dest.dateIso) }
+                    screen<DateConverterDestination> { dest -> DateConverterScreen(backStack, dest.direction) }
+                    screen<HolidaysDestination> { HolidaysScreen(backStack) }
+                    screen<DeceasedFormDestination> { dest ->
+                        DeceasedFormScreen(
+                            backStack = backStack,
+                            deceasedId = dest.deceasedId,
+                            lunarDay = dest.lunarDay,
+                            lunarMonth = dest.lunarMonth,
+                            lunarYear = dest.lunarYear,
+                            isLeapMonth = dest.isLeapMonth,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
+                    screen<MemorialDestination> { dest ->
+                        MemorialScreen(
+                            backStack = backStack,
+                            deceasedId = dest.deceasedId,
+                            onDeleteRequested = { deceasedId ->
+                                resultEventBus.sendResult(NavResult.DeceasedDeleteRequested(deceasedId))
+                                resultEventBus.sendResult(NavResult.MainTabRequested(MainTabValue.MEMORIALS))
+                                backStack.navigateTo(backStack.first())
+                            },
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
+                    screen<EventFormDestination> { dest -> EventFormScreen(backStack, dest.eventId, dest.dateIso) }
+                    screen<PortraitCropDestination> { dest -> PortraitCropScreen(backStack, dest.sourcePath, dest.deceasedId) }
+                    screen<FestivalDestination> { dest -> FestivalScreen(backStack, dest.occasionId) }
+                    screen<PrayerSearchDestination> { PrayerSearchScreen(backStack) }
+                    screen<PrayerCategoryDestination> { dest -> PrayerCategoryScreen(backStack, dest.categoryId) }
+                    screen<PrayerDestination> { dest ->
+                        PrayerScreen(backStack, dest.prayerId, dest.dateIso, dest.deceasedId, dest.source)
+                    }
+                    screen<ReaderDestination> { dest -> ReaderScreen(backStack, dest.contentType, dest.contentId) }
+                    screen<InstrumentDestination> { InstrumentScreen(backStack) }
+                    screen<MalaDestination> { MalaScreen(backStack) }
+                    screen<SutrasDestination> { SutrasScreen(backStack) }
+                    screen<SutraListDestination> { dest -> SutraListScreen(backStack, dest.categoryId) }
+                    screen<SutraDestination> { dest -> SutraScreen(backStack, dest.sutraId) }
+                    screen<SutraSearchDestination> { SutraSearchScreen(backStack) }
+                    screen<MeditationSetupDestination> { MeditationSetupScreen(backStack) }
+                    screen<MeditationPrepareDestination> { MeditationPrepareScreen(backStack) }
+                    screen<MeditationDestination> { MeditationScreen(backStack) }
+                    screen<MeditationDoneDestination> { dest -> MeditationDoneScreen(backStack, dest.actualMinutes) }
+                    screen<MindfulnessBellDestination> { MindfulnessBellScreen(backStack) }
+                    screen<ExactAlarmDestination> { ExactAlarmScreen(backStack) }
+                    screen<SettingsDestination> { SettingsScreen(backStack) }
+                    screen<DisplaySettingsDestination> { DisplaySettingsScreen(backStack) }
+                    screen<NotificationSettingsDestination> { NotificationSettingsScreen(backStack) }
+                    screen<FestivalRemindersDestination> { FestivalRemindersScreen(backStack) }
+                    screen<DevoteeInfoDestination> { DevoteeInfoScreen(backStack) }
+                    screen<BackupDestination> { BackupScreen(backStack) }
+                    screen<ContentInfoDestination> { ContentInfoScreen(backStack) }
+                    screen<AboutDestination> { AboutScreen(backStack) }
+                    screen<WidgetSettingsDestination> { WidgetSettingsScreen(backStack) }
+                },
             ),
-            entryProvider = entryProvider {
-                screen<SplashDestination>(metadata = ScreenTransitions.crossfadeMetadata) { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
-                screen<OnboardingDestination>(metadata = ScreenTransitions.crossfadeMetadata) { OnboardingScreen(backStack) }
-                screen<MainDestination> { dest ->
-                    MainNavDisplay(
-                        backStack = backStack,
-                        initialTab = MainTabValue.entries.firstOrNull { it.name == dest.initialTab } ?: MainTabValue.TODAY,
-                        resultEventBus = resultEventBus,
-                    )
-                }
-                screen<DayDetailDestination> { dest -> DayDetailScreen(backStack, dest.dateIso) }
-                screen<DateConverterDestination> { dest -> DateConverterScreen(backStack, dest.direction) }
-                screen<HolidaysDestination> { HolidaysScreen(backStack) }
-                screen<DeceasedFormDestination> { dest ->
-                    DeceasedFormScreen(
-                        backStack = backStack,
-                        deceasedId = dest.deceasedId,
-                        lunarDay = dest.lunarDay,
-                        lunarMonth = dest.lunarMonth,
-                        lunarYear = dest.lunarYear,
-                        isLeapMonth = dest.isLeapMonth,
-                    )
-                }
-                screen<MemorialDestination> { dest ->
-                    MemorialScreen(
-                        backStack = backStack,
-                        deceasedId = dest.deceasedId,
-                        onDeleteRequested = { deceasedId ->
-                            resultEventBus.sendResult(NavResult.DeceasedDeleteRequested(deceasedId))
-                            resultEventBus.sendResult(NavResult.MainTabRequested(MainTabValue.MEMORIALS))
-                            backStack.navigateTo(backStack.first())
-                        },
-                    )
-                }
-                screen<EventFormDestination> { dest -> EventFormScreen(backStack, dest.eventId, dest.dateIso) }
-                screen<PortraitCropDestination> { dest -> PortraitCropScreen(backStack, dest.sourcePath, dest.deceasedId) }
-                screen<FestivalDestination> { dest -> FestivalScreen(backStack, dest.occasionId) }
-                screen<PrayerSearchDestination> { PrayerSearchScreen(backStack) }
-                screen<PrayerCategoryDestination> { dest -> PrayerCategoryScreen(backStack, dest.categoryId) }
-                screen<PrayerDestination> { dest ->
-                    PrayerScreen(backStack, dest.prayerId, dest.dateIso, dest.deceasedId, dest.source)
-                }
-                screen<ReaderDestination> { dest -> ReaderScreen(backStack, dest.contentType, dest.contentId) }
-                screen<InstrumentDestination> { InstrumentScreen(backStack) }
-                screen<MalaDestination> { MalaScreen(backStack) }
-                screen<SutrasDestination> { SutrasScreen(backStack) }
-                screen<SutraListDestination> { dest -> SutraListScreen(backStack, dest.categoryId) }
-                screen<SutraDestination> { dest -> SutraScreen(backStack, dest.sutraId) }
-                screen<SutraSearchDestination> { SutraSearchScreen(backStack) }
-                screen<MeditationSetupDestination> { MeditationSetupScreen(backStack) }
-                screen<MeditationPrepareDestination> { MeditationPrepareScreen(backStack) }
-                screen<MeditationDestination> { MeditationScreen(backStack) }
-                screen<MeditationDoneDestination> { dest -> MeditationDoneScreen(backStack, dest.actualMinutes) }
-                screen<MindfulnessBellDestination> { MindfulnessBellScreen(backStack) }
-                screen<ExactAlarmDestination> { ExactAlarmScreen(backStack) }
-                screen<SettingsDestination> { SettingsScreen(backStack) }
-                screen<DisplaySettingsDestination> { DisplaySettingsScreen(backStack) }
-                screen<NotificationSettingsDestination> { NotificationSettingsScreen(backStack) }
-                screen<FestivalRemindersDestination> { FestivalRemindersScreen(backStack) }
-                screen<DevoteeInfoDestination> { DevoteeInfoScreen(backStack) }
-                screen<BackupDestination> { BackupScreen(backStack) }
-                screen<ContentInfoDestination> { ContentInfoScreen(backStack) }
-                screen<AboutDestination> { AboutScreen(backStack) }
-                screen<WidgetSettingsDestination> { WidgetSettingsScreen(backStack) }
+            modifier = Modifier.fillMaxSize(),
+            sharedTransitionScope = LocalSharedTransitionScope.current,
+            transitionSpec = {
+                val isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull())
+                screenMotion.onPush(isDimmed = motionLevel == MotionLevel.FULL && !isCrossfade)
+                ScreenTransitions.push(motionLevel, isCrossfade)
             },
-        ),
-        modifier = Modifier.fillMaxSize(),
-        sharedTransitionScope = LocalSharedTransitionScope.current,
-        transitionSpec = {
-            val isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull())
-            screenMotion.onPush(isDimmed = motionLevel == MotionLevel.FULL && !isCrossfade)
-            ScreenTransitions.push(motionLevel, isCrossfade)
-        },
-        popTransitionSpec = {
-            screenMotion.onPop(isPredictive = false, isDimmed = motionLevel == MotionLevel.FULL)
-            ScreenTransitions.pop(motionLevel)
-        },
-        predictivePopTransitionSpec = {
-            screenMotion.onPop(isPredictive = true, isDimmed = motionLevel == MotionLevel.FULL)
-            ScreenTransitions.predictivePop(motionLevel)
-        },
-        onBack = { backStack.navigateBack() },
-    )
+            popTransitionSpec = {
+                screenMotion.onPop(isPredictive = false, isDimmed = motionLevel == MotionLevel.FULL)
+                ScreenTransitions.pop(motionLevel)
+            },
+            predictivePopTransitionSpec = {
+                screenMotion.onPop(isPredictive = true, isDimmed = motionLevel == MotionLevel.FULL)
+                ScreenTransitions.predictivePop(motionLevel)
+            },
+            onBack = { backStack.navigateBack() },
+        )
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 84.dp),
+        )
+    }
 }
 
 internal inline fun <reified K : NavKey> EntryProviderScope<NavKey>.screen(

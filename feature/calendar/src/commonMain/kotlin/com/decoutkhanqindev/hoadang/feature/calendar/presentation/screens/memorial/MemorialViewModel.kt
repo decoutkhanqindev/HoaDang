@@ -19,7 +19,8 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingI
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.OfferingItemUiModel
-import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.ReminderSheetUiModel
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.toAnniversaryReminder
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.toReminderSheetUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.toMemorialHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
@@ -34,7 +35,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -61,6 +61,7 @@ class MemorialViewModel(
     private var pageJob: Job? = null
     private var today: LocalDate = currentDate()
     private var anniversary: Anniversary? = null
+    private var isDeleteRequested = false
 
     init {
         observePage()
@@ -77,7 +78,7 @@ class MemorialViewModel(
         MemorialIntent.Page.NavigateToPrayer -> navigateToPrayer()
         is MemorialIntent.Page.ToggleOffering -> toggleOffering(intent.index)
         MemorialIntent.Page.NavigateToEdit -> sendEffect(MemorialEffect.Page.NavigateToEdit(deceasedId))
-        MemorialIntent.Page.NavigateBack -> sendEffect(MemorialEffect.Page.NavigateBack)
+        MemorialIntent.Page.NavigateBack -> sendEffect(MemorialEffect.Page.NavigateBack())
         MemorialIntent.Page.TickClock -> tickClock()
     }
 
@@ -102,6 +103,7 @@ class MemorialViewModel(
 
     private fun confirmDelete() {
         if (!state.value.delete.showDeleteConfirm) return
+        isDeleteRequested = true
         updateState { copy(delete = delete.copy(showDeleteConfirm = false)) }
         sendEffect(MemorialEffect.Delete.RequestDelete(deceasedId))
     }
@@ -152,7 +154,7 @@ class MemorialViewModel(
 
     private fun closeMissingPage() {
         anniversary = null
-        sendEffect(MemorialEffect.Page.NavigateBack)
+        if (!isDeleteRequested) sendEffect(MemorialEffect.Page.NavigateBack(isMissing = true))
     }
 
     private fun navigateToPrayer() {
@@ -171,31 +173,15 @@ class MemorialViewModel(
 
     private fun showReminderSheet() {
         val found = anniversary ?: return
-        val saved = found.deceased.reminder
-        updateState {
-            copy(
-                reminder = ReminderSheetUiModel(
-                    isVisible = true,
-                    daysBefore = saved.daysBefore,
-                    minuteOfDay = saved.time.hour * 60 + saved.time.minute,
-                    isEveningEnabled = saved.isEveningBeforeEnabled,
-                    eveningMinuteOfDay = saved.eveningTime.hour * 60 + saved.eveningTime.minute,
-                    nextDate = found.nextDate,
-                    today = today,
-                ),
-            )
-        }
+        val sheet = found.deceased.reminder.toReminderSheetUiModel(found.nextDate, today)
+        updateState { copy(reminder = sheet.copy(isVisible = true)) }
     }
 
     private fun confirmReminder() {
         val found = anniversary ?: return
         val sheet = state.value.reminder
         val deceased = found.deceased
-        val newReminder = deceased.reminder.copy(
-            daysBefore = sheet.daysBefore,
-            time = LocalTime(sheet.minuteOfDay / 60, sheet.minuteOfDay % 60),
-            isEveningBeforeEnabled = sheet.isEveningEnabled ?: deceased.reminder.isEveningBeforeEnabled,
-        )
+        val newReminder = sheet.toAnniversaryReminder(deceased.reminder)
         updateState { copy(reminder = reminder.copy(isVisible = false)) }
         if (newReminder == deceased.reminder) return
         viewModelScope.launch(NonCancellable) {

@@ -29,10 +29,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.dayMonth
 import com.decoutkhanqindev.hoadang.core.common.daysLeft
-import com.decoutkhanqindev.hoadang.core.common.timeShort
-import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBadge
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppCheckRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
@@ -79,8 +76,9 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.MemorialHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.OfferingItemUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.ReminderSheetUiModel
-import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.eveningDate
-import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.remindDate
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.eveningLine
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.summary
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.timeLabel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialState
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
@@ -99,16 +97,9 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_prayer_f
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_prayer_regular
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_evening_line
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_line
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_sheet_evening
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_summary
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_summary_evening
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_time_afternoon
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_time_evening
-import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_time_morning
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_title
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_this_year
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_title
-import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
@@ -200,11 +191,7 @@ fun MemorialContent(
             onConfirm = { onIntent(MemorialIntent.Delete.ConfirmDelete) },
             onDismiss = { onIntent(MemorialIntent.Delete.DismissDeleteConfirm) },
         )
-        ReminderSheet(
-            sheet = state.reminder,
-            eveningTime = header?.eveningTime.orEmpty(),
-            onIntent = onIntent,
-        )
+        ReminderSheet(sheet = state.reminder, onIntent = onIntent)
         AppToastHost(
             state = toastState,
             modifier = Modifier
@@ -405,51 +392,23 @@ private fun NoteBlock(
 @Composable
 private fun ReminderSheet(
     sheet: ReminderSheetUiModel,
-    eveningTime: String,
     onIntent: (MemorialIntent) -> Unit,
 ) {
-    val time = timeShort(LocalTime(sheet.minuteOfDay / 60, sheet.minuteOfDay % 60))
-    val remindDate = sheet.remindDate
-    val eveningDate = sheet.eveningDate
-    val evening = eveningDate.takeIf { sheet.isEveningEnabled == true }
-    val summary = when {
-        remindDate != null && evening != null -> stringResource(
-            Res.string.memorial_reminder_summary_evening,
-            time,
-            weekdayName(remindDate),
-            dayMonth(remindDate),
-            eveningTime,
-            weekdayName(evening),
-            dayMonth(evening),
-        )
-        remindDate != null -> stringResource(Res.string.memorial_reminder_summary, time, weekdayName(remindDate), dayMonth(remindDate))
-        evening != null -> stringResource(Res.string.memorial_reminder_summary, eveningTime, weekdayName(evening), dayMonth(evening))
-        else -> null
-    }
-
     AppReminderSheet(
         isVisible = sheet.isVisible,
         title = stringResource(Res.string.memorial_reminder_title),
         daysBefore = sheet.daysBefore,
         onDaysChange = { onIntent(MemorialIntent.Reminder.ChangeReminderDays(it)) },
         minuteOfDay = sheet.minuteOfDay,
-        timeLabel = stringResource(timePeriod(sheet.minuteOfDay / 60), time),
+        timeLabel = sheet.timeLabel(),
         onMinuteOfDayChange = { onIntent(MemorialIntent.Reminder.ChangeReminderTime(it)) },
-        summary = summary,
+        summary = sheet.summary(),
         onConfirm = { onIntent(MemorialIntent.Reminder.ConfirmReminder) },
         onDismiss = { onIntent(MemorialIntent.Reminder.DismissReminderSheet) },
         isEveningEnabled = sheet.isEveningEnabled,
-        eveningLine = eveningDate
-            ?.let { stringResource(Res.string.memorial_reminder_sheet_evening, eveningTime, weekdayName(it), dayMonth(it)) }
-            .orEmpty(),
+        eveningLine = sheet.eveningLine(),
         onEveningChange = { onIntent(MemorialIntent.Reminder.ToggleEveningReminder(it)) },
     )
-}
-
-private fun timePeriod(hour: Int) = when (hour) {
-    in 0..11 -> Res.string.memorial_reminder_time_morning
-    in 12..17 -> Res.string.memorial_reminder_time_afternoon
-    else -> Res.string.memorial_reminder_time_evening
 }
 
 private fun prayerLabel(kind: AnniversaryKindValue) = when (kind) {

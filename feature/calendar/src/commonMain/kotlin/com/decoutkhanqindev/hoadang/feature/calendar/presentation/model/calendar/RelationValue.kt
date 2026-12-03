@@ -33,6 +33,16 @@ fun Relation.toRelationValue(): RelationValue = when (this) {
     Relation.OTHER -> RelationValue.OTHER
 }
 
+fun RelationValue.toRelation(): Relation = when (this) {
+    RelationValue.PATERNAL_GRANDFATHER -> Relation.PATERNAL_GRANDFATHER
+    RelationValue.PATERNAL_GRANDMOTHER -> Relation.PATERNAL_GRANDMOTHER
+    RelationValue.MATERNAL_GRANDFATHER -> Relation.MATERNAL_GRANDFATHER
+    RelationValue.MATERNAL_GRANDMOTHER -> Relation.MATERNAL_GRANDMOTHER
+    RelationValue.FATHER -> Relation.FATHER
+    RelationValue.MOTHER -> Relation.MOTHER
+    RelationValue.OTHER -> Relation.OTHER
+}
+
 fun RelationValue.labelRes(): StringResource? = when (this) {
     RelationValue.PATERNAL_GRANDFATHER -> Res.string.calendar_relation_paternal_grandfather
     RelationValue.PATERNAL_GRANDMOTHER -> Res.string.calendar_relation_paternal_grandmother
