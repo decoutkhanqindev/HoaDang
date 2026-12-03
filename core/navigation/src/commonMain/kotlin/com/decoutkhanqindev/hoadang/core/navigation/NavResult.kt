@@ -8,4 +8,6 @@ sealed interface NavResult {
     data class MainTabRequested(val tab: MainTabValue) : NavResult
 
     data class ShowMessage(val text: String) : NavResult
+
+    data class PortraitCropped(val tmpPath: String) : NavResult
 }

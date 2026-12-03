@@ -2,18 +2,23 @@ package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.decea
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.result.ResultEffect
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
+import com.decoutkhanqindev.hoadang.core.navigation.NavResult
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
@@ -22,10 +27,13 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceas
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_saved
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_removed
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_save_failed
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_saved_edit
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_saved_reminder
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_item_missing
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorials_undo
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
@@ -52,6 +60,11 @@ fun DeceasedFormScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val tag = LocalTag.current
     val permissionManager = koinInject<PermissionManager>()
+    val portraitManager = koinInject<PortraitManager>()
+    val toastState = rememberAppToastState()
+    val pickerScope = rememberCoroutineScope()
+
+    ResultEffect<NavResult.PortraitCropped> { viewModel.onIntent(DeceasedFormIntent.Photo.PortraitCropResult(it.tmpPath)) }
 
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
@@ -63,6 +76,22 @@ fun DeceasedFormScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
+                    DeceasedFormEffect.Photo.RequestPhotoPicker -> pickerScope.launch {
+                        viewModel.onIntent(DeceasedFormIntent.Photo.PhotoPickerResult(portraitManager.pickImage()))
+                    }
+                    is DeceasedFormEffect.Photo.NavigateToPortraitCrop ->
+                        backStack.add(AppDestination.PortraitCropDestination(effect.sourcePath, deceasedId))
+                    DeceasedFormEffect.Photo.ShowMessage -> launch {
+                        var isUndone = false
+                        try {
+                            isUndone = toastState.show(
+                                getString(Res.string.deceased_form_photo_removed),
+                                getString(Res.string.memorials_undo),
+                            )
+                        } finally {
+                            viewModel.onIntent(DeceasedFormIntent.Photo.UndoRemovePhotoResult(isUndone))
+                        }
+                    }
                     is DeceasedFormEffect.Form.NavigateToMemorial -> {
                         val isGranted = permissionManager.notification.value == PermissionStatus.GRANTED
                         onMessage(
@@ -86,7 +115,7 @@ fun DeceasedFormScreen(
         )
     }
 
-    DeceasedFormContent(state = state, onIntent = viewModel::onIntent)
+    DeceasedFormContent(state = state, onIntent = viewModel::onIntent, toastState = toastState)
 }
 
 private fun messageText(message: DeceasedFormEffect.Form.Message) = when (message) {

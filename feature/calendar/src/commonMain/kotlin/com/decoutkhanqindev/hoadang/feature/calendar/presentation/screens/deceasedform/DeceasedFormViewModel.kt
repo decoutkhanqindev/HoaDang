@@ -18,6 +18,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertSolarToL
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.PreviewAnniversaryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.RelationValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.toRelation
@@ -35,6 +36,7 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormState
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedPhotoState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -51,6 +53,7 @@ class DeceasedFormViewModel(
     private val previewAnniversaryUseCase: PreviewAnniversaryUseCase,
     private val convertLunarToSolarUseCase: ConvertLunarToSolarUseCase,
     private val convertSolarToLunarUseCase: ConvertSolarToLunarUseCase,
+    private val portraitManager: PortraitManager,
     private val analytics: Analytics,
     clock: Clock,
     timeZone: () -> TimeZone,
@@ -62,6 +65,8 @@ class DeceasedFormViewModel(
     private var loaded: Deceased? = null
     private var pickerJob: Job? = null
     private var previewJob: Job? = null
+    private var removedTmpPath: String? = null
+    private var photoFileJob: Job? = null
 
     init {
         val deceasedId = args.deceasedId
@@ -76,6 +81,7 @@ class DeceasedFormViewModel(
         is DeceasedFormIntent.Field -> onFieldIntent(intent)
         is DeceasedFormIntent.Date -> onDateIntent(intent)
         is DeceasedFormIntent.Reminder -> onReminderIntent(intent)
+        is DeceasedFormIntent.Photo -> onPhotoIntent(intent)
         is DeceasedFormIntent.Form -> onFormIntent(intent)
     }
 
@@ -126,13 +132,27 @@ class DeceasedFormViewModel(
         }
     }
 
+    private fun onPhotoIntent(intent: DeceasedFormIntent.Photo) = when (intent) {
+        DeceasedFormIntent.Photo.PickPhoto -> pickPhoto()
+        is DeceasedFormIntent.Photo.PhotoPickerResult -> {
+            updateState { copy(photo = photo.copy(isPicking = false)) }
+            intent.sourcePath?.let { sendEffect(DeceasedFormEffect.Photo.NavigateToPortraitCrop(it)) } ?: Unit
+        }
+        is DeceasedFormIntent.Photo.PortraitCropResult -> useCroppedPhoto(intent.tmpPath)
+        DeceasedFormIntent.Photo.ShowPortraitSheet -> updateState { copy(photo = photo.copy(showPortraitSheet = true)) }
+        DeceasedFormIntent.Photo.DismissPortraitSheet -> updateState { copy(photo = photo.copy(showPortraitSheet = false)) }
+        DeceasedFormIntent.Photo.NavigateToPortraitCrop -> {
+            updateState { copy(photo = photo.copy(showPortraitSheet = false)) }
+            state.value.photo.currentPath?.let { sendEffect(DeceasedFormEffect.Photo.NavigateToPortraitCrop(it)) } ?: Unit
+        }
+        DeceasedFormIntent.Photo.RemovePhoto -> removePhoto()
+        is DeceasedFormIntent.Photo.UndoRemovePhotoResult -> undoRemovePhotoResult(intent.isUndone)
+    }
+
     private fun onFormIntent(intent: DeceasedFormIntent.Form) = when (intent) {
         DeceasedFormIntent.Form.ConfirmSave -> confirmSave()
         DeceasedFormIntent.Form.NavigateBack -> navigateBack()
-        DeceasedFormIntent.Form.ConfirmDiscard -> {
-            updateState { copy(showDiscardConfirm = false, hasChanges = false) }
-            sendEffect(DeceasedFormEffect.Form.NavigateBack())
-        }
+        DeceasedFormIntent.Form.ConfirmDiscard -> confirmDiscard()
         DeceasedFormIntent.Form.DismissDiscard -> updateState { copy(showDiscardConfirm = false) }
     }
 
@@ -155,9 +175,11 @@ class DeceasedFormViewModel(
                                 note = deceased.note.orEmpty(),
                             ),
                             reminder = deceased.reminder.toReminderSheetUiModel(nextDate = null, today = today),
+                            photo = photo.copy(photoPath = deceased.photoPath),
                         )
                     }
                     showDeathDate(deceased.deathDate)
+                    deceased.photoPath?.let(::loadPhoto)
                 }
                 .onFailure { e ->
                     log(tag).w(e) { "Read deceased $deceasedId failed" }
@@ -266,16 +288,17 @@ class DeceasedFormViewModel(
             relation = fields.relation?.toRelation(),
             customRelation = fields.customRelation,
             deathDate = current.date.deathDate,
-            photoPath = loaded?.photoPath,
+            photoPath = current.photo.photoPath,
             note = fields.note,
             reminder = current.reminder.toAnniversaryReminder(loaded?.reminder ?: AnniversaryReminder()),
         )
         updateState { copy(isSaving = true) }
         viewModelScope.launch(NonCancellable) {
+            photoFileJob?.join()
             saveDeceasedUseCase(input, today)
                 .onSuccess { result ->
                     when (result) {
-                        is DeceasedSaveResult.Saved -> onSaved(result.id, input.reminder.daysBefore)
+                        is DeceasedSaveResult.Saved -> onSaved(input.copy(id = result.id), state.value.photo)
                         is DeceasedSaveResult.Invalid -> showErrors(result.errors)
                     }
                 }
@@ -287,10 +310,22 @@ class DeceasedFormViewModel(
         }
     }
 
-    private fun onSaved(deceasedId: Long, reminderDays: Int) {
+    private suspend fun onSaved(saved: DeceasedInput, photo: DeceasedPhotoState) {
+        val deceasedId = saved.id ?: return
+        val reminderDays = saved.reminder.daysBefore
+        var photoPath = saved.photoPath
+        photo.pendingTmpPath?.let { tmpPath ->
+            portraitManager.commit(tmpPath, deceasedId)?.let { committed ->
+                photoPath = committed
+                saveDeceasedUseCase(saved.copy(photoPath = committed), today)
+                    .onFailure { e -> log(tag).w(e) { "Save photo of deceased $deceasedId failed" } }
+            }
+        }
+        photo.trashPath?.let { portraitManager.delete(it) }
+        removedTmpPath?.let { portraitManager.delete(it) }
         updateState { copy(hasChanges = false) }
         if (args.deceasedId == null) {
-            analytics.track(EVENT_DECEASED_ADDED, mapOf("has_photo" to false, "reminder_days" to reminderDays))
+            analytics.track(EVENT_DECEASED_ADDED, mapOf("has_photo" to (photoPath != null), "reminder_days" to reminderDays))
             sendEffect(DeceasedFormEffect.Form.NavigateToMemorial(deceasedId, reminderDays))
         } else {
             sendEffect(DeceasedFormEffect.Form.NavigateBack(DeceasedFormEffect.Form.Message.SAVED))
@@ -326,6 +361,72 @@ class DeceasedFormViewModel(
         }
     }
 
+    private fun pickPhoto() {
+        if (state.value.photo.isPicking) return
+        updateState { copy(photo = photo.copy(isPicking = true, showPortraitSheet = false)) }
+        sendEffect(DeceasedFormEffect.Photo.RequestPhotoPicker)
+    }
+
+    private fun useCroppedPhoto(tmpPath: String) {
+        val previous = state.value.photo.pendingTmpPath
+        updateState { copy(hasChanges = true, photo = photo.copy(pendingTmpPath = tmpPath)) }
+        loadPhoto(tmpPath)
+        if (previous != null && previous != tmpPath) {
+            viewModelScope.launch(NonCancellable) { portraitManager.delete(previous) }
+        }
+    }
+
+    private fun loadPhoto(path: String) {
+        viewModelScope.launch {
+            val image = portraitManager.load(path, PHOTO_EDGE_PX)
+            updateState { if (photo.currentPath == path) copy(photo = photo.copy(image = image)) else this }
+        }
+    }
+
+    private fun removePhoto() {
+        val photo = state.value.photo
+        if (photo.currentPath == null) return
+        removedTmpPath?.let { old -> viewModelScope.launch(NonCancellable) { portraitManager.delete(old) } }
+        removedTmpPath = photo.pendingTmpPath
+        updateState { copy(hasChanges = true, photo = this.photo.copy(pendingTmpPath = null, photoPath = null, image = null, showPortraitSheet = false)) }
+        val savedPath = photo.photoPath
+        if (savedPath != null) {
+            photoFileJob = viewModelScope.launch(NonCancellable) {
+                val trashPath = portraitManager.moveToTrash(savedPath)
+                updateState { copy(photo = this.photo.copy(trashPath = trashPath)) }
+            }
+        }
+        sendEffect(DeceasedFormEffect.Photo.ShowMessage)
+    }
+
+    private fun undoRemovePhotoResult(isUndone: Boolean) {
+        if (!isUndone) return
+        val tmpPath = removedTmpPath
+        removedTmpPath = null
+        updateState { copy(photo = photo.copy(pendingTmpPath = tmpPath ?: photo.pendingTmpPath)) }
+        tmpPath?.let(::loadPhoto)
+        val previous = photoFileJob
+        photoFileJob = viewModelScope.launch(NonCancellable) {
+            previous?.join()
+            val trashPath = state.value.photo.trashPath ?: return@launch
+            val restored = portraitManager.restoreFromTrash(trashPath)
+            updateState { copy(photo = photo.copy(photoPath = restored, trashPath = null)) }
+            if (tmpPath == null && restored != null) loadPhoto(restored)
+        }
+    }
+
+    private fun confirmDiscard() {
+        updateState { copy(showDiscardConfirm = false, hasChanges = false) }
+        viewModelScope.launch(NonCancellable) {
+            photoFileJob?.join()
+            val photo = state.value.photo
+            photo.pendingTmpPath?.let { portraitManager.delete(it) }
+            removedTmpPath?.let { portraitManager.delete(it) }
+            photo.trashPath?.let { portraitManager.restoreFromTrash(it) }
+        }
+        sendEffect(DeceasedFormEffect.Form.NavigateBack())
+    }
+
     private fun navigateBack() {
         if (state.value.hasChanges) {
             updateState { copy(showDiscardConfirm = true) }
@@ -343,5 +444,6 @@ class DeceasedFormViewModel(
         const val NOTE_COUNTER_FROM = 450
         const val MIN_DAYS_BEFORE = 1
         const val MAX_DAYS_BEFORE = 30
+        const val PHOTO_EDGE_PX = 400
     }
 }

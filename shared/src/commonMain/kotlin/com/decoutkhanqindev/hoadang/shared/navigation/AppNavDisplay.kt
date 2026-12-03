@@ -179,8 +179,27 @@ fun AppNavDisplay(
                             onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
                         )
                     }
-                    screen<EventFormDestination> { dest -> EventFormScreen(backStack, dest.eventId, dest.dateIso) }
-                    screen<PortraitCropDestination> { dest -> PortraitCropScreen(backStack, dest.sourcePath, dest.deceasedId) }
+                    screen<EventFormDestination> { dest ->
+                        EventFormScreen(
+                            backStack = backStack,
+                            eventId = dest.eventId,
+                            dateIso = dest.dateIso,
+                            onDeleteRequested = { eventId ->
+                                resultEventBus.sendResult(NavResult.EventDeleteRequested(eventId))
+                                resultEventBus.sendResult(NavResult.MainTabRequested(MainTabValue.MEMORIALS))
+                                backStack.navigateTo(backStack.first())
+                            },
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
+                    screen<PortraitCropDestination> { dest ->
+                        PortraitCropScreen(
+                            backStack = backStack,
+                            sourcePath = dest.sourcePath,
+                            onCropped = { resultEventBus.sendResult(NavResult.PortraitCropped(it)) },
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
                     screen<FestivalDestination> { dest -> FestivalScreen(backStack, dest.occasionId) }
                     screen<PrayerSearchDestination> { PrayerSearchScreen(backStack) }
                     screen<PrayerCategoryDestination> { dest -> PrayerCategoryScreen(backStack, dest.categoryId) }

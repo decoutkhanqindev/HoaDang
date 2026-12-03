@@ -135,7 +135,11 @@ class FakePersonalEventRepository(events: List<PersonalEvent> = emptyList()) : P
 
     override suspend fun get(id: Long): PersonalEvent? = all.value.find { it.id == id }
 
-    override suspend fun save(event: PersonalEvent): Long = event.id
+    override suspend fun save(event: PersonalEvent): Long {
+        val id = if (event.id == 0L) (all.value.maxOfOrNull { it.id } ?: 0L) + 1 else event.id
+        all.value = all.value.filterNot { it.id == id } + event.copy(id = id)
+        return id
+    }
 
     override suspend fun delete(id: Long) {
         all.value = all.value.filterNot { it.id == id }
@@ -148,14 +152,16 @@ class FakePersonalEventRepository(events: List<PersonalEvent> = emptyList()) : P
 
 class FakePortraitManager : PortraitManager {
     val deleted = mutableListOf<String>()
+    var cropImage: ImageBitmap? = null
+    var croppedPath: String? = "portraits/tmp/cropped.jpg"
 
     override suspend fun pickImage(): String? = null
 
-    override suspend fun loadForCrop(path: String, maxEdgePx: Int): ImageBitmap? = null
+    override suspend fun loadForCrop(path: String, maxEdgePx: Int): ImageBitmap? = cropImage
 
-    override suspend fun saveCropped(sourcePath: String, crop: CropSpec): String? = null
+    override suspend fun saveCropped(sourcePath: String, crop: CropSpec): String? = croppedPath
 
-    override suspend fun commit(tmpPath: String, deceasedId: Long): String? = null
+    override suspend fun commit(tmpPath: String, deceasedId: Long): String? = "portraits/$deceasedId.jpg"
 
     override suspend fun delete(relativePath: String) {
         deleted += relativePath

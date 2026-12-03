@@ -38,6 +38,7 @@ data class DatePickerUiModel(
     val day: Int = 1,
     val month: Int = 1,
     val year: Int = 2000,
+    val hasYear: Boolean = true,
     val firstYear: Int = 1900,
     val lastYear: Int = 2100,
     val isLeapMonth: Boolean = false,
@@ -68,9 +69,11 @@ fun datePickerOf(
     isLeapMonth: Boolean,
     firstYear: Int,
     lastYear: Int,
+    hasYear: Boolean = true,
 ): DatePickerUiModel = DatePickerUiModel(
     isVisible = true,
     mode = mode,
+    hasYear = hasYear,
     firstYear = firstYear,
     lastYear = lastYear,
     yearLabels = (firstYear..lastYear).map { y ->
@@ -135,7 +138,7 @@ suspend fun DatePickerUiModel.resolve(
 @Composable
 fun DatePickerUiModel.columns(): List<AppWheelColumn> {
     val isLunar = mode == DatePickerModeValue.LUNAR
-    return listOf(
+    val columns = listOf(
         AppWheelColumn(
             items = (1..(if (isLunar) 30 else 31)).map { it.toString() },
             selectedIndex = day - 1,
@@ -156,12 +159,13 @@ fun DatePickerUiModel.columns(): List<AppWheelColumn> {
             width = if (isLunar) 132.dp else 84.dp,
         ),
     )
+    return if (hasYear) columns else columns.take(2)
 }
 
 fun DatePickerUiModel.dateOf(columnIndex: Int, itemIndex: Int): Triple<Int, Int, Int> = Triple(
     if (columnIndex == 0) itemIndex + 1 else day,
     if (columnIndex == 1) itemIndex + 1 else month,
-    if (columnIndex == 2) itemIndex + firstYear else year,
+    if (columnIndex == 2 && hasYear) itemIndex + firstYear else year,
 )
 
 @Composable

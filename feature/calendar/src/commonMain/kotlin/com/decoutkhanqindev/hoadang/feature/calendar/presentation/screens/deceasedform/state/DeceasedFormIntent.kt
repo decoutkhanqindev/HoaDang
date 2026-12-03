@@ -41,6 +41,24 @@ sealed interface DeceasedFormIntent {
         data object ConfirmReminder : Reminder
     }
 
+    sealed interface Photo : DeceasedFormIntent {
+        data object PickPhoto : Photo
+
+        data class PhotoPickerResult(val sourcePath: String?) : Photo
+
+        data class PortraitCropResult(val tmpPath: String) : Photo
+
+        data object ShowPortraitSheet : Photo
+
+        data object DismissPortraitSheet : Photo
+
+        data object NavigateToPortraitCrop : Photo
+
+        data object RemovePhoto : Photo
+
+        data class UndoRemovePhotoResult(val isUndone: Boolean) : Photo
+    }
+
     sealed interface Form : DeceasedFormIntent {
         data object ConfirmSave : Form
 

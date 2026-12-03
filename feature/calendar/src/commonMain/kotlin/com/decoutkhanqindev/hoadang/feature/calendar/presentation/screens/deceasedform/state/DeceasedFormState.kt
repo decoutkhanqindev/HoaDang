@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state
 
+import androidx.compose.ui.graphics.ImageBitmap
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.RelationValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.DatePickerUiModel
@@ -18,8 +19,10 @@ data class DeceasedFormState(
     val date: DeceasedDateState = DeceasedDateState(),
     val reminder: ReminderSheetUiModel = ReminderSheetUiModel(),
     val reminderSheet: ReminderSheetUiModel = ReminderSheetUiModel(),
+    val photo: DeceasedPhotoState = DeceasedPhotoState(),
 ) {
-    val isOverlayOpen: Boolean get() = date.picker.isVisible || reminderSheet.isVisible || showDiscardConfirm
+    val isOverlayOpen: Boolean
+        get() = date.picker.isVisible || reminderSheet.isVisible || showDiscardConfirm || photo.showPortraitSheet
 }
 
 data class DeceasedFieldsState(
@@ -40,3 +43,14 @@ data class DeceasedDateState(
     val dateError: FieldErrorValue? = null,
     val picker: DatePickerUiModel = DatePickerUiModel(),
 )
+
+data class DeceasedPhotoState(
+    val photoPath: String? = null,
+    val pendingTmpPath: String? = null,
+    val trashPath: String? = null,
+    val image: ImageBitmap? = null,
+    val showPortraitSheet: Boolean = false,
+    val isPicking: Boolean = false,
+) {
+    val currentPath: String? get() = pendingTmpPath ?: photoPath
+}

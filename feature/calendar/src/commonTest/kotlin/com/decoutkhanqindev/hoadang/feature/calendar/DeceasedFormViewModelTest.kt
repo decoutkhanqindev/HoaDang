@@ -51,6 +51,7 @@ class DeceasedFormViewModelTest {
     private class Subject(
         val viewModel: DeceasedFormViewModel,
         val deceased: FakeDeceasedRepository,
+        val portraits: FakePortraitManager,
         val analytics: FakeAnalytics,
         val effects: List<DeceasedFormEffect>,
     )
@@ -61,7 +62,7 @@ class DeceasedFormViewModelTest {
         relation = Relation.PATERNAL_GRANDMOTHER,
         customRelation = null,
         deathDate = LunarDate(8, 11, 1998, false),
-        photoPath = null,
+        photoPath = "portraits/1.jpg",
         note = "Bà thích hoa cúc vàng.",
         reminder = AnniversaryReminder(daysBefore = 3),
     )
@@ -76,6 +77,7 @@ class DeceasedFormViewModelTest {
             val calendar = FakeCalendarRepository()
             val deceased = FakeDeceasedRepository(deceasedList)
             val analytics = FakeAnalytics()
+            val portraits = FakePortraitManager()
             val viewModel = DeceasedFormViewModel(
                 args = args,
                 getDeceasedUseCase = GetDeceasedUseCase(deceased),
@@ -83,6 +85,7 @@ class DeceasedFormViewModelTest {
                 previewAnniversaryUseCase = PreviewAnniversaryUseCase(FakeContentRepository()),
                 convertLunarToSolarUseCase = ConvertLunarToSolarUseCase(calendar),
                 convertSolarToLunarUseCase = ConvertSolarToLunarUseCase(calendar),
+                portraitManager = portraits,
                 analytics = analytics,
                 clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),
                 timeZone = { TimeZone.UTC },
@@ -91,7 +94,7 @@ class DeceasedFormViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
             try {
                 runCurrent()
-                block(Subject(viewModel, deceased, analytics, effects))
+                block(Subject(viewModel, deceased, portraits, analytics, effects))
             } finally {
                 viewModel.viewModelScope.cancel()
             }
@@ -281,5 +284,78 @@ class DeceasedFormViewModelTest {
             listOf(DeceasedFormEffect.Form.NavigateBack(DeceasedFormEffect.Form.Message.ITEM_MISSING)),
             subject.effects,
         )
+    }
+
+    @Test
+    fun `F04-18 a picked photo opens the crop and a crop result becomes the pending photo`() = formTest { subject ->
+        send(subject, DeceasedFormIntent.Photo.PickPhoto)
+        assertEquals(DeceasedFormEffect.Photo.RequestPhotoPicker, subject.effects.last())
+        assertTrue(subject.state.photo.isPicking)
+
+        send(subject, DeceasedFormIntent.Photo.PhotoPickerResult("portraits/tmp/source-1"))
+        assertFalse(subject.state.photo.isPicking)
+        assertEquals(DeceasedFormEffect.Photo.NavigateToPortraitCrop("portraits/tmp/source-1"), subject.effects.last())
+
+        send(subject, DeceasedFormIntent.Photo.PortraitCropResult("portraits/tmp/a.jpg"))
+        send(subject, DeceasedFormIntent.Photo.PortraitCropResult("portraits/tmp/b.jpg"))
+
+        assertEquals("portraits/tmp/b.jpg", subject.state.photo.pendingTmpPath)
+        assertEquals(listOf("portraits/tmp/a.jpg"), subject.portraits.deleted)
+        assertTrue(subject.state.hasChanges)
+    }
+
+    @Test
+    fun `F04-20 a new deceased with a photo saves the committed photo and reports it`() = formTest(args = prefill, deceasedList = emptyList()) { subject ->
+        send(
+            subject,
+            DeceasedFormIntent.Field.ChangeFullName("Nguyễn Thị Lan"),
+            DeceasedFormIntent.Field.SelectRelation(RelationValue.PATERNAL_GRANDMOTHER),
+            DeceasedFormIntent.Photo.PortraitCropResult("portraits/tmp/a.jpg"),
+            DeceasedFormIntent.Form.ConfirmSave,
+        )
+
+        assertEquals("portraits/1.jpg", subject.deceased.all.value.single().photoPath)
+        assertEquals(true, subject.analytics.events.single().second["has_photo"])
+    }
+
+    @Test
+    fun `removing the saved photo can be undone`() = formTest(args = DeceasedFormArgs(deceasedId = 1)) { subject ->
+        send(subject, DeceasedFormIntent.Photo.ShowPortraitSheet, DeceasedFormIntent.Photo.RemovePhoto)
+
+        assertNull(subject.state.photo.currentPath)
+        assertEquals("portraits/tmp/1.jpg", subject.state.photo.trashPath)
+        assertFalse(subject.state.photo.showPortraitSheet)
+        assertEquals(DeceasedFormEffect.Photo.ShowMessage, subject.effects.last())
+
+        send(subject, DeceasedFormIntent.Photo.UndoRemovePhotoResult(isUndone = true))
+
+        assertEquals("portraits/1.jpg", subject.state.photo.photoPath)
+        assertNull(subject.state.photo.trashPath)
+    }
+
+    @Test
+    fun `saving after removing the photo clears it and deletes the trash`() = formTest(args = DeceasedFormArgs(deceasedId = 1)) { subject ->
+        send(
+            subject,
+            DeceasedFormIntent.Photo.RemovePhoto,
+            DeceasedFormIntent.Photo.UndoRemovePhotoResult(isUndone = false),
+            DeceasedFormIntent.Form.ConfirmSave,
+        )
+
+        assertNull(subject.deceased.all.value.single().photoPath)
+        assertEquals(listOf("portraits/tmp/1.jpg"), subject.portraits.deleted)
+    }
+
+    @Test
+    fun `F04-17 discarding drops the new photo`() = formTest { subject ->
+        send(
+            subject,
+            DeceasedFormIntent.Photo.PortraitCropResult("portraits/tmp/a.jpg"),
+            DeceasedFormIntent.Form.NavigateBack,
+            DeceasedFormIntent.Form.ConfirmDiscard,
+        )
+
+        assertEquals(listOf("portraits/tmp/a.jpg"), subject.portraits.deleted)
+        assertEquals(DeceasedFormEffect.Form.NavigateBack(), subject.effects.last())
     }
 }

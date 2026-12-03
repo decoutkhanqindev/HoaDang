@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -30,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,31 +40,44 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLunarDateSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRejectHapticEffect
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReminderSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSelectField
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextArea
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextField
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_blank
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_crop
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_convert
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_image
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_trash
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
 import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.AnniversaryKindValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.RelationValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.labelRes
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.relationLabel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.DatePickerModeValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.DatePickerUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.columns
@@ -79,9 +94,12 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.timeLabel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormState
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedPhotoState
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_final
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_memorial_first
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_change_photo
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_crop_photo
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_custom_relation
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_death_date
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_death_date_solar
@@ -104,6 +122,19 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_kin
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_note
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_note_count
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_note_placeholder
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_description
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_hint
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_other
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_other_note
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_recrop
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_recrop_note
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_remove
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_remove_note
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_saved_hint
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_sheet_close
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_sheet_title
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_photo_sheet_title_plain
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_pick_photo
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_relation
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_relation_other
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_reminder
@@ -115,6 +146,7 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_thi
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_title_add
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.deceased_form_title_edit
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_title
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -125,8 +157,10 @@ fun DeceasedFormContent(
     state: DeceasedFormState,
     onIntent: (DeceasedFormIntent) -> Unit,
     modifier: Modifier = Modifier,
+    toastState: AppToastState = rememberAppToastState(),
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    val relation = state.fields.relation?.let { relationLabel(it, state.fields.customRelation, "") }?.takeIf { it.isNotBlank() }
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
     val fields = state.fields
     val nameRequester = remember { BringIntoViewRequester() }
@@ -168,6 +202,7 @@ fun DeceasedFormContent(
                     .windowInsetsPadding(WindowInsets.navigationBars),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                PhotoBlock(photo = state.photo, relation = relation, onIntent = onIntent)
                 AppTextField(
                     label = stringResource(Res.string.deceased_form_full_name),
                     value = fields.fullName,
@@ -227,6 +262,14 @@ fun DeceasedFormContent(
         }
         DatePickerSheet(picker = state.date.picker, onIntent = onIntent)
         ReminderSheet(sheet = state.reminderSheet, onIntent = onIntent)
+        PortraitSheet(isVisible = state.photo.showPortraitSheet, relation = relation, onIntent = onIntent)
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(16.dp),
+        )
         AppConfirmSheet(
             isVisible = state.showDiscardConfirm,
             title = stringResource(Res.string.deceased_form_discard_title),
@@ -235,6 +278,144 @@ fun DeceasedFormContent(
             onConfirm = { onIntent(DeceasedFormIntent.Form.ConfirmDiscard) },
             onDismiss = { onIntent(DeceasedFormIntent.Form.DismissDiscard) },
             cancelLabel = stringResource(Res.string.deceased_form_discard_cancel),
+        )
+    }
+}
+
+@Composable
+private fun PhotoBlock(
+    photo: DeceasedPhotoState,
+    relation: String?,
+    onIntent: (DeceasedFormIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val hasPhoto = photo.currentPath != null
+
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        AppPortraitFrame(
+            size = 70.dp,
+            photo = photo.image,
+            onClick = {
+                onIntent(if (hasPhoto) DeceasedFormIntent.Photo.ShowPortraitSheet else DeceasedFormIntent.Photo.PickPhoto)
+            },
+            contentDescription = if (hasPhoto) {
+                stringResource(Res.string.deceased_form_photo_description, relation ?: stringResource(Res.string.deceased_form_photo_sheet_title_plain))
+            } else {
+                stringResource(Res.string.deceased_form_pick_photo)
+            },
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Row {
+                if (hasPhoto) {
+                    AppTextButton(
+                        text = stringResource(Res.string.deceased_form_change_photo),
+                        onClick = { onIntent(DeceasedFormIntent.Photo.ShowPortraitSheet) },
+                        leadingIcon = DesignRes.drawable.ic_image,
+                    )
+                    AppTextButton(
+                        text = stringResource(Res.string.deceased_form_crop_photo),
+                        onClick = { onIntent(DeceasedFormIntent.Photo.NavigateToPortraitCrop) },
+                        leadingIcon = DesignRes.drawable.ic_crop,
+                    )
+                } else {
+                    AppTextButton(
+                        text = stringResource(Res.string.deceased_form_pick_photo),
+                        onClick = { onIntent(DeceasedFormIntent.Photo.PickPhoto) },
+                        leadingIcon = DesignRes.drawable.ic_image,
+                        isEnabled = !photo.isPicking,
+                    )
+                }
+            }
+            BasicText(
+                text = stringResource(if (hasPhoto) Res.string.deceased_form_photo_saved_hint else Res.string.deceased_form_photo_hint),
+                color = { c.textMuted },
+                style = BodySmall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PortraitSheet(
+    isVisible: Boolean,
+    relation: String?,
+    onIntent: (DeceasedFormIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+
+    AppSheet(
+        isVisible = isVisible,
+        onDismissRequest = { onIntent(DeceasedFormIntent.Photo.DismissPortraitSheet) },
+    ) {
+        AppSheetHeader(
+            title = relation?.let { stringResource(Res.string.deceased_form_photo_sheet_title, it) }
+                ?: stringResource(Res.string.deceased_form_photo_sheet_title_plain),
+            actionLabel = stringResource(Res.string.deceased_form_photo_sheet_close),
+            onAction = { onIntent(DeceasedFormIntent.Photo.DismissPortraitSheet) },
+        )
+        AppGlass(
+            modifier = Modifier
+                .padding(top = 8.dp, bottom = 16.dp)
+                .fillMaxWidth(),
+            shape = RoundedCornerShape20dp,
+        ) {
+            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                PortraitSheetRow(
+                    title = stringResource(Res.string.deceased_form_photo_other),
+                    subtitle = stringResource(Res.string.deceased_form_photo_other_note),
+                    icon = DesignRes.drawable.ic_image,
+                    titleColor = c.textPrimary,
+                    onClick = { onIntent(DeceasedFormIntent.Photo.PickPhoto) },
+                )
+                PortraitSheetRow(
+                    title = stringResource(Res.string.deceased_form_photo_recrop),
+                    subtitle = stringResource(Res.string.deceased_form_photo_recrop_note),
+                    icon = DesignRes.drawable.ic_crop,
+                    titleColor = c.textPrimary,
+                    onClick = { onIntent(DeceasedFormIntent.Photo.NavigateToPortraitCrop) },
+                )
+                PortraitSheetRow(
+                    title = stringResource(Res.string.deceased_form_photo_remove),
+                    subtitle = stringResource(Res.string.deceased_form_photo_remove_note),
+                    icon = DesignRes.drawable.ic_trash,
+                    titleColor = c.accentRedDeep,
+                    hasDivider = false,
+                    onClick = { onIntent(DeceasedFormIntent.Photo.RemovePhoto) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PortraitSheetRow(
+    title: String,
+    subtitle: String,
+    icon: DrawableResource,
+    titleColor: Color,
+    onClick: () -> Unit,
+    hasDivider: Boolean = true,
+) {
+    val c = LocalAppColors.current
+
+    AppRow(
+        title = title,
+        subtitle = subtitle,
+        icon = icon,
+        titleColor = titleColor,
+        hasDivider = hasDivider,
+        modifier = Modifier
+            .heightIn(min = 61.dp)
+            .onClick(action = onClick),
+    ) {
+        Image(
+            painter = painterResource(DesignRes.drawable.ic_caret_right),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            colorFilter = ColorFilter.tint(c.textMuted),
         )
     }
 }
