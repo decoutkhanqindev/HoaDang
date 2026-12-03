@@ -48,6 +48,7 @@ fun AppTopBar(
     onNavigateBack: (() -> Unit)? = null,
     isLarge: Boolean = false,
     isScrolled: Boolean = false,
+    contentColor: Color = LocalAppColors.current.textPrimary,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val c = LocalAppColors.current
@@ -99,6 +100,7 @@ fun AppTopBar(
                     icon = Res.drawable.ic_caret_left,
                     contentDescription = stringResource(Res.string.action_back),
                     onClick = onNavigateBack,
+                    tint = contentColor,
                 )
             }
 
@@ -108,7 +110,7 @@ fun AppTopBar(
                     .weight(1f)
                     .padding(horizontal = 4.dp)
                     .semantics { heading() },
-                color = c.textPrimary,
+                color = contentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = if (isLarge) HeadlineLarge else HeadlineSmall,

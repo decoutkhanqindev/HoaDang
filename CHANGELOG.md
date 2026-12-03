@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 03/12/2026
 
+### M7 bước 7-5a (máy nhà): màn đọc kinh
+
+- `feature:prayer`: 6.1–6.7 đọc, đọc tiếp, cỡ chữ / nền / giãn dòng / giữ màn hình sáng, mục lục, chia sẻ, báo sai chữ. `core:domain`, `core:data`: cài đặt đọc. Chi tiết `plans/build-log.md` dòng "M7-5a".
+
 ### M7 bước 7-4b, 7-4c (máy nhà): ảnh người đã khuất, sự kiện riêng
 
 - `feature:calendar`: 4.10–4.12 chọn, canh khung, gỡ ảnh; 4.8 thêm / sửa / xoá sự kiện. Luồng 4 xong. Chi tiết `plans/build-log.md` dòng "M7-4b + M7-4c".

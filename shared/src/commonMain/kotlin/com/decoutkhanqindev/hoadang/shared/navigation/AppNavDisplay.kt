@@ -206,7 +206,14 @@ fun AppNavDisplay(
                     screen<PrayerDestination> { dest ->
                         PrayerScreen(backStack, dest.prayerId, dest.dateIso, dest.deceasedId, dest.source)
                     }
-                    screen<ReaderDestination> { dest -> ReaderScreen(backStack, dest.contentType, dest.contentId) }
+                    screen<ReaderDestination> { dest ->
+                        ReaderScreen(
+                            backStack = backStack,
+                            contentType = dest.contentType,
+                            contentId = dest.contentId,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
                     screen<InstrumentDestination> { InstrumentScreen(backStack) }
                     screen<MalaDestination> { MalaScreen(backStack) }
                     screen<SutrasDestination> { SutrasScreen(backStack) }

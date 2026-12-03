@@ -49,7 +49,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObservePrayerFavo
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObserveRecentPrayersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.SearchPrayersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.GetReadableUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReaderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReadingStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReaderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPositionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
@@ -123,6 +125,8 @@ val domainModule = module {
     factoryOf(::ObserveReadingStateUseCase)
     factoryOf(::SaveReadingPositionUseCase)
     factoryOf(::ToggleFavoriteUseCase)
+    factoryOf(::ObserveReaderSettingsUseCase)
+    factoryOf(::SaveReaderSettingsUseCase)
     factoryOf(::ObserveReminderSettingsUseCase)
     factoryOf(::PlanBellsUseCase)
     factoryOf(::SkipMindfulnessBellsUseCase)

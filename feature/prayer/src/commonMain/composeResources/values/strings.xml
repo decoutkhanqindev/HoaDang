@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_toc">Mục lục</string>
+    <string name="reader_settings">Cỡ chữ và nền đọc</string>
+    <string name="reader_more">Thêm, báo sai chữ</string>
+    <string name="reader_part_eyebrow">PHẦN %1$d/%2$d · %3$s</string>
+    <string name="reader_part_progress">phần %1$d/%2$d</string>
+    <string name="reader_resume_line">Lần trước đọc tới phần %1$d: %2$s</string>
+    <string name="reader_resume_from_start">Đọc từ đầu</string>
+    <string name="reader_resume_continue">Tiếp tục</string>
+    <string name="reader_share_paragraph">Chia sẻ đoạn đang đọc</string>
+    <string name="reader_share_text">%1$s\n— %2$s</string>
+    <string name="reader_toc_subtitle">%1$s · %2$d phần</string>
+    <string name="reader_toc_reading">đang đọc</string>
+    <string name="reader_load_failed">Chưa mở được bài đọc</string>
+    <string name="reader_retry">Thử lại</string>
+    <string name="reader_item_missing">Mục này không còn</string>
+    <string name="report_source_line">%1$s · đoạn %2$d</string>
+    <string name="report_code_line">Gửi kèm mã bài %1$s và bản nội dung %2$s. Không cần tài khoản.</string>
+    <string name="report_email_subject">[Hoa Đăng] Báo sai chữ %1$s</string>
+    <string name="report_email_body">Mã bài: %1$s\nBản nội dung: %2$s\nĐoạn: %3$s\n\n%4$s\n\nChỗ sai và chữ đúng: %5$s</string>
+    <string name="report_no_email_app">Máy chưa có ứng dụng email. Dùng biểu mẫu nhé.</string>
+    <string name="report_form_unavailable">Chưa mở được biểu mẫu, thử lại sau</string>
+</resources>

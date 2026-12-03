@@ -3,6 +3,10 @@ package com.decoutkhanqindev.hoadang.core.data
 import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
 import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
 import com.decoutkhanqindev.hoadang.core.data.repository.PracticeSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.ReaderSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.domain.model.ReaderBackground
+import com.decoutkhanqindev.hoadang.core.domain.model.ReaderLineSpacing
+import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
@@ -134,5 +138,37 @@ class SettingsRepositoriesTest {
         assertEquals(54, saved.mala.beadsPerRound)
         assertEquals("Câu riêng", saved.mala.customPhrase)
         assertEquals(MalaProgress(20, 2, true), saved.malaProgress)
+    }
+
+    @Test
+    fun `reader settings read the defaults, store each value and fall back on unknown ids`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = ReaderSettingsRepositoryImpl(manager)
+
+        assertEquals(ReaderSettings(), repository.observeReaderSettings().first())
+
+        val changed = ReaderSettings(
+            fontStep = 4,
+            background = ReaderBackground.IVORY,
+            lineSpacing = ReaderLineSpacing.EXTRA_WIDE,
+            isKeepScreenOn = false,
+        )
+        repository.saveReaderSettings(changed)
+
+        assertEquals(changed, repository.observeReaderSettings().first())
+
+        val unknown = DataStoreManager(
+            FakePreferencesDataStore(
+                mutablePreferencesOf(
+                    stringPreferencesKey("display") to
+                        """{"readerBackground":"sepia","readerFontStep":9,"readerLineSpacing":"huge"}""",
+                ),
+            ),
+            backgroundScope,
+        )
+        assertEquals(
+            ReaderSettings(fontStep = 4),
+            ReaderSettingsRepositoryImpl(unknown).observeReaderSettings().first(),
+        )
     }
 }

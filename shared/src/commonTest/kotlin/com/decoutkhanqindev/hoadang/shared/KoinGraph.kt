@@ -13,6 +13,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.ReaderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReadingStateRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.SutraRepository
@@ -66,7 +67,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObservePrayerFavo
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.ObserveRecentPrayersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.SearchPrayersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.GetReadableUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReaderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReadingStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReaderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPositionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
@@ -125,6 +128,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     PersonalEventRepository::class,
     PracticeRepository::class,
     PrayerRepository::class,
+    ReaderSettingsRepository::class,
     ReadingStateRepository::class,
     ReminderSettingsRepository::class,
     SutraRepository::class,
@@ -181,6 +185,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveReadingStateUseCase::class,
     SaveReadingPositionUseCase::class,
     ToggleFavoriteUseCase::class,
+    ObserveReaderSettingsUseCase::class,
+    SaveReaderSettingsUseCase::class,
     ObserveReminderSettingsUseCase::class,
     PlanBellsUseCase::class,
     SkipMindfulnessBellsUseCase::class,
