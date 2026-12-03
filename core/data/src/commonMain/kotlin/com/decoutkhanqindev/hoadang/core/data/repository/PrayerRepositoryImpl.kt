@@ -10,10 +10,12 @@ import com.decoutkhanqindev.hoadang.core.database.entity.ReadingStateEntity
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlin.time.Instant
 
 internal class PrayerRepositoryImpl(
     private val contentPackLoader: ContentPackLoader,
@@ -45,9 +47,16 @@ internal class PrayerRepositoryImpl(
             .map { states -> prayersOf(states.map(ReadingStateEntity::contentId)) }
             .orFallback(this, emptyList())
 
-    override fun observeRecent(limit: Int): Flow<List<Prayer>> =
+    override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> =
         readingStateDao.observeRecent(type, limit)
-            .map { states -> prayersOf(states.map(ReadingStateEntity::contentId)) }
+            .map { states ->
+                val byId = prayersOf(states.map(ReadingStateEntity::contentId)).associateBy { it.id }
+                states.mapNotNull { state ->
+                    val prayer = byId[state.contentId] ?: return@mapNotNull null
+                    val openedAt = state.lastOpenedAtMillis ?: return@mapNotNull null
+                    RecentPrayer(prayer, Instant.fromEpochMilliseconds(openedAt))
+                }
+            }
             .orFallback(this, emptyList())
 
     private suspend fun prayersOf(ids: List<String>): List<Prayer> = readPack(contentPackLoader, emptyList()) { pack ->

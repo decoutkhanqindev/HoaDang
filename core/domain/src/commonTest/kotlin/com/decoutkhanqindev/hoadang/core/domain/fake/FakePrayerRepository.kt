@@ -3,9 +3,11 @@ package com.decoutkhanqindev.hoadang.core.domain.fake
 import com.decoutkhanqindev.hoadang.core.common.foldVietnamese
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import kotlin.time.Instant
 
 class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : PrayerRepository {
     var searchCount = 0
@@ -25,5 +27,5 @@ class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : Pr
 
     override fun observeFavorites(): Flow<List<Prayer>> = flowOf(emptyList())
 
-    override fun observeRecent(limit: Int): Flow<List<Prayer>> = flowOf(prayers.take(limit))
+    override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> = flowOf(prayers.take(limit).map { RecentPrayer(it, Instant.fromEpochMilliseconds(0)) })
 }

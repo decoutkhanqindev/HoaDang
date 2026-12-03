@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -37,6 +38,7 @@ fun AppSearchField(
     onQueryChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
+    onSearch: () -> Unit = {},
 ) {
     val c = LocalAppColors.current
 
@@ -48,6 +50,7 @@ fun AppSearchField(
             .semantics { contentDescription = placeholder },
         textStyle = BodyLargeMedium.copy(color = c.textPrimary),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         singleLine = true,
         cursorBrush = SolidColor(c.primaryMain),
         decorationBox = { innerTextField ->

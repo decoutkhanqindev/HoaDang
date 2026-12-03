@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.shared
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.PrayerCategoryViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.ReaderViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
@@ -28,5 +29,6 @@ class KoinGraphHostTest {
         assertEquals(emptySet(), koin.unresolved(graphTypes))
         koin.get<DayDetailViewModel> { parametersOf("2026-12-01") }
         koin.get<ReaderViewModel> { parametersOf("sutra", "kinh_a_di_da") }
+        koin.get<PrayerCategoryViewModel> { parametersOf("hang_thang") }
     }
 }

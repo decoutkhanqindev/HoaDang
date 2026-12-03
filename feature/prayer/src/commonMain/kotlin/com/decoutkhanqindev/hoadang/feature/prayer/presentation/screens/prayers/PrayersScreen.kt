@@ -1,28 +1,49 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers
 
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
-import com.decoutkhanqindev.hoadang.core.ui.TemporaryScreen
+import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
+import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.state.PrayersEffect
+import org.koin.compose.viewmodel.koinViewModel
 
-// TODO: replace with the real screen (F07, 5.4)
 @Composable
 fun PrayersScreen(
     backStack: NavBackStack<NavKey>,
     onSelectTab: (MainTabValue) -> Unit,
 ) {
-    TemporaryScreen(
-        destination = AppDestination.PrayersDestination,
-        links = listOf(
-            AppDestination.PrayerSearchDestination,
-            AppDestination.PrayerCategoryDestination("hang_thang"),
-            MainTabValue.FESTIVALS.destination,
-        ),
-        onOpen = { destination ->
-            val tab = MainTabValue.entries.firstOrNull { it.destination == destination }
-            if (tab != null) onSelectTab(tab) else backStack.add(destination)
-        },
+    val viewModel = koinViewModel<PrayersViewModel>()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val tag = LocalTag.current
+    val scrollState = rememberScrollState()
+
+    LaunchedWithLifecycleEffect {
+        viewModel.effect.collectCatching(
+            block = { effect ->
+                when (effect) {
+                    PrayersEffect.NavigateToSearch -> backStack.add(AppDestination.PrayerSearchDestination)
+                    is PrayersEffect.NavigateToPrayer ->
+                        backStack.add(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
+                    is PrayersEffect.NavigateToCategory ->
+                        backStack.add(AppDestination.PrayerCategoryDestination(effect.categoryId))
+                    PrayersEffect.NavigateToFestivals -> onSelectTab(MainTabValue.FESTIVALS)
+                }
+            },
+            catch = { e -> log(tag).e(e) { "Prayers effect failed" } },
+        )
+    }
+
+    PrayersContent(
+        state = state,
+        onIntent = viewModel::onIntent,
+        scrollState = scrollState,
     )
 }

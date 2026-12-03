@@ -40,6 +40,7 @@ import kotlinx.datetime.plus
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import kotlinx.coroutines.flow.map
@@ -213,7 +214,7 @@ class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : Pr
 
     override fun observeFavorites(): Flow<List<Prayer>> = flowOf(emptyList())
 
-    override fun observeRecent(limit: Int): Flow<List<Prayer>> = flowOf(emptyList())
+    override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> = flowOf(emptyList())
 }
 
 class FakeReminderScheduler : ReminderScheduler {

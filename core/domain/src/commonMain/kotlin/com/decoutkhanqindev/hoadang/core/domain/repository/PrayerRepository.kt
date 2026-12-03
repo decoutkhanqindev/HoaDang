@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.core.domain.repository
 
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import kotlinx.coroutines.flow.Flow
 
 interface PrayerRepository {
@@ -15,5 +16,5 @@ interface PrayerRepository {
 
     fun observeFavorites(): Flow<List<Prayer>>
 
-    fun observeRecent(limit: Int): Flow<List<Prayer>>
+    fun observeRecent(limit: Int): Flow<List<RecentPrayer>>
 }

@@ -65,7 +65,7 @@ private fun festivalViewModel(
         override suspend fun get(id: String) = prayers[id]
         override suspend fun search(foldedQuery: String) = emptyList<com.decoutkhanqindev.hoadang.core.domain.model.Prayer>()
         override fun observeFavorites() = flowOf(emptyList<com.decoutkhanqindev.hoadang.core.domain.model.Prayer>())
-        override fun observeRecent(limit: Int) = flowOf(emptyList<com.decoutkhanqindev.hoadang.core.domain.model.Prayer>())
+        override fun observeRecent(limit: Int) = flowOf(emptyList<com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer>())
     }
     val reminderSettingsRepo = FakeReminderSettingsRepository()
     val contentRepo = FakeContentRepository()

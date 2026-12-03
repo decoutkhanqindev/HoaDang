@@ -36,6 +36,8 @@ private val VIETNAMESE_FOLD_MAP = mapOf(
 
 private val COMBINING_MARKS = '\u0300'..'\u036F'
 
+fun Char.foldVietnamese(): Char = VIETNAMESE_FOLD_MAP[this] ?: lowercaseChar()
+
 fun String.foldVietnamese(): String {
     val result = StringBuilder(length)
     var pendingSpace = false
@@ -46,7 +48,7 @@ fun String.foldVietnamese(): String {
             else -> {
                 if (pendingSpace) result.append(' ')
                 pendingSpace = false
-                result.append(VIETNAMESE_FOLD_MAP[char] ?: char.lowercaseChar())
+                result.append(char.foldVietnamese())
             }
         }
     }

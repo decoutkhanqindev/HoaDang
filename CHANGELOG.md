@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 03/12/2026
 
+### M7 bước 7-5b (máy nhà): thư viện văn khấn
+
+- `feature:prayer`: 5.4 Văn khấn, 5.5–5.6 tìm không dấu, 5.7 nhóm có tim yêu thích. `core:domain`: bài đọc gần đây kèm thời điểm đọc. Chi tiết `plans/build-log.md` dòng "M7-5b".
+
 ### M7 bước 7-5a (máy nhà): màn đọc kinh
 
 - `feature:prayer`: 6.1–6.7 đọc, đọc tiếp, cỡ chữ / nền / giãn dòng / giữ màn hình sáng, mục lục, chia sẻ, báo sai chữ. `core:domain`, `core:data`: cài đặt đọc. Chi tiết `plans/build-log.md` dòng "M7-5a".

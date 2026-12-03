@@ -8,13 +8,11 @@ import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
-import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReadingState
 import com.decoutkhanqindev.hoadang.core.domain.model.Sutra
 import com.decoutkhanqindev.hoadang.core.domain.model.SutraPart
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
-import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReaderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReadingStateRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.SutraRepository
@@ -41,7 +39,9 @@ internal class FakeReaderSettingsRepository(settings: ReaderSettings = ReaderSet
     }
 }
 
-internal class FakeReadingStateRepository : ReadingStateRepository {
+internal class FakeReadingStateRepository(
+    val favoriteIds: MutableStateFlow<Set<String>> = MutableStateFlow(emptySet()),
+) : ReadingStateRepository {
     val states = MutableStateFlow<Map<String, ReadingState>>(emptyMap())
     val saved = mutableListOf<Pair<Int, Int>>()
 
@@ -52,7 +52,9 @@ internal class FakeReadingStateRepository : ReadingStateRepository {
         states.value += contentId to ReadingState(contentType, contentId, partIndex, offset, isFavorite = false, lastOpenedAt = null)
     }
 
-    override suspend fun toggleFavorite(contentType: ContentType, contentId: String) = Unit
+    override suspend fun toggleFavorite(contentType: ContentType, contentId: String) {
+        favoriteIds.value = if (contentId in favoriteIds.value) favoriteIds.value - contentId else favoriteIds.value + contentId
+    }
 
     override fun observeInProgress(): Flow<ReadingState?> = flowOf(null)
 }
@@ -67,20 +69,6 @@ internal class FakeSutraRepository(private val sutras: List<Sutra>) : SutraRepos
     override suspend fun get(id: String): Sutra? = sutras.firstOrNull { it.id == id }
 
     override fun observeFavorites(): Flow<List<Sutra>> = flowOf(emptyList())
-}
-
-private class EmptyPrayerRepository : PrayerRepository {
-    override suspend fun categories(): List<ContentCategory> = emptyList()
-
-    override suspend fun byCategory(categoryId: String): List<Prayer> = emptyList()
-
-    override suspend fun search(foldedQuery: String): List<Prayer> = emptyList()
-
-    override suspend fun get(id: String): Prayer? = null
-
-    override fun observeFavorites(): Flow<List<Prayer>> = flowOf(emptyList())
-
-    override fun observeRecent(limit: Int): Flow<List<Prayer>> = flowOf(emptyList())
 }
 
 private class FixedContentRepository : ContentRepository {
@@ -138,7 +126,7 @@ internal fun readerViewModel(
 ) = ReaderViewModel(
     contentType = "sutra",
     contentId = contentId,
-    getReadableUseCase = GetReadableUseCase(EmptyPrayerRepository(), FakeSutraRepository(sutras), FixedContentRepository()),
+    getReadableUseCase = GetReadableUseCase(FakePrayerRepository(), FakeSutraRepository(sutras), FixedContentRepository()),
     observeReadingStateUseCase = ObserveReadingStateUseCase(readingStates),
     saveReadingPositionUseCase = SaveReadingPositionUseCase(readingStates),
     observeReaderSettingsUseCase = ObserveReaderSettingsUseCase(settings),

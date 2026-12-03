@@ -23,6 +23,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
@@ -164,7 +165,7 @@ class FakePrayerRepository(
 
     override fun observeFavorites(): Flow<List<Prayer>> = flowOf(emptyList())
 
-    override fun observeRecent(limit: Int): Flow<List<Prayer>> = flowOf(emptyList())
+    override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> = flowOf(emptyList())
 }
 
 class FakePermissionManager(status: PermissionStatus = PermissionStatus.GRANTED) : PermissionManager {
