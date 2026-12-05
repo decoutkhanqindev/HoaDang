@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.DevoteeSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -80,6 +81,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUs
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraUseCase
@@ -124,6 +126,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     CalendarRepository::class,
     ContentRepository::class,
     DeceasedRepository::class,
+    DevoteeSettingsRepository::class,
     MeditationSettingsRepository::class,
     MindfulnessSettingsRepository::class,
     OccasionRepository::class,
@@ -197,6 +200,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     CompleteOnboardingUseCase::class,
     HideReminderCardUseCase::class,
     ObserveAppShellSettingsUseCase::class,
+    ObserveDevoteeInfoUseCase::class,
     ObserveLaunchStateUseCase::class,
     GetSutraCategoriesUseCase::class,
     GetSutraUseCase::class,

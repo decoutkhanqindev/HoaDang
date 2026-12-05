@@ -71,7 +71,7 @@ internal class FakeSutraRepository(private val sutras: List<Sutra>) : SutraRepos
     override fun observeFavorites(): Flow<List<Sutra>> = flowOf(emptyList())
 }
 
-private class FixedContentRepository : ContentRepository {
+internal class FixedContentRepository : ContentRepository {
     override suspend fun info(): ContentInfo = ContentInfo(
         packVersion = 1,
         contentVersion = CONTENT_VERSION,

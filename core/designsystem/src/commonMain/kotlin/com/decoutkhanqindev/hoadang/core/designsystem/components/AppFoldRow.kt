@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
@@ -48,6 +49,8 @@ fun AppFoldRow(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    contentColor: Color = LocalAppColors.current.textPrimary,
+    mutedColor: Color = LocalAppColors.current.textMuted,
 ) {
     val c = LocalAppColors.current
     val rotation = animateFloatAsState(
@@ -60,7 +63,7 @@ fun AppFoldRow(
         label = "FoldRotation",
     )
     val iconColor by animateColorAsState(
-        targetValue = if (isExpanded) c.primaryMain else c.textMuted,
+        targetValue = if (isExpanded) c.primaryMain else mutedColor,
         animationSpec = tween(AppMotion.DurationMillis.Quick),
         label = "FoldIconColor",
     )
@@ -83,9 +86,9 @@ fun AppFoldRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f).padding(vertical = 6.dp)) {
-            Text(text = title, color = c.textPrimary, style = BodyLargeBold)
+            Text(text = title, color = contentColor, style = BodyLargeBold)
             if (subtitle != null) {
-                Text(text = subtitle, color = c.textMuted, style = BodySmall)
+                Text(text = subtitle, color = mutedColor, style = BodySmall)
             }
         }
         Spacer(

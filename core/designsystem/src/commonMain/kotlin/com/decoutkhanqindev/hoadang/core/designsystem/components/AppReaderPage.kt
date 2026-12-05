@@ -18,24 +18,43 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9EAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEEAlpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C280AAlpha12
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown7A6A52Alpha20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
@@ -44,6 +63,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night0D1524Alpha90
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night1A2740Alpha85
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha16
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
@@ -57,7 +77,7 @@ fun AppReaderPage(
     fontStep: Int,
     lineSpacing: AppReaderLineSpacing,
     background: AppReaderBackground,
-    progress: () -> Float,
+    progress: (() -> Float)?,
     progressLabel: String,
     listState: LazyListState,
     modifier: Modifier = Modifier,
@@ -81,6 +101,21 @@ fun AppReaderPage(
         AppReaderBackground.DARK -> NightDDE5F2Alpha16
     }
     val fillColor = if (background == AppReaderBackground.LIGHT) c.primaryMain else subColor
+    val markText = when (background) {
+        AppReaderBackground.LIGHT -> c.primaryDeep
+        AppReaderBackground.IVORY -> Blue163B78
+        AppReaderBackground.DARK -> NightDDE5F2
+    }
+    val markFill = when (background) {
+        AppReaderBackground.LIGHT -> c.surfaceTint
+        AppReaderBackground.IVORY -> Blue1F4E9EAlpha12
+        AppReaderBackground.DARK -> Blue86AAEEAlpha14
+    }
+    val markLine = when (background) {
+        AppReaderBackground.LIGHT -> c.primaryMain
+        AppReaderBackground.IVORY -> Blue1F4E9E
+        AppReaderBackground.DARK -> Blue86AAEE
+    }
     val surface = when (background) {
         AppReaderBackground.LIGHT -> Modifier.appGlass(shape = shape, fill = c.glass80)
         AppReaderBackground.IVORY -> Modifier
@@ -140,40 +175,133 @@ fun AppReaderPage(
                     key = { index, _ -> "${part.id}_$index" },
                     contentType = { _, _ -> "paragraph" },
                 ) { _, paragraph ->
-                    Text(
+                    AppReaderParagraph(
                         text = paragraph,
-                        modifier = Modifier.padding(bottom = 16.dp),
-                        color = textColor,
                         style = paragraphStyle,
+                        color = textColor,
+                        markText = markText,
+                        markFill = markFill,
+                        markLine = markLine,
                     )
                 }
             }
         }
 
-        Row(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Spacer(
+        if (progress != null) {
+            Row(
                 modifier = Modifier
-                    .weight(1f)
-                    .height(3.dp)
-                    .drawBehind {
-                        val radius = CornerRadius(size.height / 2)
-                        drawRoundRect(color = trackColor, cornerRadius = radius)
-                        drawRoundRect(
-                            color = fillColor,
-                            size = size.copy(width = size.width * progress().coerceIn(0f, 1f)),
-                            cornerRadius = radius,
-                        )
-                    },
-            )
-            Text(text = progressLabel, color = subColor, style = LabelLarge)
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Spacer(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(3.dp)
+                        .drawBehind {
+                            val radius = CornerRadius(size.height / 2)
+                            drawRoundRect(color = trackColor, cornerRadius = radius)
+                            drawRoundRect(
+                                color = fillColor,
+                                size = size.copy(width = size.width * progress().coerceIn(0f, 1f)),
+                                cornerRadius = radius,
+                            )
+                        },
+                )
+                Text(text = progressLabel, color = subColor, style = LabelLarge)
+            }
         }
+    }
+}
+
+@Composable
+private fun AppReaderParagraph(
+    text: AnnotatedString,
+    style: TextStyle,
+    color: Color,
+    markText: Color,
+    markFill: Color,
+    markLine: Color,
+) {
+    val marks = remember(text) { text.getStringAnnotations(AppReaderPart.MARK, 0, text.length) }
+    if (marks.isEmpty()) {
+        Text(text = text, modifier = Modifier.padding(bottom = 16.dp), color = color, style = style)
+        return
+    }
+    val styled = remember(text, markText) {
+        AnnotatedString.Builder(text).apply {
+            marks.forEach { addStyle(SpanStyle(color = markText, fontWeight = FontWeight.Bold), it.start, it.end) }
+        }.toAnnotatedString()
+    }
+    val spoken = remember(text) { spokenText(text, marks) }
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+
+    Text(
+        text = styled,
+        modifier = Modifier
+            .padding(bottom = 16.dp)
+            .drawWithCache {
+                val rects = layout?.let { markRects(it, marks, style.fontSize.toPx(), 2.dp.toPx()) }.orEmpty()
+                val radius = CornerRadius(4.dp.toPx())
+                val stroke = 1.5.dp.toPx()
+                val dash = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 2.dp.toPx()))
+                onDrawBehind {
+                    rects.forEach { rect ->
+                        drawRoundRect(color = markFill, topLeft = rect.topLeft, size = rect.size, cornerRadius = radius)
+                        drawLine(
+                            color = markLine,
+                            start = Offset(rect.left, rect.bottom),
+                            end = Offset(rect.right, rect.bottom),
+                            strokeWidth = stroke,
+                            pathEffect = dash,
+                        )
+                    }
+                }
+            }
+            .then(if (spoken != null) Modifier.clearAndSetSemantics { this.text = AnnotatedString(spoken) } else Modifier),
+        color = color,
+        style = style,
+        onTextLayout = { layout = it },
+    )
+}
+
+private fun markRects(
+    layout: TextLayoutResult,
+    marks: List<AnnotatedString.Range<String>>,
+    fontSize: Float,
+    inset: Float,
+): List<Rect> {
+    val length = layout.layoutInput.text.length
+    return marks.flatMap { mark ->
+        val start = mark.start.coerceIn(0, length)
+        val end = mark.end.coerceIn(0, length)
+        if (end <= start) return@flatMap emptyList()
+        (layout.getLineForOffset(start)..layout.getLineForOffset(end - 1)).mapNotNull { line ->
+            val lineEnd = layout.getLineEnd(line, visibleEnd = true)
+            val from = maxOf(start, layout.getLineStart(line))
+            val to = minOf(end, lineEnd)
+            if (to <= from) return@mapNotNull null
+            val left = layout.getHorizontalPosition(from, usePrimaryDirection = true)
+            val right = if (to >= lineEnd) layout.getLineRight(line) else layout.getHorizontalPosition(to, usePrimaryDirection = true)
+            val baseline = layout.getLineBaseline(line)
+            Rect(minOf(left, right) - inset, baseline - fontSize, maxOf(left, right) + inset, baseline + fontSize * 0.3f)
+        }
+    }
+}
+
+private fun spokenText(text: AnnotatedString, marks: List<AnnotatedString.Range<String>>): String? {
+    if (marks.none { it.item.isNotEmpty() }) return null
+    return buildString {
+        var index = 0
+        marks.sortedBy { it.start }.forEach { mark ->
+            if (mark.start < index) return@forEach
+            append(text.text, index, mark.start)
+            append(mark.item.ifEmpty { text.text.substring(mark.start, mark.end) })
+            index = mark.end
+        }
+        append(text.text, index, text.length)
     }
 }
 
@@ -208,7 +336,18 @@ private fun sampleReaderParts(): List<AppReaderPart> = listOf(
         id = "part5",
         eyebrow = "PHẦN 5/7 · BÀI MẪU",
         title = "Phần mẫu 5",
-        paragraphs = (1..4).map { AnnotatedString("Đoạn mẫu $it: chữ giữ chỗ để xem cỡ chữ, giãn dòng và màu nền của trang đọc.") },
+        paragraphs = (1..3).map { AnnotatedString("Đoạn mẫu $it: chữ giữ chỗ để xem cỡ chữ, giãn dòng và màu nền của trang đọc.") } +
+            buildAnnotatedString {
+                append("Đoạn mẫu 4 có chỗ điền ")
+                pushStringAnnotation(AppReaderPart.MARK, "")
+                append("mùng 1 tháng 11 năm Bính Ngọ")
+                pop()
+                append(", chỗ thiếu ")
+                pushStringAnnotation(AppReaderPart.MARK, "chưa có")
+                append("…")
+                pop()
+                append(".")
+            },
     ),
 )
 

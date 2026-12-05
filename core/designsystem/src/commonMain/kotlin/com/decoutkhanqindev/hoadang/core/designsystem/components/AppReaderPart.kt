@@ -7,4 +7,8 @@ data class AppReaderPart(
     val eyebrow: String?,
     val title: String?,
     val paragraphs: List<AnnotatedString>,
-)
+) {
+    companion object {
+        const val MARK = "app_reader_mark"
+    }
+}

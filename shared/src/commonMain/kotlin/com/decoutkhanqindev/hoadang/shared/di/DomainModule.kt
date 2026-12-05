@@ -62,6 +62,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUs
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraUseCase
@@ -135,6 +136,7 @@ val domainModule = module {
     factoryOf(::CompleteOnboardingUseCase)
     factoryOf(::HideReminderCardUseCase)
     factoryOf(::ObserveAppShellSettingsUseCase)
+    factoryOf(::ObserveDevoteeInfoUseCase)
     factoryOf(::ObserveLaunchStateUseCase)
     factoryOf(::GetSutraCategoriesUseCase)
     factoryOf(::GetSutraUseCase)

@@ -1,5 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.di
 
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.PrayerCategoryViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.PrayersViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.PrayerSearchViewModel
@@ -43,6 +45,26 @@ val featurePrayerModule = module {
             saveReadingPositionUseCase = get(),
             observeReaderSettingsUseCase = get(),
             saveReaderSettingsUseCase = get(),
+        )
+    }
+    viewModel { (args: PrayerArgs) ->
+        PrayerViewModel(
+            args = args,
+            getPrayersByIdsUseCase = get(),
+            getPrayerUseCase = get(),
+            getPrayerCategoriesUseCase = get(),
+            getContentInfoUseCase = get(),
+            observeDevoteeInfoUseCase = get(),
+            observeReadingStateUseCase = get(),
+            saveReadingPositionUseCase = get(),
+            toggleFavoriteUseCase = get(),
+            observeReaderSettingsUseCase = get(),
+            saveReaderSettingsUseCase = get(),
+            observeMonthGridUseCase = get(),
+            getLunarMonthGridUseCase = get(),
+            analytics = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
         )
     }
 }

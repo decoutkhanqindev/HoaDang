@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 05/12/2026
+
+### M7 bước 7-5c (máy nhà): lời khấn
+
+- `feature:prayer`: 5.8 lời khấn điền sẵn ngày âm, họ tên, địa chỉ, đổi ngày, yêu thích, chia sẻ, báo sai chữ; 5.9 thẻ nhắc thêm người khấn. `core:domain` / `core:data`: đọc thông tin người khấn qua Repository. Chi tiết `plans/build-log.md` dòng "M7-5c".
+
 ## 03/12/2026
 
 ### M7 bước 7-5b (máy nhà): thư viện văn khấn

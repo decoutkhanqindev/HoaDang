@@ -12,6 +12,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.decoutkhanqindev.hoadang.core.data.repository.AppShellSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.DevoteeSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeInfo
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
@@ -169,6 +171,25 @@ class SettingsRepositoriesTest {
         assertEquals(
             ReaderSettings(fontStep = 4),
             ReaderSettingsRepositoryImpl(unknown).observeReaderSettings().first(),
+        )
+    }
+
+    @Test
+    fun `devotee info is empty by default and trims the stored name and address`() = runTest {
+        val empty = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        assertEquals(DevoteeInfo("", ""), DevoteeSettingsRepositoryImpl(empty).observeDevoteeInfo().first())
+
+        val stored = DataStoreManager(
+            FakePreferencesDataStore(
+                mutablePreferencesOf(
+                    stringPreferencesKey("devotee") to """{"fullName":" Nguyễn Văn An ","address":"Hà Nội "}""",
+                ),
+            ),
+            backgroundScope,
+        )
+        assertEquals(
+            DevoteeInfo("Nguyễn Văn An", "Hà Nội"),
+            DevoteeSettingsRepositoryImpl(stored).observeDevoteeInfo().first(),
         )
     }
 }

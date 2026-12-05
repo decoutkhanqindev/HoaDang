@@ -66,6 +66,8 @@
     <string name="reader_line_spacing_wide">Rộng</string>
     <string name="reader_line_spacing_extra_wide">Rất rộng</string>
     <string name="reader_more_title">Thêm</string>
+    <string name="reader_resume_from_start">Đọc từ đầu</string>
+    <string name="reader_resume_continue">Tiếp tục</string>
     <string name="report_typo_title">Báo sai chữ</string>
     <string name="report_typo_note_label">Chỗ sai và chữ đúng</string>
     <string name="report_typo_note_placeholder">Ví dụ: chữ “khổ ách” bị in thành “khổ ác”</string>

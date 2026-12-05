@@ -1,77 +1,53 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderError
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderMoreSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderPage
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderPart
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderResumeCard
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderSettingsSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReportTypoSheet
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bookmark_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_dots_three_vertical
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_list_bullets
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_text_aa
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperEFE6D2Alpha90
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF7F1E2Alpha90
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape22dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.core.ui.ReaderBackdrop
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReaderIndex
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReadingPositionUiModel
-import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ResumeUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.components.TocSheet
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderState
@@ -80,8 +56,6 @@ import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_load_failed
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_more
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_part_eyebrow
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_part_progress
-import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_resume_continue
-import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_resume_from_start
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_resume_line
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_retry
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_settings
@@ -89,11 +63,9 @@ import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_share_paragr
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.reader_toc
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.report_code_line
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.report_source_line
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
@@ -146,8 +118,12 @@ fun ReaderContent(
                 }
             }
             when {
-                state.hasError -> ErrorPage(onRetry = { onIntent(ReaderIntent.Retry) })
-                state.isLoading -> LoadingPage()
+                state.hasError -> AppReaderError(
+                    text = stringResource(Res.string.reader_load_failed),
+                    retryText = stringResource(Res.string.reader_retry),
+                    onRetry = { onIntent(ReaderIntent.Retry) },
+                )
+                state.isLoading -> AppReaderLoading()
                 else -> ReaderPage(state = state, onIntent = onIntent, listState = listState)
             }
         }
@@ -158,35 +134,6 @@ fun ReaderContent(
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(16.dp),
-        )
-    }
-}
-
-@Composable
-private fun ReaderBackdrop(background: AppReaderBackground) {
-    val c = LocalAppColors.current
-
-    LotusBackdrop(
-        spot = LotusSpot(
-            redX = 250.dp,
-            redY = 200.dp,
-            redSize = 200.dp,
-            blueX = (-120).dp,
-            blueY = 560.dp,
-            blueSize = 180.dp,
-        ),
-    )
-    when (background) {
-        AppReaderBackground.LIGHT -> Unit
-        AppReaderBackground.IVORY -> Spacer(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(0f to PaperEFE6D2Alpha90, 1f to PaperF7F1E2Alpha90)),
-        )
-        AppReaderBackground.DARK -> Spacer(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Brush.radialGradient(0f to c.nightGlow, 1f to c.nightGround, radius = 900f)),
         )
     }
 }
@@ -267,10 +214,11 @@ private fun ReaderPage(
         listState = listState,
         header = if (resume != null) {
             {
-                ResumeCard(
-                    resume = resume,
+                AppReaderResumeCard(
+                    line = stringResource(Res.string.reader_resume_line, resume.position.partIndex + 1, resume.partTitle),
                     onReadFromStart = { onIntent(ReaderIntent.Reader.ReadFromStart) },
                     onContinue = { onIntent(ReaderIntent.Reader.ContinueReading) },
+                    modifier = Modifier.padding(bottom = 18.dp),
                 )
             }
         } else {
@@ -282,124 +230,6 @@ private fun ReaderPage(
 private fun LazyListState.readingPosition(index: ReaderIndex, headerCount: Int): ReadingPositionUiModel {
     val first = layoutInfo.visibleItemsInfo.firstOrNull() ?: return ReadingPositionUiModel.START
     return index.positionAt(first.index - headerCount, firstVisibleItemScrollOffset, first.size)
-}
-
-@Composable
-private fun ResumeCard(
-    resume: ResumeUiModel,
-    onReadFromStart: () -> Unit,
-    onContinue: () -> Unit,
-) {
-    val c = LocalAppColors.current
-
-    AppGlass(
-        modifier = Modifier
-            .padding(bottom = 18.dp)
-            .fillMaxWidth(),
-        shape = RoundedCornerShape18dp,
-        tint = AppGlassTint.PRIMARY,
-    ) {
-        Column(modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 14.dp, bottom = 12.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Image(
-                    painter = painterResource(DesignRes.drawable.ic_bookmark_simple),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(top = 2.dp)
-                        .size(22.dp)
-                        .clearAndSetSemantics {},
-                    colorFilter = ColorFilter.tint(c.primaryMain),
-                )
-                BasicText(
-                    text = stringResource(Res.string.reader_resume_line, resume.position.partIndex + 1, resume.partTitle),
-                    modifier = Modifier.weight(1f),
-                    color = { c.textPrimary },
-                    style = BodyMediumSemiBold,
-                )
-            }
-            Row(
-                modifier = Modifier
-                    .padding(top = 8.dp)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                AppTextButton(
-                    text = stringResource(Res.string.reader_resume_from_start),
-                    onClick = onReadFromStart,
-                    color = c.textBody,
-                )
-                AppPrimaryButton(
-                    text = stringResource(Res.string.reader_resume_continue),
-                    onClick = onContinue,
-                    modifier = Modifier.width(112.dp),
-                    height = 40.dp,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun LoadingPage() {
-    val c = LocalAppColors.current
-    var isVisible by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        delay(300)
-        isVisible = true
-    }
-
-    if (isVisible) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 10.dp)
-                .background(c.glass40, RoundedCornerTopShape22dp)
-                .padding(22.dp)
-                .clearAndSetSemantics {},
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Spacer(
-                modifier = Modifier
-                    .width(180.dp)
-                    .height(26.dp)
-                    .background(c.glass72, RoundedCornerShape18dp),
-            )
-            repeat(5) {
-                Spacer(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(96.dp)
-                        .background(c.glass72, RoundedCornerShape18dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ErrorPage(onRetry: () -> Unit) {
-    val c = LocalAppColors.current
-
-    AppGlass(
-        modifier = Modifier
-            .padding(start = 16.dp, top = 26.dp, end = 16.dp)
-            .fillMaxWidth(),
-        shape = RoundedCornerShape18dp,
-    ) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            BasicText(
-                text = stringResource(Res.string.reader_load_failed),
-                color = { c.textPrimary },
-                style = BodyMediumSemiBold,
-            )
-            AppTextButton(text = stringResource(Res.string.reader_retry), onClick = onRetry)
-        }
-    }
 }
 
 @Composable

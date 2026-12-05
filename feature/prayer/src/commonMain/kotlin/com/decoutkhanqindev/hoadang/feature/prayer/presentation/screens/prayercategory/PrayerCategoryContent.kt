@@ -1,13 +1,10 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,31 +12,25 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFavoriteButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
@@ -47,15 +38,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_heart
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
@@ -73,10 +61,7 @@ import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayer_favorite_rem
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayers_line
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayers_load_failed
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayers_retry
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
 @Composable
 fun PrayerCategoryContent(
@@ -196,51 +181,13 @@ private fun PrayerRow(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        FavoriteButton(title = item.title, isFavorite = item.isFavorite, onToggle = onToggleFavorite)
-    }
-}
-
-@Composable
-private fun FavoriteButton(
-    title: String,
-    isFavorite: Boolean,
-    onToggle: () -> Unit,
-) {
-    val c = LocalAppColors.current
-    val haptic = LocalHaptic.current
-    val isBouncing = LocalMotionLevel.current != MotionLevel.MINIMAL
-    val scope = rememberCoroutineScope()
-    val scale = remember { Animatable(1f) }
-    val label = stringResource(if (isFavorite) Res.string.prayer_favorite_remove else Res.string.prayer_favorite_add, title)
-
-    Box(
-        modifier = Modifier
-            .size(48.dp)
-            .onClick(shape = CircleShape) {
-                haptic(HapticToken.TOGGLE)
-                if (isBouncing) {
-                    scope.launch {
-                        scale.snapTo(1.2f)
-                        scale.animateTo(1f, tween(200))
-                    }
-                }
-                onToggle()
-            }
-            .semantics {
-                role = Role.Button
-                selected = isFavorite
-                contentDescription = label
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Spacer(
-            modifier = Modifier
-                .size(20.dp)
-                .graphicsLayer {
-                    scaleX = scale.value
-                    scaleY = scale.value
-                }
-                .drawIcon(painterResource(DesignRes.drawable.ic_heart)) { if (isFavorite) c.accentRed else c.textFaint },
+        AppFavoriteButton(
+            isFavorite = item.isFavorite,
+            contentDescription = stringResource(
+                if (item.isFavorite) Res.string.prayer_favorite_remove else Res.string.prayer_favorite_add,
+                item.title,
+            ),
+            onToggle = onToggleFavorite,
         )
     }
 }
