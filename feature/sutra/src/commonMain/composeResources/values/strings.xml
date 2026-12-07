@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sutras_title">Tủ kinh</string>
+    <string name="sutras_search">Tìm kinh, chú</string>
+    <string name="sutras_in_progress">Đang đọc dở</string>
+    <string name="sutras_reading_part">Đang đọc phần %1$d/%2$d</string>
+    <string name="sutras_favorites">Yêu thích</string>
+    <string name="sutras_categories">Danh mục</string>
+    <string name="sutras_category_count">%1$d bài</string>
+    <string name="sutras_offline">Toàn bộ kinh, chú đọc được khi không có mạng.</string>
+    <string name="sutras_load_failed">Chưa tải được tủ kinh</string>
+    <string name="sutras_retry">Thử lại</string>
+    <string name="sutra_list_hint">%1$d bài · bản dịch ghi ở trang từng bài</string>
+    <string name="sutra_list_empty">Danh mục này chưa có bài.</string>
+    <string name="sutra_minutes">%1$d phút</string>
+    <string name="sutra_minutes_parts">%1$d phút · %2$d phần</string>
+    <string name="sutra_favorite_add">Thêm %1$s vào Yêu thích</string>
+    <string name="sutra_favorite_remove">Bỏ %1$s khỏi Yêu thích</string>
+    <string name="sutra_favorite_added">Đã thêm vào Yêu thích</string>
+    <string name="sutra_favorite_removed">Đã bỏ khỏi Yêu thích</string>
+    <string name="sutra_favorite_failed">Chưa lưu được Yêu thích, thử lại sau</string>
+    <string name="sutra_share">Chia sẻ</string>
+    <string name="sutra_share_translator">Người dịch: %1$s</string>
+    <string name="sutra_summary">Khoảng %1$d phút</string>
+    <string name="sutra_summary_parts">%1$d phần · khoảng %2$d phút</string>
+    <string name="sutra_source">Nguồn bản dịch</string>
+    <string name="sutra_translator">Người dịch</string>
+    <string name="sutra_reviewer">Người duyệt</string>
+    <string name="sutra_content_version">Bản nội dung</string>
+    <string name="sutra_content_version_value">%1$s · %2$s</string>
+    <string name="sutra_parts">Các phần</string>
+    <string name="sutra_read">Đọc</string>
+    <string name="sutra_read_continue">Đọc tiếp</string>
+    <string name="sutra_load_failed">Chưa mở được bài kinh</string>
+    <string name="sutra_missing">Bài kinh này không còn</string>
+    <string name="sutra_search_count">%1$d bài · gõ không dấu cũng tìm được</string>
+    <string name="sutra_search_line">%1$s · %2$s</string>
+    <string name="sutra_search_empty_title">Chưa có bài phù hợp</string>
+    <string name="sutra_search_empty_text">Thử từ khác, hoặc xem theo danh mục bên dưới.</string>
+</resources>

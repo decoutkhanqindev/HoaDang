@@ -35,6 +35,7 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -54,7 +55,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_heart
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
@@ -63,7 +63,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
@@ -132,9 +131,10 @@ fun PrayersContent(
                 selectedIndex = 1,
                 onSelect = { index -> if (index == 0) onIntent(PrayersIntent.NavigateToFestivals) },
             )
-            SearchStub(
-                modifier = Modifier.padding(top = 10.dp),
+            AppSearchStub(
+                label = stringResource(Res.string.prayers_search),
                 onClick = { onIntent(PrayersIntent.NavigateToSearch) },
+                modifier = Modifier.padding(top = 10.dp),
             )
 
             when {
@@ -175,37 +175,6 @@ fun PrayersContent(
                 onClick = { onIntent(PrayersIntent.NavigateToSearch) },
             )
         }
-    }
-}
-
-@Composable
-private fun SearchStub(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val c = LocalAppColors.current
-    val label = stringResource(Res.string.prayers_search)
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = 52.dp)
-            .appGlass(RoundedCornerShape26dp, blurRadius = 14.dp, hasShadow = false)
-            .onClick(shape = RoundedCornerShape26dp, action = onClick)
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                contentDescription = label
-            }
-            .padding(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Spacer(
-            modifier = Modifier
-                .size(22.dp)
-                .drawIcon(painterResource(DesignRes.drawable.ic_magnifying_glass)) { c.primaryMain },
-        )
-        BasicText(text = label, color = { c.textMuted }, style = BodyLarge)
     }
 }
 

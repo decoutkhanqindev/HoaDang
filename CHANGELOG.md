@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 07/12/2026
+
+### M7 bước 7-6 (máy nhà): tủ kinh
+
+- `feature:sutra`: 8.1 Tủ kinh (đang đọc dở, yêu thích, danh mục), 8.2 danh sách theo danh mục có tim, 8.3 trang bài kinh (nguồn bản dịch, các phần, Đọc / Đọc tiếp, chia sẻ), 8.4 tìm không dấu. `core:designsystem`: `AppSearchStub`, `AppLinkChip`, `AppSearchResultRow` dùng chung với văn khấn; `core:common`: `foldedMatchRanges`. Chi tiết `plans/build-log.md` dòng "M7-6".
+
 ## 05/12/2026
 
 ### M7 bước 7-5c (máy nhà): lời khấn

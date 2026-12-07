@@ -103,6 +103,8 @@ import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.PrayersViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.PrayerSearchViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras.SutrasViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasearch.SutraSearchViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
 import kotlin.reflect.KClass
 import org.koin.core.Koin
@@ -212,6 +214,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     TodayViewModel::class,
     PrayersViewModel::class,
     PrayerSearchViewModel::class,
+    SutrasViewModel::class,
+    SutraSearchViewModel::class,
 )
 
 internal fun Koin.unresolved(types: List<KClass<*>>): Set<KClass<*>> =

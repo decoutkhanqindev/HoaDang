@@ -32,9 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -42,16 +39,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchField
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchResultRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.highlightMatches
+import com.decoutkhanqindev.hoadang.core.designsystem.components.searchMatchStyle
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -60,8 +56,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -176,7 +170,7 @@ private fun Results(
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
-    val match = SpanStyle(color = c.primaryDeep, fontWeight = FontWeight.Bold, background = c.surfaceTint)
+    val match = searchMatchStyle(c)
     val scroll = painterResource(DesignRes.drawable.ic_hd_scroll)
     val caret = painterResource(DesignRes.drawable.ic_caret_right)
 
@@ -199,65 +193,18 @@ private fun Results(
                     key = { _, result -> result.prayerId },
                     contentType = { _, _ -> "result" },
                 ) { index, result ->
-                    ResultRow(
-                        title = highlight(result.title, result.matchRanges, match),
+                    AppSearchResultRow(
+                        title = highlightMatches(result.title, result.matchRanges, match),
                         subtitle = result.subtitle,
                         hasDivider = index < results.lastIndex,
-                        colors = c,
                         icon = scroll,
                         caret = caret,
+                        colors = c,
                         onClick = { onClick(result) },
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ResultRow(
-    title: AnnotatedString,
-    subtitle: String,
-    hasDivider: Boolean,
-    colors: AppColors,
-    icon: Painter,
-    caret: Painter,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .drawBehind {
-                if (hasDivider) {
-                    val y = size.height - 0.5.dp.toPx()
-                    drawLine(colors.divider, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
-                }
-            }
-            .onClick(action = onClick)
-            .semantics(mergeDescendants = true) { role = Role.Button },
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Spacer(modifier = Modifier.size(24.dp).drawIcon(icon) { colors.primaryMain })
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(1.dp),
-        ) {
-            BasicText(text = title, color = { colors.textPrimary }, style = BodyLargeSemiBold)
-            if (subtitle.isNotEmpty()) BasicText(text = subtitle, color = { colors.textMuted }, style = BodySmall)
-        }
-        Spacer(modifier = Modifier.size(20.dp).drawIcon(caret) { colors.textFaint })
-    }
-}
-
-private fun highlight(title: String, ranges: List<IntRange>, style: SpanStyle): AnnotatedString = buildAnnotatedString {
-    append(title)
-    ranges.forEach { range ->
-        val end = (range.last + 1).coerceAtMost(title.length)
-        if (range.first in 0 until end) addStyle(style, range.first, end)
     }
 }
 

@@ -34,4 +34,23 @@ class VnTextTest {
     fun `foldVietnamese handles mixed Vietnamese text`() {
         assertEquals("nguyen van an", "Nguyễn Văn An".foldVietnamese())
     }
+
+    @Test
+    fun `foldedMatchRanges marks a whole phrase typed without accents on the accented title`() {
+        assertEquals(listOf(0..11), "Văn khấn rằm".foldedMatchRanges("van khan ram"))
+        assertEquals(listOf(0..11), "Văn khấn rằm".foldedMatchRanges("VĂN KHẤN RẰM"))
+    }
+
+    @Test
+    fun `foldedMatchRanges marks separate words where each word starts`() {
+        assertEquals(listOf(4..7, 23..25), "Văn khấn Thần Tài ngày rằm".foldedMatchRanges("khan ram"))
+        assertEquals(listOf(0..2, 4..7), "Văn khấn".foldedMatchRanges("van xyz khan"))
+    }
+
+    @Test
+    fun `foldedMatchRanges merges overlapping words and skips letters inside a word`() {
+        assertEquals(listOf(4..7), "Văn khấn".foldedMatchRanges("kha khan"))
+        assertEquals(emptyList(), "Văn khấn".foldedMatchRanges("an"))
+        assertEquals(emptyList(), "Văn khấn".foldedMatchRanges("  "))
+    }
 }

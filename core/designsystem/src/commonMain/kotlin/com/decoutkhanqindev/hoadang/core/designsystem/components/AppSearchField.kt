@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.core.designsystem.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -16,16 +17,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_clear_text
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
@@ -89,9 +95,38 @@ fun AppSearchField(
 }
 
 @Composable
+fun AppSearchStub(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalAppColors.current
+    val icon = painterResource(Res.drawable.ic_magnifying_glass)
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp)
+            .appGlass(RoundedCornerShape26dp, blurRadius = 14.dp, hasShadow = false)
+            .onClick(shape = RoundedCornerShape26dp, action = onClick)
+            .semantics(mergeDescendants = true) {
+                role = Role.Button
+                contentDescription = label
+            }
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Spacer(modifier = Modifier.size(22.dp).drawIcon(icon) { c.primaryMain })
+        Text(text = label, color = c.textMuted, style = BodyLarge)
+    }
+}
+
+@Composable
 private fun AppSearchFieldSamples() {
     AppSearchField(query = "", onQueryChange = {}, placeholder = "Tìm văn khấn, kinh")
     AppSearchField(query = "rằm", onQueryChange = {}, placeholder = "Tìm văn khấn, kinh")
+    AppSearchStub(label = "Tìm kinh, chú", onClick = {})
 }
 
 @Preview(widthDp = 360)

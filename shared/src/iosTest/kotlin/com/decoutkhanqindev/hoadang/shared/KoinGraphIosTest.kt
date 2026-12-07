@@ -19,6 +19,8 @@ import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.SutraViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutralist.SutraListViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +51,8 @@ class KoinGraphIosTest {
         assertEquals(UNBUILT_ON_IOS, koin.unresolved(graphTypes))
         koin.get<DayDetailViewModel> { parametersOf("2026-12-01") }
         koin.get<PrayerViewModel> { parametersOf(PrayerArgs("van_khan_mung1", null, null, "category")) }
+        koin.get<SutraListViewModel> { parametersOf("kinh") }
+        koin.get<SutraViewModel> { parametersOf("kinh_a_di_da") }
     }
 
     private class GrantedPermissionManager : PermissionManager {

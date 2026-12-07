@@ -7,6 +7,8 @@ import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.Pra
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.PrayerCategoryViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.ReaderViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.SutraViewModel
+import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutralist.SutraListViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.DayDetailViewModel
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import org.junit.After
@@ -33,5 +35,7 @@ class KoinGraphHostTest {
         koin.get<ReaderViewModel> { parametersOf("sutra", "kinh_a_di_da") }
         koin.get<PrayerCategoryViewModel> { parametersOf("hang_thang") }
         koin.get<PrayerViewModel> { parametersOf(PrayerArgs("van_khan_mung1", null, null, "category")) }
+        koin.get<SutraListViewModel> { parametersOf("kinh") }
+        koin.get<SutraViewModel> { parametersOf("kinh_a_di_da") }
     }
 }

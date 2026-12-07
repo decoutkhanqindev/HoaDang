@@ -225,7 +225,13 @@ fun AppNavDisplay(
                     screen<MalaDestination> { MalaScreen(backStack) }
                     screen<SutrasDestination> { SutrasScreen(backStack) }
                     screen<SutraListDestination> { dest -> SutraListScreen(backStack, dest.categoryId) }
-                    screen<SutraDestination> { dest -> SutraScreen(backStack, dest.sutraId) }
+                    screen<SutraDestination> { dest ->
+                        SutraScreen(
+                            backStack = backStack,
+                            sutraId = dest.sutraId,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
                     screen<SutraSearchDestination> { SutraSearchScreen(backStack) }
                     screen<MeditationSetupDestination> { MeditationSetupScreen(backStack) }
                     screen<MeditationPrepareDestination> { MeditationPrepareScreen(backStack) }

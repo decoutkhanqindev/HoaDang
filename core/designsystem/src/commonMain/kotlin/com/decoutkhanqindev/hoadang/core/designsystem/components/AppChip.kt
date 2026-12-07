@@ -76,10 +76,39 @@ fun AppChip(
 }
 
 @Composable
+fun AppLinkChip(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalAppColors.current
+
+    Box(
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .onClick(shape = RoundedCornerShape14dp, action = onClick)
+            .semantics(mergeDescendants = true) { role = Role.Button },
+        contentAlignment = Alignment.Center,
+        propagateMinConstraints = true,
+    ) {
+        Box(
+            modifier = Modifier
+                .requiredHeightIn(min = 40.dp)
+                .appGlass(RoundedCornerShape14dp, blurRadius = 10.dp)
+                .padding(horizontal = 15.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = text, color = c.textBody, maxLines = 1, style = BodyMediumMedium)
+        }
+    }
+}
+
+@Composable
 private fun AppChipSamples() {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AppChip(text = "Trước 1 ngày", isSelected = true, onClick = {})
         AppChip(text = "Đúng ngày", isSelected = false, onClick = {})
+        AppLinkChip(text = "Chú Đại Bi", onClick = {})
     }
 }
 
