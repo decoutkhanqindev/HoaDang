@@ -122,19 +122,29 @@ private class LotusBackdropNode(
         val spot = if (isShared) shared else own
         val origin = if (isShared) requireLayoutCoordinates().positionInRoot() else Offset.Zero
         val progress = bloom()
-        drawLotus(red, spot[RED_X] - origin.x, spot[RED_Y] - origin.y, spot[RED_SIZE], own[RED_SIZE], progress)
-        drawLotus(blue, spot[BLUE_X] - origin.x, spot[BLUE_Y] - origin.y, spot[BLUE_SIZE], own[BLUE_SIZE], progress)
+        val sink = state?.sink() ?: 0f
+        drawLotus(red, spot[RED_X] - origin.x, spot[RED_Y] - origin.y, spot[RED_SIZE], own[RED_SIZE], progress, sink)
+        drawLotus(blue, spot[BLUE_X] - origin.x, spot[BLUE_Y] - origin.y, spot[BLUE_SIZE], own[BLUE_SIZE], progress, sink)
         drawContent()
     }
 
-    private fun DrawScope.drawLotus(painter: Painter, x: Float, y: Float, size: Float, rasterSize: Float, progress: Float) {
-        if (progress <= 0f || size <= 0f || rasterSize <= 0f) return
+    private fun DrawScope.drawLotus(
+        painter: Painter,
+        x: Float,
+        y: Float,
+        size: Float,
+        rasterSize: Float,
+        progress: Float,
+        sink: Float,
+    ) {
+        val shownProgress = progress * (1f - sink)
+        if (shownProgress <= 0f || size <= 0f || rasterSize <= 0f) return
         val shown = size * (0.55f + 0.45f * progress)
         val left = x + (size - shown) / 2f
-        val top = y + (size - shown) / 2f + (1f - progress) * 40.dp.toPx()
+        val top = y + (size - shown) / 2f + (1f - shownProgress) * 40.dp.toPx()
         translate(left, top) {
             scale(shown / rasterSize, pivot = Offset.Zero) {
-                with(painter) { draw(Size(rasterSize, rasterSize), alpha = lotusAlpha * progress) }
+                with(painter) { draw(Size(rasterSize, rasterSize), alpha = lotusAlpha * shownProgress) }
             }
         }
     }

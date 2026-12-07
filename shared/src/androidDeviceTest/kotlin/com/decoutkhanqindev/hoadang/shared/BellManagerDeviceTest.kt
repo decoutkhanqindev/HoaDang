@@ -51,6 +51,8 @@ class BellManagerDeviceTest {
             skipUntil = null,
         )
 
+        override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) = Unit
+
         override suspend fun skipMindfulnessUntil(date: LocalDate) = Unit
     }
 

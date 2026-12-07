@@ -7,11 +7,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.navigation3.runtime.NavEntry
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.shared.navigation.ScreenTransitions
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ScreenTransitionsTest {
@@ -67,5 +69,36 @@ class ScreenTransitionsTest {
         assertTrue(ScreenTransitions.isCrossfade(marked))
         assertFalse(ScreenTransitions.isCrossfade(plain))
         assertFalse(ScreenTransitions.isCrossfade(null))
+    }
+
+    @Test
+    fun `switching between day and night screens crossfades in 800 ms`() {
+        val day = NavEntry(key = "setup") {}
+        val prepare = NavEntry(key = "prepare", metadata = ScreenTransitions.nightMetadata()) {}
+        val done = NavEntry(key = "done", metadata = ScreenTransitions.nightMetadata(fadeMillis = 800)) {}
+
+        assertEquals(800, ScreenTransitions.nightFadeMillis(day, prepare))
+        assertEquals(800, ScreenTransitions.nightFadeMillis(prepare, day))
+        assertEquals(500, ScreenTransitions.nightFadeMillis(done, prepare))
+        assertEquals(800, ScreenTransitions.nightFadeMillis(prepare, done))
+        assertNull(ScreenTransitions.nightFadeMillis(day, NavEntry(key = "other") {}))
+    }
+
+    @Test
+    fun `night screens fade with the calm curve both ways`() {
+        val push = ScreenTransitions.push(MotionLevel.FULL, isCrossfade = false, nightFadeMillis = 800)
+        val pop = ScreenTransitions.pop(MotionLevel.FULL, nightFadeMillis = 800)
+
+        assertEquals(fadeIn(tween(800, easing = AppMotion.Easing.Calm)), push.targetContentEnter)
+        assertEquals(fadeOut(tween(800, easing = AppMotion.Easing.Calm)), push.initialContentExit)
+        assertEquals(fadeIn(tween(800, easing = AppMotion.Easing.Calm)), pop.targetContentEnter)
+        assertEquals(-1f, pop.targetContentZIndex)
+    }
+
+    @Test
+    fun `reduced motion fades night screens in 150 ms`() {
+        val push = ScreenTransitions.push(MotionLevel.REDUCED, isCrossfade = false, nightFadeMillis = 800)
+
+        assertEquals(fadeIn(tween(150)), push.targetContentEnter)
     }
 }

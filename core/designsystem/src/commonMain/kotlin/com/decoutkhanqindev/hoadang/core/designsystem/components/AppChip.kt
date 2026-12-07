@@ -1,29 +1,40 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeightIn
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
 
 @Composable
@@ -34,7 +45,6 @@ fun AppChip(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
 ) {
-    val c = LocalAppColors.current
     val haptic = LocalHaptic.current
 
     Box(
@@ -52,26 +62,74 @@ fun AppChip(
         contentAlignment = Alignment.Center,
         propagateMinConstraints = true,
     ) {
-        Box(
+        AppChipFace(
+            text = text,
+            isSelected = isSelected,
+            modifier = Modifier.requiredHeightIn(min = 40.dp),
+        )
+    }
+}
+
+@Composable
+fun AppChipFace(
+    text: String,
+    isSelected: Boolean,
+    modifier: Modifier = Modifier,
+    isCompact: Boolean = false,
+) {
+    val c = LocalAppColors.current
+    val level = LocalMotionLevel.current
+    val pick = animateFloatAsState(
+        targetValue = if (isSelected) 1f else 0f,
+        animationSpec = motionSpec(
+            level = level,
+            full = tween(AppMotion.DurationMillis.Quick),
+            reduced = tween(AppMotion.DurationMillis.Quick),
+        ),
+        label = "ChipPick",
+    )
+    val textColor = animateColorAsState(
+        targetValue = if (isSelected) c.primaryDeep else c.textBody,
+        animationSpec = motionSpec(
+            level = level,
+            full = tween(AppMotion.DurationMillis.Quick),
+            reduced = tween(AppMotion.DurationMillis.Quick),
+        ),
+        label = "ChipText",
+    )
+
+    Box(
+        modifier = modifier.heightIn(min = 40.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Spacer(
             modifier = Modifier
-                .requiredHeightIn(min = 40.dp)
-                .then(
-                    if (isSelected) {
-                        Modifier.appGlassPick(RoundedCornerShape14dp, isTinted = true)
-                    } else {
-                        Modifier.appGlass(RoundedCornerShape14dp, blurRadius = 10.dp)
-                    },
-                )
-                .padding(horizontal = 15.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = text,
-                color = if (isSelected) c.primaryDeep else c.textBody,
-                maxLines = 1,
-                style = if (isSelected) BodyMediumBold else BodyMediumMedium,
-            )
-        }
+                .matchParentSize()
+                .graphicsLayer { alpha = 1f - pick.value }
+                .appGlass(RoundedCornerShape14dp, blurRadius = 10.dp),
+        )
+        Spacer(
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer { alpha = pick.value }
+                .appGlassPick(RoundedCornerShape14dp, isTinted = true),
+        )
+        BasicText(
+            text = text,
+            modifier = if (isCompact) {
+                Modifier.padding(horizontal = 4.dp, vertical = 6.dp)
+            } else {
+                Modifier.padding(horizontal = 15.dp, vertical = 4.dp)
+            },
+            color = { textColor.value },
+            maxLines = 2,
+            style = when {
+                isCompact && isSelected -> BodySmallBold
+                isCompact -> BodySmallMedium
+                isSelected -> BodyMediumBold
+                else -> BodyMediumMedium
+            }.copy(textAlign = TextAlign.Center),
+        )
     }
 }
 
@@ -98,7 +156,7 @@ fun AppLinkChip(
                 .padding(horizontal = 15.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = text, color = c.textBody, maxLines = 1, style = BodyMediumMedium)
+            BasicText(text = text, color = { c.textBody }, maxLines = 1, style = BodyMediumMedium)
         }
     }
 }

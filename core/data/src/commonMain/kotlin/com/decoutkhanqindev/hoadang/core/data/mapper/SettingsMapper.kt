@@ -1,11 +1,14 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
+import com.decoutkhanqindev.hoadang.core.datastore.model.ActiveMeditation
 import com.decoutkhanqindev.hoadang.core.datastore.model.AppShellPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.MeditationPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.NotificationPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetStylePrefs
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSession
+import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
@@ -39,6 +42,30 @@ internal fun MeditationPrefs.toDomain(): MindfulnessSettings = MindfulnessSettin
     days = days.filter { it in 1..7 }.map { DayOfWeek(it) }.toSet(),
     bellId = mindfulnessBellId,
     skipUntil = skipUntil,
+)
+
+internal fun MeditationPrefs.toMeditationSettings(): MeditationSettings = MeditationSettings(
+    durationMinutes = durationMinutes,
+    startBellId = startBellId,
+    isIntervalEnabled = isIntervalBellEnabled,
+    intervalMinutes = intervalBellMinutes,
+    intervalBellId = intervalBellId,
+    endBellId = endBellId,
+    isPrepareEnabled = isPrepareEnabled,
+)
+
+internal fun ActiveMeditation.toDomain(): MeditationSession = MeditationSession(
+    startedAt = startedAt,
+    plannedSeconds = plannedSeconds,
+    pausedAt = pausedAt,
+    pausedTotalSeconds = pausedTotalSeconds,
+)
+
+internal fun MeditationSession.toPrefs(): ActiveMeditation = ActiveMeditation(
+    startedAt = startedAt,
+    plannedSeconds = plannedSeconds,
+    pausedAt = pausedAt,
+    pausedTotalSeconds = pausedTotalSeconds,
 )
 
 internal fun WidgetPrefs.toDomain(): WidgetSettings = WidgetSettings(

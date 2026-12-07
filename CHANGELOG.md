@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 07/12/2026
 
+### M7 bước 7-9 (máy nhà): thiền, chuông chánh niệm
+
+- `feature:meditation`: 9.1–9.3 cài buổi thiền, 9.4 chuẩn bị, 9.5–9.7 thiền với nhang cháy (khói, tro gãy rơi, than tắt khi hết giờ), tạm dừng, kết thúc sớm, 9.8 xong buổi, 9.9 chuông chánh niệm, 9.10 báo thức chính xác. `core:designsystem`: `AppIncense` theo vật lý motion-spec 13.3, `AppChipFace` kính chọn hiện dần. `shared`: chuyển ngày ↔ đêm crossfade 800 ms, hoa sen chìm. Chi tiết `plans/build-log.md` dòng "M7-9".
+
 ### M7 bước 7-6 (máy nhà): tủ kinh
 
 - `feature:sutra`: 8.1 Tủ kinh (đang đọc dở, yêu thích, danh mục), 8.2 danh sách theo danh mục có tim, 8.3 trang bài kinh (nguồn bản dịch, các phần, Đọc / Đọc tiếp, chia sẻ), 8.4 tìm không dấu. `core:designsystem`: `AppSearchStub`, `AppLinkChip`, `AppSearchResultRow` dùng chung với văn khấn; `core:common`: `foldedMatchRanges`. Chi tiết `plans/build-log.md` dòng "M7-6".

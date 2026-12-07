@@ -56,7 +56,7 @@ private fun AnimatedVisibilityScope.rememberScreenVisibility(motion: ScreenMotio
             when {
                 !isAnimated -> snap()
                 motion.isPredictive -> tween(motion.predictiveDurationMillis)
-                else -> tween(AppMotion.DurationMillis.Calm, easing = AppMotion.Easing.Calm)
+                else -> tween(motion.fadeMillis, easing = AppMotion.Easing.Calm)
             }
         },
         label = "ScreenVisibility",

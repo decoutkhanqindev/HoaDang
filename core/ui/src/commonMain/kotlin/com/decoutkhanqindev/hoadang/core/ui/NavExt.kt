@@ -34,6 +34,12 @@ fun NavBackStack<NavKey>.navigateBack() {
     if (size > 1) removeLastOrNull()
 }
 
+fun NavBackStack<NavKey>.replaceLast(destination: NavKey) {
+    log(NAV_TAG).d { "replaceLast ${destination::class.simpleName}, from=${map { it::class.simpleName }}" }
+    removeLastOrNull()
+    add(destination)
+}
+
 fun NavBackStack<NavKey>.navigateToStack(destinations: List<NavKey>) {
     if (destinations.isEmpty()) return
     log(NAV_TAG).d { "navigateToStack ${destinations.map { it::class.simpleName }}" }

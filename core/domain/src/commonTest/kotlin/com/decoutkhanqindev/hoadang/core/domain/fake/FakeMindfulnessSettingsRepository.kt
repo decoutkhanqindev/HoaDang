@@ -11,6 +11,10 @@ class FakeMindfulnessSettingsRepository(private var settings: MindfulnessSetting
 
     override suspend fun mindfulnessSettings(): MindfulnessSettings = settings
 
+    override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) {
+        this.settings = settings
+    }
+
     override suspend fun skipMindfulnessUntil(date: LocalDate) {
         settings = settings.copy(skipUntil = date)
     }

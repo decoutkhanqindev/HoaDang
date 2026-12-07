@@ -58,7 +58,13 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentS
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaProgressUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.FinishMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.GetActiveMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.ObserveMeditationSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
@@ -180,6 +186,12 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SaveMalaSettingsUseCase::class,
     SaveMalaProgressUseCase::class,
     ObserveMindfulnessSettingsUseCase::class,
+    SaveMindfulnessSettingsUseCase::class,
+    ObserveMeditationSettingsUseCase::class,
+    SaveMeditationSettingsUseCase::class,
+    GetActiveMeditationUseCase::class,
+    SaveActiveMeditationUseCase::class,
+    FinishMeditationUseCase::class,
     GetMoonDayPrayerUseCase::class,
     GetPrayerCategoriesUseCase::class,
     GetPrayerUseCase::class,

@@ -93,6 +93,13 @@ class VnFormatTest {
     }
 
     @Test
+    fun `timerText pads seconds but not minutes`() {
+        assertEquals("14:32", timerText(872))
+        assertEquals("0:05", timerText(5))
+        assertEquals("120:00", timerText(7_200))
+    }
+
+    @Test
     fun `lunarDayName returns correct lunar day name`() {
         assertEquals("mùng 1", lunarDayName(1))
         assertEquals("mùng 10", lunarDayName(10))

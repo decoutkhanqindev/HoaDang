@@ -50,6 +50,10 @@ class BellManagerHostTest {
 
         override suspend fun mindfulnessSettings(): MindfulnessSettings = value
 
+        override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) {
+            value = settings
+        }
+
         override suspend fun skipMindfulnessUntil(date: LocalDate) {
             value = value.copy(skipUntil = date)
         }

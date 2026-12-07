@@ -63,6 +63,8 @@ fun time24(time: LocalTime): String =
 
 fun timeShort(time: LocalTime): String = "${time.hour}:${time.minute.toString().padStart(2, '0')}"
 
+fun timerText(totalSeconds: Int): String = "${totalSeconds / 60}:${(totalSeconds % 60).toString().padStart(2, '0')}"
+
 fun lunarDayName(day: Int): String = when (day) {
     15 -> "rằm"
     in 1..10 -> "mùng $day"

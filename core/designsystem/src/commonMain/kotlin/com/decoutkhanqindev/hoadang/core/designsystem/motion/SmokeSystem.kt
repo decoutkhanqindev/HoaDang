@@ -16,7 +16,7 @@ class SmokeSystem(
     val particles: List<SmokeParticle>
         get() = pool
 
-    fun step(dtSeconds: Float) {
+    fun step(dtSeconds: Float, isEmitting: Boolean = true) {
         val dt = dtSeconds.coerceIn(0f, FixedStepClock.MAX_FRAME_SECONDS)
         for (index in pool.lastIndex downTo 0) {
             val particle = pool[index]
@@ -26,6 +26,10 @@ class SmokeSystem(
             } else {
                 update(particle, dt)
             }
+        }
+        if (!isEmitting) {
+            emitDebt = 0f
+            return
         }
         emitDebt += emitPerSecond * dt
         while (emitDebt >= 1f) {

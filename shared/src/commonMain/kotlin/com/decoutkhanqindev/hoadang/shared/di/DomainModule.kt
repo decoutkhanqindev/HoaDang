@@ -39,7 +39,13 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentS
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveMalaProgressUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.FinishMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.GetActiveMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.ObserveMeditationSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
@@ -114,6 +120,12 @@ val domainModule = module {
     factoryOf(::SaveMalaSettingsUseCase)
     factoryOf(::SaveMalaProgressUseCase)
     factoryOf(::ObserveMindfulnessSettingsUseCase)
+    factoryOf(::SaveMindfulnessSettingsUseCase)
+    factoryOf(::ObserveMeditationSettingsUseCase)
+    factoryOf(::SaveMeditationSettingsUseCase)
+    factoryOf(::GetActiveMeditationUseCase)
+    factoryOf(::SaveActiveMeditationUseCase)
+    factoryOf(::FinishMeditationUseCase)
     factoryOf(::GetMoonDayPrayerUseCase)
     factoryOf(::GetPrayerCategoriesUseCase)
     factoryOf(::GetPrayerUseCase)

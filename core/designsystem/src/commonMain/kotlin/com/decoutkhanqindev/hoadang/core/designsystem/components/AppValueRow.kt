@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -45,7 +46,14 @@ fun AppValueRow(
         hasDivider = hasDivider,
     ) {
         if (value != null) {
-            Text(text = value, color = c.textMuted, maxLines = 1, style = BodyMediumMedium)
+            Text(
+                text = value,
+                modifier = Modifier.weight(1f, fill = false),
+                color = c.textMuted,
+                textAlign = TextAlign.End,
+                maxLines = 2,
+                style = BodyMediumMedium,
+            )
         }
         Icon(
             painter = painterResource(Res.drawable.ic_caret_right),

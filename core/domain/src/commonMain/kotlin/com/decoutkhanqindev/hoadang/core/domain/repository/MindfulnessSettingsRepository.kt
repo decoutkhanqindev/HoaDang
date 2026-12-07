@@ -9,5 +9,7 @@ interface MindfulnessSettingsRepository {
 
     fun observeMindfulnessSettings(): Flow<MindfulnessSettings>
 
+    suspend fun saveMindfulnessSettings(settings: MindfulnessSettings)
+
     suspend fun skipMindfulnessUntil(date: LocalDate)
 }

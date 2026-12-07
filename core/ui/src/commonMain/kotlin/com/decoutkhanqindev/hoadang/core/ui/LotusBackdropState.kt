@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.Density
 
 class LotusBackdropState {
     private val layers = mutableStateListOf<LotusLayer>()
+    private val nights = mutableStateListOf<() -> Float>()
 
     internal fun add(layer: LotusLayer) {
         layers.add(layer)
@@ -13,6 +14,24 @@ class LotusBackdropState {
 
     internal fun remove(layer: LotusLayer) {
         layers.remove(layer)
+    }
+
+    internal fun addNight(visibility: () -> Float) {
+        nights.add(visibility)
+    }
+
+    internal fun removeNight(visibility: () -> Float) {
+        nights.remove(visibility)
+    }
+
+    internal fun sink(): Float {
+        if (nights.isEmpty()) return 0f
+        var day = 0f
+        for (index in layers.indices) day += layers[index].visibility().coerceAtLeast(0f)
+        var night = 0f
+        for (index in nights.indices) night += nights[index]().coerceAtLeast(0f)
+        val total = day + night
+        return if (total <= 0f) 0f else night / total
     }
 
     internal fun blend(into: FloatArray, density: Density): Boolean {

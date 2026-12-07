@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -64,5 +65,32 @@ class LotusBackdropStateTest {
         val state = LotusBackdropState().apply { add(layer(today, visibility = 0f)) }
 
         assertFalse(state.blend(FloatArray(LotusLayer.VALUE_COUNT), density))
+    }
+
+    @Test
+    fun `lotuses sink as the night screen shows and come back as it leaves`() {
+        var night = 0f
+        val nightVisibility = { night }
+        val state = LotusBackdropState().apply {
+            add(layer(today, visibility = 1f))
+            addNight(nightVisibility)
+        }
+
+        assertEquals(0f, state.sink())
+        night = 1f
+        assertEquals(0.5f, state.sink())
+        state.removeNight(nightVisibility)
+        assertEquals(0f, state.sink())
+    }
+
+    @Test
+    fun `the night screen does not pull the lotus spot`() {
+        val state = LotusBackdropState().apply {
+            add(layer(today, visibility = 0.25f))
+            addNight { 0.75f }
+        }
+
+        assertEquals(0.75f, state.sink())
+        assertContentEquals(floatArrayOf(214f, 96f, 200f, -120f, 566f, 250f), blend(state))
     }
 }

@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.core.designsystem
 
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.DampedOscillator
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.IncenseSystem
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.Pendulum
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.SmokeSystem
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.SpringChain
@@ -220,5 +221,105 @@ class PhysicsTest {
 
         assertTrue(chain.isAtRest)
         repeat(5) { assertEquals(10f, chain.offset(it)) }
+    }
+
+    @Test
+    fun `incense ash breaks every 18 to 22 percent of the burn`() {
+        val incense = IncenseSystem(seed = 5).apply { unitDp = 0.6f }
+        val gaps = mutableListOf<Float>()
+        var burned = 0f
+        while (burned < 1f) {
+            val before = incense.ashFraction
+            burned += 0.001f
+            incense.step(1f / 60f, burned, isBurning = true, hasPhysics = true)
+            if (incense.ashFraction < before) gaps += before + 0.001f
+        }
+
+        assertTrue(gaps.size in 4..5)
+        gaps.forEach { assertTrue(it in 0.179f..0.222f) }
+    }
+
+    @Test
+    fun `incense ash piece falls and bounces once at a quarter speed then fades in two seconds`() {
+        val incense = IncenseSystem(seed = 9).apply { unitDp = 0.6f }
+        var burned = 0f
+        while (incense.ashPieces.isEmpty()) {
+            burned += 0.001f
+            incense.step(1f / 60f, burned, isBurning = true, hasPhysics = true)
+        }
+        val piece = incense.ashPieces.single()
+        val gravity = AppMotion.Physics.GravityDpPerSecondSquared / 0.6f
+        val impact = sqrt(2f * gravity * (IncenseSystem.ASH_BED_Y - piece.y))
+        var bounceSpeed = 0f
+        var restedAt = -1f
+        var time = 0f
+
+        while (incense.ashPieces.isNotEmpty() && time < 10f) {
+            incense.step(1f / 240f, burned, isBurning = false, hasPhysics = true)
+            time += 1f / 240f
+            if (piece.bounces == 1 && bounceSpeed == 0f) bounceSpeed = -piece.velocityY
+            if (piece.isResting && restedAt < 0f) restedAt = time
+        }
+
+        assertEquals(1, piece.bounces)
+        assertTrue(abs(bounceSpeed - impact * IncenseSystem.RESTITUTION) < impact * 0.05f)
+        assertTrue(restedAt > 0f)
+        assertTrue(abs(time - restedAt - IncenseSystem.FADE_SECONDS) < 0.05f)
+    }
+
+    @Test
+    fun `incense settles so the frame loop can stop once it is no longer burning`() {
+        val incense = IncenseSystem(seed = 2).apply { unitDp = 0.6f }
+        repeat(120) { incense.step(1f / 60f, 0.1f + it * 0.002f, isBurning = true, hasPhysics = true) }
+
+        assertFalse(incense.isAtRest)
+
+        var time = 0f
+        while (!incense.isAtRest && time < 10f) {
+            incense.step(1f / 60f, 0.34f, isBurning = false, hasPhysics = true)
+            time += 1f / 60f
+        }
+
+        assertTrue(incense.isAtRest)
+        assertTrue(incense.smoke.particles.isEmpty())
+    }
+
+    @Test
+    fun `incense ember breathes between 1 and 1_08 every 4 seconds with a 1 Hz twinkle`() {
+        val incense = IncenseSystem(seed = 1)
+        assertEquals(1f, incense.emberScale)
+
+        repeat(30) { incense.step(1f / 60f, 0f, isBurning = true, hasPhysics = false) }
+        assertTrue(abs(incense.emberTwinkle - (1f - IncenseSystem.TWINKLE_DEPTH)) < 0.001f)
+
+        repeat(90) { incense.step(1f / 60f, 0f, isBurning = true, hasPhysics = false) }
+        assertTrue(abs(incense.emberScale - 1.08f) < 0.001f)
+
+        repeat(120) { incense.step(1f / 60f, 0f, isBurning = true, hasPhysics = false) }
+        assertTrue(abs(incense.emberScale - 1f) < 0.001f)
+    }
+
+    @Test
+    fun `incense without physics has no smoke and no falling ash`() {
+        val incense = IncenseSystem(seed = 4)
+        var burned = 0f
+        while (burned < 1f) {
+            burned += 0.002f
+            incense.step(1f / 60f, burned, isBurning = true, hasPhysics = false)
+            assertTrue(incense.smoke.particles.isEmpty())
+            assertTrue(incense.ashPieces.isEmpty())
+            assertEquals(0f, incense.ashFraction)
+        }
+    }
+
+    @Test
+    fun `incense coming back after a long gap starts a new ash instead of dropping a huge piece`() {
+        val incense = IncenseSystem(seed = 6)
+        repeat(10) { incense.step(1f / 60f, 0.1f + it * 0.001f, isBurning = true, hasPhysics = true) }
+
+        incense.step(1f / 60f, 0.6f, isBurning = true, hasPhysics = true)
+
+        assertTrue(incense.ashPieces.isEmpty())
+        assertEquals(0f, incense.ashFraction)
     }
 }

@@ -234,11 +234,24 @@ fun AppNavDisplay(
                     }
                     screen<SutraSearchDestination> { SutraSearchScreen(backStack) }
                     screen<MeditationSetupDestination> { MeditationSetupScreen(backStack) }
-                    screen<MeditationPrepareDestination> { MeditationPrepareScreen(backStack) }
-                    screen<MeditationDestination> { MeditationScreen(backStack) }
-                    screen<MeditationDoneDestination> { dest -> MeditationDoneScreen(backStack, dest.actualMinutes) }
+                    screen<MeditationPrepareDestination>(metadata = ScreenTransitions.nightMetadata()) { MeditationPrepareScreen(backStack) }
+                    screen<MeditationDestination>(metadata = ScreenTransitions.nightMetadata()) { MeditationScreen(backStack) }
+                    screen<MeditationDoneDestination>(metadata = ScreenTransitions.nightMetadata(fadeMillis = 800)) { dest ->
+                        MeditationDoneScreen(
+                            actualMinutes = dest.actualMinutes,
+                            onNavigateToPractice = {
+                                resultEventBus.sendResult(NavResult.MainTabRequested(MainTabValue.PRACTICE))
+                                backStack.navigateTo(backStack.first())
+                            },
+                        )
+                    }
                     screen<MindfulnessBellDestination> { MindfulnessBellScreen(backStack) }
-                    screen<ExactAlarmDestination> { ExactAlarmScreen(backStack) }
+                    screen<ExactAlarmDestination> {
+                        ExactAlarmScreen(
+                            backStack = backStack,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
                     screen<SettingsDestination> { SettingsScreen(backStack) }
                     screen<DisplaySettingsDestination> { DisplaySettingsScreen(backStack) }
                     screen<NotificationSettingsDestination> { NotificationSettingsScreen(backStack) }
@@ -253,17 +266,32 @@ fun AppNavDisplay(
             modifier = Modifier.fillMaxSize(),
             sharedTransitionScope = LocalSharedTransitionScope.current,
             transitionSpec = {
-                val isCrossfade = ScreenTransitions.isCrossfade(initialState.entries.lastOrNull())
-                screenMotion.onPush(isDimmed = motionLevel == MotionLevel.FULL && !isCrossfade)
-                ScreenTransitions.push(motionLevel, isCrossfade)
+                val from = initialState.entries.lastOrNull()
+                val isCrossfade = ScreenTransitions.isCrossfade(from)
+                val nightFade = ScreenTransitions.nightFadeMillis(from, targetState.entries.lastOrNull())
+                screenMotion.onPush(
+                    isDimmed = motionLevel == MotionLevel.FULL && !isCrossfade && nightFade == null,
+                    fadeMillis = nightFade ?: AppMotion.DurationMillis.Calm,
+                )
+                ScreenTransitions.push(motionLevel, isCrossfade, nightFade)
             },
             popTransitionSpec = {
-                screenMotion.onPop(isPredictive = false, isDimmed = motionLevel == MotionLevel.FULL)
-                ScreenTransitions.pop(motionLevel)
+                val nightFade = ScreenTransitions.nightFadeMillis(initialState.entries.lastOrNull(), targetState.entries.lastOrNull())
+                screenMotion.onPop(
+                    isPredictive = false,
+                    isDimmed = motionLevel == MotionLevel.FULL && nightFade == null,
+                    fadeMillis = nightFade ?: AppMotion.DurationMillis.Calm,
+                )
+                ScreenTransitions.pop(motionLevel, nightFade)
             },
             predictivePopTransitionSpec = {
-                screenMotion.onPop(isPredictive = true, isDimmed = motionLevel == MotionLevel.FULL)
-                ScreenTransitions.predictivePop(motionLevel)
+                val nightFade = ScreenTransitions.nightFadeMillis(initialState.entries.lastOrNull(), targetState.entries.lastOrNull())
+                screenMotion.onPop(
+                    isPredictive = true,
+                    isDimmed = motionLevel == MotionLevel.FULL && nightFade == null,
+                    fadeMillis = nightFade ?: AppMotion.DurationMillis.Calm,
+                )
+                ScreenTransitions.predictivePop(motionLevel, nightFade)
             },
             onBack = { backStack.navigateBack() },
         )

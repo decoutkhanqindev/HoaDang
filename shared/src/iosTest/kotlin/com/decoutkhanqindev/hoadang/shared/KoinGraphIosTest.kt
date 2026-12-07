@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceased
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
@@ -79,6 +80,7 @@ class KoinGraphIosTest {
             PortraitManager::class,
             WidgetManager::class,
             SkipMindfulnessBellsUseCase::class,
+            SaveMindfulnessSettingsUseCase::class,
         )
     }
 }

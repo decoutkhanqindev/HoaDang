@@ -307,6 +307,8 @@ private class OffMindfulnessSettingsRepository : MindfulnessSettingsRepository {
 
     override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = flowOf(settings)
 
+    override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) = Unit
+
     override suspend fun skipMindfulnessUntil(date: LocalDate) = Unit
 }
 

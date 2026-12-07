@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.feature.onboarding
 
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSession
+import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSettings
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
@@ -13,6 +15,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -58,6 +61,14 @@ class SplashViewModelTest {
             delay(delayMillis)
             emitAll(state)
         }
+
+        override fun observeMeditationSettings(): Flow<MeditationSettings> = emptyFlow()
+
+        override suspend fun saveMeditationSettings(settings: MeditationSettings) = Unit
+
+        override suspend fun activeSession(): MeditationSession? = null
+
+        override suspend fun saveActiveSession(session: MeditationSession?) = Unit
     }
 
     private fun splashTest(
