@@ -16,4 +16,8 @@ internal class DevoteeSettingsRepositoryImpl(
             .filterNotNull()
             .map { DevoteeInfo(fullName = it.fullName.trim(), address = it.address.trim()) }
             .distinctUntilChanged()
+
+    override suspend fun saveDevoteeInfo(info: DevoteeInfo) {
+        dataStoreManager.updateDevotee { it.copy(fullName = info.fullName, address = info.address) }.join()
+    }
 }

@@ -211,6 +211,10 @@ class FakeAppShellSettingsRepository(
     override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
         state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
     }
+
+    override suspend fun recordBackupExport(date: LocalDate) {
+        state.value = state.value.copy(lastExportedAt = date)
+    }
 }
 
 class FakeReminderSettingsRepository(

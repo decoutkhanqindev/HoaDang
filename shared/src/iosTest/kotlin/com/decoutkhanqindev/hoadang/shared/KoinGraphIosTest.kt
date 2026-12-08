@@ -1,5 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoViewModel
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpdateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeleteDeceasedUseCase
@@ -89,6 +91,8 @@ class KoinGraphIosTest {
             ToggleOccasionReminderUseCase::class,
             NotificationSettingsViewModel::class,
             FestivalRemindersViewModel::class,
+            BackupViewModel::class,
+            ContentInfoViewModel::class,
         )
     }
 }

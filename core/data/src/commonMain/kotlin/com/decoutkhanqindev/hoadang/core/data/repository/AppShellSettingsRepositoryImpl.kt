@@ -30,4 +30,8 @@ internal class AppShellSettingsRepositoryImpl(
     override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
         dataStoreManager.updateAppShell { it.copy(isAnalyticsEnabled = isEnabled) }.join()
     }
+
+    override suspend fun recordBackupExport(date: LocalDate) {
+        dataStoreManager.updateAppShell { it.copy(lastExportedAt = date) }.join()
+    }
 }

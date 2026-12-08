@@ -1,5 +1,9 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.AboutViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.DevoteeInfoViewModel
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
@@ -23,6 +27,8 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsReposit
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ExportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCountsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertLunarToSolarUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertSolarToLunarUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
@@ -88,11 +94,13 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulness
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.GetDevoteeLineUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ToggleAnalyticsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
@@ -162,6 +170,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ExportBackupUseCase::class,
     ImportBackupUseCase::class,
     ReadBackupSummaryUseCase::class,
+    ObserveBackupCountsUseCase::class,
+    RecordBackupExportUseCase::class,
     ConvertLunarToSolarUseCase::class,
     ConvertSolarToLunarUseCase::class,
     GetCalendarDayUseCase::class,
@@ -234,6 +244,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveLaunchStateUseCase::class,
     SaveDisplaySettingsUseCase::class,
     ToggleAnalyticsUseCase::class,
+    SaveDevoteeInfoUseCase::class,
+    GetDevoteeLineUseCase::class,
     GetSutraCategoriesUseCase::class,
     GetSutraUseCase::class,
     GetSutrasByCategoryUseCase::class,
@@ -241,6 +253,10 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SearchSutrasUseCase::class,
     BuildWidgetSnapshotUseCase::class,
     SplashViewModel::class,
+    DevoteeInfoViewModel::class,
+    BackupViewModel::class,
+    ContentInfoViewModel::class,
+    AboutViewModel::class,
     TodayViewModel::class,
     PrayersViewModel::class,
     PrayerSearchViewModel::class,

@@ -11,12 +11,12 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
-import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.TypoReportUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderEffect
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.Res
@@ -48,6 +48,7 @@ fun ReaderScreen(
     val screenAwakeManager = koinInject<ScreenAwakeManager>()
     val shareManager = koinInject<ShareManager>()
     val systemSettingsManager = koinInject<SystemSettingsManager>()
+    val appInfoManager = koinInject<AppInfoManager>()
     val isKeepScreenOn = state.reader.isKeepScreenOn
 
     LifecycleResumeEffect(screenAwakeManager, isKeepScreenOn) {
@@ -67,6 +68,7 @@ fun ReaderScreen(
                         effect = effect,
                         shareManager = shareManager,
                         systemSettingsManager = systemSettingsManager,
+                        feedbackEmail = appInfoManager.feedbackEmail.orEmpty(),
                         toastState = toastState,
                         onIntent = viewModel::onIntent,
                     )
@@ -87,6 +89,7 @@ private suspend fun CoroutineScope.onMore(
     effect: ReaderEffect.More,
     shareManager: ShareManager,
     systemSettingsManager: SystemSettingsManager,
+    feedbackEmail: String,
     toastState: AppToastState,
     onIntent: (ReaderIntent) -> Unit,
 ) {
@@ -96,7 +99,7 @@ private suspend fun CoroutineScope.onMore(
         is ReaderEffect.More.OpenReportEmail -> {
             val report = effect.report
             val isOpened = systemSettingsManager.openEmail(
-                to = TypoReportUiModel.EMAIL,
+                to = feedbackEmail,
                 subject = getString(Res.string.report_email_subject, report.code),
                 body = getString(
                     Res.string.report_email_body,

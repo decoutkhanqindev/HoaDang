@@ -3,4 +3,13 @@ package com.decoutkhanqindev.hoadang.core.platform.appinfo
 interface AppInfoManager {
     val versionName: String
     val versionCode: Long
+    val osVersion: String
+    val privacyPolicyUrl: String? get() = PRIVACY_POLICY_URL.ifEmpty { null }
+    val feedbackEmail: String? get() = FEEDBACK_EMAIL.ifEmpty { null }
+    val storeUrl: String?
+
+    companion object {
+        const val PRIVACY_POLICY_URL = ""
+        const val FEEDBACK_EMAIL = ""
+    }
 }

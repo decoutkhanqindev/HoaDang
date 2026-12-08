@@ -40,6 +40,10 @@ internal class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo("",
     val info = MutableStateFlow(info)
 
     override fun observeDevoteeInfo(): Flow<DevoteeInfo> = info
+
+    override suspend fun saveDevoteeInfo(newInfo: DevoteeInfo) {
+        info.value = newInfo
+    }
 }
 
 internal class FakeCalendarRepository : CalendarRepository {

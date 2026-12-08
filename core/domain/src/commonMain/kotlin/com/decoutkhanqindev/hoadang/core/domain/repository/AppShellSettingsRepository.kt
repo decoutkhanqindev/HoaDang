@@ -12,4 +12,6 @@ interface AppShellSettingsRepository {
     suspend fun completeOnboarding()
 
     suspend fun changeAnalyticsEnabled(isEnabled: Boolean)
+
+    suspend fun recordBackupExport(date: LocalDate)
 }

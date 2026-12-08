@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M7 bước 7-10c (máy văn phòng): tín chủ, sao lưu, nội dung, giới thiệu
+
+- `feature:settings`: 10.5 Thông tin tín chủ (câu xem trước lấy từ văn khấn mùng 1), 10.6 Sao lưu và khôi phục + 10.7 sheet xác nhận, 10.8 Nội dung, 10.9 Giới thiệu (giấy phép mã nguồn mở). `core:designsystem`: `AppMarkedText`. Đường dẫn chính sách, email góp ý, mã App Store để trống trong `AppInfoManager`, điền trước bản phát hành. Chi tiết: `plans/build-log.md` dòng "M7-10c".
+
 ### M7 bước 7-10b (máy văn phòng): thông báo, nhắc dịp lễ
 
 - `feature:settings`: 10.3 Thông báo (mùng 1 và rằm, giờ hôm trước, thêm 6:00 sáng, dịp lễ, giỗ, chuông chánh niệm và khung giờ, thẻ đỏ khi quyền thông báo tắt). `feature:occasion`: 10.4 Nhắc dịp lễ (công tắc tất cả, từng dịp). Mỗi lần đổi lưu rồi đặt lại lịch nhắc / chuông. `core:designsystem`: `AppTimeSheet`; `AppValueRow` giữ mũi tên sát mép phải. Chi tiết: `plans/build-log.md` dòng "M7-10b".

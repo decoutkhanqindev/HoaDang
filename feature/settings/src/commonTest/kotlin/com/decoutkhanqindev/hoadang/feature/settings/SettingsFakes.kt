@@ -10,9 +10,14 @@ import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupFile
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupReadResult
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupSummary
 import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
+import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
+import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
@@ -20,23 +25,32 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
+import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
+import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DevoteeSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DisplaySettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReaderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -90,6 +104,10 @@ class FakeAppShellSettingsRepository(settings: AppShellSettings = defaultAppShel
 
     override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
         state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
+    }
+
+    override suspend fun recordBackupExport(date: LocalDate) {
+        state.value = state.value.copy(lastExportedAt = date)
     }
 }
 
@@ -165,6 +183,10 @@ class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo(fullName = "
     val state = MutableStateFlow(info)
 
     override fun observeDevoteeInfo(): Flow<DevoteeInfo> = state
+
+    override suspend fun saveDevoteeInfo(info: DevoteeInfo) {
+        state.value = info
+    }
 }
 
 class FakeCalendarRepository : CalendarRepository {
@@ -184,12 +206,16 @@ class FakeCalendarRepository : CalendarRepository {
     }
 }
 
-class FakeContentRepository(private val info: ContentInfo? = null) : ContentRepository {
+class FakeContentRepository(
+    private val info: ContentInfo? = null,
+    private val updateAvailable: Boolean = false,
+    private val isUpdateFailing: Boolean = false,
+) : ContentRepository {
     override suspend fun info(): ContentInfo = info ?: error("Content info is missing")
 
     override fun observeInfo(): Flow<ContentInfo> = error("unused")
 
-    override suspend fun checkForUpdate(): Boolean = error("unused")
+    override suspend fun checkForUpdate(): Boolean = if (isUpdateFailing) error("Update check failed") else updateAvailable
 
     override suspend fun holidays(year: Int): List<Holiday> = error("unused")
 
@@ -217,7 +243,14 @@ class FakeWidgetManager(var types: Set<String> = emptySet()) : WidgetManager {
     override suspend fun refresh() = error("unused")
 }
 
-class FakeAppInfoManager(override val versionName: String = "1.0.0", override val versionCode: Long = 100) : AppInfoManager
+class FakeAppInfoManager(
+    override val versionName: String = "1.0.0",
+    override val versionCode: Long = 100,
+    override val osVersion: String = "Android 16",
+    override val storeUrl: String? = null,
+    override val privacyPolicyUrl: String? = null,
+    override val feedbackEmail: String? = null,
+) : AppInfoManager
 
 fun defaultAppShellSettings() = AppShellSettings(
     isOnboardingDone = true,
@@ -263,4 +296,81 @@ fun <V : ViewModel, E> viewModelTest(
     } finally {
         Dispatchers.resetMain()
     }
+}
+
+class FakePrayerRepository(private val prayer: Prayer? = null) : PrayerRepository {
+    override suspend fun categories(): List<ContentCategory> = error("unused")
+
+    override suspend fun byCategory(categoryId: String): List<Prayer> = error("unused")
+
+    override suspend fun search(foldedQuery: String): List<Prayer> = error("unused")
+
+    override suspend fun get(id: String): Prayer? = prayer
+
+    override fun observeFavorites(): Flow<List<Prayer>> = error("unused")
+
+    override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> = error("unused")
+}
+
+class FakeBackupRepository(
+    private val exportResult: Result<BackupFile> = Result.failure(Exception("unused")),
+    private val readResult: BackupReadResult = BackupReadResult.NotBackup,
+    private val importResult: Result<BackupSummary> = Result.failure(Exception("unused")),
+) : BackupRepository {
+    override suspend fun export(includePhotos: Boolean): Result<BackupFile> = exportResult
+
+    override suspend fun readSummary(bytes: ByteArray): BackupReadResult = readResult
+
+    override suspend fun import(bytes: ByteArray): Result<BackupSummary> = importResult
+}
+
+class FakeDeceasedRepository(private val deceased: List<Deceased> = emptyList()) : DeceasedRepository {
+    private val state = MutableStateFlow(deceased)
+
+    override fun observeAll(): Flow<List<Deceased>> = state
+
+    override suspend fun get(id: Long): Deceased? = error("unused")
+
+    override suspend fun save(deceased: Deceased): Long = error("unused")
+
+    override suspend fun delete(id: Long) = error("unused")
+
+    override suspend fun restore(deceased: Deceased) = error("unused")
+}
+
+class FakePersonalEventRepository(private val events: List<PersonalEvent> = emptyList()) : PersonalEventRepository {
+    private val state = MutableStateFlow(events)
+
+    override fun observeAll(): Flow<List<PersonalEvent>> = state
+
+    override suspend fun get(id: Long): PersonalEvent? = error("unused")
+
+    override suspend fun save(event: PersonalEvent): Long = error("unused")
+
+    override suspend fun delete(id: Long) = error("unused")
+
+    override suspend fun restore(event: PersonalEvent) = error("unused")
+}
+
+class FakeWidgetUpdater : WidgetUpdater {
+    var refreshCount = 0
+
+    override suspend fun refresh() {
+        refreshCount++
+    }
+}
+
+class FakeFileTransferManager(
+    private val saveResult: Boolean = true,
+    private val pickedBytes: ByteArray? = null,
+) : FileTransferManager {
+    var lastSavedFileName: String? = null
+        private set
+
+    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): Boolean {
+        lastSavedFileName = suggestedName
+        return saveResult
+    }
+
+    override suspend fun pickBackup(): ByteArray? = pickedBytes
 }

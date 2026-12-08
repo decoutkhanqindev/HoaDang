@@ -11,13 +11,13 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
-import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.TypoReportUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerEffect
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.Res
@@ -50,6 +50,7 @@ fun PrayerScreen(
     val screenAwakeManager = koinInject<ScreenAwakeManager>()
     val shareManager = koinInject<ShareManager>()
     val systemSettingsManager = koinInject<SystemSettingsManager>()
+    val appInfoManager = koinInject<AppInfoManager>()
     val isKeepScreenOn = state.reader.isKeepScreenOn
 
     LifecycleResumeEffect(screenAwakeManager, isKeepScreenOn) {
@@ -66,7 +67,7 @@ fun PrayerScreen(
             block = { effect ->
                 when (effect) {
                     PrayerEffect.Fill.NavigateToDevoteeInfo -> backStack.add(AppDestination.DevoteeInfoDestination)
-                    is PrayerEffect.More -> onMore(effect, shareManager, systemSettingsManager, viewModel::onIntent)
+                    is PrayerEffect.More -> onMore(effect, shareManager, systemSettingsManager, appInfoManager.feedbackEmail.orEmpty(), viewModel::onIntent)
                     is PrayerEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                     is PrayerEffect.NavigateBack -> {
                         if (effect.isMissing) onMessage(getString(Res.string.reader_item_missing))
@@ -85,6 +86,7 @@ private suspend fun onMore(
     effect: PrayerEffect.More,
     shareManager: ShareManager,
     systemSettingsManager: SystemSettingsManager,
+    feedbackEmail: String,
     onIntent: (PrayerIntent) -> Unit,
 ) {
     when (effect) {
@@ -96,7 +98,7 @@ private suspend fun onMore(
         is PrayerEffect.More.OpenReportEmail -> {
             val report = effect.report
             val isOpened = systemSettingsManager.openEmail(
-                to = TypoReportUiModel.EMAIL,
+                to = feedbackEmail,
                 subject = getString(Res.string.report_email_subject, report.code),
                 body = getString(
                     Res.string.report_email_body,

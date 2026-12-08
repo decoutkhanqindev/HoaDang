@@ -256,8 +256,18 @@ fun AppNavDisplay(
                     screen<DisplaySettingsDestination> { DisplaySettingsScreen(backStack) }
                     screen<NotificationSettingsDestination> { NotificationSettingsScreen(backStack) }
                     screen<FestivalRemindersDestination> { FestivalRemindersScreen(backStack) }
-                    screen<DevoteeInfoDestination> { DevoteeInfoScreen(backStack) }
-                    screen<BackupDestination> { BackupScreen(backStack) }
+                    screen<DevoteeInfoDestination> {
+                        DevoteeInfoScreen(
+                            backStack = backStack,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
+                    screen<BackupDestination> {
+                        BackupScreen(
+                            backStack = backStack,
+                            onMessage = { resultEventBus.sendResult(NavResult.ShowMessage(it)) },
+                        )
+                    }
                     screen<ContentInfoDestination> { ContentInfoScreen(backStack) }
                     screen<AboutDestination> { AboutScreen(backStack) }
                     screen<WidgetSettingsDestination> { WidgetSettingsScreen(backStack) }

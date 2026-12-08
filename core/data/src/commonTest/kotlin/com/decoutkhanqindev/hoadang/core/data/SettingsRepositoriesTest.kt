@@ -310,4 +310,30 @@ class SettingsRepositoriesTest {
         assertEquals(LocalTime(8, 0), readBack.occasionTime)
         assertEquals(false, readBack.isAnniversariesEnabled)
     }
+
+    @Test
+    fun `saveDevoteeInfo reads back correctly through observeDevoteeInfo`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = DevoteeSettingsRepositoryImpl(manager)
+
+        repository.saveDevoteeInfo(DevoteeInfo(fullName = "Nguyễn Văn An", address = "Hà Nội"))
+
+        assertEquals(
+            DevoteeInfo(fullName = "Nguyễn Văn An", address = "Hà Nội"),
+            repository.observeDevoteeInfo().first(),
+        )
+    }
+
+    @Test
+    fun `recordBackupExport reads back correctly through observeAppShellSettings`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = AppShellSettingsRepositoryImpl(manager)
+
+        repository.recordBackupExport(LocalDate(2026, 12, 15))
+
+        assertEquals(
+            LocalDate(2026, 12, 15),
+            repository.observeAppShellSettings().first().lastExportedAt,
+        )
+    }
 }

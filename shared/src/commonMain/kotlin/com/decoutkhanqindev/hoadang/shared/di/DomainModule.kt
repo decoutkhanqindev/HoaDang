@@ -2,7 +2,9 @@ package com.decoutkhanqindev.hoadang.shared.di
 
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ExportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCountsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertLunarToSolarUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ConvertSolarToLunarUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
@@ -68,11 +70,13 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulness
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.PlanRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.GetDevoteeLineUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ToggleAnalyticsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
@@ -88,6 +92,8 @@ val domainModule = module {
     factoryOf(::ExportBackupUseCase)
     factoryOf(::ImportBackupUseCase)
     factoryOf(::ReadBackupSummaryUseCase)
+    factoryOf(::ObserveBackupCountsUseCase)
+    factoryOf(::RecordBackupExportUseCase)
     factoryOf(::ConvertLunarToSolarUseCase)
     factoryOf(::ConvertSolarToLunarUseCase)
     factoryOf(::GetCalendarDayUseCase)
@@ -160,6 +166,8 @@ val domainModule = module {
     factoryOf(::ObserveDisplaySettingsUseCase)
     factoryOf(::SaveDisplaySettingsUseCase)
     factoryOf(::ToggleAnalyticsUseCase)
+    factoryOf(::SaveDevoteeInfoUseCase)
+    factoryOf(::GetDevoteeLineUseCase)
     factoryOf(::GetSutraCategoriesUseCase)
     factoryOf(::GetSutraUseCase)
     factoryOf(::GetSutrasByCategoryUseCase)

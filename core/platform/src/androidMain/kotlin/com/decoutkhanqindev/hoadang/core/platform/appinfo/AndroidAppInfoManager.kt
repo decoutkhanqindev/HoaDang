@@ -8,6 +8,8 @@ import com.decoutkhanqindev.hoadang.core.common.Tag
 import com.decoutkhanqindev.hoadang.core.common.log
 
 class AndroidAppInfoManager(context: Context) : AppInfoManager, Tag {
+    private val packageName: String = context.packageName
+
     private val packageInfo: PackageInfo? = runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.packageManager.getPackageInfo(
@@ -25,4 +27,11 @@ class AndroidAppInfoManager(context: Context) : AppInfoManager, Tag {
 
     override val versionName: String = packageInfo?.versionName ?: ""
     override val versionCode: Long = packageInfo?.longVersionCode ?: 0L
+    override val osVersion: String = OS_NAME + Build.VERSION.RELEASE
+    override val storeUrl: String = PLAY_STORE_URL_PREFIX + packageName
+
+    companion object {
+        const val OS_NAME = "Android "
+        const val PLAY_STORE_URL_PREFIX = "https://play.google.com/store/apps/details?id="
+    }
 }

@@ -9,8 +9,7 @@ data class TypoReportUiModel(
     val formUrl: String get() = "$FORM_URL?code=$code&version=$contentVersion"
 
     companion object {
-        // TODO: set the typo report address and form URL once Khang provides them (flow-06 decision 3)
-        const val EMAIL = ""
+        // TODO: set the typo report form URL once Khang provides it (flow-06 decision 3)
         const val FORM_URL = ""
         const val MAX_NOTE_LENGTH = 500
     }

@@ -1,0 +1,227 @@
+package com.decoutkhanqindev.hoadang.feature.settings
+
+import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupFile
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupReadResult
+import com.decoutkhanqindev.hoadang.core.domain.model.BackupSummary
+import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
+import com.decoutkhanqindev.hoadang.core.domain.model.EventDate
+import com.decoutkhanqindev.hoadang.core.domain.model.EventReminder
+import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
+import com.decoutkhanqindev.hoadang.core.domain.model.Relation
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ExportBackupUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCountsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupEffect
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupIntent
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+import kotlin.time.Clock
+
+class BackupViewModelTest {
+    private class Subject(
+        val viewModel: BackupViewModel,
+        val deceased: FakeDeceasedRepository,
+        val events: FakePersonalEventRepository,
+        val backup: FakeBackupRepository,
+        val fileTransfer: FakeFileTransferManager,
+        val appShell: FakeAppShellSettingsRepository,
+        val effects: List<BackupEffect>,
+    )
+
+    private fun backupTest(
+        deceasedCount: Int = 0,
+        eventCount: Int = 0,
+        exportResult: Result<BackupFile> = Result.success(BackupFile("backup.json", byteArrayOf())),
+        readResult: BackupReadResult = BackupReadResult.NotBackup,
+        importResult: Result<BackupSummary> = Result.success(BackupSummary(LocalDate(2026, 1, 1), 0, 0, 1)),
+        saveResult: Boolean = true,
+        pickedBytes: ByteArray? = null,
+        block: suspend TestScope.(Subject) -> Unit,
+    ) {
+        val deceasedRepo = FakeDeceasedRepository(List(deceasedCount) { deceased(it.toLong()) })
+        val eventRepo = FakePersonalEventRepository(List(eventCount) { event(it.toLong()) })
+        val backupRepo = FakeBackupRepository(exportResult, readResult, importResult)
+        val fileTransfer = FakeFileTransferManager(saveResult, pickedBytes)
+        val appShell = FakeAppShellSettingsRepository()
+        val reminderScheduler = FakeReminderScheduler()
+        val bellScheduler = FakeBellScheduler()
+        val widgetUpdater = FakeWidgetUpdater()
+        viewModelTest(
+            create = {
+                BackupViewModel(
+                    observeBackupCountsUseCase = ObserveBackupCountsUseCase(deceasedRepo, eventRepo),
+                    exportBackupUseCase = ExportBackupUseCase(backupRepo),
+                    readBackupSummaryUseCase = ReadBackupSummaryUseCase(backupRepo),
+                    importBackupUseCase = ImportBackupUseCase(backupRepo, reminderScheduler, bellScheduler, widgetUpdater),
+                    recordBackupExportUseCase = RecordBackupExportUseCase(appShell),
+                    fileTransferManager = fileTransfer,
+                    clock = Clock.System,
+                    timeZone = { TimeZone.UTC },
+                )
+            },
+            effects = { it.effect },
+        ) { viewModel, effects ->
+            block(Subject(viewModel, deceasedRepo, eventRepo, backupRepo, fileTransfer, appShell, effects))
+        }
+    }
+
+    private val Subject.state get() = viewModel.state.value
+
+    @Test
+    fun `deceased and event counts come from two repositories`() = backupTest(
+        deceasedCount = 5,
+        eventCount = 3,
+    ) { subject ->
+        assertEquals(5, subject.state.deceasedCount)
+        assertEquals(3, subject.state.eventCount)
+    }
+
+    @Test
+    fun `ExportBackup saves with correct file name and records export date`() = backupTest(
+        exportResult = Result.success(BackupFile("hoadang_backup_2026-01-15.json", byteArrayOf(1, 2, 3))),
+        saveResult = true,
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.ExportBackup)
+        runCurrent()
+
+        assertEquals("hoadang_backup_2026-01-15.json", subject.fileTransfer.lastSavedFileName)
+        assertNotNull(subject.appShell.state.value.lastExportedAt)
+        assertIs<BackupEffect.ShowMessage>(subject.effects.single())
+    }
+
+    @Test
+    fun `ExportBackup cancelled does not record date and does not emit effect`() = backupTest(
+        exportResult = Result.success(BackupFile("backup.json", byteArrayOf())),
+        saveResult = false,
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.ExportBackup)
+        runCurrent()
+
+        assertNull(subject.appShell.state.value.lastExportedAt)
+        assertTrue(subject.effects.isEmpty())
+        assertFalse(subject.state.isExporting)
+    }
+
+    @Test
+    fun `ExportBackup failure emits ShowMessage`() = backupTest(
+        exportResult = Result.failure(Exception("export error")),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.ExportBackup)
+        runCurrent()
+
+        assertIs<BackupEffect.ShowMessage>(subject.effects.single())
+        assertFalse(subject.state.isExporting)
+    }
+
+    @Test
+    fun `PickBackupFile with valid file shows summary`() = backupTest(
+        readResult = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+
+        assertNotNull(subject.state.restoreSummary)
+        assertEquals(2, subject.state.restoreSummary?.deceasedCount)
+        assertEquals(3, subject.state.restoreSummary?.eventCount)
+    }
+
+    @Test
+    fun `ConfirmRestore calls import clears summary and navigates back with message`() = backupTest(
+        readResult = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+        importResult = Result.success(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+        subject.viewModel.onIntent(BackupIntent.ConfirmRestore)
+        runCurrent()
+
+        assertNull(subject.state.restoreSummary)
+        val effect = subject.effects.last()
+        assertIs<BackupEffect.NavigateBack>(effect)
+        assertNotNull(effect.message)
+    }
+
+    @Test
+    fun `PickBackupFile with NotBackup emits ShowMessage`() = backupTest(
+        readResult = BackupReadResult.NotBackup,
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+
+        assertIs<BackupEffect.ShowMessage>(subject.effects.single())
+        assertNull(subject.state.restoreSummary)
+    }
+
+    @Test
+    fun `PickBackupFile with NewerThanApp emits ShowMessage`() = backupTest(
+        readResult = BackupReadResult.NewerThanApp(schemaVersion = 5),
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+
+        assertIs<BackupEffect.ShowMessage>(subject.effects.single())
+        assertNull(subject.state.restoreSummary)
+    }
+
+    @Test
+    fun `PickBackupFile cancelled does nothing`() = backupTest(
+        pickedBytes = null,
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+
+        assertTrue(subject.effects.isEmpty())
+        assertNull(subject.state.restoreSummary)
+    }
+
+    @Test
+    fun `DismissRestore clears summary and ConfirmRestore after does not call import`() = backupTest(
+        readResult = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+        subject.viewModel.onIntent(BackupIntent.DismissRestore)
+        subject.viewModel.onIntent(BackupIntent.ConfirmRestore)
+        runCurrent()
+
+        assertNull(subject.state.restoreSummary)
+        assertEquals(0, subject.effects.size)
+    }
+
+    private fun deceased(id: Long) = Deceased(
+        id = id,
+        fullName = "Name $id",
+        relation = Relation.OTHER,
+        customRelation = null,
+        deathDate = com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate(1, 1, 2026, false),
+        photoPath = null,
+        note = null,
+        reminder = AnniversaryReminder(),
+    )
+
+    private fun event(id: Long) = PersonalEvent(
+        id = id,
+        title = "Event $id",
+        date = EventDate.Solar(LocalDate(2026, 1, 1)),
+        isYearly = false,
+        reminder = EventReminder(),
+    )
+}
