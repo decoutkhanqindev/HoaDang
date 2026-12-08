@@ -247,6 +247,7 @@ class FakeAppInfoManager(
     override val versionName: String = "1.0.0",
     override val versionCode: Long = 100,
     override val osVersion: String = "Android 16",
+    override val isIos: Boolean = false,
     override val storeUrl: String? = null,
     override val privacyPolicyUrl: String? = null,
     override val feedbackEmail: String? = null,

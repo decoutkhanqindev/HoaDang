@@ -12,6 +12,8 @@ class IosAppInfoManager : AppInfoManager {
 
     override val osVersion: String = UIDevice.currentDevice.systemName + " " + UIDevice.currentDevice.systemVersion
 
+    override val isIos: Boolean = true
+
     override val storeUrl: String? = if (APP_STORE_ID.isEmpty()) null else APP_STORE_URL_PREFIX + APP_STORE_ID
 
     companion object {

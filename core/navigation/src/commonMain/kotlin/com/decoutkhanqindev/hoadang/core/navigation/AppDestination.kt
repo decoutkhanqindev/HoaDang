@@ -12,6 +12,21 @@ sealed interface AppDestination : NavKey {
     data object OnboardingDestination : AppDestination
 
     @Serializable
+    data object WelcomeStepDestination : AppDestination
+
+    @Serializable
+    data object TextSizeStepDestination : AppDestination
+
+    @Serializable
+    data object InterestsStepDestination : AppDestination
+
+    @Serializable
+    data object RemindersStepDestination : AppDestination
+
+    @Serializable
+    data object WidgetStepDestination : AppDestination
+
+    @Serializable
     data class MainDestination(val initialTab: String = "TODAY") : AppDestination
 
     @Serializable

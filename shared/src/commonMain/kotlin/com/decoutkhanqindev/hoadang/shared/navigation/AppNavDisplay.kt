@@ -86,7 +86,6 @@ import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.medi
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.MindfulnessBellScreen
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.FestivalScreen
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersScreen
-import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.OnboardingScreen
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashScreen
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.InstrumentScreen
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.MalaScreen
@@ -145,7 +144,7 @@ fun AppNavDisplay(
                 ),
                 entryProvider = entryProvider {
                     screen<SplashDestination>(metadata = ScreenTransitions.crossfadeMetadata) { SplashScreen(backStack, mainStack = launchBackStack(launchRequest?.target)) }
-                    screen<OnboardingDestination>(metadata = ScreenTransitions.crossfadeMetadata) { OnboardingScreen(backStack) }
+                    screen<OnboardingDestination>(metadata = ScreenTransitions.crossfadeMetadata) { OnboardingNavDisplay(backStack) }
                     screen<MainDestination> { dest ->
                         MainNavDisplay(
                             backStack = backStack,

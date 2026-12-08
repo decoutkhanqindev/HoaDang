@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M7 bước 7-11 (máy văn phòng): lần đầu mở app
+
+- `feature:onboarding`: 1.2 Chào, 1.3 Cỡ chữ, 1.4 Điều quan tâm, 1.5 Bật nhắc (thông báo mẫu theo mùng 1 / rằm kế tiếp), 1.6 Thêm widget; `shared`: `OnboardingNavDisplay` với back stack riêng. Hết M7. Chi tiết: `plans/build-log.md` dòng "M7-11".
+
 ### M7 bước 7-10c (máy văn phòng): tín chủ, sao lưu, nội dung, giới thiệu
 
 - `feature:settings`: 10.5 Thông tin tín chủ (câu xem trước lấy từ văn khấn mùng 1), 10.6 Sao lưu và khôi phục + 10.7 sheet xác nhận, 10.8 Nội dung, 10.9 Giới thiệu (giấy phép mã nguồn mở). `core:designsystem`: `AppMarkedText`. Đường dẫn chính sách, email góp ý, mã App Store để trống trong `AppInfoManager`, điền trước bản phát hành. Chi tiết: `plans/build-log.md` dòng "M7-10c".

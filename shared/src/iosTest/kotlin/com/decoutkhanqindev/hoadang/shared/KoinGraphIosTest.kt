@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonal
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
@@ -88,6 +89,7 @@ class KoinGraphIosTest {
             SkipMindfulnessBellsUseCase::class,
             SaveMindfulnessSettingsUseCase::class,
             SaveReminderSettingsUseCase::class,
+            RescheduleRemindersUseCase::class,
             ToggleOccasionReminderUseCase::class,
             NotificationSettingsViewModel::class,
             FestivalRemindersViewModel::class,

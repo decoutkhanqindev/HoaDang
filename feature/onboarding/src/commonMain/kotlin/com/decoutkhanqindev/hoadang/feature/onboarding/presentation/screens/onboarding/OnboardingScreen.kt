@@ -1,28 +1,53 @@
 package com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.State
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
-import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
+import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
-import com.decoutkhanqindev.hoadang.core.ui.TemporaryScreen
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
+import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateTo
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingEffect
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingIntent
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingState
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
-// TODO: replace with OnboardingNavDisplay and the five steps (P6-3 step 2)
 @Composable
-fun OnboardingScreen(backStack: NavBackStack<NavKey>) {
-    val completeOnboardingUseCase: CompleteOnboardingUseCase = koinInject()
-    val scope = rememberCoroutineScope()
+fun OnboardingScreen(
+    backStack: NavBackStack<NavKey>,
+    stepBackStack: NavBackStack<NavKey>,
+    steps: @Composable (state: State<OnboardingState>, onIntent: (OnboardingIntent) -> Unit) -> Unit,
+) {
+    val viewModel = koinViewModel<OnboardingViewModel>()
+    val state = viewModel.state.collectAsStateWithLifecycle()
+    val tag = LocalTag.current
+    val permissionManager = koinInject<PermissionManager>()
 
-    TemporaryScreen(
-        destination = AppDestination.OnboardingDestination,
-        links = listOf(AppDestination.MainDestination()),
-        onOpen = { destination ->
-            scope.launch { completeOnboardingUseCase() }
-            backStack.navigateTo(destination, preserveState = false)
-        },
-    )
+    LaunchedWithLifecycleEffect {
+        viewModel.effect.collectCatching(
+            block = { effect ->
+                when (effect) {
+                    is OnboardingEffect.NavigateToStep -> stepBackStack.add(effect.step.destination)
+                    OnboardingEffect.NavigateToToday -> backStack.navigateTo(AppDestination.MainDestination(), preserveState = false)
+                    OnboardingEffect.RequestNotificationPermission -> launch {
+                        val status = permissionManager.requestNotification()
+                        viewModel.onIntent(
+                            OnboardingIntent.Reminders.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED),
+                        )
+                    }
+                }
+            },
+            catch = { e -> log(tag).e(e) { "Onboarding effect failed" } },
+        )
+    }
+
+    steps(state, viewModel::onIntent)
 }

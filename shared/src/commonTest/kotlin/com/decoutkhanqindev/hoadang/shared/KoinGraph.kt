@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.OnboardingViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.AboutViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoViewModel
@@ -73,6 +74,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMed
 import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
@@ -212,6 +214,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveMindfulnessSettingsUseCase::class,
     SaveMindfulnessSettingsUseCase::class,
     SaveReminderSettingsUseCase::class,
+    RescheduleRemindersUseCase::class,
     ObserveMeditationSettingsUseCase::class,
     SaveMeditationSettingsUseCase::class,
     GetActiveMeditationUseCase::class,
@@ -253,6 +256,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SearchSutrasUseCase::class,
     BuildWidgetSnapshotUseCase::class,
     SplashViewModel::class,
+    OnboardingViewModel::class,
     DevoteeInfoViewModel::class,
     BackupViewModel::class,
     ContentInfoViewModel::class,

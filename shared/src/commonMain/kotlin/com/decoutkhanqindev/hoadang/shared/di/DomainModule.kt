@@ -49,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMed
 import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
@@ -134,6 +135,7 @@ val domainModule = module {
     factoryOf(::ObserveMindfulnessSettingsUseCase)
     factoryOf(::SaveMindfulnessSettingsUseCase)
     factoryOf(::SaveReminderSettingsUseCase)
+    factoryOf(::RescheduleRemindersUseCase)
     factoryOf(::ObserveMeditationSettingsUseCase)
     factoryOf(::SaveMeditationSettingsUseCase)
     factoryOf(::GetActiveMeditationUseCase)

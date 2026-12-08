@@ -28,6 +28,7 @@ class AndroidAppInfoManager(context: Context) : AppInfoManager, Tag {
     override val versionName: String = packageInfo?.versionName ?: ""
     override val versionCode: Long = packageInfo?.longVersionCode ?: 0L
     override val osVersion: String = OS_NAME + Build.VERSION.RELEASE
+    override val isIos: Boolean = false
     override val storeUrl: String = PLAY_STORE_URL_PREFIX + packageName
 
     companion object {

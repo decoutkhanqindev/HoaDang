@@ -17,7 +17,7 @@ class AppDestinationSerializationTest {
     fun `every AppDestination subclass is registered as NavKey`() {
         val names = AppDestination.serializer().descriptor.getElementDescriptor(1).elementNames.toList()
         val missing = names.filter { module.getPolymorphic(NavKey::class, it) == null }
-        assertEquals(42, names.size)
+        assertEquals(47, names.size)
         assertTrue(missing.isEmpty(), "missing: $missing")
     }
 
@@ -25,6 +25,8 @@ class AppDestinationSerializationTest {
     fun `destinations round-trip as NavKey`() {
         val destinations = listOf(
             AppDestination.SplashDestination,
+            AppDestination.WelcomeStepDestination,
+            AppDestination.WidgetStepDestination,
             AppDestination.TodayDestination,
             AppDestination.MainDestination(),
             AppDestination.MainDestination("MEMORIALS"),
