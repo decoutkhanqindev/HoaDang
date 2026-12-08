@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.di
 
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsViewModel
 import kotlinx.datetime.TimeZone
 import org.koin.core.module.dsl.viewModel
@@ -30,6 +31,16 @@ val featureSettingsModule = module {
             getCalendarDayUseCase = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel {
+        NotificationSettingsViewModel(
+            observeReminderSettingsUseCase = get(),
+            saveReminderSettingsUseCase = get(),
+            observeMindfulnessSettingsUseCase = get(),
+            saveMindfulnessSettingsUseCase = get(),
+            getReminderOccasionsUseCase = get(),
+            permissionManager = get(),
         )
     }
 }

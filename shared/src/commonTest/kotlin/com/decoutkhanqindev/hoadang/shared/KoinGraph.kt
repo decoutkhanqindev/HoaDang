@@ -47,6 +47,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceased
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.GetReminderOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
@@ -66,6 +67,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMed
 import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
@@ -114,7 +116,9 @@ import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.PrayersViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.PrayerSearchViewModel
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras.SutrasViewModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasearch.SutraSearchViewModel
@@ -183,6 +187,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SaveDeceasedUseCase::class,
     SavePersonalEventUseCase::class,
     ObserveOccasionsUseCase::class,
+    GetReminderOccasionsUseCase::class,
     ObserveOfferingChecklistUseCase::class,
     ToggleOfferingItemUseCase::class,
     ObserveInProgressUseCase::class,
@@ -196,6 +201,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SaveMalaProgressUseCase::class,
     ObserveMindfulnessSettingsUseCase::class,
     SaveMindfulnessSettingsUseCase::class,
+    SaveReminderSettingsUseCase::class,
     ObserveMeditationSettingsUseCase::class,
     SaveMeditationSettingsUseCase::class,
     GetActiveMeditationUseCase::class,
@@ -242,6 +248,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SutraSearchViewModel::class,
     SettingsViewModel::class,
     DisplaySettingsViewModel::class,
+    NotificationSettingsViewModel::class,
+    FestivalRemindersViewModel::class,
 )
 
 internal fun Koin.unresolved(types: List<KClass<*>>): Set<KClass<*>> =

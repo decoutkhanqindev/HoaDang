@@ -35,4 +35,14 @@
     <string name="occasion_reminders_enabled">Đã bật nhắc dịp này</string>
     <string name="occasion_enable_notification">Bật</string>
     <string name="occasion_back">Quay lại</string>
+
+    <string name="festival_reminders_nhac_dip_le">Nhắc dịp lễ</string>
+    <string name="festival_reminders_nhac_tat_ca_dip_le">Nhắc tất cả dịp lễ</string>
+    <string name="festival_reminders_n_n_dip_dang_bat">%1$d/%2$d dịp đang bật</string>
+    <string name="festival_reminders_nhac_luc">Nhắc %1$s, lúc %2$s.</string>
+    <string name="festival_reminders_truoc_n_ngay">trước %1$d ngày</string>
+    <string name="festival_reminders_ghep_va">%1$s và %2$s</string>
+    <string name="festival_reminders_ngay_am">%1$s âm</string>
+    <string name="festival_reminders_tiet">Tiết %1$s</string>
+    <string name="festival_reminders_duong_lich">%1$s dương lịch</string>
 </resources>

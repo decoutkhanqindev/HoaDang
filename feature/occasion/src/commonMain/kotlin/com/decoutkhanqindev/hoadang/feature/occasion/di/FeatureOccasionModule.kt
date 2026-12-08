@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.occasion.di
 
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.FestivalViewModel
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersViewModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.FestivalsViewModel
 import kotlinx.datetime.TimeZone
 import org.koin.core.module.dsl.viewModel
@@ -27,6 +28,14 @@ val featureOccasionModule = module {
             analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
+        )
+    }
+    viewModel {
+        FestivalRemindersViewModel(
+            observeReminderSettingsUseCase = get(),
+            saveReminderSettingsUseCase = get(),
+            toggleOccasionReminderUseCase = get(),
+            getReminderOccasionsUseCase = get(),
         )
     }
 }

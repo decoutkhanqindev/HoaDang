@@ -56,4 +56,33 @@
     <string name="display_settings_tu_tap">Tu tập</string>
     <string name="display_settings_ca_hai">Cả hai</string>
     <string name="display_settings_doi_thu_tu_the_sap_toi_va_loi_tat">Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay.</string>
+
+    <string name="notification_settings_thong_bao">Thông báo</string>
+    <string name="notification_settings_dang_tat_trong_cai_dat_may">Thông báo đang tắt trong cài đặt máy</string>
+    <string name="notification_settings_bat_lai_de_nhan_nhac">Bật lại để nhận nhắc mùng 1, rằm, giỗ.</string>
+    <string name="notification_settings_mo_cai_dat">Mở cài đặt</string>
+    <string name="notification_settings_mung_1_va_ram">MÙNG 1 VÀ RẰM</string>
+    <string name="notification_settings_nhac_mung_1_va_ram">Nhắc mùng 1 và rằm</string>
+    <string name="notification_settings_gio_nhac_hom_truoc">Giờ nhắc hôm trước</string>
+    <string name="notification_settings_them_6_gio_sang">Thêm 6:00 sáng của ngày đó</string>
+    <string name="notification_settings_dip_le">DỊP LỄ</string>
+    <string name="notification_settings_dip_le_trong_nam">Dịp lễ trong năm</string>
+    <string name="notification_settings_dip_dang_bat">%1$d dịp đang bật · trước %2$s</string>
+    <string name="notification_settings_n_ngay">%1$d ngày</string>
+    <string name="notification_settings_ghep_va">%1$s và %2$s</string>
+    <string name="notification_settings_dang_tat">Đang tắt</string>
+    <string name="notification_settings_gio">GIỖ</string>
+    <string name="notification_settings_nhac_ngay_gio">Nhắc ngày giỗ</string>
+    <string name="notification_settings_tung_ngay_gio_co_gio_nhac_rieng">Từng ngày giỗ có giờ nhắc riêng</string>
+    <string name="notification_settings_chuong_chanh_niem_nhom">CHUÔNG CHÁNH NIỆM</string>
+    <string name="notification_settings_chuong_chanh_niem">Chuông chánh niệm</string>
+    <string name="notification_settings_moi_n_phut">Mỗi %1$d phút</string>
+    <string name="notification_settings_khung_gio">Khung giờ</string>
+    <string name="notification_settings_khoang_gio">%1$s – %2$s</string>
+    <string name="notification_settings_chinh_o_tab_tu_tap">Khoảng cách, ngày và tiếng chuông chỉnh ở %1$s.</string>
+    <string name="notification_settings_tab_tu_tap">tab Tu tập</string>
+    <string name="notification_settings_tu">Từ</string>
+    <string name="notification_settings_den">Đến</string>
+    <string name="notification_settings_xong">Xong</string>
+    <string name="notification_settings_can_quyen_cho_chuong">Cần bật thông báo để chuông kêu</string>
 </resources>

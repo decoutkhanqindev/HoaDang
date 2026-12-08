@@ -54,6 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSelectField
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSoundPickerSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitch
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTimeSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -93,11 +94,12 @@ import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.medita
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.MindfulnessSheetValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.bellSoundOptions
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.MindfulnessBellViewModel.Companion.INTERVAL_OPTIONS
-import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.components.WindowTimeSheet
+import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.MindfulnessBellViewModel.Companion.TIME_STEP_MINUTES
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.state.MindfulnessBellIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.state.MindfulnessBellState
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.Res
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_bell_sound
+import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_done_action
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_duration_value
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.mindfulness_bell_sheet
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.mindfulness_days_label
@@ -469,21 +471,25 @@ private fun MindfulnessSheets(
     state: MindfulnessBellState,
     onIntent: (MindfulnessBellIntent) -> Unit,
 ) {
-    WindowTimeSheet(
+    AppTimeSheet(
         isVisible = state.sheet == MindfulnessSheetValue.WINDOW_START,
         title = stringResource(Res.string.mindfulness_from),
         minuteOfDay = state.draftMinuteOfDay,
         onChange = { onIntent(MindfulnessBellIntent.ChangeDraftTime(it)) },
         onConfirm = { onIntent(MindfulnessBellIntent.ConfirmTime) },
         onDismiss = { onIntent(MindfulnessBellIntent.DismissSheet) },
+        actionLabel = stringResource(Res.string.meditation_done_action),
+        minuteStep = TIME_STEP_MINUTES,
     )
-    WindowTimeSheet(
+    AppTimeSheet(
         isVisible = state.sheet == MindfulnessSheetValue.WINDOW_END,
         title = stringResource(Res.string.mindfulness_to),
         minuteOfDay = state.draftMinuteOfDay,
         onChange = { onIntent(MindfulnessBellIntent.ChangeDraftTime(it)) },
         onConfirm = { onIntent(MindfulnessBellIntent.ConfirmTime) },
         onDismiss = { onIntent(MindfulnessBellIntent.DismissSheet) },
+        actionLabel = stringResource(Res.string.meditation_done_action),
+        minuteStep = TIME_STEP_MINUTES,
     )
     AppSoundPickerSheet(
         isVisible = state.sheet == MindfulnessSheetValue.BELL,

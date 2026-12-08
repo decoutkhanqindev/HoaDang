@@ -16,8 +16,10 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.decoutkhanqindev.hoadang.core.data.repository.AppShellSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.DevoteeSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeInfo
+import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.ReminderSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import kotlinx.coroutines.flow.Flow
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -277,5 +280,34 @@ class SettingsRepositoriesTest {
         val updated = repository.observeAppShellSettings().first()
         assertFalse(updated.isAnalyticsEnabled)
         assertEquals(LocalDate(2026, 12, 5), updated.lastExportedAt)
+    }
+
+    @Test
+    fun `saveReminderSettings writes all eight fields and reads them back correctly`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = ReminderSettingsRepositoryImpl(manager)
+
+        val newSettings = ReminderSettings(
+            isMoonDaysEnabled = false,
+            moonDayTime = LocalTime(20, 30),
+            isMoonDayMorningEnabled = true,
+            isOccasionsEnabled = false,
+            occasionEnabled = mapOf("tet" to true, "vu_lan" to false),
+            occasionDaysBefore = listOf(3, 1),
+            occasionTime = LocalTime(8, 0),
+            isAnniversariesEnabled = false,
+        )
+
+        repository.saveReminderSettings(newSettings)
+
+        val readBack = repository.reminderSettings()
+        assertEquals(false, readBack.isMoonDaysEnabled)
+        assertEquals(LocalTime(20, 30), readBack.moonDayTime)
+        assertEquals(true, readBack.isMoonDayMorningEnabled)
+        assertEquals(false, readBack.isOccasionsEnabled)
+        assertEquals(mapOf("tet" to true, "vu_lan" to false), readBack.occasionEnabled)
+        assertEquals(listOf(3, 1), readBack.occasionDaysBefore)
+        assertEquals(LocalTime(8, 0), readBack.occasionTime)
+        assertEquals(false, readBack.isAnniversariesEnabled)
     }
 }

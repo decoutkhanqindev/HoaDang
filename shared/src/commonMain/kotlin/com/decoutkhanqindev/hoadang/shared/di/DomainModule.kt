@@ -27,6 +27,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceased
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.GetReminderOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
@@ -46,6 +47,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveActiveMed
 import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.SaveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayerUseCase
@@ -111,6 +113,7 @@ val domainModule = module {
     factoryOf(::SaveDeceasedUseCase)
     factoryOf(::SavePersonalEventUseCase)
     factoryOf(::ObserveOccasionsUseCase)
+    factoryOf(::GetReminderOccasionsUseCase)
     factoryOf(::ObserveOfferingChecklistUseCase)
     factoryOf(::ToggleOfferingItemUseCase)
     factoryOf(::ObserveInProgressUseCase)
@@ -124,6 +127,7 @@ val domainModule = module {
     factoryOf(::SaveMalaProgressUseCase)
     factoryOf(::ObserveMindfulnessSettingsUseCase)
     factoryOf(::SaveMindfulnessSettingsUseCase)
+    factoryOf(::SaveReminderSettingsUseCase)
     factoryOf(::ObserveMeditationSettingsUseCase)
     factoryOf(::SaveMeditationSettingsUseCase)
     factoryOf(::GetActiveMeditationUseCase)

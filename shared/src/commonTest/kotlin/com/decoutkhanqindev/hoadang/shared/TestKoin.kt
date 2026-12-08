@@ -208,6 +208,8 @@ private class FixedReminderSettingsRepository : ReminderSettingsRepository {
     override fun observeReminderSettings(): Flow<ReminderSettings> = MutableStateFlow(settings)
 
     override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) = Unit
+
+    override suspend fun saveReminderSettings(settings: ReminderSettings) = Unit
 }
 
 private class GrantedPermissionManager : PermissionManager {

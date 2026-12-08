@@ -18,6 +18,8 @@ import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
 import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
+import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
@@ -27,8 +29,11 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DevoteeSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DisplaySettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReaderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
@@ -96,6 +101,10 @@ class FakeReminderSettingsRepository(settings: ReminderSettings = defaultReminde
     override fun observeReminderSettings(): Flow<ReminderSettings> = state
 
     override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) = error("unused")
+
+    override suspend fun saveReminderSettings(settings: ReminderSettings) {
+        state.value = settings
+    }
 }
 
 class FakeMindfulnessSettingsRepository(isEnabled: Boolean = false) : MindfulnessSettingsRepository {
@@ -115,9 +124,41 @@ class FakeMindfulnessSettingsRepository(isEnabled: Boolean = false) : Mindfulnes
 
     override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = state
 
-    override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) = error("unused")
+    override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) {
+        state.value = settings
+    }
 
     override suspend fun skipMindfulnessUntil(date: LocalDate) = error("unused")
+}
+
+class FakeReminderScheduler : ReminderScheduler {
+    var rescheduleCount = 0
+
+    override suspend fun reschedule() {
+        rescheduleCount++
+    }
+}
+
+class FakeBellScheduler : BellScheduler {
+    var rescheduleCount = 0
+
+    override suspend fun reschedule() {
+        rescheduleCount++
+    }
+}
+
+class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()) : OccasionRepository {
+    override suspend fun occasions(): List<Occasion> = occasions
+
+    override fun offeringChecks(key: String, instanceDate: LocalDate): Flow<Set<Int>> = error("unused")
+
+    override suspend fun toggleOffering(key: String, instanceDate: LocalDate, index: Int) = error("unused")
+
+    override suspend fun offeringChecksOf(key: String): List<OfferingCheck> = error("unused")
+
+    override suspend fun deleteOfferingChecks(key: String) = error("unused")
+
+    override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = error("unused")
 }
 
 class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo(fullName = "", address = "")) : DevoteeSettingsRepository {

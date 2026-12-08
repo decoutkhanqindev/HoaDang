@@ -799,3 +799,10 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 | 4 | 10.6 hiện ngày sao lưu cuối của máy | Không hiện ngày, chỉ giải thích | Chưa có hợp đồng đọc trạng thái sao lưu của hệ điều hành; không đưa số liệu không đọc được |
 | 5 | 10.6 ghi "file .json", thiếu công tắc "Kèm ảnh" | Tệp `.zip` (`backup.json` + `portraits/`), thêm công tắc "Kèm ảnh người đã khuất" bật sẵn; **vẽ lại 10.6** (đã vẽ lại 28/11/2026) | tech-design mục 13.3, shared-data mục 8 |
 | 6 | "Đánh giá app", "Giấy phép mã nguồn mở" chưa có đích | Mở trang app trên kho (không thêm thư viện đánh giá trong app); giấy phép là danh sách soạn tay | Không thêm dependency (CLAUDE.md: thêm phải hỏi) |
+| 7 | 10.1 dòng phụ "Thông báo" khi không loại nhắc nào bật; dòng "Widget" khi có nhiều widget | "Đang tắt"; tên các loại nối ", " + "đang dùng" ("Ngày ngang, Tháng đang dùng"); quyền thông báo khác "đã cho" thì "Đang tắt trong cài đặt máy" | Bản vẽ chỉ có ca đủ loại và một widget (máy văn phòng, 7-10a, 08/12/2026) |
+| 8 | 10.1 ngày "Xuất file lần cuối 01/12/2026", "Bản 1.0.3 · 01/12/2026" | Dùng `solarDate` (1/12/2026) như các màn khác của app | Một cách ghi ngày cho toàn app (7-10a) |
+| 9 | 10.1 trên iOS khi chưa có `WidgetManager` (M-iOS) | Dòng "Widget" hiện "Chưa thêm widget", màn không lỗi | Không để Cài đặt crash trên iOS trước M-iOS (7-10a) |
+| 10 | 10.3 "Khung giờ" mở sheet nào | Một sheet hai cột "Từ" / "Đến" (bánh xe 5 phút), như ghi chú bố cục | Giữ đúng spec; 9.9 vẫn dùng hai ô riêng (7-10b) |
+| 11 | 10.3 bật "Chuông chánh niệm" khi chưa có quyền | Như 9.9: còn hỏi được thì xin quyền, cho thì bật; bị chặn thì toast có nút "Mở cài đặt" | Một cách xử lý quyền cho cùng công tắc (7-10b) |
+| 12 | 10.4 thứ tự dịp lễ | Theo thứ tự trong gói nội dung (đã xếp theo năm âm), bỏ mùng 1 / rằm hằng tháng | Gói nội dung là nguồn; dịp theo tiết khí không có ngày âm cố định để sắp (7-10b) |
+| 13 | 10.4 dịp theo tiết khí, dịp theo ngày dương | "Tiết Thanh minh"; "1/5 dương lịch" | Bản vẽ chỉ có dịp âm lịch và tiết khí (7-10b) |

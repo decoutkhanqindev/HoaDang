@@ -236,6 +236,10 @@ class FakeReminderSettingsRepository(
     override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) {
         state.value = state.value.copy(occasionEnabled = state.value.occasionEnabled + (occasionId to isEnabled))
     }
+
+    override suspend fun saveReminderSettings(settings: ReminderSettings) {
+        state.value = settings
+    }
 }
 
 class FakeReminderScheduler : ReminderScheduler {
