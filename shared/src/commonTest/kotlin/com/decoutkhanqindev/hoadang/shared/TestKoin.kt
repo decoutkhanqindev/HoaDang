@@ -167,7 +167,13 @@ private class EmptyOccasionRepository : OccasionRepository {
 
 private class FixedAppShellSettingsRepository : AppShellSettingsRepository {
     private val state = MutableStateFlow(
-        AppShellSettings(isOnboardingDone = false, isPracticeFirst = false, reminderCardHiddenUntil = null),
+        AppShellSettings(
+            isOnboardingDone = false,
+            isPracticeFirst = false,
+            reminderCardHiddenUntil = null,
+            isAnalyticsEnabled = true,
+            lastExportedAt = null,
+        ),
     )
 
     override fun observeAppShellSettings(): Flow<AppShellSettings> = state
@@ -178,6 +184,10 @@ private class FixedAppShellSettingsRepository : AppShellSettingsRepository {
 
     override suspend fun completeOnboarding() {
         state.value = state.value.copy(isOnboardingDone = true)
+    }
+
+    override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+        state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
     }
 }
 

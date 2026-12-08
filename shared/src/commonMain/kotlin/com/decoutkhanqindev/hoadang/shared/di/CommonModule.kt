@@ -2,10 +2,14 @@ package com.decoutkhanqindev.hoadang.shared.di
 
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.LogAnalytics
+import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import org.koin.dsl.module
 import kotlin.time.Clock
 
 val commonModule = module {
     single<Clock> { Clock.System }
-    single<Analytics> { LogAnalytics() }
+    single<Analytics> {
+        val dataStoreManager = get<DataStoreManager>()
+        LogAnalytics(isEnabled = { dataStoreManager.appShell.value?.isAnalyticsEnabled == true })
+    }
 }

@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DevoteeSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.DisplaySettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -88,7 +89,10 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboard
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ToggleAnalyticsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategoryUseCase
@@ -106,9 +110,12 @@ import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.SplashViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.PrayersViewModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.PrayerSearchViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras.SutrasViewModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasearch.SutraSearchViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.TodayViewModel
@@ -128,6 +135,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     BellManager::class,
     PortraitManager::class,
     WidgetManager::class,
+    AppInfoManager::class,
     Analytics::class,
     AppShellSettingsRepository::class,
     BackupRepository::class,
@@ -146,6 +154,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ReminderSettingsRepository::class,
     SutraRepository::class,
     WidgetSettingsRepository::class,
+    DisplaySettingsRepository::class,
     ExportBackupUseCase::class,
     ImportBackupUseCase::class,
     ReadBackupSummaryUseCase::class,
@@ -215,7 +224,10 @@ internal val graphTypes: List<KClass<*>> = listOf(
     HideReminderCardUseCase::class,
     ObserveAppShellSettingsUseCase::class,
     ObserveDevoteeInfoUseCase::class,
+    ObserveDisplaySettingsUseCase::class,
     ObserveLaunchStateUseCase::class,
+    SaveDisplaySettingsUseCase::class,
+    ToggleAnalyticsUseCase::class,
     GetSutraCategoriesUseCase::class,
     GetSutraUseCase::class,
     GetSutrasByCategoryUseCase::class,
@@ -228,6 +240,8 @@ internal val graphTypes: List<KClass<*>> = listOf(
     PrayerSearchViewModel::class,
     SutrasViewModel::class,
     SutraSearchViewModel::class,
+    SettingsViewModel::class,
+    DisplaySettingsViewModel::class,
 )
 
 internal fun Koin.unresolved(types: List<KClass<*>>): Set<KClass<*>> =

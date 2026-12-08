@@ -26,4 +26,8 @@ internal class AppShellSettingsRepositoryImpl(
     override suspend fun completeOnboarding() {
         dataStoreManager.updateAppShell { it.copy(isOnboardingDone = true) }.join()
     }
+
+    override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+        dataStoreManager.updateAppShell { it.copy(isAnalyticsEnabled = isEnabled) }.join()
+    }
 }

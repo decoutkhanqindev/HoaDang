@@ -6,4 +6,6 @@ data class AppShellSettings(
     val isOnboardingDone: Boolean,
     val isPracticeFirst: Boolean,
     val reminderCardHiddenUntil: LocalDate?,
+    val isAnalyticsEnabled: Boolean,
+    val lastExportedAt: LocalDate?,
 )

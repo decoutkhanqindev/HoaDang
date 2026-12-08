@@ -21,6 +21,8 @@ internal fun AppShellPrefs.toDomain(): AppShellSettings = AppShellSettings(
     isOnboardingDone = isOnboardingDone,
     isPracticeFirst = interest == INTEREST_PRACTICE,
     reminderCardHiddenUntil = reminderCardHiddenUntil,
+    isAnalyticsEnabled = isAnalyticsEnabled,
+    lastExportedAt = lastExportedAt,
 )
 
 internal fun NotificationPrefs.toDomain(): ReminderSettings = ReminderSettings(

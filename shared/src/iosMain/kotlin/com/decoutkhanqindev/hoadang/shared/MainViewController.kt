@@ -14,6 +14,8 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.IosPermissionManage
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.IosSystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.IosAppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.share.IosShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
@@ -54,4 +56,5 @@ internal fun iosPlatformModule(): Module = module {
     single<PermissionManager> { IosPermissionManager() }
     single<SystemSettingsManager> { IosSystemSettingsManager() }
     single<ShareManager> { IosShareManager() }
+    single<AppInfoManager> { IosAppInfoManager() }
 }

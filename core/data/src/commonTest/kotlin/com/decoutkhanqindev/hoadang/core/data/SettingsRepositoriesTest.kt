@@ -2,11 +2,13 @@ package com.decoutkhanqindev.hoadang.core.data
 
 import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
 import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
+import com.decoutkhanqindev.hoadang.core.data.repository.DisplaySettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.PracticeSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.ReaderSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderBackground
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderLineSpacing
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
@@ -25,6 +27,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class SettingsRepositoriesTest {
     private class FakePreferencesDataStore(initial: Preferences) : DataStore<Preferences> {
@@ -54,6 +58,8 @@ class SettingsRepositoriesTest {
                 isOnboardingDone = true,
                 isPracticeFirst = true,
                 reminderCardHiddenUntil = LocalDate(2026, 12, 1),
+                isAnalyticsEnabled = true,
+                lastExportedAt = null,
             ),
             repository.observeAppShellSettings().first(),
         )
@@ -65,6 +71,8 @@ class SettingsRepositoriesTest {
                 isOnboardingDone = true,
                 isPracticeFirst = true,
                 reminderCardHiddenUntil = LocalDate(2027, 1, 7),
+                isAnalyticsEnabled = true,
+                lastExportedAt = null,
             ),
             repository.observeAppShellSettings().first(),
         )
@@ -81,7 +89,13 @@ class SettingsRepositoriesTest {
         val repository = AppShellSettingsRepositoryImpl(manager)
 
         assertEquals(
-            AppShellSettings(isOnboardingDone = false, isPracticeFirst = false, reminderCardHiddenUntil = null),
+            AppShellSettings(
+                isOnboardingDone = false,
+                isPracticeFirst = false,
+                reminderCardHiddenUntil = null,
+                isAnalyticsEnabled = true,
+                lastExportedAt = null,
+            ),
             repository.observeAppShellSettings().first(),
         )
 
@@ -191,5 +205,77 @@ class SettingsRepositoriesTest {
             DevoteeInfo("Nguyễn Văn An", "Hà Nội"),
             DevoteeSettingsRepositoryImpl(stored).observeDevoteeInfo().first(),
         )
+    }
+
+    @Test
+    fun `display settings reads three values from two prefs and saves correctly`() = runTest {
+        val manager = DataStoreManager(
+            FakePreferencesDataStore(
+                mutablePreferencesOf(
+                    stringPreferencesKey("display") to """{"fontLevel":"normal","themeMode":"system"}""",
+                    stringPreferencesKey("app_shell") to """{"interest":"both","isAnalyticsEnabled":true}""",
+                ),
+            ),
+            backgroundScope,
+        )
+        val repository = DisplaySettingsRepositoryImpl(manager)
+
+        assertEquals(
+            DisplaySettings(fontLevel = "normal", themeMode = "system", interest = "both"),
+            repository.observeDisplaySettings().first(),
+        )
+
+        repository.saveDisplaySettings(DisplaySettings(fontLevel = "large", themeMode = "dark", interest = "practice"))
+
+        val updated = repository.observeDisplaySettings().first()
+        assertEquals("large", updated.fontLevel)
+        assertEquals("dark", updated.themeMode)
+        assertEquals("practice", updated.interest)
+    }
+
+    @Test
+    fun `display settings save keeps other fields unchanged`() = runTest {
+        val manager = DataStoreManager(
+            FakePreferencesDataStore(
+                mutablePreferencesOf(
+                    stringPreferencesKey("display") to
+                        """{"fontLevel":"normal","themeMode":"system","readerFontStep":3,"readerBackground":"light"}""",
+                    stringPreferencesKey("app_shell") to
+                        """{"interest":"both","isAnalyticsEnabled":true,"reminderCardHiddenUntil":"2026-12-01"}""",
+                ),
+            ),
+            backgroundScope,
+        )
+        val repository = DisplaySettingsRepositoryImpl(manager)
+
+        repository.saveDisplaySettings(DisplaySettings(fontLevel = "xlarge", themeMode = "light", interest = "calendar"))
+
+        val appShell = AppShellSettingsRepositoryImpl(manager).observeAppShellSettings().first()
+        assertTrue(appShell.isAnalyticsEnabled)
+        assertEquals(LocalDate(2026, 12, 1), appShell.reminderCardHiddenUntil)
+    }
+
+    @Test
+    fun `changeAnalyticsEnabled writes the flag and mapper includes new fields`() = runTest {
+        val manager = DataStoreManager(
+            FakePreferencesDataStore(
+                mutablePreferencesOf(
+                    stringPreferencesKey("app_shell") to
+                        """{"isAnalyticsEnabled":true,"lastExportedAt":"2026-12-05"}""",
+                ),
+            ),
+            backgroundScope,
+        )
+        val repository = AppShellSettingsRepositoryImpl(manager)
+
+        val initial = repository.observeAppShellSettings().first()
+        assertTrue(initial.isAnalyticsEnabled)
+        assertEquals(LocalDate(2026, 12, 5), initial.lastExportedAt)
+
+        repository.changeAnalyticsEnabled(false)
+
+        val updated = repository.observeAppShellSettings().first()
+        assertFalse(updated.isAnalyticsEnabled)
+        assertEquals(LocalDate(2026, 12, 5), updated.lastExportedAt)
     }
 }

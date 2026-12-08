@@ -10,4 +10,6 @@ interface AppShellSettingsRepository {
     suspend fun hideReminderCardUntil(date: LocalDate)
 
     suspend fun completeOnboarding()
+
+    suspend fun changeAnalyticsEnabled(isEnabled: Boolean)
 }

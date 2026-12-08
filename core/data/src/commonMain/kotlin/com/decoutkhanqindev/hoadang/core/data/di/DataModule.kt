@@ -6,6 +6,7 @@ import com.decoutkhanqindev.hoadang.core.data.repository.CalendarRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.ContentRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.DeceasedRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.DevoteeSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.DisplaySettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.PracticeSettingsRepositoryImpl
@@ -26,6 +27,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.DisplaySettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.MindfulnessSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -66,4 +68,5 @@ val dataModule = module {
     single<WidgetSettingsRepository> { WidgetSettingsRepositoryImpl(get()) }
     single<ReaderSettingsRepository> { ReaderSettingsRepositoryImpl(get()) }
     single<DevoteeSettingsRepository> { DevoteeSettingsRepositoryImpl(get()) }
+    single<DisplaySettingsRepository> { DisplaySettingsRepositoryImpl(get()) }
 }

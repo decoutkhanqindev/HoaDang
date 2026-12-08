@@ -169,12 +169,16 @@ class FakeAnalytics : Analytics {
 class FakeAppShellSettingsRepository(
     isPracticeFirst: Boolean = false,
     reminderCardHiddenUntil: LocalDate? = null,
+    isAnalyticsEnabled: Boolean = true,
+    lastExportedAt: LocalDate? = null,
 ) : AppShellSettingsRepository {
     private val state = MutableStateFlow(
         AppShellSettings(
             isOnboardingDone = true,
             isPracticeFirst = isPracticeFirst,
             reminderCardHiddenUntil = reminderCardHiddenUntil,
+            isAnalyticsEnabled = isAnalyticsEnabled,
+            lastExportedAt = lastExportedAt,
         ),
     )
     val settings: StateFlow<AppShellSettings> = state
@@ -187,6 +191,10 @@ class FakeAppShellSettingsRepository(
 
     override suspend fun completeOnboarding() {
         state.value = state.value.copy(isOnboardingDone = true)
+    }
+
+    override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+        state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
     }
 }
 

@@ -32,6 +32,8 @@ import com.decoutkhanqindev.hoadang.core.platform.screen.AndroidScreenAwakeManag
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.AndroidSystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AndroidAppInfoManager
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.share.AndroidShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.AndroidSoundManager
@@ -85,4 +87,5 @@ internal fun androidPlatformModule(context: Context, notificationIcon: Int): Mod
     single { AndroidPortraitManager(context, get()) } binds arrayOf(PortraitManager::class, PortraitStorage::class)
     single { AndroidWidgetManager(context, get<BuildWidgetSnapshotUseCase>()::invoke) } binds
         arrayOf(WidgetManager::class, WidgetUpdater::class)
+    single<AppInfoManager> { AndroidAppInfoManager(context) }
 }

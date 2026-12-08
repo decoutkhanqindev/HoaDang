@@ -69,7 +69,10 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboard
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.HideReminderCardUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveLaunchStateUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ToggleAnalyticsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraCategoriesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutraUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategoryUseCase
@@ -150,6 +153,9 @@ val domainModule = module {
     factoryOf(::ObserveAppShellSettingsUseCase)
     factoryOf(::ObserveDevoteeInfoUseCase)
     factoryOf(::ObserveLaunchStateUseCase)
+    factoryOf(::ObserveDisplaySettingsUseCase)
+    factoryOf(::SaveDisplaySettingsUseCase)
+    factoryOf(::ToggleAnalyticsUseCase)
     factoryOf(::GetSutraCategoriesUseCase)
     factoryOf(::GetSutraUseCase)
     factoryOf(::GetSutrasByCategoryUseCase)
