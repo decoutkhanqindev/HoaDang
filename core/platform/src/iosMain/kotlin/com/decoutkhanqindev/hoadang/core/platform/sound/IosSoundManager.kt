@@ -37,14 +37,14 @@ class IosSoundManager : SoundManager, Tag {
         if (missing.isEmpty()) return
         scope.launch {
             missing.forEach { id ->
-                if (id !in SOUND_IDS) {
+                val path = IosSoundResources.pathOf(id) ?: run {
                     log(tag).w { "Unknown sound $id" }
                     return@forEach
                 }
                 withContextCatching(
                     context = Dispatchers.IO,
                     block = {
-                        val data = Res.readBytes("$SOUND_DIR$id$SOUND_EXTENSION").toNSData()
+                        val data = Res.readBytes(path).toNSData()
                         sounds.update { it + (id to data) }
                     },
                     catch = { throwable -> log(tag).w(throwable) { "Sound $id failed to load" } },
@@ -86,18 +86,5 @@ class IosSoundManager : SoundManager, Tag {
 
     companion object {
         private const val MAX_PLAYERS = 6
-        private const val SOUND_DIR = "files/sounds/"
-        private const val SOUND_EXTENSION = ".wav"
-        private val SOUND_IDS = setOf(
-            "mo_small",
-            "mo_large",
-            "mo_bamboo",
-            "mo_three",
-            "bell_small",
-            "bell_family",
-            "bell_temple",
-            "khanh",
-            "bead",
-        )
     }
 }

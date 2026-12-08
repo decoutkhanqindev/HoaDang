@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M-iOS bước 2 (máy văn phòng): nhắc, chuông, chạm thông báo trên iOS
+
+- `core:platform` `iosMain`: `IosReminderManager`, `IosBellManager`, `IosNotifications`; `shared` `iosMain`: `IosEntryPoints` (delegate thông báo, đặt lại lịch khi mở app, chạm thông báo mở đúng màn). 10.3, 10.4 dựng được trên iOS; onboarding đặt lại nhắc trên iOS. Chưa thử trên simulator. Chi tiết: `plans/build-log.md` dòng "M-iOS-2", shared-platform quyết định 18.
+
 ### M-iOS bước 1 (máy văn phòng): giữ sáng màn hình, tiếng pháp khí, tệp sao lưu trên iOS
 
 - `core:platform` `iosMain`: `IosScreenAwakeManager`, `IosSoundManager` (9 tiếng tạm chép sang `iosMain/composeResources`), `IosFileTransferManager`; nối Koin iOS. Chưa thử trên simulator. Chi tiết: `plans/build-log.md` dòng "M-iOS-1".

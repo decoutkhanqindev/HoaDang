@@ -53,7 +53,7 @@ class OnboardingViewModelTest {
         displaySettings: DisplaySettings = defaultDisplaySettings(),
         permission: PermissionStatus = PermissionStatus.GRANTED,
         isIos: Boolean = false,
-        reminderScheduler: FakeReminderScheduler? = FakeReminderScheduler(),
+        reminderScheduler: FakeReminderScheduler = FakeReminderScheduler(),
         block: suspend TestScope.(Subject) -> Unit,
     ) {
         val displaySettingsRepo = FakeDisplaySettingsRepository(displaySettings)
@@ -64,8 +64,7 @@ class OnboardingViewModelTest {
         val deceasedRepo = FakeDeceasedRepository()
         val personalEventRepo = FakePersonalEventRepository()
         val occasionRepo = FakeOccasionRepository()
-        val scheduler = reminderScheduler ?: FakeReminderScheduler()
-        val rescheduleRemindersUseCase = reminderScheduler?.let { RescheduleRemindersUseCase(it) }
+        val rescheduleRemindersUseCase = RescheduleRemindersUseCase(reminderScheduler)
         val permissionManager = FakePermissionManager(permission)
         val analytics = FakeAnalytics()
         val appInfoManager = FakeAppInfoManager(isIos = isIos)
@@ -89,7 +88,7 @@ class OnboardingViewModelTest {
             },
             effects = { it.effect },
         ) { viewModel, effects ->
-            block(Subject(viewModel, displaySettingsRepo, appShellSettingsRepo, scheduler, permissionManager, analytics, effects))
+            block(Subject(viewModel, displaySettingsRepo, appShellSettingsRepo, reminderScheduler, permissionManager, analytics, effects))
         }
     }
 
@@ -269,21 +268,6 @@ class OnboardingViewModelTest {
 
         assertEquals(listOf(OnboardingEffect.NavigateToStep(OnboardingStepValue.WIDGET)), subject.effects)
         assertEquals(0, subject.reminderScheduler.rescheduleCount)
-    }
-
-    @Test
-    fun `EnableReminders when RescheduleRemindersUseCase null still navigates to WIDGET without error`() = onboardingTest(
-        permission = PermissionStatus.GRANTED,
-        reminderScheduler = null,
-    ) { subject ->
-        subject.viewModel.onIntent(OnboardingIntent.Reminders.EnableReminders)
-        runCurrent()
-
-        assertTrue(subject.state.reminder.isGranted == true)
-
-        advanceTimeBy(600)
-        runCurrent()
-        assertEquals(listOf(OnboardingEffect.NavigateToStep(OnboardingStepValue.WIDGET)), subject.effects)
     }
 
     @Test

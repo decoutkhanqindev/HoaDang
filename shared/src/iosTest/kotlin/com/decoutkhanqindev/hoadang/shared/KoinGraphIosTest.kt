@@ -6,19 +6,10 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.conten
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpdateUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeleteDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeletePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveMindfulnessSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSettingsUseCase
-import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersViewModel
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel
 import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
@@ -78,20 +69,8 @@ class KoinGraphIosTest {
             CheckContentUpdateUseCase::class,
             DeleteDeceasedUseCase::class,
             RestoreDeceasedUseCase::class,
-            SaveDeceasedUseCase::class,
-            DeletePersonalEventUseCase::class,
-            SavePersonalEventUseCase::class,
-            RestorePersonalEventUseCase::class,
-            BellManager::class,
             PortraitManager::class,
             WidgetManager::class,
-            SkipMindfulnessBellsUseCase::class,
-            SaveMindfulnessSettingsUseCase::class,
-            SaveReminderSettingsUseCase::class,
-            RescheduleRemindersUseCase::class,
-            ToggleOccasionReminderUseCase::class,
-            NotificationSettingsViewModel::class,
-            FestivalRemindersViewModel::class,
             BackupViewModel::class,
             ContentInfoViewModel::class,
             WidgetSettingsViewModel::class,

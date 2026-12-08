@@ -1,6 +1,9 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.decoutkhanqindev.hoadang.core.data.di.filesDirQualifier
 import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
 import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
@@ -24,22 +27,36 @@ import com.decoutkhanqindev.hoadang.core.platform.sound.IosSoundManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.IosFileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
+import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
+import com.decoutkhanqindev.hoadang.core.platform.reminder.ReminderManager
+import com.decoutkhanqindev.hoadang.core.platform.reminder.IosReminderManager
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
 import kotlinx.cinterop.ExperimentalForeignApi
 import org.koin.core.module.Module
+import org.koin.dsl.binds
 import org.koin.dsl.module
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask
+import platform.UIKit.UIViewController
 
 fun initKoinIos() {
     initKoin(iosPlatformModule())
+    IosEntryPoints.onAppLaunched()
 }
 
-fun MainViewController(launchTarget: String? = null) = ComposeUIViewController {
-    App(launchTarget?.let(LaunchTarget::decode)?.allowedFromOutside()?.let(::LaunchRequest))
+fun MainViewController(launchTarget: String? = null): UIViewController {
+    launchTarget?.let(LaunchTarget::decode)?.allowedFromOutside()?.let { IosEntryPoints.launchTargets.value = it }
+    return ComposeUIViewController {
+        val target by IosEntryPoints.launchTargets.collectAsStateWithLifecycle()
+        val launchRequest = remember(target) { target?.let(::LaunchRequest) }
+        App(launchRequest, onLaunchRequestHandled = { IosEntryPoints.launchTargets.value = null })
+    }
 }
 
 @OptIn(ExperimentalForeignApi::class)
@@ -66,4 +83,6 @@ internal fun iosPlatformModule(): Module = module {
     single<SoundManager> { IosSoundManager() }
     single<FileTransferManager> { IosFileTransferManager() }
     single<AppInfoManager> { IosAppInfoManager() }
+    single { IosReminderManager(get(), get()) } binds arrayOf(ReminderManager::class, ReminderScheduler::class)
+    single { IosBellManager(get(), get()) } binds arrayOf(BellManager::class, BellScheduler::class)
 }

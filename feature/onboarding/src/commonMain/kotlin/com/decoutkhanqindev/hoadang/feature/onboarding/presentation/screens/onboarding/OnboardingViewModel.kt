@@ -48,7 +48,7 @@ class OnboardingViewModel(
     private val getCalendarDayUseCase: GetCalendarDayUseCase,
     private val observeUpcomingUseCase: ObserveUpcomingUseCase,
     private val observeReminderSettingsUseCase: ObserveReminderSettingsUseCase,
-    private val rescheduleRemindersUseCase: RescheduleRemindersUseCase?,
+    private val rescheduleRemindersUseCase: RescheduleRemindersUseCase,
     private val completeOnboardingUseCase: CompleteOnboardingUseCase,
     private val permissionManager: PermissionManager,
     private val analytics: Analytics,
@@ -192,7 +192,7 @@ class OnboardingViewModel(
     private fun grantReminders() {
         updateState { copy(reminder = reminder.copy(isGranted = true)) }
         viewModelScope.launch {
-            rescheduleRemindersUseCase?.invoke()?.onFailure { e -> log(tag).e(e) { "Reschedule reminders failed" } }
+            rescheduleRemindersUseCase().onFailure { e -> log(tag).e(e) { "Reschedule reminders failed" } }
             delay(SEAL_DELAY_MILLIS)
             leaveStep(OnboardingStepValue.REMINDERS, ACTION_NEXT)
         }
