@@ -101,7 +101,8 @@ Làm trước, khi nhận gói 006 ở máy văn phòng:
 ## Câu hỏi đang chờ Khang
 
 - Ai review phần Swift (build-plan mục 10 câu 9). Máy văn phòng đã có Xcode 27.2 (30/11/2026); Khang chưa muốn làm M-iOS sớm.
-- Tải system image Android 11 (API 30) cho ca D11, khoảng cuối M2 (hỏi trước khi tải).
+- Tải system image Android 11 (API 30) cho ca D11 (hỏi trước khi tải; skill `android-emulator`: Khang cài qua SDK Manager của Android Studio). M8-2 chưa chạy được ca này.
+- M-iOS chờ Khang (08/12/2026): cho thêm App Group (entitlement của app và Widget Extension) + target Widget Extension để làm widget iOS (10.6, 10.8, 11.1 trên iOS cũng chờ bước này vì cần `WidgetUpdater`); cho thêm `NSPhotoLibraryAddUsageDescription` để lưu ảnh tờ lịch; cấp quyền simulator trong khung simulator của app để chạy thử iOS-1 … iOS-3. Việc còn lại không cần hỏi: event `app_open` / `notification_open` trên iOS (tách logic khỏi `Intent` của Android).
 - Tiếng pháp khí thật (PRD: thu âm hoặc mua giấy phép) thay 9 tiếng tạm (shared-platform quyết định 14). Đo độ trễ gõ mõ (P7, F09-15) cần máy Android thật tầm trung: ở nhà có máy không.
 - Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; máy văn phòng chạy Kiro bằng `grok-4.7` (01/12/2026).
 - Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
