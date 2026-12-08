@@ -172,6 +172,9 @@ check "ViewModel import Repository" \
 check "Key DataStore lẻ" \
   "mỗi cụm cài đặt 1 key JSON qua JsonPrefs trong DataStoreManager" \
   'grep -rn "booleanPreferencesKey\|intPreferencesKey\|longPreferencesKey\|floatPreferencesKey\|doublePreferencesKey\|stringSetPreferencesKey" $SRC --include="*.kt"'
+check "Đọc một lần cài đặt từ StateFlow của DataStoreManager" \
+  "dataStoreManager.currentXxx() (StateFlow có thể chưa nhận lần ghi vừa join)" \
+  'grep -rn "dataStoreManager\.[a-zA-Z]*\.filterNotNull()\.first()" $SRC --include="*.kt"'
 check "kotlinx-serialization ngoài chỗ cho phép" \
   "chỉ core:datastore, core:content, core:navigation, core:data (sao lưu) và shared" \
   'grep -rln "^import kotlinx\.serialization" $SRC --include="*.kt" | grep -vE "^\./(core/(datastore|content|navigation|data)|shared)/"'

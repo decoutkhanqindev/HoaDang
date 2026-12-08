@@ -23,6 +23,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -48,6 +49,15 @@ class DataStoreManager(
                 emit(default)
             }
             .stateIn(scope = scope, started = SharingStarted.Eagerly, initialValue = null)
+
+        suspend fun current(): P = withContextCatching(
+            context = Dispatchers.IO,
+            block = { read(dataStore.data.first()) },
+            catch = { throwable ->
+                log(tag).e(throwable) { "DataStore read ${key.name} failed, falling back to defaults" }
+                default
+            },
+        )
 
         fun update(transform: (P) -> P): Job = edit { prefs ->
             prefs[key] = prefsJson.encodeToString(serializer, transform(read(prefs)))
@@ -76,6 +86,14 @@ class DataStoreManager(
     val practice: StateFlow<PracticePrefs?> = practicePrefs.flow
     val meditation: StateFlow<MeditationPrefs?> = meditationPrefs.flow
     val widget: StateFlow<WidgetPrefs?> = widgetPrefs.flow
+
+    suspend fun currentAppShell(): AppShellPrefs = appShellPrefs.current()
+    suspend fun currentDisplay(): DisplayPrefs = displayPrefs.current()
+    suspend fun currentNotification(): NotificationPrefs = notificationPrefs.current()
+    suspend fun currentDevotee(): DevoteePrefs = devoteePrefs.current()
+    suspend fun currentPractice(): PracticePrefs = practicePrefs.current()
+    suspend fun currentMeditation(): MeditationPrefs = meditationPrefs.current()
+    suspend fun currentWidget(): WidgetPrefs = widgetPrefs.current()
 
     fun updateAppShell(transform: (AppShellPrefs) -> AppShellPrefs): Job = appShellPrefs.update(transform)
     fun updateDisplay(transform: (DisplayPrefs) -> DisplayPrefs): Job = displayPrefs.update(transform)

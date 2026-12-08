@@ -34,8 +34,10 @@ paths:
 - Theo `DataStoreManager` của Aodamn: mỗi cụm cài đặt 1 key chứa JSON (`JsonPrefs`), không thêm key lẻ.
 - `@Serializable XxxPrefs` ở `core:datastore/model/`: field non-null có mặc định + `DEFAULT`; enum lưu id cố định viết
   thường.
-- Expose `StateFlow<XxxPrefs?>` + `updateXxx { it.copy(…) }` (đọc – sửa – ghi trong một `edit`). `null` = chưa đọc xong:
-  đọc một lần bằng `.value ?: XxxPrefs.DEFAULT` hoặc `filterNotNull().first()`.
+- Expose `StateFlow<XxxPrefs?>` (màn theo dõi; `null` = chưa đọc xong) + `currentXxx()` (đọc một lần trong hàm
+  `suspend`) + `updateXxx { it.copy(…) }` (đọc – sửa – ghi trong một `edit`). Đọc một lần không lấy từ `StateFlow`
+  (`filterNotNull().first()`): StateFlow có thể chưa nhận lần ghi vừa `join()`, UseCase ghi rồi đặt lại nhắc sẽ lập lịch
+  theo giá trị cũ (lỗi M7-10b). Chỗ không `suspend` được (cờ analytics) mới đọc `.value ?: XxxPrefs.DEFAULT`.
 - Ghi chạy trên scope của manager. `DataStoreManager` chỉ có một instance, chỉ `core:data` (Impl của
   `XxxSettingsRepository`) và `shared` dùng; feature không thấy `core:datastore` (rule `architecture.md`).
 - DataStore tạo bằng API đa nền tảng, đường dẫn file do androidMain / iosMain cấp.

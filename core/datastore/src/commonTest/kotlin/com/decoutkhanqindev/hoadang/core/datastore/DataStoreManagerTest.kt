@@ -1,5 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.datastore
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.decoutkhanqindev.hoadang.core.datastore.model.ActiveMeditation
 import com.decoutkhanqindev.hoadang.core.datastore.model.AppShellPrefs
@@ -11,8 +13,11 @@ import com.decoutkhanqindev.hoadang.core.datastore.model.PracticePrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetPrefs
 import com.decoutkhanqindev.hoadang.core.datastore.model.WidgetStylePrefs
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
@@ -87,6 +92,21 @@ class DataStoreManagerTest {
         assertTrue(rawPractice!!.contains("\"goal\":216"))
         val decodedPractice = prefsJson.decodeFromString<PracticePrefs>(rawPractice)
         assertEquals(practiceValue, decodedPractice)
+    }
+
+    @Test
+    fun `current reads a write the shared flow has not caught up with yet`() = runTest {
+        val fake = FakePreferencesDataStore()
+        val lagging = object : DataStore<Preferences> by fake {
+            override val data: Flow<Preferences> = fake.data.onEach { delay(1) }
+        }
+        val manager = DataStoreManager(lagging, backgroundScope)
+        manager.notification.filterNotNull().first()
+
+        manager.updateNotification { it.copy(isMoonDaysEnabled = false) }.join()
+
+        assertTrue(manager.notification.value!!.isMoonDaysEnabled)
+        assertFalse(manager.currentNotification().isMoonDaysEnabled)
     }
 
     @Test

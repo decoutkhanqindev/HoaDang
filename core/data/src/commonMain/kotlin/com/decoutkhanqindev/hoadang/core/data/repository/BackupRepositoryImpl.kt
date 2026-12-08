@@ -19,8 +19,6 @@ import com.decoutkhanqindev.hoadang.core.domain.model.BackupSummary
 import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.joinAll
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -172,13 +170,13 @@ internal class BackupRepositoryImpl(
     }
 
     private suspend fun currentPrefs(): PrefsBackupDto = PrefsBackupDto(
-        appShell = dataStoreManager.appShell.filterNotNull().first(),
-        display = dataStoreManager.display.filterNotNull().first(),
-        notification = dataStoreManager.notification.filterNotNull().first(),
-        devotee = dataStoreManager.devotee.filterNotNull().first(),
-        practice = dataStoreManager.practice.filterNotNull().first(),
-        meditation = dataStoreManager.meditation.filterNotNull().first(),
-        widget = dataStoreManager.widget.filterNotNull().first(),
+        appShell = dataStoreManager.currentAppShell(),
+        display = dataStoreManager.currentDisplay(),
+        notification = dataStoreManager.currentNotification(),
+        devotee = dataStoreManager.currentDevotee(),
+        practice = dataStoreManager.currentPractice(),
+        meditation = dataStoreManager.currentMeditation(),
+        widget = dataStoreManager.currentWidget(),
     )
 
     private suspend fun restorePrefs(prefs: PrefsBackupDto) {

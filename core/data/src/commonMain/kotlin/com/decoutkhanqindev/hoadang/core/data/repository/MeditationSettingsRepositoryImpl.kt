@@ -10,7 +10,6 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.MeditationSettingsRep
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 internal class MeditationSettingsRepositoryImpl(
@@ -43,7 +42,7 @@ internal class MeditationSettingsRepositoryImpl(
     }
 
     override suspend fun activeSession(): MeditationSession? =
-        dataStoreManager.meditation.filterNotNull().first().activeSession?.toDomain()
+        dataStoreManager.currentMeditation().activeSession?.toDomain()
 
     override suspend fun saveActiveSession(session: MeditationSession?) {
         dataStoreManager.updateMeditation { it.copy(activeSession = session?.toPrefs()) }.join()

@@ -6,12 +6,11 @@ import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 internal class ReminderSettingsRepositoryImpl(private val dataStoreManager: DataStoreManager) : ReminderSettingsRepository {
     override suspend fun reminderSettings(): ReminderSettings =
-        dataStoreManager.notification.filterNotNull().first().toDomain()
+        dataStoreManager.currentNotification().toDomain()
 
     override fun observeReminderSettings(): Flow<ReminderSettings> =
         dataStoreManager.notification.filterNotNull().map { it.toDomain() }
