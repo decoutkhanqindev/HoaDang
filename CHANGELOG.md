@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M8 bước 2 (máy văn phòng): rà toàn app Android
+
+- Chạy các tab và màn sâu trên AVD `hoadang`, process death khôi phục đúng màn; skill perf và ANR không có phát hiện cần sửa. Xoá `TemporaryScreen` (`core:ui`) không còn dùng. Danh sách chỗ còn giữ chỗ và việc để tới lúc phát hành (R8, chính sách Play): `plans/build-log.md` dòng "M8-2". Hết M8.
+
 ### M8 bước 1 (máy văn phòng): widget Android, cài đặt widget
 
 - `androidApp`: 4 widget Glance (Ngày nhỏ, Ngày ngang, Tháng, Đếm ngược), tự cập nhật lúc 0:00, chạm mở đúng màn. `feature:settings`: 11.1 Widget (nền, độ mờ, màu chữ, cỡ chữ, dòng thứ hai, dòng sự kiện, mốc đếm ngược, xem trước). Event `app_open`, `notification_open`, `widget_tap`, `widget_added` / `widget_removed`. Chi tiết: `plans/build-log.md` dòng "M8-1".
