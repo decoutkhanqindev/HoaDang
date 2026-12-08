@@ -49,6 +49,10 @@ class SplashViewModelTest {
         override suspend fun completeOnboarding() {
             state.value = state.value.copy(isOnboardingDone = true)
         }
+
+        override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+            state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
+        }
     }
 
     private class FakeMeditationSettingsRepository(
@@ -85,6 +89,8 @@ class SplashViewModelTest {
                         isOnboardingDone = isOnboardingDone,
                         isPracticeFirst = false,
                         reminderCardHiddenUntil = null,
+                        isAnalyticsEnabled = true,
+                        lastExportedAt = null,
                     ),
                     dataDelayMillis,
                 ),

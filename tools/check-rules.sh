@@ -188,6 +188,9 @@ check "Version inline trong Gradle" \
 check "Comment trong Kotlin / Swift / Gradle" \
   "xoá comment (chỉ thêm khi user yêu cầu), ngoại lệ // TODO: và các dòng // nối tiếp ngay dưới nó" \
   'find . \( -name "*.kt" -o -name "*.kts" -o -name "*.swift" \) -not -path "*/build/*" -not -path "./.git/*" -not -path "*/.gradle/*" | xargs awk "{ t = \$0; gsub(/\"([^\"\\\\]|\\\\.)*\"/, \"\", t) } t ~ /^[ \t]*\/\/[ \t]*TODO/ { todo = 1; next } todo && t ~ /^[ \t]*\/\// { next } { todo = 0 } t ~ /\/\/|\/\*/ { print FILENAME \":\" FNR \": \" \$0 }" 2>/dev/null; grep -n "#" gradle/libs.versions.toml 2>/dev/null'
+check "Tên test có dấu phẩy trong commonTest / iosTest (Kotlin/Native không compile được)" \
+  "đổi dấu phẩy trong tên hàm backtick thành and / then" \
+  'grep -rnE "fun \`[^\`]*,[^\`]*\`" --include="*.kt" . 2>/dev/null | grep -E "/src/(commonTest|iosTest)/" | grep -v "/build/"'
 check "File IDE / build / secret đang stage" \
   "bỏ .idea, build, local.properties, xcuserdata và artifact tạm khỏi commit" \
   'git diff --cached --name-only 2>/dev/null | grep -E "^\.idea/|(^|/)build/|local\.properties$|xcuserdata/|\.xcuserstate$"'

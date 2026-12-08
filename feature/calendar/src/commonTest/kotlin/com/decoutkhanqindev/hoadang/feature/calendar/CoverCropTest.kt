@@ -24,7 +24,7 @@ class CoverCropTest {
     }
 
     @Test
-    fun `F04-12 portrait and landscape images cover the frame at every turn, scale and offset`() {
+    fun `F04-12 portrait and landscape images cover the frame at every turn and scale and offset`() {
         listOf(3000f to 4000f, 4000f to 3000f).forEach { (width, height) ->
             (0..3).forEach { turns ->
                 listOf(0.5f, 1f, 5f).forEach { scale ->

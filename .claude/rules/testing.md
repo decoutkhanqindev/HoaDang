@@ -11,7 +11,8 @@ paths:
 
 - `kotlin-test` + `kotlinx-coroutines-test` trong `commonTest`. MockK / Turbine chưa có (thêm phải hỏi): fake tại biên
   interface Repository / Manager, không mock UseCase hay class final.
-- Không comment trong test; tên hàm dạng backtick nói hành vi.
+- Không comment trong test; tên hàm dạng backtick nói hành vi. Tên test ở `commonTest` / `iosTest` không có dấu phẩy:
+  Kotlin/Native không compile được, máy không chạy test iOS (Windows) sẽ không thấy lỗi (`tools/check-rules.sh`).
 - Code có logic test được bằng unit test (mapper, quy tắc tính toán, hàm thuần, Intent → State / Effect) thì viết test
   cùng lúc với code; test của module đã sửa phải pass trước khi báo xong. Phần dính nền tảng thì tách logic thuần ra để
   test.

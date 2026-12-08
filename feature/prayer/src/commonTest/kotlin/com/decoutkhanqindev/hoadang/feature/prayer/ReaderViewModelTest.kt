@@ -81,7 +81,7 @@ class ReaderViewModelTest {
     }
 
     @Test
-    fun `F08-3 reader settings apply at once, are saved and open the next sutra the same way`() {
+    fun `F08-3 reader settings apply at once and are saved and open the next sutra the same way`() {
         val settings = FakeReaderSettingsRepository()
         readerTest(settings = settings) { viewModel, _ ->
             viewModel.onIntent(ReaderIntent.Reader.ChangeFontStep(4))
@@ -189,7 +189,7 @@ class ReaderViewModelTest {
     }
 
     @Test
-    fun `F08-5 a typo report by email carries the code, content version, excerpt and note`() = readerTest { viewModel, effects ->
+    fun `F08-5 a typo report by email carries the code and content version and excerpt and note`() = readerTest { viewModel, effects ->
         viewModel.onIntent(ReaderIntent.Reader.ChangePosition(ReadingPositionUiModel(1, 1, 5_000)))
         viewModel.onIntent(ReaderIntent.More.ShowReportSheet)
         viewModel.onIntent(ReaderIntent.More.ChangeReportNote("  Sai chữ Phật  "))
@@ -218,7 +218,7 @@ class ReaderViewModelTest {
     }
 
     @Test
-    fun `a report that cannot be opened closes the sheet, keeps the note and shows a message`() = readerTest { viewModel, effects ->
+    fun `a report that cannot be opened closes the sheet and keeps the note and shows a message`() = readerTest { viewModel, effects ->
         viewModel.onIntent(ReaderIntent.More.ShowReportSheet)
         viewModel.onIntent(ReaderIntent.More.ChangeReportNote("x".repeat(600)))
         assertEquals(TypoReportUiModel.MAX_NOTE_LENGTH, viewModel.state.value.more.reportNote.length)

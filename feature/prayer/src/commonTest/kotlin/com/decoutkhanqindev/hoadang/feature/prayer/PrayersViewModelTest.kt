@@ -77,7 +77,7 @@ class PrayersViewModelTest {
     }
 
     @Test
-    fun `taps open search, a prayer with its source, a category and the festivals tab`() {
+    fun `taps open search and a prayer with its source and a category and the festivals tab`() {
         val repository = prayerRepository()
         viewModelTest({ prayersViewModel(repository) }) { viewModel, effects ->
             viewModel.onIntent(PrayersIntent.NavigateToSearch)

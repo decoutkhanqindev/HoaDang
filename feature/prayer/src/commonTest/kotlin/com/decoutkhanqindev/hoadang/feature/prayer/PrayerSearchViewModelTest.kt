@@ -39,7 +39,7 @@ class PrayerSearchViewModelTest {
     }
 
     @Test
-    fun `a query is tracked once, a single letter never, and a change within a second cancels the event`() {
+    fun `a query is tracked once and a single letter never and a change within a second cancels the event`() {
         val repository = prayerRepository()
         val analytics = FakeAnalytics()
         viewModelTest({ prayerSearchViewModel(repository, analytics) }) { viewModel, _ ->

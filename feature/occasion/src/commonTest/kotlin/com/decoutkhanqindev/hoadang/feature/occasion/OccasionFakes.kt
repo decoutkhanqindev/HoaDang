@@ -192,6 +192,8 @@ class FakeAppShellSettingsRepository(
             isOnboardingDone = true,
             isPracticeFirst = isPracticeFirst,
             reminderCardHiddenUntil = reminderCardHiddenUntil,
+            isAnalyticsEnabled = true,
+            lastExportedAt = null,
         ),
     )
     val settings: StateFlow<AppShellSettings> = state
@@ -204,6 +206,10 @@ class FakeAppShellSettingsRepository(
 
     override suspend fun completeOnboarding() {
         state.value = state.value.copy(isOnboardingDone = true)
+    }
+
+    override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+        state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
     }
 }
 

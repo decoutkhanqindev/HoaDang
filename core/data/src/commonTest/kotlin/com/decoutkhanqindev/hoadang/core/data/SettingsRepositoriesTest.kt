@@ -157,7 +157,7 @@ class SettingsRepositoriesTest {
     }
 
     @Test
-    fun `reader settings read the defaults, store each value and fall back on unknown ids`() = runTest {
+    fun `reader settings read the defaults then store each value and fall back on unknown ids`() = runTest {
         val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
         val repository = ReaderSettingsRepositoryImpl(manager)
 
