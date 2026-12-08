@@ -31,8 +31,11 @@ import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.ReminderManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.IosReminderManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.IosPortraitManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -85,4 +88,5 @@ internal fun iosPlatformModule(): Module = module {
     single<AppInfoManager> { IosAppInfoManager() }
     single { IosReminderManager(get(), get()) } binds arrayOf(ReminderManager::class, ReminderScheduler::class)
     single { IosBellManager(get(), get()) } binds arrayOf(BellManager::class, BellScheduler::class)
+    single { IosPortraitManager(get(filesDirQualifier)) } binds arrayOf(PortraitManager::class, PortraitStorage::class)
 }

@@ -67,9 +67,6 @@ class KoinGraphIosTest {
         private val UNBUILT_ON_IOS = setOf(
             ImportBackupUseCase::class,
             CheckContentUpdateUseCase::class,
-            DeleteDeceasedUseCase::class,
-            RestoreDeceasedUseCase::class,
-            PortraitManager::class,
             WidgetManager::class,
             BackupViewModel::class,
             ContentInfoViewModel::class,

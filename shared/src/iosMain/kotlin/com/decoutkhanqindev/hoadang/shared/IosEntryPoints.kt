@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
+import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.IosNotifications
 import com.decoutkhanqindev.hoadang.core.platform.reminder.NotificationLink
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -52,6 +53,7 @@ internal object IosEntryPoints : Tag {
             )
         }
         rescheduleAll()
+        scope.launch { get<PortraitManager>().cleanTemp() }
         val center = NSNotificationCenter.defaultCenter
         observers.forEach(center::removeObserver)
         observers = listOf(

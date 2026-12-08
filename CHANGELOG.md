@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M-iOS bước 3 (máy văn phòng): ảnh người đã khuất trên iOS
+
+- `core:platform` `iosMain`: `IosPortraitManager` (chọn ảnh, kể cả HEIC, cắt, xoay, lưu, thùng rác); 4.10, 4.11 và xoá / khôi phục giỗ dựng được trên iOS. Chưa thử trên simulator. Chi tiết: `plans/build-log.md` dòng "M-iOS-3".
+
 ### M-iOS bước 2 (máy văn phòng): nhắc, chuông, chạm thông báo trên iOS
 
 - `core:platform` `iosMain`: `IosReminderManager`, `IosBellManager`, `IosNotifications`; `shared` `iosMain`: `IosEntryPoints` (delegate thông báo, đặt lại lịch khi mở app, chạm thông báo mở đúng màn). 10.3, 10.4 dựng được trên iOS; onboarding đặt lại nhắc trên iOS. Chưa thử trên simulator. Chi tiết: `plans/build-log.md` dòng "M-iOS-2", shared-platform quyết định 18.
