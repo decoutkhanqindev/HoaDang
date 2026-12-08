@@ -86,6 +86,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategor
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.ObserveSutraFavoritesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.SearchSutrasUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.GetCountdownTargetsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.ObserveWidgetSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSettingsUseCase
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
@@ -176,4 +179,7 @@ val domainModule = module {
     factoryOf(::ObserveSutraFavoritesUseCase)
     factoryOf(::SearchSutrasUseCase)
     factoryOf(::BuildWidgetSnapshotUseCase)
+    factoryOf(::ObserveWidgetSettingsUseCase)
+    factoryOf(::SaveWidgetSettingsUseCase)
+    factoryOf(::GetCountdownTargetsUseCase)
 }

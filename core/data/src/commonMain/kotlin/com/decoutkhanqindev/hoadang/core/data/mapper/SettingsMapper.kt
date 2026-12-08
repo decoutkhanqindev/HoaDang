@@ -83,3 +83,17 @@ internal fun WidgetStylePrefs.toDomain(): WidgetStyle = WidgetStyle(
     textSize = textSize,
     isEventLineVisible = isEventLineVisible,
 )
+
+internal fun WidgetSettings.toPrefs(): WidgetPrefs = WidgetPrefs(
+    styles = styles.mapValues { (_, style) -> style.toPrefs() },
+    wideMode = wideMode,
+    countdownTarget = countdownTarget,
+)
+
+internal fun WidgetStyle.toPrefs(): WidgetStylePrefs = WidgetStylePrefs(
+    background = background,
+    opacity = opacity,
+    textColor = textColor,
+    textSize = textSize,
+    isEventLineVisible = isEventLineVisible,
+)

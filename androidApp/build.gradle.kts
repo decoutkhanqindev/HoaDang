@@ -17,4 +17,5 @@ dependencies {
     implementation(project(":core:platform"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.glance.appwidget)
 }

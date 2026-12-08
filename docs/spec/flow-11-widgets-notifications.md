@@ -519,3 +519,10 @@ Ba thông báo mẫu của ba ngày khác nhau (chữ do `ReminderPlanner` ghép
 | 2 | "Widget đếm ngược chọn mốc" (user-flow 11.1) chưa vẽ | Mục "MỐC ĐẾM NGƯỢC" khi chọn chip "Đếm ngược"; mặc định "Việc gần nhất" | Theo user-flow |
 | 3 | Bản vẽ 11.4 ghi thông báo dịp lễ lúc 18:00 | Theo PRD: 9:00 | PRD mục 8.1 |
 | 4 | "Cách thêm widget" ở 11.1 dẫn tới 1.6 (bước của lần đầu mở app) | Mở sheet có cùng khung hướng dẫn (`AppWidgetHowTo`), không mở lại onboarding | Không đưa người dùng vào luồng lần đầu |
+| 5 | Widget Glance (`androidApp`) không thấy model của `core:domain` | Ảnh chụp đổi sang model hiển thị `WidgetRender` (`core:platform`, chuỗi và số đã định dạng); `shared/androidMain` thêm đích chạm (`WidgetView`); xem trước ở 11.1 vẽ bằng Compose từ cùng `WidgetRender` | Một nguồn dữ liệu cho widget thật và bản xem trước; giữ bảng phụ thuộc module (M8) |
+| 6 | Đổi cài đặt ở 11.1 mà widget không vẽ lại khi phiên Glance còn sống | Nội dung widget theo dõi `StateFlow` ảnh chụp của `AndroidWidgetManager`, ngoài lần gửi `ACTION_APPWIDGET_UPDATE` | Phiên Glance còn sống (khoảng 45 giây) thì `update` không chạy lại `provideGlance` (M8, thấy trên AVD) |
+| 7 | Cập nhật lúc 0:00 | Báo thức không chính xác `setAndAllowWhileIdle` lúc 0:01, hệ thống có thể dời tới khoảng 1 giờ; đặt lại mỗi lần làm mới, huỷ khi không còn widget | Rule platform: chỉ chuông dùng báo thức chính xác (M8) |
+| 8 | Giá trị nền đã lưu từ trước (`solid`) | Nền: `transparent` / `glass` / `white` / `dark`; giá trị lạ vẽ như `white` | Không làm hỏng dữ liệu cũ (M8) |
+| 9 | `widget_added` / `widget_removed` theo từng widget hay theo loại | Theo loại: gửi khi đặt widget đầu tiên của loại đó, gỡ widget cuối cùng (`onEnabled` / `onDisabled`) | Đủ cho "chỉ số widget" PRD mục 13 (M8) |
+| 10 | Phông chữ của widget | Widget Glance dùng phông hệ thống (Glance không nạp phông riêng như Archivo); cỡ chữ nhân theo "Vừa / Lớn / Rất lớn" | Giới hạn của RemoteViews (M8) |
+| 11 | Ảnh xem trước trong bộ chọn widget | Chưa có ảnh xem trước riêng (dùng bố cục chờ của Glance); làm ở đợt rà phát hành | Nợ M8 |

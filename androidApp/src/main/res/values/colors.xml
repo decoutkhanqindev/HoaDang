@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="window_background">#FFE8ECF2</color>
+    <color name="widget_text_primary">#FF161B26</color>
+    <color name="widget_text_muted">#FF4E5768</color>
+    <color name="widget_primary_main">#FF1F4E9E</color>
+    <color name="widget_primary_deep">#FF163B78</color>
+    <color name="widget_accent_red_deep">#FFA6211E</color>
+    <color name="widget_glass">#FFFFFFFF</color>
+    <color name="widget_light_text">#FFEAF0F8</color>
+    <color name="widget_light_muted">#FF9CA8BB</color>
+    <color name="widget_light_primary">#FFC3D5F7</color>
+    <color name="widget_light_accent">#FFF7A49D</color>
+    <color name="widget_dark_text">#FF161B26</color>
+    <color name="widget_dark_muted">#FF4E5768</color>
+    <color name="widget_dark_primary">#FF163B78</color>
+    <color name="widget_dark_accent">#FFA6211E</color>
+    <color name="widget_white">#FFFFFFFF</color>
+    <color name="widget_dark_background">#FF0E1522</color>
 </resources>

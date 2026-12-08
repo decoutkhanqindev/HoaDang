@@ -43,11 +43,13 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
@@ -328,6 +330,16 @@ private class OffMindfulnessSettingsRepository : MindfulnessSettingsRepository {
     override suspend fun skipMindfulnessUntil(date: LocalDate) = Unit
 }
 
+private class FixedWidgetSettingsRepository : WidgetSettingsRepository {
+    private val settings = WidgetSettings(emptyMap(), "hours", "auto")
+
+    override suspend fun widgetSettings(): WidgetSettings = settings
+
+    override fun observeWidgetSettings(): Flow<WidgetSettings> = flowOf(settings)
+
+    override suspend fun saveWidgetSettings(settings: WidgetSettings) = Unit
+}
+
 fun <T> withTestKoin(block: () -> T): T {
     startKoin {
         modules(
@@ -354,6 +366,7 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<ReadingStateRepository> { EmptyReadingStateRepository() }
                 single<SutraRepository> { EmptySutraRepository() }
                 single<MindfulnessSettingsRepository> { OffMindfulnessSettingsRepository() }
+                single<WidgetSettingsRepository> { FixedWidgetSettingsRepository() }
                 single { DataStoreManager(EmptyPreferencesDataStore(), CoroutineScope(SupervisorJob())) }
             },
         )

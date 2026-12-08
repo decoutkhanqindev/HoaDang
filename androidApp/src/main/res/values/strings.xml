@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Hoa Đăng</string>
+    <string name="widget_day_small_name">Ngày nhỏ</string>
+    <string name="widget_day_small_description">Ngày dương, ngày âm và năm can chi</string>
+    <string name="widget_day_wide_name">Ngày ngang</string>
+    <string name="widget_day_wide_description">Ngày âm, can chi, giờ hoàng đạo hoặc câu mỗi ngày</string>
+    <string name="widget_month_name">Tháng</string>
+    <string name="widget_month_description">Lưới tháng có ngày âm, mùng 1, rằm, ngày giỗ</string>
+    <string name="widget_countdown_name">Đếm ngược</string>
+    <string name="widget_countdown_description">Số ngày tới ngày giỗ, dịp lễ hoặc mùng 1</string>
+    <string name="widget_month_year">%1$d · %2$d</string>
+    <string name="widget_month_title">THÁNG %1$d · %2$d</string>
+    <string name="widget_month_lunar">%1$s âm · %2$s</string>
+    <string name="widget_month_and_year">tháng %1$d, %2$d</string>
+    <string name="widget_year_and_day">năm %1$s · ngày %2$s</string>
+    <string name="widget_lunar_short">%1$s âm</string>
+    <string name="widget_gio_hoang_dao">GIỜ HOÀNG ĐẠO</string>
+    <string name="widget_ngay_nua">ngày nữa</string>
+    <string name="widget_hom_nay">hôm nay</string>
+    <string name="widget_countdown_date">%1$s âm · %2$s</string>
+    <string name="widget_chua_co_viec">Chưa có việc sắp tới</string>
+    <string name="widget_mo_app">Mở Hoa Đăng để xem lịch</string>
+    <string name="widget_weekdays">T2 T3 T4 T5 T6 T7 CN</string>
 </resources>

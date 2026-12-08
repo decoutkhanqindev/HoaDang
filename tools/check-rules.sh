@@ -51,7 +51,7 @@ check ".copy(alpha = ...) trên màu" \
   'grep -rn "\.copy(alpha" $SRC --include="*.kt" | grep -v "core/designsystem/.*/theme/\|/AppModifiers\.kt"'
 check "Modifier.clickable ngoài AppModifiers" \
   "Modifier.onClick" \
-  'grep -rnE "\.clickable[[:space:]]*[({]" $SRC --include="*.kt" | grep -v "/AppModifiers\.kt"'
+  'grep -rnE "\.clickable[[:space:]]*[({]" $SRC --include="*.kt" | grep -v "/AppModifiers\.kt" | grep -v "GlanceModifier"'
 check "Icons.* / ImageVector của Material" \
   "icon vector XML trong composeResources/drawable + painterResource(Res.drawable.x)" \
   'grep -rnE "Icons\.|material\.icons|imageVector =" $SRC --include="*.kt"'

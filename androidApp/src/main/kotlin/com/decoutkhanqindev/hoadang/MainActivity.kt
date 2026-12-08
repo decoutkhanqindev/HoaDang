@@ -79,6 +79,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             launchIntent = intent
             AndroidEntryPoints.onAppOpened()
+            AndroidEntryPoints.trackLaunch(intent)
         }
         AndroidEntryPoints.attachActivity(window.decorView, notificationPermission, backupFiles, imagePicker)
         setContent {
@@ -90,6 +91,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         launchIntent = intent
+        AndroidEntryPoints.trackLaunch(intent)
     }
 
     override fun onResume() {

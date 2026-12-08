@@ -21,8 +21,10 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
+import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
 import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
@@ -30,6 +32,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.BackupRepository
@@ -47,6 +50,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepos
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsRepository
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
@@ -221,7 +225,13 @@ class FakeContentRepository(
 
     override suspend fun quote(date: LocalDate): DailyQuote? = null
 
-    override suspend fun anniversaryRules(): AnniversaryRules = error("unused")
+    override suspend fun anniversaryRules(): AnniversaryRules = AnniversaryRules(
+        firstYear = 2020,
+        finalYear = 2100,
+        leapMonthRule = LeapMonthRule.SAME_MONTH_REGULAR,
+        missingDay30Rule = MissingDay30Rule.USE_DAY_29,
+        prayerIds = emptyMap(),
+    )
 
     override suspend fun almanacRules(): AlmanacRules = error("unused")
 
@@ -374,4 +384,16 @@ class FakeFileTransferManager(
     }
 
     override suspend fun pickBackup(): ByteArray? = pickedBytes
+}
+
+class FakeWidgetSettingsRepository(settings: WidgetSettings = WidgetSettings(emptyMap(), "hours", "auto")) : WidgetSettingsRepository {
+    val state = MutableStateFlow(settings)
+
+    override suspend fun widgetSettings(): WidgetSettings = state.value
+
+    override fun observeWidgetSettings(): Flow<WidgetSettings> = state
+
+    override suspend fun saveWidgetSettings(settings: WidgetSettings) {
+        state.value = settings
+    }
 }

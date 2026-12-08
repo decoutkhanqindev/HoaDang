@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.WidgetSettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoViewModel
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
@@ -15,6 +16,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemin
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSettingsUseCase
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.FestivalRemindersViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel
 import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
@@ -95,6 +97,8 @@ class KoinGraphIosTest {
             FestivalRemindersViewModel::class,
             BackupViewModel::class,
             ContentInfoViewModel::class,
+            WidgetSettingsViewModel::class,
+            SaveWidgetSettingsUseCase::class,
         )
     }
 }

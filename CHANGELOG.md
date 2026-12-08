@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M8 bước 1 (máy văn phòng): widget Android, cài đặt widget
+
+- `androidApp`: 4 widget Glance (Ngày nhỏ, Ngày ngang, Tháng, Đếm ngược), tự cập nhật lúc 0:00, chạm mở đúng màn. `feature:settings`: 11.1 Widget (nền, độ mờ, màu chữ, cỡ chữ, dòng thứ hai, dòng sự kiện, mốc đếm ngược, xem trước). Event `app_open`, `notification_open`, `widget_tap`, `widget_added` / `widget_removed`. Chi tiết: `plans/build-log.md` dòng "M8-1".
+
 ### M7 bước 7-11 (máy văn phòng): lần đầu mở app
 
 - `feature:onboarding`: 1.2 Chào, 1.3 Cỡ chữ, 1.4 Điều quan tâm, 1.5 Bật nhắc (thông báo mẫu theo mùng 1 / rằm kế tiếp), 1.6 Thêm widget; `shared`: `OnboardingNavDisplay` với back stack riêng. Hết M7. Chi tiết: `plans/build-log.md` dòng "M7-11".

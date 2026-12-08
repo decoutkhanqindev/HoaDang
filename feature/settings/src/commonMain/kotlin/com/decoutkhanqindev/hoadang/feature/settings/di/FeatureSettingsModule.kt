@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devote
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsViewModel
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.WidgetSettingsViewModel
 import kotlinx.datetime.TimeZone
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -76,6 +77,18 @@ val featureSettingsModule = module {
         AboutViewModel(
             appInfoManager = get(),
             getContentInfoUseCase = get(),
+        )
+    }
+    viewModel {
+        WidgetSettingsViewModel(
+            observeWidgetSettingsUseCase = get(),
+            saveWidgetSettingsUseCase = get(),
+            buildWidgetSnapshotUseCase = get(),
+            getCountdownTargetsUseCase = get(),
+            widgetManager = getOrNull(),
+            appInfoManager = get(),
+            clock = get(),
+            timeZone = { TimeZone.currentSystemDefault() },
         )
     }
 }

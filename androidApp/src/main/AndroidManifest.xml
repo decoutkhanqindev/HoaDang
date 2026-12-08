@@ -55,6 +55,74 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".widget.DaySmallWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_day_small_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_small_info" />
+            <meta-data
+                android:name="com.decoutkhanqindev.hoadang.widget_type"
+                android:value="day_small" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DayWideWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_day_wide_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_wide_info" />
+            <meta-data
+                android:name="com.decoutkhanqindev.hoadang.widget_type"
+                android:value="day_wide" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MonthWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_month_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_month_info" />
+            <meta-data
+                android:name="com.decoutkhanqindev.hoadang.widget_type"
+                android:value="month" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.CountdownWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_countdown_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_info" />
+            <meta-data
+                android:name="com.decoutkhanqindev.hoadang.widget_type"
+                android:value="countdown" />
+        </receiver>
+
+        <receiver
+            android:name=".WidgetMidnightReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.decoutkhanqindev.hoadang.action.WIDGET_MIDNIGHT" />
+            </intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

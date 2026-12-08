@@ -113,10 +113,10 @@ class BuildWidgetSnapshotUseCase(
         private const val DAY_COUNT = 60
         private const val OCCASION_HORIZON_DAYS = 400
         private const val MOON_SEARCH_DAYS = 30
-        private const val AUTO = "auto"
-        private const val MOON_DAY = "moon_day"
-        private const val DECEASED_PREFIX = "deceased:"
-        private const val OCCASION_PREFIX = "occasion:"
+        const val AUTO = "auto"
+        const val MOON_DAY = "moon_day"
+        const val DECEASED_PREFIX = "deceased:"
+        const val OCCASION_PREFIX = "occasion:"
         private val MOON_DAYS = setOf(1, 15)
     }
 }

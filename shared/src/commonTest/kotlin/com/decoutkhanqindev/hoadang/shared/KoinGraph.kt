@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.shared
 
+import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.WidgetSettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.OnboardingViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.AboutViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
@@ -111,6 +112,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.GetSutrasByCategor
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.ObserveSutraFavoritesUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.sutra.SearchSutrasUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.GetCountdownTargetsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.ObserveWidgetSettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
@@ -255,12 +259,16 @@ internal val graphTypes: List<KClass<*>> = listOf(
     ObserveSutraFavoritesUseCase::class,
     SearchSutrasUseCase::class,
     BuildWidgetSnapshotUseCase::class,
+    ObserveWidgetSettingsUseCase::class,
+    SaveWidgetSettingsUseCase::class,
+    GetCountdownTargetsUseCase::class,
     SplashViewModel::class,
     OnboardingViewModel::class,
     DevoteeInfoViewModel::class,
     BackupViewModel::class,
     ContentInfoViewModel::class,
     AboutViewModel::class,
+    WidgetSettingsViewModel::class,
     TodayViewModel::class,
     PrayersViewModel::class,
     PrayerSearchViewModel::class,

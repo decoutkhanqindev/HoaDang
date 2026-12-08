@@ -42,6 +42,8 @@ Lý do và nguồn: `docs/tech-design.md` mục 10–12.
 - Widget chỉ đọc "ảnh chụp dữ liệu" do `core:data` dựng sẵn (khoảng 60 ngày tới); không chạy thuật toán âm lịch trong
   widget.
 - Android: Glance trong `androidApp`; tự đặt lịch cập nhật lúc 0:00 (không dựa vào `updatePeriodMillis`).
+  Glance vẽ từ model hiển thị `WidgetRender` (`shared/androidMain`, dựng từ ảnh chụp) vì `androidApp` không thấy
+  `core:domain`; chạm dùng `GlanceModifier.clickable(actionStartActivity(…))` (không có debounce như `Modifier.onClick`).
 - iOS: Widget Extension viết SwiftUI trong `iosApp`, đọc JSON trong App Group do `iosMain` ghi; timeline một mục cho
   mỗi nửa đêm.
 - Dữ liệu đổi (thêm giỗ, đổi cài đặt widget) → ghi lại ảnh chụp + yêu cầu widget cập nhật.

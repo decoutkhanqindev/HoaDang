@@ -20,8 +20,11 @@ import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
 import com.decoutkhanqindev.hoadang.core.data.repository.MeditationSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.MindfulnessSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.data.repository.ReminderSettingsRepositoryImpl
+import com.decoutkhanqindev.hoadang.core.data.repository.WidgetSettingsRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetStyle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -335,5 +338,21 @@ class SettingsRepositoriesTest {
             LocalDate(2026, 12, 15),
             repository.observeAppShellSettings().first().lastExportedAt,
         )
+    }
+
+    @Test
+    fun `saveWidgetSettings then observeWidgetSettings reads back correctly`() = runTest {
+        val manager = DataStoreManager(FakePreferencesDataStore(mutablePreferencesOf()), backgroundScope)
+        val repository = WidgetSettingsRepositoryImpl(manager)
+        val settings = WidgetSettings(
+            styles = mapOf("small" to WidgetStyle("glass", 0.6f, "system", "large", true)),
+            wideMode = "hours",
+            countdownTarget = "deceased:1",
+        )
+
+        repository.saveWidgetSettings(settings)
+
+        val readBack = repository.observeWidgetSettings().first()
+        assertEquals(settings, readBack)
     }
 }
