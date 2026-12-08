@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 08/12/2026
 
+### M-iOS bước 1 (máy văn phòng): giữ sáng màn hình, tiếng pháp khí, tệp sao lưu trên iOS
+
+- `core:platform` `iosMain`: `IosScreenAwakeManager`, `IosSoundManager` (9 tiếng tạm chép sang `iosMain/composeResources`), `IosFileTransferManager`; nối Koin iOS. Chưa thử trên simulator. Chi tiết: `plans/build-log.md` dòng "M-iOS-1".
+
 ### M8 bước 2 (máy văn phòng): rà toàn app Android
 
 - Chạy các tab và màn sâu trên AVD `hoadang`, process death khôi phục đúng màn; skill perf và ANR không có phát hiện cần sửa. Xoá `TemporaryScreen` (`core:ui`) không còn dùng. Danh sách chỗ còn giữ chỗ và việc để tới lúc phát hành (R8, chính sách Play): `plans/build-log.md` dòng "M8-2". Hết M8.

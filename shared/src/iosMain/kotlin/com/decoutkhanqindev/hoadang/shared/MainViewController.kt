@@ -12,12 +12,18 @@ import com.decoutkhanqindev.hoadang.core.platform.motion.IosMotionManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.IosPermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.IosScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.IosSystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.IosAppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.share.IosShareManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.IosSoundManager
+import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.IosFileTransferManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
@@ -56,5 +62,8 @@ internal fun iosPlatformModule(): Module = module {
     single<PermissionManager> { IosPermissionManager() }
     single<SystemSettingsManager> { IosSystemSettingsManager() }
     single<ShareManager> { IosShareManager() }
+    single<ScreenAwakeManager> { IosScreenAwakeManager() }
+    single<SoundManager> { IosSoundManager() }
+    single<FileTransferManager> { IosFileTransferManager() }
     single<AppInfoManager> { IosAppInfoManager() }
 }
