@@ -5,6 +5,21 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 08/12/2026
+
+### M7 bước 7-10b (máy văn phòng): thông báo, nhắc dịp lễ
+
+- `feature:settings`: 10.3 Thông báo (mùng 1 và rằm, giờ hôm trước, thêm 6:00 sáng, dịp lễ, giỗ, chuông chánh niệm và khung giờ, thẻ đỏ khi quyền thông báo tắt). `feature:occasion`: 10.4 Nhắc dịp lễ (công tắc tất cả, từng dịp). Mỗi lần đổi lưu rồi đặt lại lịch nhắc / chuông. `core:designsystem`: `AppTimeSheet`; `AppValueRow` giữ mũi tên sát mép phải. Chi tiết: `plans/build-log.md` dòng "M7-10b".
+- Sửa lỗi đọc cài đặt cũ ngay sau khi ghi (bật lại nhắc mùng 1 và rằm không đặt lại nhắc): `DataStoreManager.currentXxx()` đọc thẳng DataStore; rule `.claude/rules/data.md` và `tools/check-rules.sh` cập nhật.
+
+### M7 bước 7-10a (máy văn phòng): cài đặt, hiển thị
+
+- `feature:settings`: 10.1 Cài đặt, 10.2 Hiển thị; công tắc ẩn danh analytics; `AppInfoManager` cho số phiên bản. Commit `cbcb907`. Chi tiết: `plans/build-log.md` dòng "M7-10a".
+
+### Gói handoff 006: máy nhà → máy văn phòng
+
+- Máy nhà làm từ lúc nhận gói 005 tới 08/12/2026: commit hai việc của gói 005, M4 nhóm 2 phần Android, M7 bước 7-1 … 7-9 (Lịch tháng, Dịp lễ, ngày giỗ và sự kiện, đọc kinh, văn khấn, tủ kinh, tab Tu tập, thiền). Mọi code đã commit, push (`origin/main` = `7ff6095`). Điểm dừng, lệnh kiểm cuối, việc cần làm khi nhận: `plans/resume.md`. Lịch sử chuyển: `HANDOFF.md` mục 8. Ghi chú phiên máy nhà: `context/notes/may-nha-2026-12-01-12-08.md`.
+
 ## 07/12/2026
 
 ### M7 bước 7-9 (máy nhà): thiền, chuông chánh niệm

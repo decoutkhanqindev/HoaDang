@@ -1,6 +1,6 @@
 # Điểm dừng (resume)
 
-Cập nhật 01/12/2026, gói handoff 005 (máy văn phòng → máy nhà). Gói trước: 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
+Cập nhật 08/12/2026, gói handoff 006 (máy nhà → máy văn phòng). Gói trước: 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu
 
@@ -29,14 +29,23 @@ Cập nhật 01/12/2026, gói handoff 005 (máy văn phòng → máy nhà). Gói
 | Đổi kiến trúc theo review (ADR-001 gộp `core:calendar` vào `core:domain`, ADR-002 cài đặt qua domain, ADR-004 test đồ thị Koin, sửa crash iOS màn Hôm nay) | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
 | Effect của ViewModel qua `Channel(BUFFERED)` | Xong ở máy văn phòng 01/12/2026, đã review (`/code-review` medium, skill perf, ANR; `/simplify` ở máy nhà), chưa chạy app trên máy, đã commit, push ở máy nhà 01/12/2026 |
 | M4 nhóm 2 + spike Android (6 bước, Khang bảo làm ở máy nhà 01/12/2026: 1 spike; 2 `ScreenAwakeManager`, `FileTransferManager`; 3 `SoundManager`; 4 `BellManager`; 5 `PortraitManager`; 6 `WidgetManager`) | Bước 1 spike xong 02/12/2026 (`plans/spike-m4-android.md`; Khang duyệt khai quyền báo thức chính xác và phương án A, shared-platform quyết định 13); bước 2 `ScreenAwakeManager`, `FileTransferManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 2"); cả hai đã commit, push; bước 3 `SoundManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 3"; tiếng tạm, shared-platform quyết định 14); bước 4 `BellManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 4"; quyết định 15); bước 3–4 đã commit, push; bước 5 `PortraitManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 5"; quyết định 16); bước 6 `WidgetManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 6"; quyết định 17). M4 nhóm 2 xong phần Android; iOS lùi sang M-iOS (danh sách nợ ở mục 14) |
-| M7: luồng 3–10 và luồng 1 (11 bước, hai làn; Khang duyệt 02/12/2026, cho tự commit, push mỗi luồng) | Đang làm ở máy nhà từ 02/12/2026: 7-1, 7-7 xong (`build-log.md` dòng "M7-1 + M7-7"), 7-2 (3.3–3.7) xong (dòng "M7-2"), đều đã commit, push; Khang bảo Claude tự viết tiếp (Kiro chưa cài lại); 7-8a (7.1–7.6) và 7-8b (chuỗi hạt 7.7–7.11) xong, đã commit, push (dòng "M7-8a", "M7-8b"; câu niệm trong `phrases.json` là chữ mẫu); 7-3 (4.1–4.3, 4.7, 4.9, kèm 4.6 mở từ 4.7) xong, đã commit, push (dòng "M7-3"); 7-4a (form 4.4–4.6) xong, đã commit, push (dòng "M7-4a"); 7-4b + 7-4c (ảnh 4.10–4.12, sự kiện 4.8) xong, đã commit, push (dòng "M7-4b + M7-4c"); luồng 4 xong; 7-5a (màn đọc 6.1–6.7) xong, đã commit, push (dòng "M7-5a"); 7-5b (văn khấn 5.4–5.7) xong, đã commit, push (dòng "M7-5b"); 7-5c (lời khấn 5.8–5.9) xong, đã commit, push (dòng "M7-5c"); luồng 5 xong; 7-6 (tủ kinh 8.1–8.4) xong, đã commit, push (dòng "M7-6"); làn 1 xong; 7-9 (thiền, chuông chánh niệm 9.1–9.10) xong, đã commit, push (dòng "M7-9"); kế tiếp 7-10 (luồng 10), rồi 7-11; chi tiết mục "Việc kế tiếp" số 15 |
+| M7: luồng 3–10 và luồng 1 (11 bước, hai làn; Khang duyệt 02/12/2026, cho tự commit, push mỗi luồng) | Đang làm ở máy nhà từ 02/12/2026: 7-1, 7-7 xong (`build-log.md` dòng "M7-1 + M7-7"), 7-2 (3.3–3.7) xong (dòng "M7-2"), đều đã commit, push; Khang bảo Claude tự viết tiếp (Kiro chưa cài lại); 7-8a (7.1–7.6) và 7-8b (chuỗi hạt 7.7–7.11) xong, đã commit, push (dòng "M7-8a", "M7-8b"; câu niệm trong `phrases.json` là chữ mẫu); 7-3 (4.1–4.3, 4.7, 4.9, kèm 4.6 mở từ 4.7) xong, đã commit, push (dòng "M7-3"); 7-4a (form 4.4–4.6) xong, đã commit, push (dòng "M7-4a"); 7-4b + 7-4c (ảnh 4.10–4.12, sự kiện 4.8) xong, đã commit, push (dòng "M7-4b + M7-4c"); luồng 4 xong; 7-5a (màn đọc 6.1–6.7) xong, đã commit, push (dòng "M7-5a"); 7-5b (văn khấn 5.4–5.7) xong, đã commit, push (dòng "M7-5b"); 7-5c (lời khấn 5.8–5.9) xong, đã commit, push (dòng "M7-5c"); luồng 5 xong; 7-6 (tủ kinh 8.1–8.4) xong, đã commit, push (dòng "M7-6"); làn 1 xong; 7-9 (thiền, chuông chánh niệm 9.1–9.10) xong, đã commit, push (dòng "M7-9"); máy văn phòng 08/12/2026: 7-10a đã commit `cbcb907` (chưa push), 7-10b xong chưa commit (dòng "M7-10a", "M7-10b"); kế tiếp 7-10c, rồi 7-11; chi tiết mục "Việc kế tiếp" số 15 |
 | M8, M-iOS | Chưa làm |
 
 Dừng 01/12/2026 ở máy văn phòng để đóng gói 005 mang về máy nhà (Khang bảo). Sau khi nhận gói 004, máy văn phòng làm hai việc ngoài kế hoạch, cả hai chưa commit: đổi kiến trúc theo `plans/architecture-review-2026-12-01.md` (`build-log.md` dòng "Đổi kiến trúc theo review 01/12") và effect qua Channel (dòng "Effect qua Channel"). `HEAD` = `origin/main` = `33b1459`. Kế tiếp vẫn là M4 nhóm 2 + spike Android (mục 14 dưới đây), sau khi commit hai việc trên. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang` và simulator iOS.
 
 ## Việc kế tiếp (theo thứ tự)
 
-Làm trước, khi vừa nhận gói 005 ở máy nhà:
+Làm trước, khi nhận gói 006 ở máy văn phòng:
+
+- Kiểm theo mục "Kiểm lần cuối (máy nhà, 08/12/2026, trước khi đóng gói 006)". `HEAD` = `origin/main` = `7ff6095`; mọi code đã push. Chưa commit: `plans/resume.md`, `HANDOFF.md`, `CHANGELOG.md` (ghi chuyển máy 006), commit khi Khang bảo (`docs: record handoff 006`).
+- Kế tiếp M7 bước 7-10 (luồng 10, F12 bước 2–4: 10.1–10.9), rồi 7-11 (luồng 1). Hỏi Khang trước khi bắt đầu từng bước; quyền tự commit, push của M7 ghi trong memory `hoadang-m7-auto-commit` (`context/memory/`).
+- Máy văn phòng 08/12/2026: chia 7-10 thành 7-10a (10.1, 10.2), 7-10b (10.3, 10.4 + đặt lại lịch), 7-10c (10.5–10.9). 7-10a đã commit `cbcb907` (chưa push, Khang để sau). 7-10b xong, đã review, chạy trên AVD `hoadang` (`build-log.md` dòng "M7-10b"), chưa commit; trong lúc chạy máy tìm và sửa lỗi đọc cài đặt cũ ngay sau khi ghi (`DataStoreManager.currentXxx()`, rule `data.md` mới). 10.3, 10.4 crash trên iOS tới M-iOS (thiếu `ReminderScheduler`, `BellScheduler` bản iOS). Kế tiếp 7-10c: 10.9 cần đường dẫn chính sách quyền riêng tư, email góp ý, mã app trên hai kho (flow-10 mục 10.9): hỏi Khang trước khi bắt đầu.
+- 7-9 còn chưa kiểm trên máy (`build-log.md` dòng "M7-9"): lúc than tắt khi hết giờ, bật chuông 9.9 khi đã có quyền thông báo, thẻ cảnh báo báo thức chính xác, 9.10, tiếng chuông, TalkBack, iOS.
+- Từ gói 004 tới nay máy nhà đã làm (đã commit, push): M4 nhóm 2 (Android), M7 bước 7-1 … 7-9 trừ 7-10, 7-11. Tóm tắt: `context/notes/may-nha-2026-12-01-12-08.md`. Bản vẽ không đổi từ gói 004 (canvas bản 13 vẫn ở tài khoản nhà).
+- Kiro ở máy nhà mất CLI từ 02/12/2026; máy văn phòng chạy Kiro được thì giao lại theo `kiro-hands`.
+
+Đã làm khi nhận gói 005 ở máy nhà (giữ để tra):
 
 - Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 01/12/2026, trước khi đóng gói 005)". Module `core:calendar` đã gỡ khỏi `settings.gradle.kts`: Android Studio cần sync lại.
 - ~~Commit~~: xong ở máy nhà 01/12/2026 (Khang bảo), 3 commit: đổi kiến trúc theo review; effect qua Channel (chạy `/simplify` trước, `build-log.md` dòng "Effect qua Channel"; hunk lẫn của `TodayViewModel.kt`, `DayDetailViewModel.kt`, `docs/tech-design.md` tách theo việc); tệp chuyển máy 004, 005; đã push. Commit đổi kiến trúc build riêng trong worktree tạm đạt (`assembleDebug`, compile iOS, test host 13 module 469 test); cây sau commit effect đạt `assembleDebug`, compile iOS, test `core:ui`, `feature:today`, `feature:onboarding`, `shared`.
@@ -98,6 +107,30 @@ Làm trước, khi vừa nhận gói 005 ở máy nhà:
 - ~~Kiro ở máy nhà hết hạn mức tháng~~: 02/12/2026 gọi lại được (tháng mới); M7 giao Kiro `glm-5` theo build-plan mục 7.
 - Commit hai việc 01/12/2026 (mục "Việc kế tiếp"): chờ Khang bảo.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
+
+## Kiểm lần cuối (máy nhà, 08/12/2026, trước khi đóng gói 006)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 :feature:meditation:allTests :core:designsystem:allTests :core:ui:allTests :shared:allTests` (Windows, không chạy được test iOS) | Đạt, 49 giây |
+| Test host 4 module đã đụng ở 7-9 | Đạt: 181 test, 0 fail (`feature:meditation` 40, `core:designsystem` 80, `core:ui` 20, `shared` 41) |
+| Test host các module còn lại (`core:common`, `core:domain`, `core:data`, `feature:onboarding`, `feature:practice`, `feature:calendar`, `feature:today`), 07/12/2026 trong lúc làm 7-9 | Đạt |
+| `bash tools/check-rules.sh` | 0 vi phạm (50 rule) |
+| AVD `hoadang` | Luồng 9 chạy thử 07–08/12/2026 (`build-log.md` dòng "M7-9"); máy ảo đã tắt trước khi đóng gói |
+
+Khi nhận ở máy văn phòng: `HEAD` = `origin/main` = `7ff6095`; `git status` chỉ có `CHANGELOG.md`, `HANDOFF.md`, `plans/resume.md` (ghi chuyển máy 006). Chạy lại bảng trên kèm test iOS (`iosSimulatorArm64Test`) của các module đã đụng từ gói 005.
+
+## Kiểm khi nhận gói 006 (máy văn phòng, 08/12/2026)
+
+Gói đến dạng 6 phần cắt theo byte (`.zip.001` … `.006`), ghép bằng `cat` thành một zip, `unzip -t` không lỗi; `unpack.sh` báo `MANIFEST` khớp. `HEAD` = `origin/main` = `7ff6095`; `git status` như ghi ở trên (thêm `tools/handoff/*.sh` đổi quyền 644 → 755 do `unpack.sh` chạy `chmod +x`). Ghi chú `context/notes/ios-dispatcher-2026-12-02.md` (máy văn phòng, sau gói 005) chép lại vào `context/` mới.
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue` (Xcode 27.2) | `assembleDebug`, compile iOS đạt; test host 19 module đạt: 762 test, 0 fail. Test iOS lỗi hai chỗ, máy nhà không chạy được nên chưa thấy |
+| Lỗi 1: 7 tên test ở `commonTest` có dấu phẩy, Kotlin/Native không compile được (`SettingsRepositoriesTest`, `CoverCropTest`, `PrayerSearchViewModelTest`, `PrayersViewModelTest`, `ReaderViewModelTest` ×3) | Sửa: đổi dấu phẩy thành "and" / "then". Thêm rule `testing.md` + một check trong `tools/check-rules.sh` (51 rule) để máy nhà bắt được |
+| Lỗi 2: `KoinGraphIosTest` thiếu `ToggleOccasionReminderUseCase` (thêm ở 7-7, cần `ReminderScheduler` mà iOS chưa có) trong `UNBUILT_ON_IOS` | Sửa: thêm vào danh sách |
+| Sau khi sửa: `iosSimulatorArm64Test` của `core:data`, `feature:calendar`, `feature:prayer`, `shared` + test host của 3 module có test đổi tên | Đạt. Test iOS 19 module: 682 test, 0 fail |
+| `bash tools/check-rules.sh` | 0 vi phạm (51 rule) |
 
 ## Kiểm lần cuối (máy văn phòng, 01/12/2026, trước khi đóng gói 005)
 
