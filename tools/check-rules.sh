@@ -143,6 +143,10 @@ check "println / Log.* / Timber" \
   "logger Kermit gắn tag (Tag / LocalTag)" \
   'grep -rnE "println\(|Log\.[vdiwe]\(|Timber\." $SRC --include="*.kt"'
 
+check "Gọi suspend trong tham số đặt tên của hàm Objective-C (iosMain)" \
+  "tính getString / readBytes ra biến trước rồi mới gọi hàm Objective-C (rule platform.md mục Kotlin/Native)" \
+  'grep -rnE "^[[:space:]]+[a-z][A-Za-z]* = .*(getString|readBytes)\(" $(find . -type d -path "*/src/iosMain/kotlin" -not -path "*/build/*") --include="*.kt"'
+
 # --- Layer, module ---------------------------------------------------------------------------------
 check "commonMain import API nền tảng" \
   "đưa sang androidMain / iosMain, nối bằng interface + Koin" \

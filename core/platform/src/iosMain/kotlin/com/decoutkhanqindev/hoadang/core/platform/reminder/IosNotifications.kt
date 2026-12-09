@@ -62,12 +62,14 @@ object IosNotifications : Tag {
         get() = UNUserNotificationCenter.currentNotificationCenter()
 
     suspend fun registerCategories() {
+        val sutrasTitle = getString(Res.string.reminder_action_tung_kinh)
+        val skipTitle = getString(Res.string.bell_action_skip_today)
         val sutras = UNNotificationCategory.categoryWithIdentifier(
             identifier = CATEGORY_SUTRAS,
             actions = listOf(
                 UNNotificationAction.actionWithIdentifier(
                     identifier = ACTION_SUTRAS,
-                    title = getString(Res.string.reminder_action_tung_kinh),
+                    title = sutrasTitle,
                     options = UNNotificationActionOptionForeground,
                 ),
             ),
@@ -79,7 +81,7 @@ object IosNotifications : Tag {
             actions = listOf(
                 UNNotificationAction.actionWithIdentifier(
                     identifier = ACTION_SKIP_TODAY,
-                    title = getString(Res.string.bell_action_skip_today),
+                    title = skipTitle,
                     options = UNNotificationActionOptionNone,
                 ),
             ),

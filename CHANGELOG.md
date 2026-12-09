@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 09/12/2026
+
+### M-iOS chạy thử (máy văn phòng): sửa crash lúc mở app trên iOS
+
+- Sửa crash khi đăng ký nút trên thông báo (gọi hàm `suspend` giữa danh sách tham số của hàm Objective-C). Rule `platform.md` thêm mục Kotlin/Native, `tools/check-rules.sh` thêm check (53 rule). Đã chạy trên simulator: onboarding, đặt nhắc, chạm thông báo mở đúng màn, chọn và cắt ảnh, tiếng mõ. Chi tiết: `plans/build-log.md` dòng "M-iOS chạy thử".
+
 ## 08/12/2026
 
 ### M-iOS bước 3 (máy văn phòng): ảnh người đã khuất trên iOS

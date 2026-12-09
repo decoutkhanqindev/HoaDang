@@ -55,8 +55,19 @@ Lý do và nguồn: `docs/tech-design.md` mục 10–12.
 - Phát nền chỉ khi thật sự đang phát (bản 2): Android dùng Media3 `MediaSessionService` + foreground service
   `mediaPlayback`; iOS bật background mode audio.
 
+## Kotlin/Native (`iosMain`)
+
+- Gọi hàm Objective-C có từ hai tham số: tính trước mọi lời gọi `suspend` (`getString`, `readBytes`…) ra biến. Kotlin/Native
+  đổi `String` sang `NSString` autorelease theo thứ tự tham số; coroutine treo giữa chừng thì pool bị xả, app crash
+  `EXC_BAD_ACCESS` (gặp ở M-iOS 08/12/2026, `tools/check-rules.sh`).
+- UIKit chỉ chạy trên `Dispatchers.Main`; delegate gán cho UIKit (tham chiếu weak) giữ trong field tới khi xong.
+- Lớp con `NSObject` (delegate) chỉ cài protocol: không cài interface Kotlin (`Tag`), không có field trong companion;
+  logic và log để ở class / object Kotlin bao ngoài.
+- Chưa chắc tên hàm cinterop thì tra `klib dump-metadata` của framework trong `~/.konan`; không gọi selector bằng
+  `NSSelectorFromString` / `objc_msgSend`.
+
 ## Swift (`iosApp`)
 
-- Swift chỉ cho phần Kotlin không làm được: `@main` App, Widget Extension, `AppDelegate` chuyển sự kiện thông báo sang
-  Kotlin. Logic nghiệp vụ vẫn ở Kotlin.
+- Swift chỉ cho phần Kotlin không làm được: `@main` App, Widget Extension. Delegate thông báo viết bằng Kotlin
+  (`IosEntryPoints`, shared-platform quyết định 18), không cần `AppDelegate`. Logic nghiệp vụ vẫn ở Kotlin.
 - Không comment (chỉ `// TODO:`), như Kotlin.
