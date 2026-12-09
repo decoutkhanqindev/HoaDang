@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -47,6 +48,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall22375F
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall34508A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall5E5378
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall7A5A55
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha30
 import kotlin.math.PI
 import kotlin.math.cos
@@ -318,3 +323,16 @@ private class ShimmerNode(
         private val SIN_ANGLE = sin(20.0 * PI / 180.0).toFloat()
     }
 }
+
+fun Modifier.appWallpaper(): Modifier = drawWithCache {
+    val wall = Brush.linearGradient(
+        0f to Wall22375F,
+        0.34f to Wall34508A,
+        0.66f to Wall5E5378,
+        1f to Wall7A5A55,
+        start = Offset(size.width * 0.19f, -size.height * 0.02f),
+        end = Offset(size.width * 0.81f, size.height * 1.02f),
+    )
+    onDrawBehind { drawRect(wall) }
+}
+

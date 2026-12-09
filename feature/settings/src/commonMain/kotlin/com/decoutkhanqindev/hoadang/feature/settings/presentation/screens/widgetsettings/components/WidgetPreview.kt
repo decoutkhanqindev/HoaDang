@@ -1,62 +1,66 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMonthGridCell
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetCountdown
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetDaySmall
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetDayWide
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetFaceColors
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetMonth
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_new
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC3D5F7
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Grey9CA8BB
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GreyEAF0F8
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink161B26
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RedA6211E
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RedF7A49D
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape8dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Slate4E5768
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha50
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.WidgetBackgroundValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.WidgetPreviewColors
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.WidgetTextColorValue
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_chua_co_viec
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_countdown_date
-import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_gio_hoang_dao
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_lunar_short
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_month_and_year
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_month_lunar
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_month_title
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_month_year
-import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_ngay_nua
-import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_weekdays
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_year_and_day
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.stringResource
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
 @Composable
 fun WidgetPreview(
@@ -68,8 +72,9 @@ fun WidgetPreview(
     isIos: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val c = LocalAppColors.current
-    val colors = previewColors(textColor, background, isIos)
+    val isDark = isSystemInDarkTheme()
+    val colors = previewColors(textColor, isIos, isDark)
+    val fill = previewFill(background, isIos, isDark)
     val (width, height) = when (type) {
         WidgetTypeValue.DAY_WIDE -> 300 to 150
         WidgetTypeValue.MONTH -> 300 to 300
@@ -81,13 +86,17 @@ fun WidgetPreview(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape24dp)
-            .background(Brush.verticalGradient(listOf(c.nightGlow, c.nightGround)))
+            .appWallpaper()
+            .border(1.dp, WhiteAlpha50, RoundedCornerShape24dp)
             .clearAndSetSemantics {}
-            .padding(vertical = 24.dp),
+            .padding(vertical = 22.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Box(modifier = Modifier.size(width.dp, height.dp).clip(RoundedCornerShape24dp)) {
-            val fill = colors.background
+        Box(
+            modifier = Modifier
+                .size(width.dp, height.dp)
+                .clip(RoundedCornerShape24dp),
+        ) {
             if (fill != null) {
                 Box(
                     modifier = Modifier
@@ -97,13 +106,11 @@ fun WidgetPreview(
                 )
             }
             if (render != null) {
-                Box(modifier = Modifier.padding(14.dp)) {
-                    when (type) {
-                        WidgetTypeValue.DAY_SMALL -> DaySmallPreview(render, colors)
-                        WidgetTypeValue.DAY_WIDE -> DayWidePreview(render, colors)
-                        WidgetTypeValue.MONTH -> MonthPreview(render, colors)
-                        WidgetTypeValue.COUNTDOWN -> CountdownPreview(render, colors)
-                    }
+                when (type) {
+                    WidgetTypeValue.DAY_SMALL -> DaySmallFace(render, colors)
+                    WidgetTypeValue.DAY_WIDE -> DayWideFace(render, colors)
+                    WidgetTypeValue.MONTH -> MonthFace(render, colors)
+                    WidgetTypeValue.COUNTDOWN -> CountdownFace(render, colors)
                 }
             }
         }
@@ -111,10 +118,24 @@ fun WidgetPreview(
 }
 
 @Composable
-private fun previewColors(textColor: WidgetTextColorValue, background: WidgetBackgroundValue, isIos: Boolean): WidgetPreviewColors {
+private fun previewColors(textColor: WidgetTextColorValue, isIos: Boolean, isDark: Boolean): AppWidgetFaceColors {
     val c = LocalAppColors.current
-    val isDark = isSystemInDarkTheme()
-    val fill = if (isIos) {
+    val color = when {
+        !isIos -> textColor
+        isDark -> WidgetTextColorValue.LIGHT
+        else -> WidgetTextColorValue.DARK
+    }
+    return when (color) {
+        WidgetTextColorValue.LIGHT -> AppWidgetFaceColors(GreyEAF0F8, Grey9CA8BB, Blue86AAEE, BlueC3D5F7, RedF7A49D)
+        WidgetTextColorValue.DARK -> AppWidgetFaceColors(Ink161B26, Slate4E5768, Blue1F4E9E, Blue163B78, RedA6211E)
+        WidgetTextColorValue.SYSTEM -> AppWidgetFaceColors(c.textPrimary, c.textMuted, c.primaryMain, c.primaryDeep, c.accentRedDeep)
+    }
+}
+
+@Composable
+private fun previewFill(background: WidgetBackgroundValue, isIos: Boolean, isDark: Boolean): Color? {
+    val c = LocalAppColors.current
+    return if (isIos) {
         if (isDark) Ground0E1522 else White
     } else {
         when (background) {
@@ -124,145 +145,104 @@ private fun previewColors(textColor: WidgetTextColorValue, background: WidgetBac
             WidgetBackgroundValue.DARK -> Ground0E1522
         }
     }
-    val color = when {
-        !isIos -> textColor
-        isDark -> WidgetTextColorValue.LIGHT
-        else -> WidgetTextColorValue.DARK
-    }
-    return when (color) {
-        WidgetTextColorValue.LIGHT -> WidgetPreviewColors(GreyEAF0F8, Grey9CA8BB, BlueC3D5F7, RedF7A49D, fill)
-        WidgetTextColorValue.DARK -> WidgetPreviewColors(Ink161B26, Slate4E5768, Blue163B78, RedA6211E, fill)
-        WidgetTextColorValue.SYSTEM -> WidgetPreviewColors(c.textPrimary, c.textMuted, c.primaryDeep, c.accentRedDeep, fill)
-    }
 }
 
 @Composable
-private fun DaySmallPreview(render: WidgetRender, colors: WidgetPreviewColors) {
+private fun DaySmallFace(render: WidgetRender, colors: AppWidgetFaceColors) {
     val day = render.day ?: return
-    val scale = render.style.textScale
-    Column {
-        Row(modifier = Modifier.width(128.dp)) {
-            PreviewText(day.weekday.uppercase(), colors.primary, 11, scale, isBold = true, modifier = Modifier.weight(1f))
-            PreviewText(stringResource(Res.string.widget_settings_month_year, day.month, day.year), colors.muted, 11, scale)
-        }
-        PreviewText(day.solarDay, colors.primary, 46, scale, isBold = true)
-        PreviewText(stringResource(Res.string.widget_settings_lunar_short, day.lunarDayMonth), colors.accent, 14, scale, isBold = true)
-        PreviewText(day.yearCanChi, colors.muted, 11, scale)
-    }
-}
-
-@Composable
-private fun DayWidePreview(render: WidgetRender, colors: WidgetPreviewColors) {
-    val day = render.day ?: return
-    val style = render.style
-    val scale = style.textScale
-    Column {
-        Row {
-            Column(modifier = Modifier.padding(end = 14.dp)) {
-                PreviewText(day.weekday.uppercase(), colors.primary, 12, scale, isBold = true)
-                PreviewText(day.solarDay, colors.primary, 54, scale, isBold = true)
-                PreviewText(stringResource(Res.string.widget_settings_month_and_year, day.month, day.year), colors.muted, 11, scale)
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                PreviewText(day.lunarDate, colors.accent, 17, scale, isBold = true, maxLines = 1)
-                PreviewText(stringResource(Res.string.widget_settings_year_and_day, day.yearCanChi, day.dayCanChi), colors.muted, 11, scale, maxLines = 2)
-                val quote = day.quote
-                if (style.isQuoteLine && quote != null) {
-                    PreviewText(quote, colors.text, 12, scale, maxLines = 3, modifier = Modifier.padding(top = 6.dp))
-                } else {
-                    PreviewText(stringResource(Res.string.widget_settings_gio_hoang_dao), colors.muted, 9, scale, isBold = true, modifier = Modifier.padding(top = 6.dp))
-                    PreviewText(day.goodHours.joinToString(" · "), colors.primary, 12, scale, isBold = true, maxLines = 2)
-                }
-            }
-        }
-        val event = day.eventLine
-        if (style.isEventLineVisible && event != null) {
-            PreviewText(event, colors.text, 11, scale, maxLines = 1, modifier = Modifier.padding(top = 6.dp))
-        }
-    }
-}
-
-@Composable
-private fun MonthPreview(render: WidgetRender, colors: WidgetPreviewColors) {
-    val month = render.month ?: return
-    val c = LocalAppColors.current
-    val scale = render.style.textScale
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            PreviewText(stringResource(Res.string.widget_settings_month_title, month.month, month.year), colors.primary, 13, scale, isBold = true, modifier = Modifier.weight(1f))
-            PreviewText(stringResource(Res.string.widget_settings_month_lunar, month.lunarMonths, month.yearCanChi), colors.muted, 10, scale)
-        }
-        Row {
-            stringResource(Res.string.widget_settings_weekdays).split(" ").forEach { label ->
-                PreviewText(label, colors.muted, 9, scale, isBold = true, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
-            }
-        }
-        month.cells.chunked(7).forEach { week ->
-            Row {
-                week.forEach { cell ->
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape8dp)
-                            .then(if (cell.isToday) Modifier.background(c.primaryMain) else Modifier),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        val dayColor = when {
-                            cell.isToday -> c.inkOnPrimary
-                            cell.isInMonth -> colors.text
-                            else -> colors.muted
-                        }
-                        val lunarColor = when {
-                            cell.isToday -> c.inkOnPrimary
-                            cell.isInMonth && (cell.isMoonDay || cell.hasMark) -> colors.accent
-                            else -> colors.muted
-                        }
-                        PreviewText(cell.solarDay, dayColor, 12, scale, isBold = cell.isInMonth)
-                        PreviewText(cell.lunarDay, lunarColor, 8, scale, isBold = cell.isMoonDay)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CountdownPreview(render: WidgetRender, colors: WidgetPreviewColors) {
-    val scale = render.style.textScale
-    val countdown = render.countdown
-    if (countdown == null) {
-        PreviewText(stringResource(Res.string.widget_settings_chua_co_viec), colors.muted, 13, scale)
-        return
-    }
-    Column {
-        PreviewText(countdown.title.uppercase(), colors.primary, 11, scale, isBold = true, maxLines = 2)
-        Row(verticalAlignment = Alignment.Bottom) {
-            PreviewText(countdown.daysLeft.toString(), colors.accent, 44, scale, isBold = true)
-            PreviewText(stringResource(Res.string.widget_settings_ngay_nua), colors.accent, 12, scale, isBold = true, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
-        }
-        val lunar = countdown.lunarDate
-        PreviewText(if (lunar != null) stringResource(Res.string.widget_settings_countdown_date, lunar, countdown.solarDate) else countdown.solarDate, colors.muted, 10, scale, maxLines = 2)
-    }
-}
-
-@Composable
-private fun PreviewText(
-    text: String,
-    color: Color,
-    size: Int,
-    scale: Float,
-    modifier: Modifier = Modifier,
-    isBold: Boolean = false,
-    maxLines: Int = Int.MAX_VALUE,
-    textAlign: TextAlign = TextAlign.Start,
-) {
-    BasicText(
-        text = text,
-        modifier = modifier,
-        color = { color },
-        maxLines = maxLines,
-        style = LabelMediumBold.merge(TextStyle(fontSize = scaled(size, scale), fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium, textAlign = textAlign, lineHeight = scaled(size + 3, scale))),
+    AppWidgetDaySmall(
+        weekday = day.weekday.uppercase(),
+        monthYear = stringResource(Res.string.widget_settings_month_year, day.month, day.year),
+        solarDay = day.solarDay,
+        lunarShort = stringResource(Res.string.widget_settings_lunar_short, day.lunarDayMonth),
+        yearCanChi = day.yearCanChi,
+        modifier = Modifier.fillMaxSize(),
+        colors = colors,
+        textScale = render.style.textScale,
     )
 }
 
-private fun scaled(size: Int, scale: Float): TextUnit = (size * scale).sp
+@Composable
+private fun DayWideFace(render: WidgetRender, colors: AppWidgetFaceColors) {
+    val day = render.day ?: return
+    val style = render.style
+    AppWidgetDayWide(
+        weekday = day.weekday.uppercase(),
+        solarDay = day.solarDay,
+        monthAndYear = stringResource(Res.string.widget_settings_month_and_year, day.month, day.year),
+        lunarDate = day.lunarDate,
+        yearAndDay = stringResource(Res.string.widget_settings_year_and_day, day.yearCanChi, day.dayCanChi),
+        goodHours = day.goodHours,
+        modifier = Modifier.fillMaxSize(),
+        quote = day.quote?.takeIf { style.isQuoteLine },
+        eventLine = day.eventLine?.takeIf { style.isEventLineVisible },
+        colors = colors,
+        textScale = style.textScale,
+    )
+}
+
+@Composable
+private fun MonthFace(render: WidgetRender, colors: AppWidgetFaceColors) {
+    val month = render.month ?: return
+    AppWidgetMonth(
+        title = stringResource(Res.string.widget_settings_month_title, month.month, month.year),
+        lunarLine = stringResource(Res.string.widget_settings_month_lunar, month.lunarMonths, month.yearCanChi),
+        cells = month.cells.mapIndexed { index, cell ->
+            val isNewMoon = cell.isMoonDay && cell.lunarDay.contains("/")
+            AppMonthGridCell(
+                primary = cell.solarDay,
+                secondary = cell.lunarDay,
+                isSecondaryAccent = cell.isMoonDay,
+                isInMonth = cell.isInMonth,
+                isSunday = index % 7 == 6,
+                isFullMoon = cell.isMoonDay && !isNewMoon,
+                isNewMoon = isNewMoon,
+                hasOccasion = false,
+                hasAnniversary = cell.hasAnniversary,
+                isDayOff = false,
+                contentDescription = "",
+            )
+        },
+        todayIndex = month.cells.indexOfFirst { it.isToday },
+        modifier = Modifier.fillMaxSize(),
+        colors = colors,
+        textScale = render.style.textScale,
+    )
+}
+
+@Composable
+private fun CountdownFace(render: WidgetRender, colors: AppWidgetFaceColors) {
+    val countdown = render.countdown
+    if (countdown == null) {
+        Box(modifier = Modifier.fillMaxSize().padding(14.dp), contentAlignment = Alignment.Center) {
+            BasicText(
+                text = stringResource(Res.string.widget_settings_chua_co_viec),
+                color = { colors.muted },
+                style = BodySmallMedium,
+            )
+        }
+        return
+    }
+    val lunarDate = countdown.lunarDate
+    AppWidgetCountdown(
+        icon = countdownIcon(countdown.kind),
+        title = countdown.title.uppercase(),
+        daysLeft = countdown.daysLeft.toString(),
+        dateLine = if (lunarDate != null) {
+            stringResource(Res.string.widget_settings_countdown_date, lunarDate, countdown.solarDate)
+        } else {
+            countdown.solarDate
+        },
+        modifier = Modifier.fillMaxSize(),
+        colors = colors,
+        textScale = render.style.textScale,
+    )
+}
+
+private fun countdownIcon(kind: String): DrawableResource = when (kind) {
+    WidgetRender.COUNTDOWN_MEMORIAL -> DesignRes.drawable.ic_hd_portrait
+    WidgetRender.COUNTDOWN_FESTIVAL -> DesignRes.drawable.ic_hd_festival
+    WidgetRender.COUNTDOWN_MOON_NEW -> DesignRes.drawable.ic_hd_moon_new
+    WidgetRender.COUNTDOWN_MOON_FULL -> DesignRes.drawable.ic_hd_moon_full
+    else -> DesignRes.drawable.ic_hd_calendar
+}

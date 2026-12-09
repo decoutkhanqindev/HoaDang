@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Xem trước widget ở Cài đặt giống widget thật
+
+- Màn Widget trong Cài đặt vẽ xem trước đúng như widget trên màn hình chính (ngày nhỏ có dải xanh, ngày ngang có đường xé, tháng có dấu mùng 1 / rằm / giỗ, đếm ngược số đỏ), đặt trên hình nền mẫu như bản vẽ; trên iPhone vẽ như widget iPhone. Khung điện thoại ở bước thêm widget của lần đầu mở app dùng cùng hình vẽ. Chữ dài tự nhỏ lại khi chọn cỡ chữ lớn. Chi tiết: `plans/build-log.md` dòng "Xem trước widget 11.1 theo bản vẽ".
+
 ### Nền phía sau sheet mờ cả màn
 
 - Mở sheet bất kỳ thì cả màn phía sau (kể cả thanh trên, thanh tab) mờ nhẹ dưới lớp tối như bản vẽ, thay vì chỉ phủ màu. Sheet "Kết thúc buổi thiền?" có lớp tối đậm hơn như bản vẽ. Chi tiết: `plans/build-log.md` dòng "Nền mờ cả màn sau sheet".

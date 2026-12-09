@@ -3,7 +3,6 @@ package com.decoutkhanqindev.hoadang.core.designsystem.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
@@ -29,10 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -367,49 +362,6 @@ private fun AppMonthGridLegendItem(
         mark()
         Text(text = text, color = LocalAppColors.current.textMuted, style = LabelLarge)
     }
-}
-
-@Composable
-private fun AppMoonMark(
-    size: Dp,
-    color: Color,
-    isFull: Boolean,
-) {
-    Spacer(
-        modifier = Modifier
-            .size(size)
-            .then(
-                if (isFull) {
-                    Modifier.background(color, CircleShape)
-                } else {
-                    Modifier.border(1.5.dp, color, CircleShape)
-                },
-            ),
-    )
-}
-
-@Composable
-private fun AppPetalMark(
-    width: Dp,
-    height: Dp,
-    color: Color,
-    modifier: Modifier = Modifier,
-) {
-    Spacer(
-        modifier = modifier
-            .size(width = width, height = height)
-            .drawWithCache {
-                val w = size.width
-                val h = size.height
-                val path = Path().apply {
-                    moveTo(w * 0.5f, 0f)
-                    cubicTo(w * 0.9f, h * 0.25f, w * 0.9f, h * 0.667f, w * 0.5f, h)
-                    cubicTo(w * 0.1f, h * 0.667f, w * 0.1f, h * 0.25f, w * 0.5f, 0f)
-                    close()
-                }
-                onDrawBehind { drawPath(path = path, color = color) }
-            },
-    )
 }
 
 private fun sampleMonthCells(): List<AppMonthGridCell> {

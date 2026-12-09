@@ -207,9 +207,6 @@
     <string name="widget_settings_month_and_year">tháng %1$d, %2$d</string>
     <string name="widget_settings_year_and_day">năm %1$s · ngày %2$s</string>
     <string name="widget_settings_lunar_short">%1$s âm</string>
-    <string name="widget_settings_gio_hoang_dao">GIỜ HOÀNG ĐẠO</string>
-    <string name="widget_settings_ngay_nua">ngày nữa</string>
     <string name="widget_settings_countdown_date">%1$s âm · %2$s</string>
     <string name="widget_settings_chua_co_viec">Chưa có việc sắp tới</string>
-    <string name="widget_settings_weekdays">T2 T3 T4 T5 T6 T7 CN</string>
 </resources>

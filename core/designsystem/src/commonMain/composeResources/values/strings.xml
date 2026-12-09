@@ -24,6 +24,8 @@
     <string name="weekday_short_friday">T6</string>
     <string name="weekday_short_saturday">T7</string>
     <string name="weekday_short_sunday">CN</string>
+    <string name="widget_face_gio_hoang_dao">GIỜ HOÀNG ĐẠO</string>
+    <string name="widget_face_ngay_nua">ngày nữa</string>
     <string name="day_leaf_day">NGÀY</string>
     <string name="day_leaf_month">THÁNG</string>
     <string name="day_leaf_solar_term">TIẾT KHÍ</string>
