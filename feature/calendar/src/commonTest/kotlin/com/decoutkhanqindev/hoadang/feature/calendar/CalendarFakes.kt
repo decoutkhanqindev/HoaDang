@@ -202,6 +202,13 @@ class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) {
         this.checks.value = this.checks.value + checks
     }
+
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : PrayerRepository {

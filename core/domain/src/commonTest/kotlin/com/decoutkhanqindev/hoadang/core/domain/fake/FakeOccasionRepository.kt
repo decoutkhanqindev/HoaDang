@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.fake
 
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -13,6 +14,8 @@ class FakeOccasionRepository(
     private val occasions: List<Occasion> = emptyList()
 ) : OccasionRepository {
     private val _offeringChecks = MutableStateFlow<Map<Pair<String, LocalDate>, Set<Int>>>(emptyMap())
+    private val _customOfferings = MutableStateFlow<Map<String, List<CustomOffering>>>(emptyMap())
+    private var nextCustomOfferingId = 1L
 
     override suspend fun occasions(): List<Occasion> = occasions
 
@@ -57,5 +60,24 @@ class FakeOccasionRepository(
             current[k] = set
         }
         _offeringChecks.value = current
+    }
+
+    override fun customOfferings(key: String): Flow<List<CustomOffering>> =
+        _customOfferings.map { it[key] ?: emptyList() }
+
+    override suspend fun addCustomOffering(key: String, text: String) {
+        val current = _customOfferings.value.toMutableMap()
+        val list = current[key]?.toMutableList() ?: mutableListOf()
+        val id = nextCustomOfferingId++
+        list.add(CustomOffering(id, key, text))
+        current[key] = list
+        _customOfferings.value = current
+    }
+
+    override suspend fun removeCustomOffering(key: String, id: Long) {
+        val current = _customOfferings.value.toMutableMap()
+        val list = current[key]?.filter { it.id != id }
+        current[key] = list ?: emptyList()
+        _customOfferings.value = current
     }
 }

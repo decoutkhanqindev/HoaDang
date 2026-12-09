@@ -19,6 +19,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingItem
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
@@ -134,6 +135,7 @@ class FakeOccasionRepository(
     private val occasions: List<Occasion> = sampleOccasions(),
 ) : OccasionRepository {
     val checks = MutableStateFlow<Map<Pair<String, LocalDate>, Set<Int>>>(emptyMap())
+    val customs = MutableStateFlow<List<CustomOffering>>(emptyList())
 
     override suspend fun occasions(): List<Occasion> = occasions
 
@@ -150,6 +152,19 @@ class FakeOccasionRepository(
     override suspend fun deleteOfferingChecks(key: String) = Unit
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = Unit
+
+    override fun customOfferings(key: String): Flow<List<CustomOffering>> =
+        customs.map { list -> list.filter { it.key == key } }
+
+    override suspend fun addCustomOffering(key: String, text: String) {
+        val id = (customs.value.maxOfOrNull { it.id } ?: 0L) + 1
+        customs.value = customs.value + CustomOffering(id = id, key = key, text = text)
+    }
+
+    override suspend fun removeCustomOffering(key: String, id: Long) {
+        customs.value = customs.value.filterNot { it.id == id }
+        checks.value = checks.value.mapValues { (entryKey, indices) -> if (entryKey.first == key) indices - (-id.toInt()) else indices }
+    }
 }
 
 class FakePrayerRepository(

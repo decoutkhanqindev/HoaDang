@@ -98,7 +98,7 @@ class RoomRepositoriesTest {
 
     @Test
     fun `toggling an offering item checks then unchecks it for that instance only`() = runTest {
-        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), clock)
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
         val date = LocalDate(2026, 12, 16)
 
         repository.toggleOffering("deceased:1", date, 2)
@@ -113,7 +113,7 @@ class RoomRepositoriesTest {
 
     @Test
     fun `the bundled occasions all have a known date rule`() = runTest {
-        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), clock)
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
 
         assertEquals(loader.pack().occasions.size, repository.occasions().size)
     }
@@ -188,5 +188,41 @@ class RoomRepositoriesTest {
 
         assertEquals(listOf("van_khan_ram"), prayers.observeFavorites().first().map { it.id })
         assertEquals(mapOf("hang_thang" to 2, "le_tet" to 3, "gio" to 3), prayers.categories().associate { it.id to it.count })
+    }
+
+    @Test
+    fun `custom offerings can be added observed and removed`() = runTest {
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
+
+        repository.addCustomOffering("tet", "Hoa mai")
+        repository.addCustomOffering("tet", "Nhang trầm")
+
+        val offerings = repository.customOfferings("tet").first()
+        assertEquals(2, offerings.size)
+        assertEquals("Hoa mai", offerings[0].text)
+        assertEquals("Nhang trầm", offerings[1].text)
+
+        repository.removeCustomOffering("tet", offerings[0].id)
+        val afterRemove = repository.customOfferings("tet").first()
+        assertEquals(1, afterRemove.size)
+        assertEquals("Nhang trầm", afterRemove[0].text)
+    }
+
+    @Test
+    fun `removing custom offering also removes its checks`() = runTest {
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
+
+        repository.addCustomOffering("tet", "Hoa mai")
+        val offerings = repository.customOfferings("tet").first()
+        val customId = offerings[0].id
+        val checkIndex = -customId.toInt()
+
+        repository.toggleOffering("tet", LocalDate(2026, 12, 16), checkIndex)
+        assertEquals(setOf(checkIndex), repository.offeringChecks("tet", LocalDate(2026, 12, 16)).first())
+
+        repository.removeCustomOffering("tet", customId)
+
+        val checksAfterRemove = repository.offeringChecks("tet", LocalDate(2026, 12, 16)).first()
+        assertTrue(checksAfterRemove.isEmpty())
     }
 }

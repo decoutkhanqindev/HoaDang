@@ -10,6 +10,7 @@ val databaseModule = module {
     single { get<AppDatabase>().deceasedDao() }
     single { get<AppDatabase>().personalEventDao() }
     single { get<AppDatabase>().offeringCheckDao() }
+    single { get<AppDatabase>().customOfferingDao() }
     single { get<AppDatabase>().readingStateDao() }
     single { get<AppDatabase>().practiceSessionDao() }
     single { get<AppDatabase>().contentFtsDao() }

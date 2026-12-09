@@ -1,10 +1,12 @@
 package com.decoutkhanqindev.hoadang.core.data.mapper
 
+import com.decoutkhanqindev.hoadang.core.data.backup.CustomOfferingBackupDto
 import com.decoutkhanqindev.hoadang.core.data.backup.DeceasedBackupDto
 import com.decoutkhanqindev.hoadang.core.data.backup.OfferingCheckBackupDto
 import com.decoutkhanqindev.hoadang.core.data.backup.PersonalEventBackupDto
 import com.decoutkhanqindev.hoadang.core.data.backup.PracticeSessionBackupDto
 import com.decoutkhanqindev.hoadang.core.data.backup.ReadingStateBackupDto
+import com.decoutkhanqindev.hoadang.core.database.entity.CustomOfferingEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.DeceasedEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.OfferingCheckEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.PersonalEventEntity
@@ -94,3 +96,9 @@ internal fun PracticeSessionEntity.toBackupDto(): PracticeSessionBackupDto =
 
 internal fun PracticeSessionBackupDto.toEntity(): PracticeSessionEntity =
     PracticeSessionEntity(id, type, startedAtMillis, durationSeconds, count)
+
+internal fun CustomOfferingEntity.toBackupDto(): CustomOfferingBackupDto =
+    CustomOfferingBackupDto(id, occasionKey, text, createdAtMillis)
+
+internal fun CustomOfferingBackupDto.toEntity(): CustomOfferingEntity =
+    CustomOfferingEntity(id, occasionKey, text, createdAtMillis)

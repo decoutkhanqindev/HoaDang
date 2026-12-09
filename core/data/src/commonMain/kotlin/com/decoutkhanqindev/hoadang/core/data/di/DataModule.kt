@@ -53,7 +53,7 @@ val dataModule = module {
     single<CalendarRepository> { CalendarRepositoryImpl(get()) }
     single<DeceasedRepository> { DeceasedRepositoryImpl(get()) }
     single<PersonalEventRepository> { PersonalEventRepositoryImpl(get()) }
-    single<OccasionRepository> { OccasionRepositoryImpl(get(), get()) }
+    single<OccasionRepository> { OccasionRepositoryImpl(get(), get(), get()) }
     single<PrayerRepository> { PrayerRepositoryImpl(get(), get(), get()) }
     single<SutraRepository> { SutraRepositoryImpl(get(), get(), get()) }
     single<ReadingStateRepository> { ReadingStateRepositoryImpl(get()) }

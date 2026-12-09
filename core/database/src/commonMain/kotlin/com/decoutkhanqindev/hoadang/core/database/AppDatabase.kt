@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.database
 
+import androidx.room3.AutoMigration
 import androidx.room3.ConstructedBy
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
@@ -7,12 +8,14 @@ import androidx.room3.RoomDatabaseConstructor
 import androidx.room3.migration.Migration
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.decoutkhanqindev.hoadang.core.database.dao.ContentFtsDao
+import com.decoutkhanqindev.hoadang.core.database.dao.CustomOfferingDao
 import com.decoutkhanqindev.hoadang.core.database.dao.DeceasedDao
 import com.decoutkhanqindev.hoadang.core.database.dao.OfferingCheckDao
 import com.decoutkhanqindev.hoadang.core.database.dao.PersonalEventDao
 import com.decoutkhanqindev.hoadang.core.database.dao.PracticeSessionDao
 import com.decoutkhanqindev.hoadang.core.database.dao.ReadingStateDao
 import com.decoutkhanqindev.hoadang.core.database.entity.ContentFtsEntity
+import com.decoutkhanqindev.hoadang.core.database.entity.CustomOfferingEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.DeceasedEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.OfferingCheckEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.PersonalEventEntity
@@ -29,8 +32,12 @@ import kotlinx.coroutines.IO
         ReadingStateEntity::class,
         PracticeSessionEntity::class,
         ContentFtsEntity::class,
+        CustomOfferingEntity::class,
     ],
-    version = 1,
+    version = 2,
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2)
+    ]
 )
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
@@ -40,6 +47,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun readingStateDao(): ReadingStateDao
     abstract fun practiceSessionDao(): PracticeSessionDao
     abstract fun contentFtsDao(): ContentFtsDao
+    abstract fun customOfferingDao(): CustomOfferingDao
 
     companion object {
         const val FILE_NAME = "hoadang.db"

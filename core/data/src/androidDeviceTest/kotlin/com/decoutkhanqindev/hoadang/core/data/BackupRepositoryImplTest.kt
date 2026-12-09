@@ -91,6 +91,12 @@ class BackupRepositoryImplTest {
         device.database.practiceSessionDao().insertAll(
             listOf(PracticeSessionEntity(1, "mo", 100, 60, 54), PracticeSessionEntity(2, "mala", 200, 840, 258))
         )
+        device.database.customOfferingDao().insertAll(
+            listOf(
+                com.decoutkhanqindev.hoadang.core.database.entity.CustomOfferingEntity(1, "tet", "Hoa mai", 1000),
+                com.decoutkhanqindev.hoadang.core.database.entity.CustomOfferingEntity(2, "deceased:1", "Nhang trầm", 2000),
+            )
+        )
         device.prefs.updateAppShell { it.copy(isOnboardingDone = true, lastOpenedVersion = "1.2.0") }.join()
         device.prefs.updateDevotee { it.copy(fullName = "Tín chủ mẫu", address = "Địa chỉ mẫu") }.join()
         device.prefs.updatePractice { it.copy(goal = 216) }.join()
@@ -216,5 +222,50 @@ class BackupRepositoryImplTest {
         assertEquals(2, valid.summary.deceasedCount)
         assertEquals(2, valid.summary.eventCount)
         assertTrue(target.database.deceasedDao().getAll().isEmpty())
+    }
+
+    @Test
+    fun `export then import restores custom offerings with ids preserved`() = runTest {
+        val source = device("source")
+        val target = device("target")
+        seed(source)
+
+        val file = source.backup.export(includePhotos = false).getOrThrow()
+        target.backup.import(file.bytes).getOrThrow()
+
+        val sourceCustomOfferings = source.database.customOfferingDao().getAll()
+        val targetCustomOfferings = target.database.customOfferingDao().getAll()
+
+        assertEquals(sourceCustomOfferings.size, targetCustomOfferings.size)
+        assertEquals(sourceCustomOfferings.map { it.id }, targetCustomOfferings.map { it.id })
+        assertEquals(sourceCustomOfferings.map { it.text }, targetCustomOfferings.map { it.text })
+        assertEquals(sourceCustomOfferings.map { it.occasionKey }, targetCustomOfferings.map { it.occasionKey })
+    }
+
+    @Test
+    fun `import from old backup without custom offerings succeeds`() = runTest {
+        val target = device("target")
+        seed(target)
+
+        val oldBackupJson = """
+            {
+                "schemaVersion": 1,
+                "exportedAt": "2026-12-01",
+                "deceased": [],
+                "personalEvents": [],
+                "offeringChecks": [],
+                "readingStates": [],
+                "practiceSessions": []
+            }
+        """.trimIndent()
+        val oldBackup = StoredZip.write(
+            mapOf("backup.json" to oldBackupJson.encodeToByteArray()),
+            LocalDate(2026, 12, 1),
+        )
+
+        val result = target.backup.import(oldBackup)
+
+        assertTrue(result.isSuccess)
+        assertTrue(target.database.customOfferingDao().getAll().isEmpty())
     }
 }

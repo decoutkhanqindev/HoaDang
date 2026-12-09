@@ -181,6 +181,13 @@ class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()
     override suspend fun deleteOfferingChecks(key: String) = error("unused")
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = error("unused")
+
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo(fullName = "", address = "")) : DevoteeSettingsRepository {

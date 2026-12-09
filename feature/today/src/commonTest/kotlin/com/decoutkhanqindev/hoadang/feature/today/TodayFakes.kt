@@ -136,6 +136,13 @@ class FakeOccasionRepository : OccasionRepository {
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = Unit
 
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
+
     private fun moonOccasion(id: String, day: Int, prayerId: String) = Occasion(
         id = id,
         name = id,

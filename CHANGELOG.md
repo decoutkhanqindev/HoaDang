@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Tự thêm món sắm lễ, trang dịp lễ theo bản vẽ
+
+- Trang dịp lễ cho thêm món riêng vào danh sách sắm lễ ("+ Thêm món"); món bạn thêm giữ cho mọi lần của dịp đó (mâm mặn, mâm chay riêng), đánh dấu được như món có sẵn, xoá được (có hỏi lại), có trong chia sẻ và sao lưu.
+- Trang dịp lễ đúng bản vẽ: tiêu đề "Sắm lễ", "Lưu ý" nằm trong thẻ, "0/4 đã có" luôn hiện, khoảng cách giữa các khối đều, công tắc không chạm mép; dòng đầu ghi "Hằng tháng" / "Hằng năm" thay chữ tiếng Anh; triện ghi "53 / ngày nữa" (trước lặp số) và chỉ "Hôm nay" vào ngày lễ. Chi tiết: `plans/build-log.md` dòng "Sắm lễ: món tự thêm + rà khoảng cách 5.2".
+
 ### Widget Android giống bản vẽ và widget iPhone
 
 - 4 widget trên màn hình chính Android vẽ lại theo bản vẽ: Ngày nhỏ có dải xanh đầu tờ lịch, Ngày ngang có đường xé và biểu tượng giờ hoàng đạo, Đếm ngược có biểu tượng theo loại mốc, Tháng có dấu mùng 1 / rằm / giỗ và ô hôm nay nổi bật. Chữ vẫn là phông của máy (Android không cho widget dùng phông riêng).

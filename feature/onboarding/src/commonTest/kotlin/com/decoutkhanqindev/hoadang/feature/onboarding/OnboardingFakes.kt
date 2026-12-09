@@ -162,6 +162,13 @@ class FakeOccasionRepository : OccasionRepository {
     override suspend fun deleteOfferingChecks(key: String) = error("unused")
 
     override suspend fun restoreOfferingChecks(checks: List<com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck>) = error("unused")
+
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 class FakeContentRepository : ContentRepository {

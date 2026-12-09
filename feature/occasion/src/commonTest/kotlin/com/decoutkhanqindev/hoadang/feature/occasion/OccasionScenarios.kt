@@ -19,6 +19,9 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepos
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayersByIdsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
@@ -28,6 +31,7 @@ import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festiv
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.FestivalViewModel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -58,6 +62,12 @@ private fun festivalViewModel(
         override suspend fun offeringChecksOf(key: String) = emptyList<com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck>()
         override suspend fun deleteOfferingChecks(key: String) {}
         override suspend fun restoreOfferingChecks(checks: List<com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck>) {}
+
+        override fun customOfferings(key: String): Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> = flowOf(emptyList())
+
+        override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+        override suspend fun removeCustomOffering(key: String, id: Long) = Unit
     }
     val prayerRepo = object : PrayerRepository {
         override suspend fun categories(): List<com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory> = emptyList()
@@ -76,6 +86,9 @@ private fun festivalViewModel(
         observeOccasionsUseCase = ObserveOccasionsUseCase(occasionRepo, contentRepo),
         observeOfferingChecklistUseCase = ObserveOfferingChecklistUseCase(occasionRepo),
         toggleOfferingItemUseCase = ToggleOfferingItemUseCase(occasionRepo),
+        observeCustomOfferingsUseCase = ObserveCustomOfferingsUseCase(occasionRepo),
+        addCustomOfferingUseCase = AddCustomOfferingUseCase(occasionRepo),
+        removeCustomOfferingUseCase = RemoveCustomOfferingUseCase(occasionRepo),
         getPrayersByIdsUseCase = GetPrayersByIdsUseCase(prayerRepo),
         observeReminderSettingsUseCase = ObserveReminderSettingsUseCase(reminderSettingsRepo),
         toggleOccasionReminderUseCase = ToggleOccasionReminderUseCase(reminderSettingsRepo, scheduler),

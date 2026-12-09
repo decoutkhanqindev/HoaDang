@@ -13,5 +13,6 @@ internal data class BackupDto(
     val offeringChecks: List<OfferingCheckBackupDto> = emptyList(),
     val readingStates: List<ReadingStateBackupDto> = emptyList(),
     val practiceSessions: List<PracticeSessionBackupDto> = emptyList(),
+    val customOfferings: List<CustomOfferingBackupDto> = emptyList(),
     val prefs: PrefsBackupDto = PrefsBackupDto(),
 )

@@ -9,6 +9,12 @@ import com.decoutkhanqindev.hoadang.core.domain.model.OccasionInstance
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.state.FestivalOfferingState
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.state.FestivalReminderState
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_offerings_add_failed
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetPrayersByIdsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ToggleOccasionReminderUseCase
@@ -45,6 +51,9 @@ class FestivalViewModel(
     private val observeOccasionsUseCase: ObserveOccasionsUseCase,
     private val observeOfferingChecklistUseCase: ObserveOfferingChecklistUseCase,
     private val toggleOfferingItemUseCase: ToggleOfferingItemUseCase,
+    private val observeCustomOfferingsUseCase: ObserveCustomOfferingsUseCase,
+    private val addCustomOfferingUseCase: AddCustomOfferingUseCase,
+    private val removeCustomOfferingUseCase: RemoveCustomOfferingUseCase,
     private val getPrayersByIdsUseCase: GetPrayersByIdsUseCase,
     private val observeReminderSettingsUseCase: ObserveReminderSettingsUseCase,
     private val toggleOccasionReminderUseCase: ToggleOccasionReminderUseCase,
@@ -66,14 +75,34 @@ class FestivalViewModel(
     }
 
     override fun onIntent(intent: FestivalIntent) = when (intent) {
-        is FestivalIntent.ToggleOffering -> toggleOffering(intent.index)
-        is FestivalIntent.SelectOfferingVariant -> isVegetarian.value = intent.isVegetarian
-        is FestivalIntent.ToggleReminder -> toggleReminder(intent.isEnabled)
-        FestivalIntent.EnableNotifications -> enableNotifications()
-        is FestivalIntent.NotificationPermissionResult -> notificationPermissionResult(intent.isGranted)
-        is FestivalIntent.NavigateToPrayer -> navigateToPrayer(intent.prayerId)
-        FestivalIntent.ShareFestival -> shareFestival()
-        FestivalIntent.NavigateBack -> sendEffect(FestivalEffect.NavigateBack)
+        is FestivalIntent.Page -> onPageIntent(intent)
+        is FestivalIntent.Offering -> onOfferingIntent(intent)
+        is FestivalIntent.Reminder -> onReminderIntent(intent)
+    }
+
+    private fun onPageIntent(intent: FestivalIntent.Page) = when (intent) {
+        is FestivalIntent.Page.NavigateToPrayer -> navigateToPrayer(intent.prayerId)
+        FestivalIntent.Page.ShareFestival -> shareFestival()
+        FestivalIntent.Page.NavigateBack -> sendEffect(FestivalEffect.Page.NavigateBack)
+    }
+
+    private fun onOfferingIntent(intent: FestivalIntent.Offering) = when (intent) {
+        is FestivalIntent.Offering.ToggleOffering -> toggleOffering(intent.index)
+        is FestivalIntent.Offering.SelectOfferingVariant -> isVegetarian.value = intent.isVegetarian
+        FestivalIntent.Offering.ShowAddOffering -> updateOffering { copy(showAddOffering = true, newOfferingName = "") }
+        FestivalIntent.Offering.DismissAddOffering -> updateOffering { copy(showAddOffering = false) }
+        is FestivalIntent.Offering.ChangeOfferingName ->
+            updateOffering { copy(newOfferingName = intent.name.take(AddCustomOfferingUseCase.MAX_LENGTH)) }
+        FestivalIntent.Offering.ConfirmAddOffering -> confirmAddOffering()
+        is FestivalIntent.Offering.ShowRemoveOffering -> showRemoveOffering(intent.customId)
+        FestivalIntent.Offering.DismissRemoveOffering -> updateOffering { copy(showRemoveOffering = false) }
+        FestivalIntent.Offering.ConfirmRemoveOffering -> confirmRemoveOffering()
+    }
+
+    private fun onReminderIntent(intent: FestivalIntent.Reminder) = when (intent) {
+        is FestivalIntent.Reminder.ToggleReminder -> toggleReminder(intent.isEnabled)
+        FestivalIntent.Reminder.EnableNotifications -> enableNotifications()
+        is FestivalIntent.Reminder.NotificationPermissionResult -> notificationPermissionResult(intent.isGranted)
     }
 
     private fun observeOccasion() {
@@ -100,10 +129,12 @@ class FestivalViewModel(
                                 isLoading = false,
                                 hasError = false,
                                 header = found.toHeaderUiModel(),
-                                hasVegetarianOption = found.occasion.vegetarianOfferings != null,
                                 tips = found.occasion.tips,
-                                isReminderEnabled = settings.occasionEnabled[occasionId] ?: found.occasion.isReminderDefault,
-                                reminderDaysBefore = settings.occasionDaysBefore,
+                                offering = offering.copy(hasVegetarianOption = found.occasion.vegetarianOfferings != null),
+                                reminder = FestivalReminderState(
+                                    isEnabled = settings.occasionEnabled[occasionId] ?: found.occasion.isReminderDefault,
+                                    daysBefore = settings.occasionDaysBefore,
+                                ),
                             )
                         }
                     },
@@ -121,14 +152,28 @@ class FestivalViewModel(
                 .flatMapLatest { (found, isVegetarian) ->
                     val vegetarian = found.occasion.vegetarianOfferings.takeIf { isVegetarian }
                     val items = vegetarian ?: found.occasion.offerings
-                    observeOfferingChecklistUseCase(offeringKey(vegetarian != null), found.date).map { checked ->
-                        (vegetarian != null) to items.mapIndexed { index, item ->
+                    val key = offeringKey(vegetarian != null)
+                    combine(
+                        observeOfferingChecklistUseCase(key, found.date),
+                        observeCustomOfferingsUseCase(key),
+                    ) { checked, customs ->
+                        val builtIn = items.mapIndexed { index, item ->
                             OfferingItemUiModel(index = index, text = item.text, note = item.note, isChecked = index in checked)
                         }
+                        val custom = customs.map { item ->
+                            OfferingItemUiModel(
+                                index = item.checkIndex,
+                                text = item.text,
+                                note = null,
+                                isChecked = item.checkIndex in checked,
+                                customId = item.id,
+                            )
+                        }
+                        (vegetarian != null) to builtIn + custom
                     }
                 }
                 .collectCatching(
-                    block = { (isVegetarian, offerings) -> updateState { copy(isVegetarian = isVegetarian, offerings = offerings) } },
+                    block = { (isVegetarian, items) -> updateOffering { copy(isVegetarian = isVegetarian, items = items) } },
                     catch = { e -> log(tag).w(e) { "Observe offerings of $occasionId failed" } },
                 )
         }
@@ -152,11 +197,44 @@ class FestivalViewModel(
 
     private fun toggleOffering(index: Int) {
         val found = instance.value ?: return
-        val key = offeringKey(state.value.isVegetarian)
+        val key = offeringKey(state.value.offering.isVegetarian)
         viewModelScope.launch {
             toggleOfferingItemUseCase(key, found.date, index)
                 .onFailure { e -> log(tag).w(e) { "Toggle offering $index of $key failed" } }
         }
+    }
+
+    private fun confirmAddOffering() {
+        val name = state.value.offering.newOfferingName
+        if (name.isBlank()) return
+        val key = offeringKey(state.value.offering.isVegetarian)
+        updateOffering { copy(showAddOffering = false) }
+        viewModelScope.launch {
+            addCustomOfferingUseCase(key, name)
+                .onFailure { e ->
+                    log(tag).w(e) { "Add custom offering to $key failed" }
+                    sendEffect(FestivalEffect.Page.ShowMessage(Res.string.occasion_offerings_add_failed))
+                }
+        }
+    }
+
+    private fun showRemoveOffering(customId: Long) {
+        val item = state.value.offering.items.firstOrNull { it.customId == customId } ?: return
+        updateOffering { copy(showRemoveOffering = true, removingOffering = item) }
+    }
+
+    private fun confirmRemoveOffering() {
+        val customId = state.value.offering.removingOffering?.customId ?: return
+        val key = offeringKey(state.value.offering.isVegetarian)
+        updateOffering { copy(showRemoveOffering = false) }
+        viewModelScope.launch {
+            removeCustomOfferingUseCase(key, customId)
+                .onFailure { e -> log(tag).w(e) { "Remove custom offering $customId of $key failed" } }
+        }
+    }
+
+    private fun updateOffering(block: FestivalOfferingState.() -> FestivalOfferingState) {
+        updateState { copy(offering = offering.block()) }
     }
 
     private fun toggleReminder(isEnabled: Boolean) {
@@ -165,14 +243,14 @@ class FestivalViewModel(
                 .onFailure { e -> log(tag).w(e) { "Toggle reminder of $occasionId failed" } }
         }
         if (isEnabled && permissionManager.notification.value != PermissionStatus.GRANTED) {
-            sendEffect(FestivalEffect.ShowMessage(Res.string.occasion_reminder_needs_permission, Res.string.occasion_enable_notification))
+            sendEffect(FestivalEffect.Page.ShowMessage(Res.string.occasion_reminder_needs_permission, Res.string.occasion_enable_notification))
         }
     }
 
     private fun enableNotifications() {
         when (permissionManager.notification.value) {
-            PermissionStatus.DENIED -> sendEffect(FestivalEffect.RequestNotificationPermission)
-            PermissionStatus.BLOCKED -> sendEffect(FestivalEffect.OpenNotificationSettings)
+            PermissionStatus.DENIED -> sendEffect(FestivalEffect.Reminder.RequestNotificationPermission)
+            PermissionStatus.BLOCKED -> sendEffect(FestivalEffect.Reminder.OpenNotificationSettings)
             PermissionStatus.GRANTED -> notificationPermissionResult(isGranted = true)
         }
     }
@@ -181,24 +259,24 @@ class FestivalViewModel(
         if (!isGranted) return
         viewModelScope.launch {
             toggleOccasionReminderUseCase(occasionId, isEnabled = true)
-                .onSuccess { sendEffect(FestivalEffect.ShowMessage(Res.string.occasion_reminders_enabled)) }
+                .onSuccess { sendEffect(FestivalEffect.Page.ShowMessage(Res.string.occasion_reminders_enabled)) }
                 .onFailure { e -> log(tag).w(e) { "Enable reminder of $occasionId failed" } }
         }
     }
 
     private fun navigateToPrayer(prayerId: String) {
         val found = instance.value ?: return
-        sendEffect(FestivalEffect.NavigateToPrayer(prayerId, found.date.toString()))
+        sendEffect(FestivalEffect.Page.NavigateToPrayer(prayerId, found.date.toString()))
     }
 
     private fun shareFestival() {
         val header = state.value.header ?: return
         sendEffect(
-            FestivalEffect.ShareFestival(
+            FestivalEffect.Page.ShareFestival(
                 name = header.name,
                 weekdayName = header.weekdayName,
                 lunarDateText = header.lunarDateText,
-                items = state.value.offerings.map { it.text },
+                items = state.value.offering.items.map { it.text },
             ),
         )
     }

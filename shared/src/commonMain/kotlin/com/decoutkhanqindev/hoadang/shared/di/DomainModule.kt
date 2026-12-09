@@ -29,9 +29,12 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceased
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestorePersonalEventUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SavePersonalEventUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.GetReminderOccasionsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgressUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveTodayPracticeUseCase
@@ -126,6 +129,9 @@ val domainModule = module {
     factoryOf(::GetReminderOccasionsUseCase)
     factoryOf(::ObserveOfferingChecklistUseCase)
     factoryOf(::ToggleOfferingItemUseCase)
+    factoryOf(::ObserveCustomOfferingsUseCase)
+    factoryOf(::AddCustomOfferingUseCase)
+    factoryOf(::RemoveCustomOfferingUseCase)
     factoryOf(::ObserveInProgressUseCase)
     factoryOf(::ObserveTodayPracticeUseCase)
     factoryOf(::RecordPracticeSessionUseCase)

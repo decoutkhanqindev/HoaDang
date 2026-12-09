@@ -57,6 +57,7 @@ internal class BackupRepositoryImpl(
                     offeringChecks = database.offeringCheckDao().getAll().map { it.toBackupDto() },
                     readingStates = database.readingStateDao().getAll().map { it.toBackupDto() },
                     practiceSessions = database.practiceSessionDao().getAll().map { it.toBackupDto() },
+                    customOfferings = database.customOfferingDao().getAll().map { it.toBackupDto() },
                 )
             }
             val photos = if (includePhotos) {
@@ -152,6 +153,7 @@ internal class BackupRepositoryImpl(
             database.offeringCheckDao().deleteAll()
             database.readingStateDao().deleteAll()
             database.practiceSessionDao().deleteAll()
+            database.customOfferingDao().deleteAll()
             database.deceasedDao().insertAll(
                 backup.deceased.map { it.copy(photoPath = if (it.id in photos) portraitPath(it.id) else null).toEntity() }
             )
@@ -159,6 +161,7 @@ internal class BackupRepositoryImpl(
             database.offeringCheckDao().insertAll(backup.offeringChecks.map { it.toEntity() })
             database.readingStateDao().insertAll(backup.readingStates.map { it.toEntity() })
             database.practiceSessionDao().insertAll(backup.practiceSessions.map { it.toEntity() })
+            database.customOfferingDao().insertAll(backup.customOfferings.map { it.toEntity() })
         }
         withContextCatching(
             block = {

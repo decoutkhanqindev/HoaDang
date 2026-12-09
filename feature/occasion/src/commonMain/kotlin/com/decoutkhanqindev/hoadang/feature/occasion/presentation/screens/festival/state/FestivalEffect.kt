@@ -3,20 +3,24 @@ package com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festi
 import org.jetbrains.compose.resources.StringResource
 
 sealed interface FestivalEffect {
-    data class NavigateToPrayer(val prayerId: String, val dateIso: String) : FestivalEffect
+    sealed interface Page : FestivalEffect {
+        data class NavigateToPrayer(val prayerId: String, val dateIso: String) : Page
 
-    data class ShareFestival(
-        val name: String,
-        val weekdayName: String,
-        val lunarDateText: String,
-        val items: List<String>,
-    ) : FestivalEffect
+        data class ShareFestival(
+            val name: String,
+            val weekdayName: String,
+            val lunarDateText: String,
+            val items: List<String>,
+        ) : Page
 
-    data object NavigateBack : FestivalEffect
+        data object NavigateBack : Page
 
-    data object RequestNotificationPermission : FestivalEffect
+        data class ShowMessage(val message: StringResource, val actionLabel: StringResource? = null) : Page
+    }
 
-    data object OpenNotificationSettings : FestivalEffect
+    sealed interface Reminder : FestivalEffect {
+        data object RequestNotificationPermission : Reminder
 
-    data class ShowMessage(val message: StringResource, val actionLabel: StringResource? = null) : FestivalEffect
+        data object OpenNotificationSettings : Reminder
+    }
 }

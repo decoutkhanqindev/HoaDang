@@ -43,29 +43,35 @@ fun FestivalScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is FestivalEffect.NavigateToPrayer -> backStack.add(
-                        AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "festival"),
-                    )
-                    is FestivalEffect.ShareFestival -> shareManager.shareText(
-                        getString(
-                            Res.string.occasion_share_text,
-                            effect.name,
-                            effect.weekdayName,
-                            effect.lunarDateText,
-                            effect.items.joinToString("\n") { "- $it" },
-                        ),
-                    )
-                    FestivalEffect.NavigateBack -> backStack.navigateBack()
-                    FestivalEffect.RequestNotificationPermission -> launch {
-                        val status = permissionManager.requestNotification()
-                        viewModel.onIntent(FestivalIntent.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED))
-                    }
-                    FestivalEffect.OpenNotificationSettings -> systemSettingsManager.openNotificationSettings()
-                    is FestivalEffect.ShowMessage -> launch {
-                        val label = effect.actionLabel?.let { getString(it) }
-                        if (toastState.show(getString(effect.message), label) && label != null) {
-                            viewModel.onIntent(FestivalIntent.EnableNotifications)
+                    is FestivalEffect.Page -> when (effect) {
+                        is FestivalEffect.Page.NavigateToPrayer -> backStack.add(
+                            AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "festival"),
+                        )
+                        is FestivalEffect.Page.ShareFestival -> shareManager.shareText(
+                            getString(
+                                Res.string.occasion_share_text,
+                                effect.name,
+                                effect.weekdayName,
+                                effect.lunarDateText,
+                                effect.items.joinToString("\n") { "- $it" },
+                            ),
+                        )
+                        FestivalEffect.Page.NavigateBack -> backStack.navigateBack()
+                        is FestivalEffect.Page.ShowMessage -> launch {
+                            val label = effect.actionLabel?.let { getString(it) }
+                            if (toastState.show(getString(effect.message), label) && label != null) {
+                                viewModel.onIntent(FestivalIntent.Reminder.EnableNotifications)
+                            }
                         }
+                    }
+                    is FestivalEffect.Reminder -> when (effect) {
+                        FestivalEffect.Reminder.RequestNotificationPermission -> launch {
+                            val status = permissionManager.requestNotification()
+                            viewModel.onIntent(
+                                FestivalIntent.Reminder.NotificationPermissionResult(isGranted = status == PermissionStatus.GRANTED),
+                            )
+                        }
+                        FestivalEffect.Reminder.OpenNotificationSettings -> systemSettingsManager.openNotificationSettings()
                     }
                 }
             },

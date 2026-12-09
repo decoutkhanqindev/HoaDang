@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.domain.repository
 
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import kotlinx.coroutines.flow.Flow
@@ -17,4 +18,10 @@ interface OccasionRepository {
     suspend fun deleteOfferingChecks(key: String)
 
     suspend fun restoreOfferingChecks(checks: List<OfferingCheck>)
+
+    fun customOfferings(key: String): Flow<List<CustomOffering>>
+
+    suspend fun addCustomOffering(key: String, text: String)
+
+    suspend fun removeCustomOffering(key: String, id: Long)
 }

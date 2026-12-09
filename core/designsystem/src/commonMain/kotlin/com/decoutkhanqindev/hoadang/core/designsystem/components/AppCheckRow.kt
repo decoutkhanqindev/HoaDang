@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -42,6 +43,7 @@ fun AppCheckRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     hasDivider: Boolean = true,
+    trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val c = LocalAppColors.current
     val haptic = LocalHaptic.current
@@ -97,6 +99,7 @@ fun AppCheckRow(
                 Text(text = subtitle, color = c.textMuted, style = BodySmall)
             }
         }
+        trailing()
     }
 }
 

@@ -82,7 +82,8 @@ Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `ar
 | `GetDeceasedUseCase(id)`, `ObserveMemorialUseCase(deceasedId, today)`, `SaveDeceasedUseCase(input)`, `DeleteDeceasedUseCase(id)`, `RestoreDeceasedUseCase(deleted)` | 4.4, 4.7, 4.9, 4.10 | `ObserveMemorialUseCase` trả `Flow<Anniversary?>` (null khi đã xoá); `SaveDeceasedUseCase` kiểm hợp lệ (mục 7), ghi, lên lịch nhắc lại qua `ReminderScheduler`, trả `Result<DeceasedSaveResult>` (`Saved(id)` hoặc `Invalid(errors)`, lỗi là giá trị); `DeleteDeceasedUseCase` xoá dòng, đánh dấu sắm lễ, chuyển ảnh vào `portraits/tmp/` qua `PortraitStorage`, đặt lại nhắc, trả `Result<DeletedDeceased>`; `RestoreDeceasedUseCase` ghi lại đúng id, đánh dấu, ảnh, lịch nhắc |
 | `ObservePersonalEventsUseCase(today)`, `GetPersonalEventUseCase(id)`, `SavePersonalEventUseCase`, `DeletePersonalEventUseCase(id)`, `RestorePersonalEventUseCase(event)` | 4.1, 4.8 | `ObservePersonalEventsUseCase` trả `Flow<List<PersonalEventInstance>>` sắp theo `nextDate`, sự kiện đã qua ở cuối; lưu / xoá đặt lại lịch nhắc |
 | `ObserveOccasionsUseCase(today)` | 5.1, 3.7, 10.4 | `Flow<List<OccasionInstance>>` |
-| `ObserveOfferingChecklistUseCase(key, instanceDate)`, `ToggleOfferingItemUseCase(key, instanceDate, index)` | 4.7, 5.2, 5.3 | Đánh dấu theo từng lần lễ (ngày dương của lần đó), nên giữ tới hết ngày lễ rồi lần sau bắt đầu trống (PRD F06); `key` là `occasionId` (mâm chay: `occasionId:chay`), hoặc `deceased:<id>` cho ngày giỗ |
+| `ObserveOfferingChecklistUseCase(key, instanceDate)`, `ToggleOfferingItemUseCase(key, instanceDate, index)` | 4.7, 5.2, 5.3 | Đánh dấu theo từng lần lễ (ngày dương của lần đó), nên giữ tới hết ngày lễ rồi lần sau bắt đầu trống (PRD F06); `key` là `occasionId` (mâm chay: `occasionId:chay`), hoặc `deceased:<id>` cho ngày giỗ; món tự thêm đánh dấu với `index = CustomOffering.checkIndex` (`-id`) |
+| `ObserveCustomOfferingsUseCase(key)`, `AddCustomOfferingUseCase(key, text)`, `RemoveCustomOfferingUseCase(key, id)` | 5.2 | Món sắm lễ tự thêm theo `key` (như trên), giữ qua mọi lần lễ; thêm: cắt khoảng trắng, rỗng thì lỗi, tối đa `MAX_LENGTH = 60`; xoá: xoá món và mọi dấu `-id` của `key` (flow-05 quyết định 7) |
 | `GetPrayerUseCase(id, context)` | 5.8, 5.9 | `Result<FilledPrayer>`: điền ngày, tín chủ, người đã khuất; trường thiếu để trống có đánh dấu (5.9) |
 | `SearchPrayersUseCase(query)`, `SearchSutrasUseCase(query)` | 5.5, 8.4 | Bỏ dấu (`foldVietnamese`), chỉ mục FTS |
 | `GetPrayerCategoriesUseCase`, `GetPrayersByCategoryUseCase(categoryId)`, `ObservePrayerFavoritesUseCase`, `ObserveRecentPrayersUseCase(limit)` | 5.4, 5.7 | Nhóm có `name`, `count`, `iconKey`; bài có `minutes`, `whenToUse` ngắn; yêu thích và gần đây lấy từ `reading_state` (`isFavorite`, `lastOpenedAt`) với `contentType = prayer` |
@@ -100,13 +101,14 @@ Cài đặt đi qua `XxxSettingsRepository` của domain (đọc bằng `Flow` /
 
 ## 3. Room 3 (`core:database`)
 
-Gói `androidx.room3`, `sqlite-bundled`, KSP, `@ConstructedBy`, export schema, không destructive migration (rule `data.md`). Schema bản 1 (`version = 1`):
+Gói `androidx.room3`, `sqlite-bundled`, KSP, `@ConstructedBy`, export schema, không destructive migration (rule `data.md`). Schema bản 2 (`version = 2`; bản 1 → 2 tự chuyển bằng `AutoMigration`, chỉ thêm bảng `custom_offering`):
 
 | Bảng (`XxxEntity`) | Cột | Chỉ mục |
 |---|---|---|
 | `deceased` | `id` PK tự tăng, `full_name`, `relation`, `custom_relation`, `death_day`, `death_month`, `death_year`, `death_is_leap`, `photo_path`, `note`, `remind_days_before`, `remind_minute_of_day`, `evening_before_enabled`, `evening_minute_of_day`, `created_at`, `updated_at` | `death_month` |
 | `personal_event` | `id`, `title`, `calendar_type`, `day`, `month`, `year`, `is_leap`, `is_yearly`, `remind_days_before`, `remind_minute_of_day`, `created_at` | |
-| `offering_check` | `occasion_id`, `instance_date` (ngày dương của lần lễ, `yyyy-MM-dd`), `item_index` (PK ghép), `checked_at` | `occasion_id` chứa `deceased:<id>` với ngày giỗ, `<occasionId>:chay` với mâm chay; xoá dòng có `instance_date` cũ hơn 1 năm khi mở app |
+| `offering_check` | `occasion_id`, `instance_date` (ngày dương của lần lễ, `yyyy-MM-dd`), `item_index` (PK ghép), `checked_at` | `occasion_id` chứa `deceased:<id>` với ngày giỗ, `<occasionId>:chay` với mâm chay; `item_index` âm (`-id`) là món tự thêm; xoá dòng có `instance_date` cũ hơn 1 năm khi mở app |
+| `custom_offering` | `id` (PK tự tăng), `occasion_key` (index), `text`, `created_at` | Món sắm lễ tự thêm (bản 2); `occasion_key` cùng dạng `occasion_id` ở trên |
 | `reading_state` | `content_type`, `content_id` (PK ghép), `part_index`, `char_offset`, `is_favorite`, `last_opened_at` | `last_opened_at` |
 | `practice_session` | `id`, `type`, `started_at`, `duration_seconds`, `count` | `started_at` |
 | `content_fts` (FTS5) | `content_type`, `content_id`, `title_folded`, `body_folded` | Dựng lại khi `contentVersion` đổi |
@@ -176,7 +178,7 @@ Theo tech-design mục 10 và PRD mục 8. `ReminderPlanner.plan(input): List<Pl
 
 ## 8. Sao lưu (`core:data`)
 
-- Tệp `hoadang-YYYYMMDD.zip` gồm `backup.json` (`schemaVersion`, `exportedAt`, `appVersion`, `deceased`, `personalEvents`, `offeringChecks`, `readingStates`, `practiceSessions`, `prefs` trừ `AppShellPrefs.isOnboardingDone`) và `portraits/<id>.jpg` khi bật "Kèm ảnh" (tech-design mục 13.3).
+- Tệp `hoadang-YYYYMMDD.zip` gồm `backup.json` (`schemaVersion`, `exportedAt`, `appVersion`, `deceased`, `personalEvents`, `offeringChecks`, `customOfferings` (giữ nguyên `id`; tệp cũ không có thì coi là rỗng), `readingStates`, `practiceSessions`, `prefs` trừ `AppShellPrefs.isOnboardingDone`) và `portraits/<id>.jpg` khi bật "Kèm ảnh" (tech-design mục 13.3).
 - Nhập: kiểm `schemaVersion` (cũ hơn thì chuyển đổi, mới hơn bản app thì báo cập nhật app), thay toàn bộ dữ liệu hiện có (quyết định đã chốt số 2 của user-flow), rồi lên lịch nhắc lại và làm mới widget.
 - `kotlinx-serialization` chỉ dùng ở phần sao lưu của `core:data` (rule `data.md`).
 

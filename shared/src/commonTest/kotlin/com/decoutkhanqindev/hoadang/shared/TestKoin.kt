@@ -20,6 +20,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.feature.practice.di.featurePracticeModule
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -165,6 +166,13 @@ private class EmptyOccasionRepository : OccasionRepository {
     override suspend fun deleteOfferingChecks(key: String) = Unit
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = Unit
+
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 private class FixedAppShellSettingsRepository : AppShellSettingsRepository {
@@ -243,6 +251,10 @@ private class SilentShareManager : ShareManager {
     override suspend fun shareImage(png: ByteArray, text: String) = Unit
 
     override suspend fun saveImage(png: ByteArray): Boolean = true
+}
+
+private class SilentWidgetUpdater : WidgetUpdater {
+    override suspend fun refresh() = Unit
 }
 
 private class SilentReminderScheduler : ReminderScheduler {
@@ -361,6 +373,7 @@ fun <T> withTestKoin(block: () -> T): T {
                 single<SystemSettingsManager> { SilentSystemSettingsManager() }
                 single { EmptyPortraitManager() } binds arrayOf(PortraitManager::class, PortraitStorage::class)
                 single<ReminderScheduler> { SilentReminderScheduler() }
+                single<WidgetUpdater> { SilentWidgetUpdater() }
                 single<PracticeSettingsRepository> { EmptyPracticeSettingsRepository() }
                 single<PracticeRepository> { EmptyPracticeRepository() }
                 single<ReadingStateRepository> { EmptyReadingStateRepository() }

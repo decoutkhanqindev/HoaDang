@@ -12,6 +12,10 @@ import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionInstance
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.Res
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_category_monthly
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_category_yearly
+import org.jetbrains.compose.resources.StringResource
 
 data class FestivalHighlightUiModel(
     val occasionId: String,
@@ -41,7 +45,7 @@ data class FestivalRowUiModel(
 
 data class FestivalHeaderUiModel(
     val occasionId: String,
-    val category: String,
+    val categoryLabel: StringResource?,
     val name: String,
     val summary: String,
     val instanceDate: LocalDate,
@@ -49,13 +53,19 @@ data class FestivalHeaderUiModel(
     val lunarDateText: String,
     val solarTermName: String?,
     val daysLeft: Int,
-)
+) {
+    companion object {
+        const val CATEGORY_MONTHLY = "monthly"
+        const val CATEGORY_YEARLY = "yearly"
+    }
+}
 
 data class OfferingItemUiModel(
     val index: Int,
     val text: String,
     val note: String?,
     val isChecked: Boolean,
+    val customId: Long? = null,
 )
 
 data class PrayerLinkUiModel(
@@ -110,7 +120,11 @@ fun OccasionInstance.toHeaderUiModel(): FestivalHeaderUiModel {
     }
     return FestivalHeaderUiModel(
         occasionId = occasion.id,
-        category = occasion.category,
+        categoryLabel = when (occasion.category) {
+            FestivalHeaderUiModel.CATEGORY_MONTHLY -> Res.string.occasion_category_monthly
+            FestivalHeaderUiModel.CATEGORY_YEARLY -> Res.string.occasion_category_yearly
+            else -> null
+        },
         name = occasion.name,
         summary = occasion.summary,
         instanceDate = date,

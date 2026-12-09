@@ -32,6 +32,9 @@ private class TestOccasionRepository(private val occasions: List<Occasion>) : Oc
     override suspend fun offeringChecksOf(key: String) = emptyList<com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck>()
     override suspend fun deleteOfferingChecks(key: String) = Unit
     override suspend fun restoreOfferingChecks(checks: List<com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck>) = Unit
+    override fun customOfferings(key: String): Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> = flowOf(emptyList())
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 class GetCountdownTargetsUseCaseTest {

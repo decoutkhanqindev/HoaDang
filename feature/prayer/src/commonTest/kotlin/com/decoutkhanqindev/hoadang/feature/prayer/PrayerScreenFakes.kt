@@ -80,6 +80,13 @@ internal class FakeOccasionRepository : OccasionRepository {
     override suspend fun deleteOfferingChecks(key: String) = Unit
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) = Unit
+
+    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
+        kotlinx.coroutines.flow.flowOf(emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = Unit
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 }
 
 internal const val FILL_PRAYER_ID = "van_khan_mung1"

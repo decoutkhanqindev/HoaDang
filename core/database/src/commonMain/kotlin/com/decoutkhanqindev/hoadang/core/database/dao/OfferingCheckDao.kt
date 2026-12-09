@@ -27,6 +27,9 @@ interface OfferingCheckDao {
     @Query("DELETE FROM offering_check WHERE occasion_id = :occasionId")
     suspend fun deleteByOccasion(occasionId: String)
 
+    @Query("DELETE FROM offering_check WHERE occasion_id = :occasionId AND item_index = :itemIndex")
+    suspend fun deleteByItemIndex(occasionId: String, itemIndex: Int)
+
     @Query("DELETE FROM offering_check WHERE instance_date < :beforeDate")
     suspend fun deleteBefore(beforeDate: String)
 

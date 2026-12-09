@@ -15,7 +15,7 @@
     <string name="occasion_empty_festivals">Chưa có dịp lễ nào</string>
     <string name="occasion_error">Chưa mở được nội dung này</string>
     <string name="occasion_retry">Thử lại</string>
-    <string name="occasion_header_days">%1$d ngày nữa</string>
+    <string name="occasion_header_days">ngày nữa</string>
     <string name="occasion_header_today">Hôm nay</string>
     <string name="occasion_offerings_section">Sắm lễ</string>
     <string name="occasion_offerings_checked">%1$d/%2$d đã có</string>
@@ -45,4 +45,19 @@
     <string name="festival_reminders_ngay_am">%1$s âm</string>
     <string name="festival_reminders_tiet">Tiết %1$s</string>
     <string name="festival_reminders_duong_lich">%1$s dương lịch</string>
+    <string name="occasion_category_monthly">Hằng tháng</string>
+    <string name="occasion_category_yearly">Hằng năm</string>
+    <string name="occasion_offerings_add">Thêm món</string>
+    <string name="occasion_offerings_add_title">Thêm món sắm lễ</string>
+    <string name="occasion_offerings_add_subtitle">Món bạn thêm giữ cho mọi lần của dịp này</string>
+    <string name="occasion_offerings_add_confirm">Thêm</string>
+    <string name="occasion_offerings_name_label">Tên món</string>
+    <string name="occasion_offerings_name_placeholder">Ví dụ: Bánh chưng, xôi gấc</string>
+    <string name="occasion_offerings_name_count">%1$d/%2$d ký tự</string>
+    <string name="occasion_offerings_mine">Món bạn thêm</string>
+    <string name="occasion_offerings_remove">Xoá %1$s</string>
+    <string name="occasion_offerings_remove_title">Xoá món "%1$s"?</string>
+    <string name="occasion_offerings_remove_text">Món này không còn trong danh sách sắm lễ ở các lần sau.</string>
+    <string name="occasion_offerings_remove_confirm">Xoá</string>
+    <string name="occasion_offerings_add_failed">Chưa thêm được món, thử lại sau</string>
 </resources>

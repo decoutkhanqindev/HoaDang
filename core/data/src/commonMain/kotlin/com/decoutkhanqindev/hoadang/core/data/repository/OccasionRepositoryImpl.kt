@@ -5,8 +5,11 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.content.ContentPackLoader
 import com.decoutkhanqindev.hoadang.core.data.mapper.toDomain
 import com.decoutkhanqindev.hoadang.core.data.mapper.toEntity
+import com.decoutkhanqindev.hoadang.core.database.dao.CustomOfferingDao
 import com.decoutkhanqindev.hoadang.core.database.dao.OfferingCheckDao
+import com.decoutkhanqindev.hoadang.core.database.entity.CustomOfferingEntity
 import com.decoutkhanqindev.hoadang.core.database.entity.OfferingCheckEntity
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
@@ -20,6 +23,7 @@ import kotlin.time.Clock
 internal class OccasionRepositoryImpl(
     private val contentPackLoader: ContentPackLoader,
     private val offeringCheckDao: OfferingCheckDao,
+    private val customOfferingDao: CustomOfferingDao,
     private val clock: Clock = Clock.System,
 ) : OccasionRepository, Tag {
     private val mutex = Mutex()
@@ -53,4 +57,25 @@ internal class OccasionRepositoryImpl(
 
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) =
         logOnFailure { offeringCheckDao.insertAll(checks.map { it.toEntity() }) }
+
+    override fun customOfferings(key: String): Flow<List<CustomOffering>> =
+        customOfferingDao.observe(key)
+            .map { entities -> entities.map { it.toDomain() } }
+            .orFallback(this, emptyList())
+
+    override suspend fun addCustomOffering(key: String, text: String) = logOnFailure {
+        val entity = CustomOfferingEntity(
+            id = 0,
+            occasionKey = key,
+            text = text,
+            createdAtMillis = clock.now().toEpochMilliseconds()
+        )
+        customOfferingDao.insert(entity)
+        Unit
+    }
+
+    override suspend fun removeCustomOffering(key: String, id: Long) = logOnFailure {
+        offeringCheckDao.deleteByItemIndex(key, -id.toInt())
+        customOfferingDao.delete(id)
+    }
 }
