@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperEFE6D2Alpha90
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF7F1E2Alpha90
@@ -31,11 +32,13 @@ fun ReaderBackdrop(background: AppReaderBackground) {
         AppReaderBackground.IVORY -> Spacer(
             modifier = Modifier
                 .fillMaxSize()
+                .appBlurSource(zIndex = 0.5f)
                 .background(Brush.verticalGradient(0f to PaperEFE6D2Alpha90, 1f to PaperF7F1E2Alpha90)),
         )
         AppReaderBackground.DARK -> Spacer(
             modifier = Modifier
                 .fillMaxSize()
+                .appBlurSource(zIndex = 0.5f)
                 .background(Brush.radialGradient(0f to c.nightGlow, 1f to c.nightGround, radius = 900f)),
         )
     }

@@ -23,6 +23,7 @@ fun AppNightBackdrop(
     Spacer(
         modifier = modifier
             .fillMaxSize()
+            .appBlurSource()
             .drawWithCache {
                 val ground = Brush.radialGradient(
                     0f to c.nightGlow,

@@ -49,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryBut
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSlider
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
@@ -130,6 +131,7 @@ fun InstrumentContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .appBlurSource(zIndex = 1f)
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)

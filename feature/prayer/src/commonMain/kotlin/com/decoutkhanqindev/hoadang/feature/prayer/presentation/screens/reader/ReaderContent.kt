@@ -37,6 +37,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReportTypoSh
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_dots_three_vertical
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_list_bullets
@@ -88,7 +89,11 @@ fun ReaderContent(
 
     Box(modifier = modifier.fillMaxSize()) {
         ReaderBackdrop(background = background)
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .appBlurSource(zIndex = 1f),
+        ) {
             AppTopBar(
                 title = title,
                 onNavigateBack = { onIntent(ReaderIntent.NavigateBack) },

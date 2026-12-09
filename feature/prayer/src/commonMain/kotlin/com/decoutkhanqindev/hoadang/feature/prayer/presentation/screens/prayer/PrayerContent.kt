@@ -65,6 +65,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
@@ -143,7 +144,11 @@ fun PrayerContent(
 
     Box(modifier = modifier.fillMaxSize()) {
         ReaderBackdrop(background = background)
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .appBlurSource(zIndex = 1f),
+        ) {
             AppTopBar(
                 title = "",
                 onNavigateBack = { onIntent(PrayerIntent.NavigateBack) },

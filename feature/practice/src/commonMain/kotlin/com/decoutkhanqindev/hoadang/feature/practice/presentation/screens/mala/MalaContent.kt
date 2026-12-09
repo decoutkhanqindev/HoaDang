@@ -71,6 +71,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButto
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
@@ -146,6 +147,7 @@ fun MalaContent(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .appBlurSource(zIndex = 1f)
                     .verticalScroll(rememberScrollState())
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .windowInsetsPadding(WindowInsets.navigationBars)

@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.currentCompositionLocalContext
@@ -71,6 +72,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppSheetHost
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHazeState
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
@@ -336,14 +338,16 @@ private fun AppSheetLayer(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 AppSheetHandle()
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 24.dp),
-                    content = content,
-                )
+                CompositionLocalProvider(LocalHazeState provides null) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 24.dp),
+                        content = content,
+                    )
+                }
             }
         }
     }

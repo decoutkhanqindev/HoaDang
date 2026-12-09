@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Sheet làm mờ phần nền phía sau
+
+- Sheet ở các màn Thiền, Đọc kinh, Văn khấn, Chuỗi hạt, Gõ mõ trước đây để lộ rõ chữ và nút phía sau; giờ làm mờ như các màn khác. Chip, thẻ kính bên trong sheet (vd chọn thời lượng thiền) không còn ánh màu của thứ nằm sau sheet. Chi tiết: `plans/build-log.md` dòng "Sheet làm mờ nền".
+
 ### iPhone: công tắc, nút bị vô hiệu, cụm cài đặt tắt hiển thị đúng
 
 - Trên iPhone, công tắc đang tắt vẫn tô xanh và các phần bị vô hiệu không mờ đi (cách làm mờ `ModulateAlpha` không chạy trên iOS); đã đổi sang cách làm mờ chạy được trên cả hai nền tảng, thêm rule và kiểm tự động. Chi tiết: `plans/build-log.md` dòng "Làm mờ trên iOS (ModulateAlpha)".

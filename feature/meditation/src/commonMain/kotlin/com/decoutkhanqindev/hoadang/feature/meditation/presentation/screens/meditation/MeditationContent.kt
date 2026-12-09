@@ -41,6 +41,7 @@ import com.decoutkhanqindev.hoadang.core.common.timerText
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIncense
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -107,6 +108,7 @@ fun MeditationContent(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .appBlurSource(zIndex = 1f)
                     .windowInsetsPadding(WindowInsets.systemBars),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
