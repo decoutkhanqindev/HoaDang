@@ -77,19 +77,21 @@ fun WidgetStep(
         subtitle = stringResource(Res.string.widget_intro_thay_ngay_am),
     ) {
         Row(
-            modifier = Modifier.padding(top = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(start = 3.dp, top = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             PhoneMock(sample = widgetSample)
             AppWidgetHowTo(
                 steps = steps,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 5.dp),
             )
         }
         AppGlass(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 20.dp),
+                .padding(top = 29.dp),
             shape = RoundedCornerShape18dp,
         ) {
             Row(

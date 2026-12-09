@@ -2,7 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onb
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,6 +65,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.PeachFFD6BAAlpha00
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PeachFFD6BAAlpha16
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape30dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall22375F
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall34508A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Wall5E5378
@@ -99,13 +100,14 @@ fun PhoneMock(
 
     Box(
         modifier = modifier
-            .size(width = 168.dp, height = 318.dp)
+            .size(width = 178.dp, height = 328.dp)
             .dropShadow(
-                shape = RoundedCornerShape26dp,
+                shape = RoundedCornerShape30dp,
                 shadow = Shadow(radius = 34.dp, color = c.glassShadow, offset = DpOffset(0.dp, 16.dp)),
             )
+            .background(c.nightGround, RoundedCornerShape30dp)
+            .padding(5.dp)
             .clip(RoundedCornerShape26dp)
-            .border(5.dp, c.nightGround, RoundedCornerShape26dp)
             .clearAndSetSemantics {},
     ) {
         Box(
