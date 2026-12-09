@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Nền phía sau sheet mờ cả màn
+
+- Mở sheet bất kỳ thì cả màn phía sau (kể cả thanh trên, thanh tab) mờ nhẹ dưới lớp tối như bản vẽ, thay vì chỉ phủ màu. Sheet "Kết thúc buổi thiền?" có lớp tối đậm hơn như bản vẽ. Chi tiết: `plans/build-log.md` dòng "Nền mờ cả màn sau sheet".
+
 ### Onboarding: chọn cỡ chữ và thêm widget theo bản vẽ
 
 - Bước chọn cỡ chữ: ba ô chọn nằm ngay trên nút "Tiếp tục" như bản vẽ, không đè hoa sen trên máy màn hình cao, không trôi khi tờ lịch đổi cỡ.

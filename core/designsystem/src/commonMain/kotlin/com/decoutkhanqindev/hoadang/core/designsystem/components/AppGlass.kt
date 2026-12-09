@@ -107,9 +107,9 @@ fun Modifier.appGlass(
 }
 
 @Composable
-fun Modifier.appBlurSource(zIndex: Float = 0f): Modifier {
+fun Modifier.appBlurSource(zIndex: Float = 0f, key: Any? = null): Modifier {
     val hazeState = LocalHazeState.current ?: return this
-    return hazeSource(hazeState, zIndex)
+    return hazeSource(hazeState, zIndex, key)
 }
 
 @Composable

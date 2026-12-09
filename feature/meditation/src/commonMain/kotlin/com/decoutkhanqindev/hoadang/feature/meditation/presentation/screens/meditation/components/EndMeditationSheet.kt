@@ -17,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha45
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.Res
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_end
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_end_confirm_body
@@ -38,6 +39,7 @@ fun EndMeditationSheet(
         isVisible = isVisible,
         onDismissRequest = onResume,
         modifier = modifier,
+        scrimColor = Scrim0F141EAlpha45,
     ) {
         BasicText(
             text = stringResource(Res.string.meditation_end_confirm_title),

@@ -17,6 +17,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.decoutkhanqindev.hoadang.core.datastore.DataStoreManager
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHostState
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppSheetHost
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
@@ -60,7 +61,9 @@ fun App(
         CompositionLocalProvider(LocalAppSheetHost provides sheetHost) {
             Box(modifier = Modifier.fillMaxSize()) {
                 SharedTransitionLayout(
-                    modifier = if (sheetHost.hasSheets) Modifier.clearAndSetSemantics {} else Modifier,
+                    modifier = Modifier
+                        .appBlurSource(zIndex = 10f, key = sheetHost)
+                        .then(if (sheetHost.hasSheets) Modifier.clearAndSetSemantics {} else Modifier),
                 ) {
                     CompositionLocalProvider(
                         LocalSharedTransitionScope provides this,

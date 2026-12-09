@@ -77,6 +77,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha35
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeSourceSelection
+import dev.chrisbanes.haze.blur.HazeBlurDefaults
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -202,6 +207,11 @@ private class AppSheetLastValue<T : Any> {
 private class AppSheetMetrics {
     var heightPx: Int = 0
     var isPastThreshold: Boolean = false
+
+    fun scrimAlpha(progress: Float, dragOffset: Float): Float {
+        val dragFraction = if (heightPx > 0) dragOffset / heightPx else 0f
+        return progress * (1f - dragFraction).coerceIn(0f, 1f)
+    }
 }
 
 @Composable
@@ -281,13 +291,36 @@ private fun AppSheetLayer(
         }
     }
 
+    val hazeState = LocalHazeState.current
+    val host = LocalAppSheetHost.current
+    val backdrop = remember(hazeState, host) {
+        if (hazeState != null && host != null) {
+            HazeInput.Sources(hazeState, HazeSourceSelection.All.where { it.key === host })
+        } else {
+            null
+        }
+    }
+    val backdropStyle = remember(scrimProgress, dragOffset, metrics) {
+        HazeBlurStyle {
+            blurRadius(4.dp)
+            noiseFactor(0f)
+            alpha(metrics.scrimAlpha(scrimProgress.value, dragOffset.floatValue))
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .then(
+                    if (backdrop != null && HazeBlurDefaults.isBlurEnabledByDefault()) {
+                        Modifier.hazeBlur(input = backdrop, style = backdropStyle)
+                    } else {
+                        Modifier
+                    },
+                )
                 .drawBehind {
-                    val dragFraction = if (metrics.heightPx > 0) dragOffset.floatValue / metrics.heightPx else 0f
-                    drawRect(scrimColor, alpha = scrimProgress.value * (1f - dragFraction).coerceIn(0f, 1f))
+                    drawRect(scrimColor, alpha = metrics.scrimAlpha(scrimProgress.value, dragOffset.floatValue))
                 }
                 .pointerInput(Unit) { detectTapGestures { if (visibleState.targetState) currentOnDismiss() } }
                 .clearAndSetSemantics {
