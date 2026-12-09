@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <path
+        android:pathData="M94,128 A34,34 0 1,0 162,128 A34,34 0 1,0 94,128 Z"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="16"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M116,38 A12,12 0 1,0 140,38 A12,12 0 1,0 116,38 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M161,50.1 A12,12 0 1,0 185,50.1 A12,12 0 1,0 161,50.1 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M193.9,83 A12,12 0 1,0 217.9,83 A12,12 0 1,0 193.9,83 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M206,128 A12,12 0 1,0 230,128 A12,12 0 1,0 206,128 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M193.9,173 A12,12 0 1,0 217.9,173 A12,12 0 1,0 193.9,173 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M161,205.9 A12,12 0 1,0 185,205.9 A12,12 0 1,0 161,205.9 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M116,218 A12,12 0 1,0 140,218 A12,12 0 1,0 116,218 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M71,205.9 A12,12 0 1,0 95,205.9 A12,12 0 1,0 71,205.9 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M38.1,173 A12,12 0 1,0 62.1,173 A12,12 0 1,0 38.1,173 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M26,128 A12,12 0 1,0 50,128 A12,12 0 1,0 26,128 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M38.1,83 A12,12 0 1,0 62.1,83 A12,12 0 1,0 38.1,83 Z"
+        android:fillColor="#FF000000" />
+    <path
+        android:pathData="M71,50.1 A12,12 0 1,0 95,50.1 A12,12 0 1,0 71,50.1 Z"
+        android:fillColor="#FF000000" />
+</vector>

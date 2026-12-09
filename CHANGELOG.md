@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Widget Android giống bản vẽ và widget iPhone
+
+- 4 widget trên màn hình chính Android vẽ lại theo bản vẽ: Ngày nhỏ có dải xanh đầu tờ lịch, Ngày ngang có đường xé và biểu tượng giờ hoàng đạo, Đếm ngược có biểu tượng theo loại mốc, Tháng có dấu mùng 1 / rằm / giỗ và ô hôm nay nổi bật. Chữ vẫn là phông của máy (Android không cho widget dùng phông riêng).
+- Ở chế độ tối, widget nền "Kính mờ" giờ chuyển sang kính tối, chữ đọc rõ; cỡ chữ "Rất lớn" không còn cắt chữ. Chi tiết: `plans/build-log.md` dòng "Widget Android theo 11.2".
+
 ### Widget đọc rõ với mọi nền và cỡ chữ lớn
 
 - Màu chữ "Theo máy" của widget giờ chọn theo nền: nền Tối, Trong suốt dùng chữ sáng; nền Trắng dùng chữ tối. Trước đây nền Tối ở chế độ sáng ra chữ tối trên nền tối, không đọc được.

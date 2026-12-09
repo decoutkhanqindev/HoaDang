@@ -6,5 +6,13 @@
     <color name="widget_primary_main">#FF86AAEE</color>
     <color name="widget_primary_deep">#FFC3D5F7</color>
     <color name="widget_accent_red_deep">#FFF7A49D</color>
-    <color name="widget_glass">#FF1A2740</color>
+    <color name="widget_divider">#1AFFFFFF</color>
+    <color name="widget_tear">#4D86AAEE</color>
+    <color name="widget_strip_top">#FFA9C3F4</color>
+    <color name="widget_strip_bottom">#FF86AAEE</color>
+    <color name="widget_strip_text">#FF0E1522</color>
+    <color name="widget_pick_top">#4D86AAEE</color>
+    <color name="widget_pick_mid">#2486AAEE</color>
+    <color name="widget_pick_bottom">#3886AAEE</color>
+    <color name="widget_pick_border">#47FFFFFF</color>
 </resources>
