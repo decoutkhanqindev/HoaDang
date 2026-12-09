@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboar
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.PlatformValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.ReminderSampleUiModel
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.WidgetSampleUiModel
 import kotlinx.datetime.LocalTime
 
 data class OnboardingState(
@@ -13,6 +14,7 @@ data class OnboardingState(
     val interest: InterestValue = InterestValue.BOTH,
     val reminder: OnboardingReminderState = OnboardingReminderState(),
     val platform: PlatformValue = PlatformValue.ANDROID,
+    val widgetSample: WidgetSampleUiModel? = null,
 )
 
 data class OnboardingReminderState(

@@ -18,6 +18,7 @@ val featureOnboardingModule = module {
             observeReminderSettingsUseCase = get(),
             rescheduleRemindersUseCase = get(),
             completeOnboardingUseCase = get(),
+            buildWidgetSnapshotUseCase = get(),
             permissionManager = get(),
             analytics = get(),
             appInfoManager = get(),

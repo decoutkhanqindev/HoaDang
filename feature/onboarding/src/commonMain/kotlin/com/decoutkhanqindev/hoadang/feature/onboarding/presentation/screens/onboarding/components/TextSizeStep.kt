@@ -44,10 +44,27 @@ fun TextSizeStep(
         onSkip = onSkip,
         spot = LotusSpot(redX = 260.dp, redY = 240.dp, redSize = 160.dp, blueX = (-120).dp, blueY = 360.dp, blueSize = 200.dp),
         bottom = {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                FontLevelValue.entries.forEach { level ->
+                    AppFontLevelOption(
+                        sample = stringResource(Res.string.text_size_aa),
+                        sampleStyle = sampleStyle(level),
+                        label = stringResource(title(level)),
+                        isSelected = fontLevel == level,
+                        onClick = { onSelect(level) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
             AppPrimaryButton(
                 text = stringResource(Res.string.onboarding_tiep_tuc),
                 onClick = onContinue,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .padding(top = 62.dp)
+                    .fillMaxWidth(),
             )
         },
         modifier = modifier,
@@ -65,23 +82,6 @@ fun TextSizeStep(
                     .padding(top = 20.dp)
                     .align(Alignment.CenterHorizontally),
             )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            FontLevelValue.entries.forEach { level ->
-                AppFontLevelOption(
-                    sample = stringResource(Res.string.text_size_aa),
-                    sampleStyle = sampleStyle(level),
-                    label = stringResource(title(level)),
-                    isSelected = fontLevel == level,
-                    onClick = { onSelect(level) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
         }
     }
 }

@@ -14,10 +14,12 @@ import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
+import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
 import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
 import com.decoutkhanqindev.hoadang.core.domain.model.ReminderSettings
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSettings
 import com.decoutkhanqindev.hoadang.core.domain.repository.AppShellSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
@@ -26,6 +28,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.DisplaySettingsReposi
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
+import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
@@ -35,6 +38,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -44,8 +48,11 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
+import kotlinx.datetime.number
+import kotlinx.datetime.plus
 import kotlin.time.Clock
 
 class FakeDisplaySettingsRepository(settings: DisplaySettings = defaultDisplaySettings()) : DisplaySettingsRepository {
@@ -97,7 +104,11 @@ class FakeReminderSettingsRepository(settings: ReminderSettings = defaultReminde
 class FakeCalendarRepository : CalendarRepository {
     override suspend fun day(date: LocalDate): CalendarDay = LunarCalendar.dayOf(date)
 
-    override suspend fun month(year: Int, month: Int): List<CalendarDay> = error("unused")
+    override suspend fun month(year: Int, month: Int): List<CalendarDay> =
+        generateSequence(LocalDate(year, month, 1)) { it.plus(1, DateTimeUnit.DAY) }
+            .takeWhile { it.month.number == month }
+            .map { LunarCalendar.dayOf(it) }
+            .toList()
 
     override suspend fun almanac(date: LocalDate): AlmanacDay = Almanac.evaluate(day(date), ALMANAC_RULES)
 
@@ -156,11 +167,19 @@ class FakeOccasionRepository : OccasionRepository {
 class FakeContentRepository : ContentRepository {
     override suspend fun info(): ContentInfo = error("unused")
 
-    override fun observeInfo(): Flow<ContentInfo> = error("unused")
+    override fun observeInfo(): Flow<ContentInfo> = flowOf(
+        ContentInfo(
+            packVersion = 1,
+            contentVersion = "1",
+            updatedAt = LocalDate(2026, 1, 1),
+            holidaysUpdatedAt = LocalDate(2026, 1, 1),
+            holidayYears = emptyList(),
+        ),
+    )
 
     override suspend fun checkForUpdate(): Boolean = error("unused")
 
-    override suspend fun holidays(year: Int) = error("unused")
+    override suspend fun holidays(year: Int) = emptyList<Holiday>()
 
     override suspend fun quote(date: LocalDate) = null
 
@@ -175,6 +194,18 @@ class FakeContentRepository : ContentRepository {
     override suspend fun almanacRules() = error("unused")
 
     override suspend fun phrases() = error("unused")
+}
+
+class FakeWidgetSettingsRepository(private val isFailing: Boolean = false) : WidgetSettingsRepository {
+    private val settings = MutableStateFlow(WidgetSettings(styles = emptyMap(), wideMode = "hours", countdownTarget = "auto"))
+
+    override suspend fun widgetSettings(): WidgetSettings = if (isFailing) error("Widget settings failed") else settings.value
+
+    override fun observeWidgetSettings(): Flow<WidgetSettings> = settings
+
+    override suspend fun saveWidgetSettings(settings: WidgetSettings) {
+        this.settings.value = settings
+    }
 }
 
 class FakeReminderScheduler : ReminderScheduler {

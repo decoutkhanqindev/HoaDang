@@ -183,6 +183,12 @@ val WhiteAlpha09 = Color(0x17FFFFFF)
 val Blue9DB9ECAlpha55 = Color(0x8C9DB9EC)
 val GlowF6A93BAlpha00 = Color(0x00F6A93B)
 val Pod9AA645Alpha80 = Color(0xCC9AA645)
+val Wall22375F = Color(0xFF22375F)
+val Wall34508A = Color(0xFF34508A)
+val Wall5E5378 = Color(0xFF5E5378)
+val Wall7A5A55 = Color(0xFF7A5A55)
+val PeachFFD6BAAlpha16 = Color(0x29FFD6BA)
+val PeachFFD6BAAlpha00 = Color(0x00FFD6BA)
 
 data class AppColors(
     val ground: Color,

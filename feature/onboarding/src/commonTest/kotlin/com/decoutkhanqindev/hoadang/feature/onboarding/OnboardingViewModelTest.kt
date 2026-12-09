@@ -2,12 +2,15 @@ package com.decoutkhanqindev.hoadang.feature.onboarding
 
 import com.decoutkhanqindev.hoadang.core.domain.model.DisplaySettings
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveDayItemsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveMonthGridUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.ObserveUpcomingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.ObserveReminderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.InterestValue
@@ -26,6 +29,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -54,6 +58,7 @@ class OnboardingViewModelTest {
         permission: PermissionStatus = PermissionStatus.GRANTED,
         isIos: Boolean = false,
         reminderScheduler: FakeReminderScheduler = FakeReminderScheduler(),
+        isWidgetSettingsFailing: Boolean = false,
         block: suspend TestScope.(Subject) -> Unit,
     ) {
         val displaySettingsRepo = FakeDisplaySettingsRepository(displaySettings)
@@ -64,10 +69,13 @@ class OnboardingViewModelTest {
         val deceasedRepo = FakeDeceasedRepository()
         val personalEventRepo = FakePersonalEventRepository()
         val occasionRepo = FakeOccasionRepository()
+        val widgetSettingsRepo = FakeWidgetSettingsRepository(isFailing = isWidgetSettingsFailing)
         val rescheduleRemindersUseCase = RescheduleRemindersUseCase(reminderScheduler)
         val permissionManager = FakePermissionManager(permission)
         val analytics = FakeAnalytics()
         val appInfoManager = FakeAppInfoManager(isIos = isIos)
+        val observeDayItemsUseCase = ObserveDayItemsUseCase(deceasedRepo, personalEventRepo, occasionRepo, contentRepo)
+        val observeMonthGridUseCase = ObserveMonthGridUseCase(calendarRepo, deceasedRepo, occasionRepo, contentRepo)
 
         viewModelTest(
             create = {
@@ -79,6 +87,15 @@ class OnboardingViewModelTest {
                     observeReminderSettingsUseCase = ObserveReminderSettingsUseCase(reminderSettingsRepo),
                     rescheduleRemindersUseCase = rescheduleRemindersUseCase,
                     completeOnboardingUseCase = CompleteOnboardingUseCase(appShellSettingsRepo),
+                    buildWidgetSnapshotUseCase = BuildWidgetSnapshotUseCase(
+                        calendarRepository = calendarRepo,
+                        deceasedRepository = deceasedRepo,
+                        occasionRepository = occasionRepo,
+                        contentRepository = contentRepo,
+                        widgetSettingsRepository = widgetSettingsRepo,
+                        observeDayItems = observeDayItemsUseCase,
+                        observeMonthGrid = observeMonthGridUseCase,
+                    ),
                     permissionManager = permissionManager,
                     analytics = analytics,
                     appInfoManager = appInfoManager,
@@ -305,5 +322,33 @@ class OnboardingViewModelTest {
         assertEquals("thứ Tư", sample.moonWeekday)
         assertEquals("Thứ Ba, 8 tháng 12", sample.eveningDate)
         assertFalse(sample.isFullMoon)
+    }
+
+    @Test
+    fun `widget sample shows today from the widget snapshot`() = onboardingTest { subject ->
+        val sample = assertNotNull(subject.state.widgetSample)
+        assertEquals("THỨ BA", sample.weekday)
+        assertEquals("8", sample.solarDay)
+        assertEquals(12, sample.month)
+        assertEquals(2026, sample.year)
+        assertEquals("30 tháng 10", sample.lunarDate)
+        assertEquals("30/10", sample.lunarDayMonth)
+        assertEquals("Bính Ngọ", sample.yearCanChi)
+        assertEquals("Bính Thìn", sample.dayCanChi)
+        assertEquals(listOf("Dần", "Thìn", "Tỵ"), sample.goodHours)
+        assertNull(sample.countdown)
+    }
+
+    @Test
+    fun `widget sample stays null when the snapshot fails and steps still work`() = onboardingTest(
+        isWidgetSettingsFailing = true,
+    ) { subject ->
+        assertNull(subject.state.widgetSample)
+        assertNotNull(subject.state.preview)
+
+        subject.viewModel.onIntent(OnboardingIntent.Widget.FinishOnboarding)
+        runCurrent()
+
+        assertEquals(listOf(OnboardingEffect.NavigateToToday), subject.effects)
     }
 }

@@ -19,9 +19,12 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemin
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.CompleteOnboardingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
+import com.decoutkhanqindev.hoadang.core.platform.widget.toWidgetRender
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.InterestValue
@@ -29,6 +32,7 @@ import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboar
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.PlatformValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.ReminderSampleUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.toMiniLeafUiModel
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.toWidgetSampleUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingEffect
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingState
@@ -50,6 +54,7 @@ class OnboardingViewModel(
     private val observeReminderSettingsUseCase: ObserveReminderSettingsUseCase,
     private val rescheduleRemindersUseCase: RescheduleRemindersUseCase,
     private val completeOnboardingUseCase: CompleteOnboardingUseCase,
+    private val buildWidgetSnapshotUseCase: BuildWidgetSnapshotUseCase,
     private val permissionManager: PermissionManager,
     private val analytics: Analytics,
     appInfoManager: AppInfoManager,
@@ -76,6 +81,7 @@ class OnboardingViewModel(
         }
         loadPreview()
         loadReminders()
+        loadWidgetSample()
     }
 
     override fun onIntent(intent: OnboardingIntent) = when (intent) {
@@ -148,6 +154,18 @@ class OnboardingViewModel(
                     }
                 }
                 .onFailure { e -> log(tag).w(e) { "Load reminder settings failed" } }
+        }
+    }
+
+    private fun loadWidgetSample() {
+        viewModelScope.launch {
+            val today = clock.todayIn(timeZone())
+            buildWidgetSnapshotUseCase(today)
+                .onSuccess { snapshot ->
+                    val sample = snapshot.toWidgetRender(WidgetRender.TYPE_DAY_WIDE, today).toWidgetSampleUiModel()
+                    updateState { copy(widgetSample = sample) }
+                }
+                .onFailure { e -> log(tag).w(e) { "Load widget sample failed" } }
         }
     }
 

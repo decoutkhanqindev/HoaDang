@@ -52,6 +52,13 @@
     <string name="widget_intro_iphone_buoc_3">Tìm Hoa Đăng, chọn cỡ rồi thêm</string>
     <string name="widget_intro_doi_nen_mau_chu">Đổi nền, màu chữ, cỡ chữ của widget trong Cài đặt, mục Widget.</string>
     <string name="widget_intro_doi_co_chu">Đổi cỡ chữ của widget trong Cài đặt, mục Widget.</string>
-    <string name="widget_intro_ngay_nua">%1$d ngày nữa</string>
+    <string name="widget_intro_ngay_nua">ngày nữa</string>
+    <string name="widget_intro_gio_hoang_dao">GIỜ HOÀNG ĐẠO</string>
+    <string name="widget_intro_status_time">6:30</string>
+    <string name="widget_intro_month_and_year">tháng %1$d, %2$d</string>
+    <string name="widget_intro_month_year">%1$d · %2$d</string>
+    <string name="widget_intro_year_and_day">năm %1$s · ngày %2$s</string>
+    <string name="widget_intro_lunar_short">%1$s âm</string>
+    <string name="widget_intro_countdown_date">%1$s âm · %2$s</string>
     <string name="widget_intro_xong">Xong</string>
 </resources>

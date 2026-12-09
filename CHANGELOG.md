@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Onboarding: chọn cỡ chữ và thêm widget theo bản vẽ
+
+- Bước chọn cỡ chữ: ba ô chọn nằm ngay trên nút "Tiếp tục" như bản vẽ, không đè hoa sen trên máy màn hình cao, không trôi khi tờ lịch đổi cỡ.
+- Bước thêm widget: khung điện thoại vẽ màn hình chính với ba widget thật của hôm nay (rộng có giờ hoàng đạo, ngày, đếm ngược tới mốc gần nhất) như bản vẽ; không còn vỡ chữ khi chọn cỡ chữ lớn. Chi tiết: `plans/build-log.md` dòng "Onboarding 1.3, 1.6 theo bản vẽ".
+
 ### Sheet làm mờ phần nền phía sau
 
 - Sheet ở các màn Thiền, Đọc kinh, Văn khấn, Chuỗi hạt, Gõ mõ trước đây để lộ rõ chữ và nút phía sau; giờ làm mờ như các màn khác. Chip, thẻ kính bên trong sheet (vd chọn thời lượng thiền) không còn ánh màu của thứ nằm sau sheet. Chi tiết: `plans/build-log.md` dòng "Sheet làm mờ nền".

@@ -4,9 +4,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.CountdownSampleUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.OnboardingStepValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.ReminderSampleUiModel
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.WidgetSampleUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.components.InterestsStep
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.components.RemindersStep
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.components.TextSizeStep
@@ -53,7 +56,7 @@ fun OnboardingContent(
             modifier = modifier,
         )
         OnboardingStepValue.WIDGET -> WidgetStep(
-            preview = state.preview,
+            widgetSample = state.widgetSample,
             platform = state.platform,
             onFinish = { onIntent(OnboardingIntent.Widget.FinishOnboarding) },
             onSkip = { onIntent(OnboardingIntent.Widget.SkipWidget) },
@@ -113,6 +116,12 @@ private fun RemindersStepLargeFontPreview() {
     Theme(isDark = false) { OnboardingContent(OnboardingStepValue.REMINDERS, previewOnboardingState(), onIntent = {}) }
 }
 
+@Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
+@Composable
+private fun WidgetStepLargeFontPreview() {
+    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.WIDGET, previewOnboardingState(), onIntent = {}) }
+}
+
 private fun previewOnboardingState() = OnboardingState(
     preview = MiniLeafUiModel(
         weekday = "THỨ BA",
@@ -127,6 +136,24 @@ private fun previewOnboardingState() = OnboardingState(
             moonDay = "mùng 1 tháng 11",
             moonWeekday = "thứ Tư",
             isFullMoon = false,
+        ),
+    ),
+    widgetSample = WidgetSampleUiModel(
+        weekday = "THỨ BA",
+        solarDay = "8",
+        month = 12,
+        year = 2026,
+        lunarDate = "30 tháng 10",
+        lunarDayMonth = "30/10",
+        yearCanChi = "Bính Ngọ",
+        dayCanChi = "Bính Thìn",
+        goodHours = listOf("Dần", "Thìn", "Tỵ", "Thân", "Dậu", "Hợi"),
+        countdown = CountdownSampleUiModel(
+            kind = WidgetRender.COUNTDOWN_MEMORIAL,
+            title = "GIỖ BÀ NỘI",
+            daysLeft = 8,
+            lunarDate = "8/11",
+            solarDate = "Thứ Tư 16/12",
         ),
     ),
 )
