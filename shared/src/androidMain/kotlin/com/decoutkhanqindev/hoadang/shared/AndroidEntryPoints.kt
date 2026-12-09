@@ -3,14 +3,11 @@ package com.decoutkhanqindev.hoadang.shared
 import android.content.BroadcastReceiver
 import android.content.Intent
 import android.view.View
-import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.log
-import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveAppShellSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
 import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
@@ -27,7 +24,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -57,19 +53,15 @@ object AndroidEntryPoints {
     }
 
     fun trackLaunch(intent: Intent) {
-        trackAfterSettingsRead(intent.launchEvents())
+        track(intent.launchEvents())
     }
 
     fun trackWidget(event: String, type: String) {
-        trackAfterSettingsRead(listOf(event to mapOf(PARAM_TYPE to type)))
+        track(listOf(event to mapOf(PARAM_TYPE to type)))
     }
 
-    private fun trackAfterSettingsRead(events: List<Pair<String, Map<String, Any?>>>) {
-        scope.launch {
-            suspendRunCatching { get<ObserveAppShellSettingsUseCase>()().first() }
-                .onSuccess { events.forEach { (event, params) -> get<Analytics>().track(event, params) } }
-                .onFailure { throwable -> log(TAG).w(throwable) { "Read settings before tracking failed" } }
-        }
+    private fun track(events: List<Pair<String, Map<String, Any?>>>) {
+        scope.launch { trackAfterSettingsRead(events, get(), get()) }
     }
 
     fun onAppOpened() {

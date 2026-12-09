@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### M-iOS (máy văn phòng): event mở app trên iOS
+
+- `shared`: phần dựng event `app_open`, `notification_open`, `widget_tap` dùng chung cho Android và iOS; iOS gửi khi chạm thông báo và khi mở app. Chi tiết: `plans/build-log.md` dòng "M-iOS event mở app", shared-platform quyết định 19.
+
 ### M-iOS chạy thử (máy văn phòng): sửa crash lúc mở app trên iOS
 
 - Sửa crash khi đăng ký nút trên thông báo (gọi hàm `suspend` giữa danh sách tham số của hàm Objective-C). Rule `platform.md` thêm mục Kotlin/Native, `tools/check-rules.sh` thêm check (53 rule). Đã chạy trên simulator: onboarding, đặt nhắc, chạm thông báo mở đúng màn, chọn và cắt ảnh, tiếng mõ. Chi tiết: `plans/build-log.md` dòng "M-iOS chạy thử".

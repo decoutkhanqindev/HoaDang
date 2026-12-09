@@ -23,6 +23,7 @@ import kotlinx.datetime.todayIn
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSSystemTimeZoneDidChangeNotification
+import platform.UIKit.UIApplicationDidBecomeActiveNotification
 import platform.UIKit.UIApplicationSignificantTimeChangeNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UserNotifications.UNNotification
@@ -41,6 +42,7 @@ internal object IosEntryPoints : Tag {
     val launchTargets = MutableStateFlow<LaunchTarget?>(null)
     private val notificationDelegate = NotificationDelegate()
     private var observers: List<Any> = emptyList()
+    private var isLaunchTracked = false
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
 
@@ -60,7 +62,8 @@ internal object IosEntryPoints : Tag {
             UIApplicationWillEnterForegroundNotification,
             UIApplicationSignificantTimeChangeNotification,
             NSSystemTimeZoneDidChangeNotification,
-        ).map { name -> center.addObserverForName(name, null, null) { rescheduleAll() } }
+        ).map { name -> center.addObserverForName(name, null, null) { rescheduleAll() } } +
+            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { trackLaunch(null, null) }
     }
 
     private fun rescheduleAll() {
@@ -98,7 +101,16 @@ internal object IosEntryPoints : Tag {
     }
 
     private fun open(link: NotificationLink) {
-        launchTargets.value = link.toLaunchTarget().allowedFromOutside()
+        val target = link.toLaunchTarget().allowedFromOutside()
+        launchTargets.value = target
+        trackLaunch(link, target)
+    }
+
+    private fun trackLaunch(link: NotificationLink?, target: LaunchTarget?) {
+        if (link == null && isLaunchTracked) return
+        isLaunchTracked = true
+        val events = launchEventsOf(link, widgetType = null, target = target)
+        scope.launch { trackAfterSettingsRead(events, get(), get()) }
     }
 
     private class NotificationDelegate : NSObject(), UNUserNotificationCenterDelegateProtocol {
