@@ -16,7 +16,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
@@ -63,10 +62,7 @@ fun AppSwitch(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .graphicsLayer {
-                    alpha = progress.value
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
+                .graphicsLayer { alpha = progress.value }
                 .dropShadow(
                     shape = RoundedCornerShape16dp,
                     shadow = Shadow(radius = 10.dp, color = c.primaryShadow, offset = DpOffset(0.dp, 4.dp)),

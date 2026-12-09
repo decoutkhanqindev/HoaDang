@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### iPhone: công tắc, nút bị vô hiệu, cụm cài đặt tắt hiển thị đúng
+
+- Trên iPhone, công tắc đang tắt vẫn tô xanh và các phần bị vô hiệu không mờ đi (cách làm mờ `ModulateAlpha` không chạy trên iOS); đã đổi sang cách làm mờ chạy được trên cả hai nền tảng, thêm rule và kiểm tự động. Chi tiết: `plans/build-log.md` dòng "Làm mờ trên iOS (ModulateAlpha)".
+
 ### Gọi người đã khuất theo quan hệ
 
 - Thông báo nhắc, widget, danh sách Sắp tới và mốc đếm ngược gọi "giỗ bà nội", "giỗ cha"… như bản vẽ thay vì họ tên; quan hệ "Khác" dùng tên tự đặt. Văn khấn vẫn điền họ tên. Chi tiết: `plans/build-log.md` dòng "Gọi người đã khuất theo quan hệ".

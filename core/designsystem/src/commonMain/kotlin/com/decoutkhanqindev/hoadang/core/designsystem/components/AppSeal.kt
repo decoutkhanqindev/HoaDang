@@ -22,7 +22,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
@@ -73,7 +72,6 @@ fun AppSeal(
                 scaleX = scale
                 scaleY = scale
                 alpha = progress
-                compositingStrategy = CompositingStrategy.ModulateAlpha
             }
             .appGlass(shape = shape, tint = tint, blurRadius = 10.dp, hasShadow = !isSmall)
             .border(2.dp, outerColor, shape)

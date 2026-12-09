@@ -26,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -161,7 +160,6 @@ fun NotificationSettingsContent(
                     onClick = { onIntent(NotificationSettingsIntent.ShowTimeSheet(NotificationSheetValue.MOON_DAY_TIME)) },
                     modifier = Modifier.graphicsLayer {
                         alpha = moonRowsAlpha.value
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
                     },
                 )
                 AppSwitchRow(

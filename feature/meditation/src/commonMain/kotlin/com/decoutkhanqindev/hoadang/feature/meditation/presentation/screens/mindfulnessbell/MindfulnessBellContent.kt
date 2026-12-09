@@ -36,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -175,7 +174,6 @@ fun MindfulnessBellContent(
                     .padding(top = 18.dp)
                     .graphicsLayer {
                         alpha = settingsAlpha.value
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
                     },
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {

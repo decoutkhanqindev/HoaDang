@@ -23,7 +23,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -109,7 +108,6 @@ fun Modifier.dimmed(isDimmed: Boolean, alpha: Float = 0.4f): Modifier =
     if (isDimmed) {
         graphicsLayer {
             this.alpha = alpha
-            compositingStrategy = CompositingStrategy.ModulateAlpha
         }
     } else {
         this

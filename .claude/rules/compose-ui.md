@@ -62,6 +62,9 @@ là mục của `SKILL.md`; lý do, ví dụ: `plans/compose-ui-rules-sync.md`.
   1–10 mục) và màn chỉ có vài khối: `Column` / `Row` (+ `verticalScroll`) (mục 3).
 - Trong item lazy: không đọc `CompositionLocal`, không `collectAsState…`, không `LaunchedEffect` / `DisposableEffect` để
   ghi lượt xem (dùng `Modifier.onVisibilityChanged`); trạng thái chọn là `Set`, truyền `isSelected: () -> Boolean` (mục 3).
+- Làm mờ / hiện dần bằng `graphicsLayer { alpha = … }` mặc định, không đặt `CompositingStrategy.ModulateAlpha`: trên iOS
+  (Skiko) cách này bỏ qua alpha, phần tử hiện đậm (gặp 09/12/2026: công tắc tắt vẫn tô xanh, dòng tắt không mờ;
+  `tools/check-rules.sh`).
 - Không `onGloballyPositioned` + `MutableState` để đặt nội dung nổi: dùng `onPlaced` / `onLayoutRectChanged` /
   `onVisibilityChanged`, hoặc `Layout` tự viết (mục 2).
 - Không `Box` bọc thừa, không `Canvas` chỉ để trang trí (dùng `drawBehind`); vẽ có `Path` / `Brush` dùng `drawWithCache`;

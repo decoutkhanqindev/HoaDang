@@ -107,6 +107,9 @@ check "State / UiModel dùng ImmutableList / @Immutable / @Stable" \
 check "onGloballyPositioned" \
   "onPlaced / onLayoutRectChanged / onVisibilityChanged hoặc Layout tự viết (skill jetpack-compose-performance mục 2)" \
   'grep -rn "onGloballyPositioned" $SRC --include="*.kt"'
+check "CompositingStrategy.ModulateAlpha (iOS bỏ qua alpha)" \
+  "làm mờ bằng graphicsLayer { alpha = ... } mặc định (compose-ui.md mục Hiệu năng)" \
+  'grep -rn "ModulateAlpha" --include="*.kt" . 2>/dev/null | grep -v "/build/"'
 check "Modifier.composed" \
   "Modifier.Node + ModifierNodeElement (skill jetpack-compose-performance mục 7)" \
   'grep -rnE "Modifier\.composed|composed[[:space:]]*\{" $SRC --include="*.kt"'
