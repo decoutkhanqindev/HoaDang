@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
@@ -132,8 +133,10 @@ fun Modifier.drawIcon(painter: Painter, tint: () -> Color): Modifier = drawBehin
     with(painter) { draw(size = size, colorFilter = ColorFilter.tint(tint())) }
 }
 
-fun Modifier.scaleToFit(): Modifier = layout { measurable, constraints ->
-    val placeable = measurable.measure(Constraints())
+fun Modifier.scaleToFit(isWidthFixed: Boolean = false, isStartAligned: Boolean = false): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(
+        if (isWidthFixed && constraints.hasBoundedWidth) Constraints.fixedWidth(constraints.maxWidth) else Constraints(),
+    )
     val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
     val height = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
     val scale = minOf(
@@ -142,9 +145,11 @@ fun Modifier.scaleToFit(): Modifier = layout { measurable, constraints ->
         height.toFloat() / placeable.height.coerceAtLeast(1),
     )
     layout(width, height) {
-        placeable.placeWithLayer((width - placeable.width) / 2, (height - placeable.height) / 2) {
+        val x = if (isStartAligned) 0 else (width - placeable.width) / 2
+        placeable.placeWithLayer(x, (height - placeable.height) / 2) {
             scaleX = scale
             scaleY = scale
+            if (isStartAligned) transformOrigin = TransformOrigin(0f, 0.5f)
         }
     }
 }

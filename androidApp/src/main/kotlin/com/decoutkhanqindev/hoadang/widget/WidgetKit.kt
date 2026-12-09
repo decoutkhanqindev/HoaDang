@@ -46,7 +46,7 @@ data class WidgetPalette(
     }
 }
 
-fun WidgetRenderStyle.palette(): WidgetPalette = when (textColor) {
+fun WidgetRenderStyle.palette(): WidgetPalette = when (resolvedTextColor()) {
     WidgetPalette.TEXT_LIGHT -> WidgetPalette(
         text = ColorProvider(R.color.widget_light_text),
         muted = ColorProvider(R.color.widget_light_muted),
@@ -65,6 +65,13 @@ fun WidgetRenderStyle.palette(): WidgetPalette = when (textColor) {
         primary = ColorProvider(R.color.widget_primary_deep),
         accent = ColorProvider(R.color.widget_accent_red_deep),
     )
+}
+
+private fun WidgetRenderStyle.resolvedTextColor(): String? = when {
+    textColor == WidgetPalette.TEXT_LIGHT || textColor == WidgetPalette.TEXT_DARK -> textColor
+    background == WidgetPalette.BACKGROUND_GLASS -> null
+    background == WidgetPalette.BACKGROUND_DARK || background == WidgetPalette.BACKGROUND_TRANSPARENT -> WidgetPalette.TEXT_LIGHT
+    else -> WidgetPalette.TEXT_DARK
 }
 
 fun WidgetRenderStyle.backgroundColor(context: Context): Color? {

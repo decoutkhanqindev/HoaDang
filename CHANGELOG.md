@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Widget đọc rõ với mọi nền và cỡ chữ lớn
+
+- Màu chữ "Theo máy" của widget giờ chọn theo nền: nền Tối, Trong suốt dùng chữ sáng; nền Trắng dùng chữ tối. Trước đây nền Tối ở chế độ sáng ra chữ tối trên nền tối, không đọc được.
+- Widget Ngày ngang không còn mất giờ hoàng đạo cuối khi chọn cỡ chữ lớn (giờ xuống dòng). Khi máy đặt cỡ chữ rất lớn, xem trước ở Cài đặt thu nhỏ nội dung cho vừa khung thay vì cắt mất số ngày, tên tháng, ngày âm. Chi tiết: `plans/build-log.md` dòng "11.1 trên AVD Android".
+
 ### Xem trước widget ở Cài đặt giống widget thật
 
 - Màn Widget trong Cài đặt vẽ xem trước đúng như widget trên màn hình chính (ngày nhỏ có dải xanh, ngày ngang có đường xé, tháng có dấu mùng 1 / rằm / giỗ, đếm ngược số đỏ), đặt trên hình nền mẫu như bản vẽ; trên iPhone vẽ như widget iPhone. Khung điện thoại ở bước thêm widget của lần đầu mở app dùng cùng hình vẽ. Chữ dài tự nhỏ lại khi chọn cỡ chữ lớn. Chi tiết: `plans/build-log.md` dòng "Xem trước widget 11.1 theo bản vẽ".

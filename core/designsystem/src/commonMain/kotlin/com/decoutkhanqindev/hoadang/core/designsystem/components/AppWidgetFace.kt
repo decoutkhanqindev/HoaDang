@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.core.designsystem.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_hours
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
@@ -105,6 +107,7 @@ fun AppWidgetDaySmall(
                 }
                 .padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             FaceText(text = weekday, color = c.inkOnPrimary, style = Number14, scale = textScale, modifier = Modifier.weight(1f))
             FaceText(text = monthYear, color = c.inkOnPrimary, style = Number14, scale = textScale)
@@ -112,12 +115,13 @@ fun AppWidgetDaySmall(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(0.8f),
-            verticalArrangement = Arrangement.Center,
+                .weight(0.8f)
+                .scaleToFit(isWidthFixed = true),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             FaceText(text = solarDay, color = colors.primaryDeep, style = Number72, scale = textScale)
             Row(
+                modifier = Modifier.scaleToFit(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -154,8 +158,8 @@ fun AppWidgetDayWide(
                 modifier = Modifier
                     .width(104.dp)
                     .fillMaxHeight()
-                    .padding(horizontal = 4.dp),
-                verticalArrangement = Arrangement.Center,
+                    .padding(horizontal = 4.dp)
+                    .scaleToFit(isWidthFixed = true),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 FaceText(text = weekday, color = colors.primary, style = Number14, scale = textScale)
@@ -182,8 +186,8 @@ fun AppWidgetDayWide(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .padding(horizontal = 14.dp),
-                verticalArrangement = Arrangement.Center,
+                    .padding(horizontal = 14.dp)
+                    .scaleToFit(isWidthFixed = true),
             ) {
                 FaceText(text = lunarDate, color = colors.accent, style = HeadlineSmall, scale = textScale)
                 FaceText(text = yearAndDay, color = colors.muted, style = LabelLargeMedium, scale = textScale)
@@ -214,7 +218,7 @@ fun AppWidgetDayWide(
                             scale = textScale,
                         )
                     }
-                    Row(
+                    FlowRow(
                         modifier = Modifier.padding(top = 2.dp),
                         horizontalArrangement = Arrangement.spacedBy(7.dp),
                     ) {
@@ -250,8 +254,9 @@ fun AppWidgetCountdown(
     Column(
         modifier = modifier
             .clearAndSetSemantics {}
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+            .padding(horizontal = 14.dp, vertical = 12.dp)
+            .scaleToFit(isWidthFixed = true),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -265,7 +270,7 @@ fun AppWidgetCountdown(
             FaceText(text = title, color = colors.muted, style = LabelMediumBold, scale = textScale, maxLines = 2)
         }
         Row(
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.scaleToFit(isStartAligned = true),
             verticalAlignment = Alignment.Bottom,
         ) {
             FaceText(text = daysLeft, color = colors.accent, style = Number60, scale = textScale)
@@ -313,9 +318,17 @@ fun AppWidgetMonth(
                 .fillMaxWidth()
                 .padding(horizontal = 6.dp),
             verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FaceText(text = title, color = colors.primaryDeep, style = Number16, scale = textScale, modifier = Modifier.weight(1f))
-            FaceText(text = lunarLine, color = colors.muted, style = LabelSmallSemiBold, scale = textScale)
+            FaceText(text = title, color = colors.primaryDeep, style = Number16, scale = textScale)
+            FaceText(
+                text = lunarLine,
+                color = colors.muted,
+                style = LabelSmallSemiBold,
+                scale = textScale,
+                textAlign = TextAlign.End,
+                modifier = Modifier.weight(1f),
+            )
         }
         Row(modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)) {
             weekdays.forEachIndexed { index, label ->
@@ -379,7 +392,10 @@ private fun MonthFaceCell(
                     .appGlassPick(RoundedCornerShape14dp, isTinted = true),
             )
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            modifier = Modifier.scaleToFit(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
             FaceText(text = cell.primary, color = numberColor, style = Number16, scale = textScale)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -424,7 +440,7 @@ private fun FaceText(
         maxLines = maxLines,
         softWrap = maxLines > 1,
         autoSize = if (maxLines == 1) {
-            TextAutoSize.StepBased(minFontSize = scaled.fontSize * 0.6f, maxFontSize = scaled.fontSize)
+            TextAutoSize.StepBased(minFontSize = scaled.fontSize * 0.3f, maxFontSize = scaled.fontSize)
         } else {
             null
         },

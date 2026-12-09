@@ -73,7 +73,7 @@ fun WidgetPreview(
     modifier: Modifier = Modifier,
 ) {
     val isDark = isSystemInDarkTheme()
-    val colors = previewColors(textColor, isIos, isDark)
+    val colors = previewColors(textColor, background, isIos, isDark)
     val fill = previewFill(background, isIos, isDark)
     val (width, height) = when (type) {
         WidgetTypeValue.DAY_WIDE -> 300 to 150
@@ -118,11 +118,18 @@ fun WidgetPreview(
 }
 
 @Composable
-private fun previewColors(textColor: WidgetTextColorValue, isIos: Boolean, isDark: Boolean): AppWidgetFaceColors {
+private fun previewColors(
+    textColor: WidgetTextColorValue,
+    background: WidgetBackgroundValue,
+    isIos: Boolean,
+    isDark: Boolean,
+): AppWidgetFaceColors {
     val c = LocalAppColors.current
     val color = when {
-        !isIos -> textColor
-        isDark -> WidgetTextColorValue.LIGHT
+        isIos -> if (isDark) WidgetTextColorValue.LIGHT else WidgetTextColorValue.DARK
+        textColor != WidgetTextColorValue.SYSTEM -> textColor
+        background == WidgetBackgroundValue.GLASS -> WidgetTextColorValue.SYSTEM
+        background == WidgetBackgroundValue.DARK || background == WidgetBackgroundValue.TRANSPARENT -> WidgetTextColorValue.LIGHT
         else -> WidgetTextColorValue.DARK
     }
     return when (color) {
