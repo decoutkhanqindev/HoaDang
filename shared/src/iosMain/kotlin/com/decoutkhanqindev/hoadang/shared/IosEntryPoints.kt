@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.withContextCatching
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
@@ -63,13 +64,14 @@ internal object IosEntryPoints : Tag {
             UIApplicationSignificantTimeChangeNotification,
             NSSystemTimeZoneDidChangeNotification,
         ).map { name -> center.addObserverForName(name, null, null) { rescheduleAll() } } +
-            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { trackLaunch(null, null) }
+            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { trackLaunch(link = null, widgetType = null, target = null) }
     }
 
     private fun rescheduleAll() {
         scope.launch {
             get<ReminderScheduler>().reschedule()
             get<BellScheduler>().reschedule()
+            get<WidgetUpdater>().refresh()
         }
     }
 
@@ -103,13 +105,19 @@ internal object IosEntryPoints : Tag {
     private fun open(link: NotificationLink) {
         val target = link.toLaunchTarget().allowedFromOutside()
         launchTargets.value = target
-        trackLaunch(link, target)
+        trackLaunch(link = link, widgetType = null, target = target)
     }
 
-    private fun trackLaunch(link: NotificationLink?, target: LaunchTarget?) {
-        if (link == null && isLaunchTracked) return
+    fun openWidget(widgetType: String, target: LaunchTarget) {
+        launchTargets.value = target
+        trackLaunch(link = null, widgetType = widgetType, target = target)
+    }
+
+    private fun trackLaunch(link: NotificationLink?, widgetType: String?, target: LaunchTarget?) {
+        val isIconLaunch = link == null && widgetType == null
+        if (isIconLaunch && isLaunchTracked) return
         isLaunchTracked = true
-        val events = launchEventsOf(link, widgetType = null, target = target)
+        val events = launchEventsOf(link, widgetType, target)
         scope.launch { trackAfterSettingsRead(events, get(), get()) }
     }
 

@@ -12,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.WidgetCountdown
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetDay
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetStyle
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.number
 
@@ -26,6 +27,7 @@ data class WidgetRender(
         const val TYPE_DAY_WIDE = "day_wide"
         const val TYPE_MONTH = "month"
         const val TYPE_COUNTDOWN = "countdown"
+        val TYPES = listOf(TYPE_DAY_SMALL, TYPE_DAY_WIDE, TYPE_MONTH, TYPE_COUNTDOWN)
         const val WIDE_MODE_QUOTE = "quote"
         const val FULL_MOON_DAY = 15
         val DEFAULT_STYLE = WidgetStyle(
@@ -87,43 +89,51 @@ data class WidgetCountdownRender(
     val solarDate: String,
 )
 
-fun WidgetSnapshot.toWidgetRender(type: String): WidgetRender {
-    val style = settings.styles[type] ?: WidgetRender.DEFAULT_STYLE
-    val today = days.firstOrNull { it.day.date == today } ?: days.firstOrNull()
+fun WidgetSnapshot.toWidgetRender(type: String, date: LocalDate = today): WidgetRender {
+    val day = days.firstOrNull { it.day.date == date } ?: days.firstOrNull()
     return WidgetRender(
-        style = WidgetRenderStyle(
-            background = style.background,
-            opacity = style.opacity.coerceIn(0f, 1f),
-            textColor = style.textColor,
-            textScale = WidgetRender.TEXT_SCALES[style.textSize] ?: 1f,
-            isEventLineVisible = style.isEventLineVisible,
-            isQuoteLine = settings.wideMode == WidgetRender.WIDE_MODE_QUOTE,
-        ),
-        day = today?.toRender(this),
-        month = months.firstOrNull()?.toRender(),
-        countdown = countdown?.toRender(this),
+        style = widgetStyle(type),
+        day = day?.toRender(this, date),
+        month = months.find { it.isMonthOf(date) }?.toRender(date),
+        countdown = countdown?.takeIf { date <= it.date }?.toRender(this, date),
     )
 }
 
-private fun WidgetDay.toRender(snapshot: WidgetSnapshot): WidgetDayRender {
-    val date = day.date
-    val nextItem = items.firstOrNull { snapshot.today.daysUntil(it.date) >= 0 }
+fun WidgetSnapshot.widgetStyle(type: String): WidgetRenderStyle {
+    val style = settings.styles[type] ?: WidgetRender.DEFAULT_STYLE
+    return WidgetRenderStyle(
+        background = style.background,
+        opacity = style.opacity.coerceIn(0f, 1f),
+        textColor = style.textColor,
+        textScale = WidgetRender.TEXT_SCALES[style.textSize] ?: 1f,
+        isEventLineVisible = style.isEventLineVisible,
+        isQuoteLine = settings.wideMode == WidgetRender.WIDE_MODE_QUOTE,
+    )
+}
+
+fun WidgetSnapshot.widgetDates(): List<LocalDate> =
+    days.map { it.day.date }.filter { date -> date >= today && months.any { it.isMonthOf(date) } }
+
+private fun MonthGrid.isMonthOf(date: LocalDate): Boolean = year == date.year && month == date.month.number
+
+private fun WidgetDay.toRender(snapshot: WidgetSnapshot, date: LocalDate): WidgetDayRender {
+    val nextItem = items.firstOrNull { date.daysUntil(it.date) >= 0 }
     return WidgetDayRender(
-        weekday = weekdayName(date),
-        solarDay = date.day.toString(),
-        month = date.month.number,
-        year = date.year,
+        weekday = weekdayName(day.date),
+        solarDay = day.date.day.toString(),
+        month = day.date.month.number,
+        year = day.date.year,
         lunarDate = lunarDateText(day.lunar.day, day.lunar.month, day.lunar.isLeapMonth),
         lunarDayMonth = lunarDayMonth(day.lunar.day, day.lunar.month, day.lunar.isLeapMonth),
         yearCanChi = canChiName(day.yearCanChi),
         dayCanChi = canChiName(day.dayCanChi),
         goodHours = goodHours.map(::chiName),
         quote = quote?.text,
-        eventLine = nextItem?.let { "${daysLeft(snapshot.today.daysUntil(it.date))} · ${it.title}" },
+        eventLine = nextItem?.let { "${daysLeft(date.daysUntil(it.date))} · ${it.title}" },
     )
 }
 
-private fun MonthGrid.toRender(): WidgetMonthRender = WidgetMonthRender(
+private fun MonthGrid.toRender(date: LocalDate): WidgetMonthRender = WidgetMonthRender(
     month = month,
     year = year,
     lunarMonths = lunarMonths.joinToString("–") { it.month.toString() },
@@ -135,19 +145,20 @@ private fun MonthGrid.toRender(): WidgetMonthRender = WidgetMonthRender(
             solarDay = cell.day.date.day.toString(),
             lunarDay = if (lunar.day == 1) "${lunar.day}/${lunar.month}" else lunar.day.toString(),
             isInMonth = cell.isInMonth,
-            isToday = cell.isToday,
+            isToday = cell.day.date == date,
             isMoonDay = lunar.day == 1 || lunar.day == WidgetRender.FULL_MOON_DAY,
             hasMark = cell.hasAnniversary || cell.hasOccasion,
         )
     },
 )
 
-private fun WidgetCountdown.toRender(snapshot: WidgetSnapshot): WidgetCountdownRender {
-    val lunar = snapshot.days.firstOrNull { it.day.date == date }?.day?.lunar
+private fun WidgetCountdown.toRender(snapshot: WidgetSnapshot, date: LocalDate): WidgetCountdownRender {
+    val lunar = snapshot.days.firstOrNull { it.day.date == this.date }?.day?.lunar
+    val daysRemaining = date.daysUntil(this.date)
     return WidgetCountdownRender(
         title = title,
-        daysLeft = daysLeft,
+        daysLeft = daysRemaining,
         lunarDate = lunar?.let { lunarDayMonth(it.day, it.month, it.isLeapMonth) },
-        solarDate = "${weekdayName(date)} ${dayMonth(date)}",
+        solarDate = "${weekdayName(this.date)} ${dayMonth(this.date)}",
     )
 }

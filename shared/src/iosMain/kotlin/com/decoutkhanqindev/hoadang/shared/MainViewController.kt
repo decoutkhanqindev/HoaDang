@@ -8,6 +8,11 @@ import com.decoutkhanqindev.hoadang.core.data.di.filesDirQualifier
 import com.decoutkhanqindev.hoadang.core.database.appDatabaseBuilder
 import com.decoutkhanqindev.hoadang.core.datastore.createPreferencesDataStore
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationLimits
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.BuildWidgetSnapshotUseCase
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.haptic.IosHapticManager
@@ -33,23 +38,27 @@ import com.decoutkhanqindev.hoadang.core.platform.reminder.ReminderManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.IosReminderManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.IosPortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
-import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
-import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
-import com.decoutkhanqindev.hoadang.core.domain.scheduler.PortraitStorage
+import com.decoutkhanqindev.hoadang.core.platform.widget.IosWidgetManager
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.shared.di.initKoin
 import com.decoutkhanqindev.hoadang.shared.navigation.LaunchRequest
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
+import com.decoutkhanqindev.hoadang.shared.widget.widgetLaunchTarget
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.suspendCancellableCoroutine
 import org.koin.core.module.Module
 import org.koin.dsl.binds
 import org.koin.dsl.module
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSFileManager
+import platform.Foundation.NSURLComponents
+import platform.Foundation.NSURLQueryItem
 import platform.Foundation.NSUserDomainMask
 import platform.UIKit.UIViewController
+import kotlin.coroutines.resume
 
-fun initKoinIos() {
-    initKoin(iosPlatformModule())
+fun initKoinIos(widgetCenter: WidgetCenterBridge) {
+    initKoin(iosPlatformModule(widgetCenter))
     IosEntryPoints.onAppLaunched()
 }
 
@@ -62,8 +71,18 @@ fun MainViewController(launchTarget: String? = null): UIViewController {
     }
 }
 
+fun openWidgetUrl(url: String) {
+    val items = NSURLComponents.componentsWithString(url)?.queryItems.orEmpty().filterIsInstance<NSURLQueryItem>()
+    val type = items.firstOrNull { it.name == WIDGET_QUERY_TYPE }?.value ?: return
+    val target = items.firstOrNull { it.name == WIDGET_QUERY_TARGET }?.value?.let(LaunchTarget::decode)?.allowedFromOutside() ?: return
+    IosEntryPoints.openWidget(type, target)
+}
+
+private const val WIDGET_QUERY_TYPE = "type"
+private const val WIDGET_QUERY_TARGET = "target"
+
 @OptIn(ExperimentalForeignApi::class)
-internal fun iosPlatformModule(): Module = module {
+internal fun iosPlatformModule(widgetCenter: WidgetCenterBridge): Module = module {
     single { appDatabaseBuilder() }
     single { createPreferencesDataStore() }
     single(filesDirQualifier) {
@@ -89,4 +108,12 @@ internal fun iosPlatformModule(): Module = module {
     single { IosReminderManager(get(), get()) } binds arrayOf(ReminderManager::class, ReminderScheduler::class)
     single { IosBellManager(get(), get()) } binds arrayOf(BellManager::class, BellScheduler::class)
     single { IosPortraitManager(get(filesDirQualifier)) } binds arrayOf(PortraitManager::class, PortraitStorage::class)
+    single {
+        IosWidgetManager(
+            buildSnapshot = get<BuildWidgetSnapshotUseCase>()::invoke,
+            launchTargetOf = { snapshot, type, date -> snapshot.widgetLaunchTarget(type, date).encode() },
+            reloadAll = widgetCenter::reloadAllTimelines,
+            currentKinds = { suspendCancellableCoroutine { c -> widgetCenter.currentKinds { c.resume(it.toSet()) } } },
+        )
+    } binds arrayOf(WidgetManager::class, WidgetUpdater::class)
 }

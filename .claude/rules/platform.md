@@ -63,6 +63,8 @@ Lý do và nguồn: `docs/tech-design.md` mục 10–12.
 - UIKit chỉ chạy trên `Dispatchers.Main`; delegate gán cho UIKit (tham chiếu weak) giữ trong field tới khi xong.
 - Lớp con `NSObject` (delegate) chỉ cài protocol: không cài interface Kotlin (`Tag`), không có field trong companion;
   logic và log để ở class / object Kotlin bao ngoài.
+- JSON dựng từ `Map` Kotlin qua `NSJSONSerialization`: `Boolean` luôn ra `0` / `1` (Kotlin/Native đổi giá trị sang
+  kiểu số riêng khi qua Objective-C, kể cả `NSNumber.numberWithBool`); bên đọc (Swift) phải nhận cả số lẫn `true` / `false`.
 - Chưa chắc tên hàm cinterop thì tra `klib dump-metadata` của framework trong `~/.konan`; không gọi selector bằng
   `NSSelectorFromString` / `objc_msgSend`.
 

@@ -1,23 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.WidgetSettingsViewModel
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.ContentInfoViewModel
-import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.content.CheckContentUpdateUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.DeleteDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.RestoreDeceasedUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.RescheduleRemindersUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
-import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSettingsUseCase
-import com.decoutkhanqindev.hoadang.core.platform.bell.BellManager
-import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
-import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
-import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
-import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
-import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerViewModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.SutraViewModel
@@ -30,6 +14,7 @@ import org.koin.core.annotation.KoinInternalApi
 import org.koin.core.context.stopKoin
 import org.koin.core.parameter.parametersOf
 import org.koin.dsl.module
+import kotlin.reflect.KClass
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -44,7 +29,8 @@ class KoinGraphIosTest {
     @OptIn(KoinInternalApi::class)
     @Test
     fun `the ios graph resolves everything except the ports built in M4 group 2 and M-iOS`() {
-        val koin = initKoin(iosPlatformModule()).koin
+        val fakeWidgetCenter = FakeWidgetCenterBridge()
+        val koin = initKoin(iosPlatformModule(fakeWidgetCenter)).koin
         val declared = koin.instanceRegistry.instances.values.map { it.beanDefinition.primaryType }.toSet()
         assertTrue(PermissionManager::class in declared)
         koin.loadModules(listOf(module { single<PermissionManager> { GrantedPermissionManager() } }), allowOverride = true)
@@ -63,15 +49,12 @@ class KoinGraphIosTest {
         override suspend fun requestNotification(): PermissionStatus = PermissionStatus.GRANTED
     }
 
+    private class FakeWidgetCenterBridge : WidgetCenterBridge {
+        override fun reloadAllTimelines() {}
+        override fun currentKinds(completion: (List<String>) -> Unit) { completion(emptyList()) }
+    }
+
     companion object {
-        private val UNBUILT_ON_IOS = setOf(
-            ImportBackupUseCase::class,
-            CheckContentUpdateUseCase::class,
-            WidgetManager::class,
-            BackupViewModel::class,
-            ContentInfoViewModel::class,
-            WidgetSettingsViewModel::class,
-            SaveWidgetSettingsUseCase::class,
-        )
+        private val UNBUILT_ON_IOS = emptySet<KClass<*>>()
     }
 }

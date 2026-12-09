@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### M-iOS (máy văn phòng): widget iOS bản đầu
+
+- `iosApp`: target Widget Extension `HoaDangWidget` + App Group; 4 widget SwiftUI (Ngày nhỏ, Ngày ngang, Tháng, Đếm ngược) đọc `widgets.json` do Kotlin ghi, đổi ngày mỗi nửa đêm, chạm mở đúng màn. `core:platform`: `IosWidgetManager`; 10.6 Sao lưu, 10.8 Nội dung, 11.1 Widget nay chạy được trên iOS. Bố cục bám bản vẽ 11.3 và widget màn hình khoá làm tiếp. Chi tiết: `plans/build-log.md` dòng "M-iOS widget".
+
 ### M-iOS (máy văn phòng): event mở app trên iOS
 
 - `shared`: phần dựng event `app_open`, `notification_open`, `widget_tap` dùng chung cho Android và iOS; iOS gửi khi chạm thông báo và khi mở app. Chi tiết: `plans/build-log.md` dòng "M-iOS event mở app", shared-platform quyết định 19.
