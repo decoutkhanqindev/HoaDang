@@ -111,7 +111,6 @@ class OnboardingViewModel(
     }
 
     private fun onWidgetIntent(intent: OnboardingIntent.Widget) = when (intent) {
-        is OnboardingIntent.Widget.SelectPlatformTab -> updateState { copy(platform = intent.platform) }
         OnboardingIntent.Widget.FinishOnboarding -> finishOnboarding(ACTION_NEXT)
         OnboardingIntent.Widget.SkipWidget -> finishOnboarding(ACTION_SKIP)
     }

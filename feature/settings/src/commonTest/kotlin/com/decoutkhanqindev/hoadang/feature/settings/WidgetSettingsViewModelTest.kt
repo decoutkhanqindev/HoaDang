@@ -228,8 +228,8 @@ class WidgetSettingsViewModelTest {
     }
 
     @Test
-    fun `isIos true sets howToPlatformIndex to 1`() = widgetTest(isIos = true) { subject ->
-        assertEquals(1, subject.state.howToPlatformIndex)
+    fun `isIos true sets state isIos true`() = widgetTest(isIos = true) { subject ->
+        assertTrue(subject.state.isIos)
     }
 
     @Test
@@ -247,14 +247,6 @@ class WidgetSettingsViewModelTest {
         runCurrent()
 
         assertFalse(subject.state.showHowTo)
-    }
-
-    @Test
-    fun `SelectHowToPlatform updates index`() = widgetTest { subject ->
-        subject.viewModel.onIntent(WidgetSettingsIntent.SelectHowToPlatform(1))
-        runCurrent()
-
-        assertEquals(1, subject.state.howToPlatformIndex)
     }
 
     @Test

@@ -101,7 +101,8 @@
     <string name="devotee_info_o_lai">Ở lại</string>
     <string name="backup_sao_luu_va_khoi_phuc">Sao lưu và khôi phục</string>
     <string name="backup_sao_luu_cua_may">Sao lưu của máy</string>
-    <string name="backup_android_sao_luu_cua_google">Android: Sao lưu của Google. Trên iPhone là iCloud.</string>
+    <string name="backup_sao_luu_google">Theo Sao lưu của Google.</string>
+    <string name="backup_sao_luu_icloud">Theo sao lưu iCloud.</string>
     <string name="backup_xuat_file_sao_luu">Xuất file sao lưu</string>
     <string name="backup_n_ngay_gio_n_su_kien">%1$d ngày giỗ, %2$d sự kiện và cài đặt, trong một file .zip. Mở được trên Android và iPhone.</string>
     <string name="backup_kem_anh_nguoi_da_khuat">Kèm ảnh người đã khuất</string>
@@ -176,7 +177,6 @@
     <string name="widget_settings_trang">Trắng</string>
     <string name="widget_settings_toi">Tối</string>
     <string name="widget_settings_do_mo">Độ mờ</string>
-    <string name="widget_settings_tuy_chon_nen_chi_co_tren_android">Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo hệ thống.</string>
     <string name="widget_settings_mau_chu">MÀU CHỮ</string>
     <string name="widget_settings_sang">Sáng</string>
     <string name="widget_settings_theo_may">Theo máy</string>
@@ -198,7 +198,7 @@
     <string name="widget_settings_android_buoc_2">Chọn Tiện ích</string>
     <string name="widget_settings_android_buoc_3">Tìm Hoa Đăng, kéo widget ra</string>
     <string name="widget_settings_iphone_buoc_1">Chạm và giữ chỗ trống trên Màn hình chính</string>
-    <string name="widget_settings_iphone_buoc_2">Chạm Sửa, rồi Thêm tiện ích</string>
+    <string name="widget_settings_iphone_buoc_2">Chạm nút ở góc trên bên trái, chọn Thêm tiện ích</string>
     <string name="widget_settings_iphone_buoc_3">Tìm Hoa Đăng, chọn cỡ rồi thêm</string>
     <string name="widget_settings_xong">Xong</string>
     <string name="widget_settings_month_year">%1$d · %2$d</string>

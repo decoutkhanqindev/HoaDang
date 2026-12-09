@@ -222,24 +222,17 @@ fun ComposeUiTest.readerPageHeadingScenario() {
 }
 
 @OptIn(ExperimentalTestApi::class)
-fun ComposeUiTest.widgetHowToTabsScenario() {
-    val selections = mutableListOf<Int>()
+fun ComposeUiTest.widgetHowToStepsScenario() {
     setContent {
         Theme {
             AppWidgetHowTo(
-                selectedIndex = 0,
-                onSelect = { selections += it },
                 steps = listOf("Bước mẫu một", "Bước mẫu hai"),
             )
         }
     }
 
-    onNodeWithText("Android").assertIsSelected()
-    onNodeWithText("iPhone")
-        .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab))
-        .performClick()
+    onNodeWithText("Bước mẫu một", substring = true).assertExists()
     onNodeWithText("Bước mẫu hai", substring = true).assertExists()
-    assertEquals(listOf(1), selections)
 }
 
 @OptIn(ExperimentalTestApi::class)

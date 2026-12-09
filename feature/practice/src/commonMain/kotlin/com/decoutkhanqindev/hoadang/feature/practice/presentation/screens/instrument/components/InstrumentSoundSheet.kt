@@ -25,7 +25,6 @@ import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_mute_n
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_pick_sound
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_preview
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_silent_mode
-import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_silent_mode_note
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_sound_bell_family
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_sound_bell_family_note
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_sound_bell_small
@@ -108,14 +107,16 @@ fun InstrumentSoundSheet(
                 subtitle = stringResource(Res.string.instrument_mute_note),
                 isChecked = sound.isMuted,
                 onCheckedChange = { onIntent(InstrumentIntent.Sound.ToggleMute(it)) },
+                hasDivider = state.isIos,
             )
-            AppSwitchRow(
-                title = stringResource(Res.string.instrument_silent_mode),
-                subtitle = stringResource(Res.string.instrument_silent_mode_note),
-                isChecked = sound.isPlayInSilentMode,
-                onCheckedChange = { onIntent(InstrumentIntent.Sound.TogglePlayInSilentMode(it)) },
-                hasDivider = false,
-            )
+            if (state.isIos) {
+                AppSwitchRow(
+                    title = stringResource(Res.string.instrument_silent_mode),
+                    isChecked = sound.isPlayInSilentMode,
+                    onCheckedChange = { onIntent(InstrumentIntent.Sound.TogglePlayInSilentMode(it)) },
+                    hasDivider = false,
+                )
+            }
         }
     }
 }

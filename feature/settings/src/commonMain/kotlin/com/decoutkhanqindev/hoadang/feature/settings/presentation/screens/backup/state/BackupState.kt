@@ -9,6 +9,7 @@ data class BackupState(
     val isExporting: Boolean = false,
     val isRestoring: Boolean = false,
     val restoreSummary: BackupSummaryUiModel? = null,
+    val isIos: Boolean = false,
 ) {
     val isBusy: Boolean
         get() = isExporting || isRestoring

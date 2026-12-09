@@ -55,8 +55,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.backup.B
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupState
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
-import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_android_sao_luu_cua_google
-import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_chon_file
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_du_lieu_trong_file_thay_toan_bo
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_file_ngay_co_n_ngay_gio
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_kem_anh_nguoi_da_khuat
@@ -66,6 +64,9 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_khoi_phuc_
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_n_ngay_gio_n_su_kien
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_sao_luu_cua_may
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_sao_luu_va_khoi_phuc
+import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_sao_luu_google
+import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_sao_luu_icloud
+import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_chon_file
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_xuat_file
 import com.decoutkhanqindev.hoadang.feature.settings.resources.backup_xuat_file_sao_luu
 import org.jetbrains.compose.resources.painterResource
@@ -117,7 +118,7 @@ fun BackupContent(
                     Column {
                         BasicText(text = stringResource(Res.string.backup_sao_luu_cua_may), color = { c.textPrimary }, style = BodyLargeBold)
                         BasicText(
-                            text = stringResource(Res.string.backup_android_sao_luu_cua_google),
+                            text = stringResource(if (state.isIos) Res.string.backup_sao_luu_icloud else Res.string.backup_sao_luu_google),
                             color = { c.textMuted },
                             style = BodySmall,
                         )

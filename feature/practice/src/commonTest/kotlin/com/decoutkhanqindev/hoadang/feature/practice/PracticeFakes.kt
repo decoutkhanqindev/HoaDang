@@ -16,6 +16,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.PracticeStats
 import com.decoutkhanqindev.hoadang.core.domain.model.StrikeCount
 import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PracticeSettingsRepository
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import kotlinx.coroutines.flow.Flow
@@ -127,3 +128,13 @@ class PhraseContentRepository : ContentRepository {
 
     override suspend fun phrases(): List<ChantPhrase> = listOf(ChantPhrase("a_di_da", "Câu niệm mẫu 1", null))
 }
+
+class FakeAppInfoManager(
+    override val versionName: String = "1.0.0",
+    override val versionCode: Long = 100,
+    override val osVersion: String = "Android 16",
+    override val isIos: Boolean = false,
+    override val storeUrl: String? = null,
+    override val privacyPolicyUrl: String? = null,
+    override val feedbackEmail: String? = null,
+) : AppInfoManager

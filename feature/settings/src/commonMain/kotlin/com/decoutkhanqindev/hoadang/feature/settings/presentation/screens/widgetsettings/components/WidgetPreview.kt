@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,15 +65,17 @@ fun WidgetPreview(
     background: WidgetBackgroundValue,
     opacityPercent: Int,
     textColor: WidgetTextColorValue,
+    isIos: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
-    val colors = previewColors(textColor, background)
+    val colors = previewColors(textColor, background, isIos)
     val (width, height) = when (type) {
         WidgetTypeValue.DAY_WIDE -> 300 to 150
         WidgetTypeValue.MONTH -> 300 to 300
         WidgetTypeValue.DAY_SMALL, WidgetTypeValue.COUNTDOWN -> 156 to 156
     }
+    val effectiveOpacity = if (isIos) 100 else opacityPercent
 
     Box(
         modifier = modifier
@@ -89,7 +92,7 @@ fun WidgetPreview(
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .graphicsLayer { alpha = opacityPercent / 100f }
+                        .graphicsLayer { alpha = effectiveOpacity / 100f }
                         .background(fill),
                 )
             }
@@ -108,15 +111,25 @@ fun WidgetPreview(
 }
 
 @Composable
-private fun previewColors(textColor: WidgetTextColorValue, background: WidgetBackgroundValue): WidgetPreviewColors {
+private fun previewColors(textColor: WidgetTextColorValue, background: WidgetBackgroundValue, isIos: Boolean): WidgetPreviewColors {
     val c = LocalAppColors.current
-    val fill = when (background) {
-        WidgetBackgroundValue.TRANSPARENT -> null
-        WidgetBackgroundValue.GLASS -> c.glassOpaque
-        WidgetBackgroundValue.WHITE -> White
-        WidgetBackgroundValue.DARK -> Ground0E1522
+    val isDark = isSystemInDarkTheme()
+    val fill = if (isIos) {
+        if (isDark) Ground0E1522 else White
+    } else {
+        when (background) {
+            WidgetBackgroundValue.TRANSPARENT -> null
+            WidgetBackgroundValue.GLASS -> c.glassOpaque
+            WidgetBackgroundValue.WHITE -> White
+            WidgetBackgroundValue.DARK -> Ground0E1522
+        }
     }
-    return when (textColor) {
+    val color = when {
+        !isIos -> textColor
+        isDark -> WidgetTextColorValue.LIGHT
+        else -> WidgetTextColorValue.DARK
+    }
+    return when (color) {
         WidgetTextColorValue.LIGHT -> WidgetPreviewColors(GreyEAF0F8, Grey9CA8BB, BlueC3D5F7, RedF7A49D, fill)
         WidgetTextColorValue.DARK -> WidgetPreviewColors(Ink161B26, Slate4E5768, Blue163B78, RedA6211E, fill)
         WidgetTextColorValue.SYSTEM -> WidgetPreviewColors(c.textPrimary, c.textMuted, c.primaryDeep, c.accentRedDeep, fill)

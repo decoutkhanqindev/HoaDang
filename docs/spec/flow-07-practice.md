@@ -347,7 +347,7 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - tap "Xong" → 7.2 Gõ mõ
 <!-- /auto -->
 
-`AppSheet` cao 640. Đầu sheet "Chọn tiếng" + "Xong"; `AppSegmentedTabs` "Mõ / Chuông / Khánh" (mở ở pháp khí đang dùng); danh sách tiếng của pháp khí đó (mõ: "Mõ gỗ nhỏ · Tiếng gọn, vang ngắn", "Mõ gỗ lớn · Trầm, vang dài", "Mõ tre · Tiếng khô, nhẹ"; chuông 3 tiếng, khánh 1 tiếng, tên và mô tả từ tệp âm thanh của gói), mỗi hàng chọn một (`AppOptionRow`) + nút tròn 44 "Nghe thử {tên}"; nhóm: `AppSliderRow` "Âm lượng pháp khí", `AppSwitchRow` "Tắt tiếng" ("Chỉ còn rung và hình; không đổi âm lượng của máy"), `AppSwitchRow` "Vẫn kêu khi gạt im lặng" ("Chỉ có trên iPhone"; chỉ hiện trên iOS).
+`AppSheet` cao 640. Đầu sheet "Chọn tiếng" + "Xong"; `AppSegmentedTabs` "Mõ / Chuông / Khánh" (mở ở pháp khí đang dùng); danh sách tiếng của pháp khí đó (mõ: "Mõ gỗ nhỏ · Tiếng gọn, vang ngắn", "Mõ gỗ lớn · Trầm, vang dài", "Mõ tre · Tiếng khô, nhẹ"; chuông 3 tiếng, khánh 1 tiếng, tên và mô tả từ tệp âm thanh của gói), mỗi hàng chọn một (`AppOptionRow`) + nút tròn 44 "Nghe thử {tên}"; nhóm: `AppSliderRow` "Âm lượng pháp khí", `AppSwitchRow` "Tắt tiếng" ("Chỉ còn rung và hình; không đổi âm lượng của máy"), `AppSwitchRow` "Vẫn kêu khi gạt im lặng" chỉ hiện trên iOS, không có dòng phụ (bản vẽ là bản Android nên không có dòng này; quyết định 7).
 
 - Chọn tiếng: ghi `soundIdByInstrument[pháp khí]`, phát thử tiếng đó một lần.
 - Kéo âm lượng: phát thử khi thả tay; âm lượng này nhân với âm lượng của máy (PRD F09: âm lượng tổng theo phím của máy).
@@ -402,22 +402,17 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
     - "Tiếng khô, nhẹ" · `LabelLarge` · `Text/Muted`
     - **Button** `299,425 · 44×44` · nhãn "Nghe thử Mõ tre", bo 22
       - icon `play` 18 dp
-  - **Group** `17,488 · 326×215` · bo 20
+  - **Group** `17,488 · 326×154` · bo 20
     - **VolumeRow** `34,491 · 292×68`
       - "Âm lượng pháp khí" · `BodyMediumSemiBold` · `Text/Primary`
       - icon `speaker-low` 22 dp
       - **Slider** `66,523 · 228×26` · nhãn "Âm lượng pháp khí"
       - icon `speaker-high` 22 dp
-    - **Row** `34,560 · 292×80`
+    - **Row** `34,560 · 292×79`
       - icon `speaker-slash` 24 dp
       - "Tắt tiếng" · `BodyLargeSemiBold` · `Text/Primary`
       - "Chỉ còn rung và hình; không đổi âm lượng của máy" · `BodySmall` · `Text/Muted`
       - **Switch/Off** `274,584 · 52×32` · nhãn "Tắt tiếng pháp khí", tắt, bo 16
-    - **Row** `34,640 · 292×60`
-      - icon `speaker-high` 24 dp
-      - "Vẫn kêu khi gạt im lặng" · `BodyLargeSemiBold` · `Text/Primary`
-      - "Chỉ có trên iPhone" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,654 · 52×32` · nhãn "Vẫn kêu khi gạt im lặng", bật, bo 16
 <!-- /auto -->
 
 <!-- auto:strings 7.4 -->
@@ -443,8 +438,6 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
 | `instrument_picker_sheet_am_luong_phap_khi` | Âm lượng pháp khí |
 | `instrument_picker_sheet_tat_tieng` | Tắt tiếng |
 | `instrument_picker_sheet_chi_con_rung_va_hinh_khong_doi_am` | Chỉ còn rung và hình; không đổi âm lượng của máy |
-| `instrument_picker_sheet_van_keu_khi_gat_im_lang` | Vẫn kêu khi gạt im lặng |
-| `instrument_picker_sheet_chi_co_tren_iphone` | Chỉ có trên iPhone |
 <!-- /auto -->
 
 ## Màn 7.5 Mục tiêu (`GoalSheet`)
@@ -1032,3 +1025,4 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
 | 4 | "Tuỳ chỉnh" mục tiêu chưa vẽ chỗ nhập | Ô số dưới hàng chip, 1–9 999 | Không chồng sheet |
 | 5 | "Tự nhập câu niệm" chưa vẽ chỗ nhập | Ô chữ dưới hàng đó, 1–60 ký tự | Như trên |
 | 6 | Số lớn ở 7.2 là số gì | Số lần hôm nay (PRD F09 "số lần hôm nay và tổng số"); "Đặt lại" đưa số hôm nay về 0, tổng cộng giữ | Khớp hai bản vẽ 7.2 và 7.6 (12.480 + 54 = 12.534) |
+| 7 | "Vẫn kêu khi gạt im lặng" trên Android | Ẩn (Android không có nút gạt im lặng); iOS hiện, bỏ dòng phụ "Chỉ có trên iPhone". Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Bản vẽ 7.4 bỏ dòng này, "Tắt tiếng" thành dòng cuối |

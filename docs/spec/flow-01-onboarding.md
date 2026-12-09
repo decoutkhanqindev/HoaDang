@@ -349,10 +349,7 @@
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "Thêm widget lịch" · `HeadlineLarge` · `Text/Primary`
 - "Thấy ngày âm mỗi lần mở máy, không cần mở app." · `BodyMedium` · `Text/Muted`
-- **Glass** `204,196 · 140×264` · bo 20
-  - **GlassTabs** `215,207 · 120×50` · bo 20
-    - "Android" · `BodyLargeBold` · `Primary/Deep`
-    - "iPhone" · `BodyLargeMedium` · `Text/Muted`
+- **Glass** `204,196 · 140×238` · bo 20
   - "1" · `Number26` · `Primary/Main`
   - "Chạm và giữ chỗ trống trên màn hình chính" · `BodyMediumMedium` · `Text/Primary`
   - "2" · `Number26` · `Primary/Main`
@@ -366,9 +363,9 @@
   - "Xong" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
-**Ghi chú bố cục.** Bước 4/4: "Thêm widget lịch", phụ "Thấy ngày âm mỗi lần mở máy, không cần mở app."; khung điện thoại thu nhỏ (168 × 318) có ba widget (rộng, ngày, đếm ngược; hiện lần lượt cách 120 ms); thẻ kính cạnh bên: `AppSegmentedTabs` "Android / iPhone" (mở sẵn theo máy đang dùng) + 3 bước có số; thẻ mẹo "Đổi nền, màu chữ, cỡ chữ của widget trong Cài đặt, mục Widget." (icon bánh răng); `AppPrimaryButton` "Xong".
+**Ghi chú bố cục.** Bước 4/4: "Thêm widget lịch", phụ "Thấy ngày âm mỗi lần mở máy, không cần mở app."; khung điện thoại thu nhỏ (168 × 318) có ba widget (rộng, ngày, đếm ngược; hiện lần lượt cách 120 ms); thẻ kính cạnh bên: 3 bước có số của hệ điều hành đang chạy, không có khung chọn "Android / iPhone" (quyết định 8); thẻ mẹo (icon bánh răng) "Đổi nền, màu chữ, cỡ chữ của widget trong Cài đặt, mục Widget." trên Android, "Đổi cỡ chữ của widget trong Cài đặt, mục Widget." trên iPhone (widget iPhone nền và màu chữ theo hệ thống, flow-11 quyết định 1); `AppPrimaryButton` "Xong".
 
-- Bước Android (bản vẽ): "Chạm và giữ chỗ trống trên màn hình chính", "Chọn Tiện ích", "Tìm Hoa Đăng, kéo widget ra". Bước iPhone chưa có trong bản vẽ: câu chữ chốt sau khi kiểm trên iPhone thật vì cách thêm tiện ích khác nhau giữa các bản iOS (quyết định 2).
+- Bước Android (bản vẽ): "Chạm và giữ chỗ trống trên màn hình chính", "Chọn Tiện ích", "Tìm Hoa Đăng, kéo widget ra". Bước iPhone chưa có trong bản vẽ; câu chữ chốt ở quyết định 6.
 - "Xong" / "Bỏ qua": ghi `isOnboardingDone = true`, gửi `onboarding_complete`, vào `MainDestination(TODAY)` (bỏ onboarding khỏi back stack).
 
 <!-- auto:strings 1.6 -->
@@ -378,8 +375,6 @@
 | `widget_intro_bo_qua` | Bỏ qua |
 | `widget_intro_them_widget_lich` | Thêm widget lịch |
 | `widget_intro_thay_ngay_am_moi_lan_mo_may_khong` | Thấy ngày âm mỗi lần mở máy, không cần mở app. |
-| `widget_intro_android` | Android |
-| `widget_intro_iphone` | iPhone |
 | `widget_intro_cham_va_giu_cho_trong_tren_man_hin` | Chạm và giữ chỗ trống trên màn hình chính |
 | `widget_intro_chon_tien_ich` | Chọn Tiện ích |
 | `widget_intro_tim_hoa_dang_keo_widget_ra` | Tìm Hoa Đăng, kéo widget ra |
@@ -403,5 +398,6 @@
 | 3 | "Bỏ qua" ở 1.2 bỏ cả lần đầu hay chỉ bước đó | Bỏ cả lần đầu, dùng mặc định | user-flow 1.2: "Bỏ qua" → 2.1 |
 | 4 | Back stack riêng của 1.2–1.6 và ViewModel chung | `OnboardingNavDisplay` (ở `shared`) giữ back stack các bước (`WelcomeStepDestination` … `WidgetStepDestination`), là nguồn duy nhất của bước đang mở (khôi phục được khi app bị huỷ); `OnboardingViewModel` không giữ bước, biết bước qua cụm Intent (`Welcome`, `TextSize`…) để gửi `onboarding_step` | Rule `navigation.md`; tránh lệch giữa ViewModel và back stack (7-11) |
 | 5 | Mẫu thông báo ở 1.5 | Mùng 1 / rằm kế tiếp tính từ ngày mai (`ObserveUpcomingUseCase`), ngày hôm trước, giờ theo cài đặt nhắc; màn khoá mẫu dùng màu đêm (`nightGlow` → `nightGround`) ở cả giao diện sáng và tối, thẻ thông báo theo giao diện | Bản vẽ chỉ có bản sáng; nền xanh → nâu của bản vẽ thành sáng chói ở giao diện tối (7-11) |
-| 6 | Chữ các bước thêm widget trên iPhone (quyết định 2 còn mở) | Tạm: "Chạm và giữ chỗ trống trên Màn hình chính", "Chạm Sửa, rồi Thêm tiện ích", "Tìm Hoa Đăng, chọn cỡ rồi thêm"; kiểm lại trên iOS simulator ở M-iOS rồi chốt | Trang hỗ trợ của Apple chặn truy cập lúc làm (429), chưa đối chiếu được (7-11) |
+| 6 | Chữ các bước thêm widget trên iPhone | Chốt 09/12/2026 sau khi chạy trên iOS 27 simulator: "Chạm và giữ chỗ trống trên Màn hình chính", "Chạm nút ở góc trên bên trái, chọn Thêm tiện ích", "Tìm Hoa Đăng, chọn cỡ rồi thêm". Bản iOS mới nút góc trên trái là biểu tượng, bản cũ là chữ "Sửa", nên câu chỉ vị trí nút | Câu tạm trước đó "Chạm Sửa, rồi Thêm tiện ích" không khớp iOS 27 |
 | 7 | iOS chưa có `ReminderScheduler` tới M-iOS | "Bật nhắc" vẫn xin quyền và sang 1.6, bỏ bước đặt lại nhắc khi chưa có (`getOrNull`) | Onboarding là màn đầu tiên, không để app iOS cài mới bị lỗi trước M-iOS (7-11) |
+| 8 | Khung chọn "Android / iPhone" ở bước 4 | Bỏ; chỉ hiện các bước của máy đang dùng. Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Bản vẽ 1.6 đã bỏ khung chọn |

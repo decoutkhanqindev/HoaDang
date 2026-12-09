@@ -48,9 +48,10 @@
     <string name="widget_intro_android_buoc_2">Chọn Tiện ích</string>
     <string name="widget_intro_android_buoc_3">Tìm Hoa Đăng, kéo widget ra</string>
     <string name="widget_intro_iphone_buoc_1">Chạm và giữ chỗ trống trên Màn hình chính</string>
-    <string name="widget_intro_iphone_buoc_2">Chạm Sửa, rồi Thêm tiện ích</string>
+    <string name="widget_intro_iphone_buoc_2">Chạm nút ở góc trên bên trái, chọn Thêm tiện ích</string>
     <string name="widget_intro_iphone_buoc_3">Tìm Hoa Đăng, chọn cỡ rồi thêm</string>
     <string name="widget_intro_doi_nen_mau_chu">Đổi nền, màu chữ, cỡ chữ của widget trong Cài đặt, mục Widget.</string>
+    <string name="widget_intro_doi_co_chu">Đổi cỡ chữ của widget trong Cài đặt, mục Widget.</string>
     <string name="widget_intro_ngay_nua">%1$d ngày nữa</string>
     <string name="widget_intro_xong">Xong</string>
 </resources>

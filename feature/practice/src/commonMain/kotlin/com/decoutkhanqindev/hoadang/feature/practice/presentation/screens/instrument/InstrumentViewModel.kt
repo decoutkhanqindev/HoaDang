@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePractice
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
@@ -35,9 +36,10 @@ class InstrumentViewModel(
     private val recordPracticeSessionUseCase: RecordPracticeSessionUseCase,
     private val soundManager: SoundManager,
     private val screenAwakeManager: ScreenAwakeManager,
+    appInfoManager: AppInfoManager,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
-) : BaseViewModel<InstrumentState, InstrumentIntent, InstrumentEffect>(InstrumentState()) {
+) : BaseViewModel<InstrumentState, InstrumentIntent, InstrumentEffect>(InstrumentState(isIos = appInfoManager.isIos)) {
     private var today: LocalDate = currentDate()
     private var hasNotifiedGoal = false
     private var sessionStart: Instant = clock.now()

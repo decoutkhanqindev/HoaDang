@@ -40,6 +40,7 @@ import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_android_buoc_1
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_android_buoc_2
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_android_buoc_3
+import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_doi_co_chu
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_doi_nen_mau_chu
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_iphone_buoc_1
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.widget_intro_iphone_buoc_2
@@ -55,7 +56,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 fun WidgetStep(
     preview: MiniLeafUiModel?,
     platform: PlatformValue,
-    onSelectPlatform: (PlatformValue) -> Unit,
     onFinish: () -> Unit,
     onSkip: () -> Unit,
     modifier: Modifier = Modifier,
@@ -96,8 +96,6 @@ fun WidgetStep(
         ) {
             PhonePreview(preview = preview)
             AppWidgetHowTo(
-                selectedIndex = platform.ordinal,
-                onSelect = { onSelectPlatform(PlatformValue.entries[it]) },
                 steps = steps,
                 modifier = Modifier.weight(1f),
             )
@@ -119,7 +117,7 @@ fun WidgetStep(
                         .drawIcon(painterResource(DesignRes.drawable.ic_gear_six)) { c.primaryMain },
                 )
                 BasicText(
-                    text = stringResource(Res.string.widget_intro_doi_nen_mau_chu),
+                    text = stringResource(if (platform == PlatformValue.ANDROID) Res.string.widget_intro_doi_nen_mau_chu else Res.string.widget_intro_doi_co_chu),
                     color = { c.textBody },
                     style = BodySmall,
                 )

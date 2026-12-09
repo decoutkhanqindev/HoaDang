@@ -9,6 +9,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCa
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCountsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
+import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.backup.toUiModel
@@ -34,9 +35,10 @@ class BackupViewModel(
     private val importBackupUseCase: ImportBackupUseCase,
     private val recordBackupExportUseCase: RecordBackupExportUseCase,
     private val fileTransferManager: FileTransferManager,
+    appInfoManager: AppInfoManager,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
-) : BaseViewModel<BackupState, BackupIntent, BackupEffect>(BackupState()) {
+) : BaseViewModel<BackupState, BackupIntent, BackupEffect>(BackupState(isIos = appInfoManager.isIos)) {
 
     private var pendingBytes: ByteArray? = null
 

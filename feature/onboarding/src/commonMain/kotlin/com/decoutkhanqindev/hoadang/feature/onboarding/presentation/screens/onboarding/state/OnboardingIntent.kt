@@ -30,7 +30,6 @@ sealed interface OnboardingIntent {
     }
 
     sealed interface Widget : OnboardingIntent {
-        data class SelectPlatformTab(val platform: PlatformValue) : Widget
         data object FinishOnboarding : Widget
         data object SkipWidget : Widget
     }

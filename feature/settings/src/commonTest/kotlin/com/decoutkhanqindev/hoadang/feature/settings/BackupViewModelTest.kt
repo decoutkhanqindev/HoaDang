@@ -49,6 +49,7 @@ class BackupViewModelTest {
         importResult: Result<BackupSummary> = Result.success(BackupSummary(LocalDate(2026, 1, 1), 0, 0, 1)),
         saveResult: Boolean = true,
         pickedBytes: ByteArray? = null,
+        isIos: Boolean = false,
         block: suspend TestScope.(Subject) -> Unit,
     ) {
         val deceasedRepo = FakeDeceasedRepository(List(deceasedCount) { deceased(it.toLong()) })
@@ -59,6 +60,7 @@ class BackupViewModelTest {
         val reminderScheduler = FakeReminderScheduler()
         val bellScheduler = FakeBellScheduler()
         val widgetUpdater = FakeWidgetUpdater()
+        val appInfoManager = FakeAppInfoManager(isIos = isIos)
         viewModelTest(
             create = {
                 BackupViewModel(
@@ -68,6 +70,7 @@ class BackupViewModelTest {
                     importBackupUseCase = ImportBackupUseCase(backupRepo, reminderScheduler, bellScheduler, widgetUpdater),
                     recordBackupExportUseCase = RecordBackupExportUseCase(appShell),
                     fileTransferManager = fileTransfer,
+                    appInfoManager = appInfoManager,
                     clock = Clock.System,
                     timeZone = { TimeZone.UTC },
                 )

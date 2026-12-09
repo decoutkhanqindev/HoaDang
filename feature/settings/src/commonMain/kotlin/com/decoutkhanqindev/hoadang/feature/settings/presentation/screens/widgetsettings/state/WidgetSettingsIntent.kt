@@ -17,6 +17,5 @@ sealed interface WidgetSettingsIntent {
     data class SelectCountdownTarget(val id: String) : WidgetSettingsIntent
     data object ShowHowTo : WidgetSettingsIntent
     data object DismissHowTo : WidgetSettingsIntent
-    data class SelectHowToPlatform(val index: Int) : WidgetSettingsIntent
     data object NavigateBack : WidgetSettingsIntent
 }

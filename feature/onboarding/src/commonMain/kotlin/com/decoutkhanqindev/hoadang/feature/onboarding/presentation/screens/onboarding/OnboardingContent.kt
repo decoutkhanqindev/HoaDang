@@ -55,7 +55,6 @@ fun OnboardingContent(
         OnboardingStepValue.WIDGET -> WidgetStep(
             preview = state.preview,
             platform = state.platform,
-            onSelectPlatform = { onIntent(OnboardingIntent.Widget.SelectPlatformTab(it)) },
             onFinish = { onIntent(OnboardingIntent.Widget.FinishOnboarding) },
             onSkip = { onIntent(OnboardingIntent.Widget.SkipWidget) },
             modifier = modifier,

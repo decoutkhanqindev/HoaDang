@@ -522,31 +522,31 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
     - icon `caret-left` 24 dp
   - "Sao lưu và khôi phục" · `HeadlineSmall` · `Text/Primary`
-- **Glass** `16,92 · 328×89` · bo 18
+- **Glass** `16,92 · 328×70` · bo 18
   - icon `shield-check` 26 dp
   - "Sao lưu của máy" · `BodyLargeBold` · `Text/Primary`
-  - "Android: Sao lưu của Google. Trên iPhone là iCloud." · `BodySmall` · `Text/Muted`
-- **Glass** `16,195 · 328×225` · bo 20
+  - "Theo Sao lưu của Google." · `BodySmall` · `Text/Muted`
+- **Glass** `16,176 · 328×225` · bo 20
   - "Xuất file sao lưu" · `TitleLarge` · `Text/Primary`
   - "5 ngày giỗ, 2 sự kiện và cài đặt, trong một file .zip. Mở được …" · `BodyMedium` · `Text/Body`
-  - **Row** `33,289 · 294×56`
+  - **Row** `33,270 · 294×56`
     - icon `image` 24 dp
     - "Kèm ảnh người đã khuất" · `BodyLargeSemiBold` · `Text/Primary`
-    - **Switch/On** `275,301 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
-  - **Button/Primary** `33,353 · 294×50` · bo 18
+    - **Switch/On** `275,282 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
+  - **Button/Primary** `33,334 · 294×50` · bo 18
     - icon `export` 22 dp
     - "Xuất file" · `BodyLargeBold` · `Ink/On primary`
-- **Glass** `16,434 · 328×169` · bo 20
+- **Glass** `16,415 · 328×169` · bo 20
   - "Khôi phục từ file" · `TitleLarge` · `Text/Primary`
   - "Dữ liệu trong file thay toàn bộ dữ liệu đang có trên máy, không…" · `BodyMedium` · `Text/Body`
-  - **Button/Secondary** `33,536 · 294×50` · bo 18, → 10.7 Khôi phục từ file
+  - **Button/Secondary** `33,517 · 294×50` · bo 18, → 10.7 Khôi phục từ file
     - icon `download-simple` 22 dp
     - "Chọn file" · `BodyLargeBold` · `Primary/Main`
 <!-- /auto -->
 
 **Ghi chú bố cục và hành vi**
 
-- Thẻ "Sao lưu của máy": giải thích sao lưu của hệ điều hành (Android: Sao lưu của Google, tối đa 25 MB mỗi app theo PRD F12; iPhone: iCloud). Không hiện ngày "lần cuối": hợp đồng `core:platform` chưa có cách đọc trạng thái sao lưu của máy (quyết định 4).
+- Thẻ "Sao lưu của máy": giải thích sao lưu của hệ điều hành đang chạy: Android "Theo Sao lưu của Google." (tối đa 25 MB mỗi app theo PRD F12), iPhone "Theo sao lưu iCloud." (quyết định 19). Không hiện ngày "lần cuối": hợp đồng `core:platform` chưa có cách đọc trạng thái sao lưu của máy (quyết định 4).
 - Thẻ "Xuất file sao lưu": "5 ngày giỗ, 2 sự kiện và cài đặt, trong một file .zip. Mở được trên Android và iPhone." (đếm thật; tệp zip có thư mục ảnh theo tech-design mục 13.3: quyết định 5); `AppSwitchRow` "Kèm ảnh người đã khuất" (bật sẵn, tech-design mục 13.3: quyết định 5); `AppPrimaryButton` "Xuất file" → `ExportBackupUseCase(includePhotos)` → `FileTransferManager.saveBackup(bytes, "hoadang-YYYYMMDD.zip")` (Android: tạo tệp bằng SAF; iOS: bảng lưu tệp). Xong: toast "Đã xuất file", dòng 10.1 đổi ngày.
 - Thẻ "Khôi phục từ file": "Dữ liệu trong file thay toàn bộ dữ liệu đang có trên máy, không gộp."; `AppSecondaryButton` "Chọn file" → `FileTransferManager.pickBackup()` → đọc phần đầu tệp → 10.7.
 - Lỗi: tệp không phải sao lưu của app → toast "File này không phải bản sao lưu của Hoa Đăng"; `schemaVersion` mới hơn app → toast "File từ bản app mới hơn. Cập nhật app rồi thử lại." (shared-data T14); huỷ chọn tệp → không đổi gì.
@@ -557,7 +557,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 |---|---|
 | `backup_sao_luu_va_khoi_phuc` | Sao lưu và khôi phục |
 | `backup_sao_luu_cua_may` | Sao lưu của máy |
-| `backup_android_sao_luu_cua_google_tren_ip` | Android: Sao lưu của Google. Trên iPhone là iCloud. |
+| `backup_theo_sao_luu_cua_google` | Theo Sao lưu của Google. |
 | `backup_xuat_file_sao_luu` | Xuất file sao lưu |
 | `backup_n_ngay_gio_n_su_kien_va_cai_dat_tr` | {n} ngày giỗ, {n} sự kiện và cài đặt, trong một file .zip. Mở được trên Android và iPhone. (có dữ liệu) |
 | `backup_kem_anh_nguoi_da_khuat` | Kèm ảnh người đã khuất |
@@ -589,24 +589,24 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
     - icon `caret-left` 24 dp
   - "Sao lưu và khôi phục" · `HeadlineSmall` · `Text/Primary`
-- **Glass** `16,92 · 328×89` · bo 18
+- **Glass** `16,92 · 328×70` · bo 18
   - icon `shield-check` 26 dp
   - "Sao lưu của máy" · `BodyLargeBold` · `Text/Primary`
-  - "Android: Sao lưu của Google. Trên iPhone là iCloud." · `BodySmall` · `Text/Muted`
-- **Glass** `16,195 · 328×225` · bo 20
+  - "Theo Sao lưu của Google." · `BodySmall` · `Text/Muted`
+- **Glass** `16,176 · 328×225` · bo 20
   - "Xuất file sao lưu" · `TitleLarge` · `Text/Primary`
   - "5 ngày giỗ, 2 sự kiện và cài đặt, trong một file .zip. Mở được …" · `BodyMedium` · `Text/Body`
-  - **Row** `33,289 · 294×56`
+  - **Row** `33,270 · 294×56`
     - icon `image` 24 dp
     - "Kèm ảnh người đã khuất" · `BodyLargeSemiBold` · `Text/Primary`
-    - **Switch/On** `275,301 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
-  - **Button/Primary** `33,353 · 294×50` · bo 18
+    - **Switch/On** `275,282 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
+  - **Button/Primary** `33,334 · 294×50` · bo 18
     - icon `export` 22 dp
     - "Xuất file" · `BodyLargeBold` · `Ink/On primary`
-- **Glass** `16,434 · 328×169` · bo 20
+- **Glass** `16,415 · 328×169` · bo 20
   - "Khôi phục từ file" · `TitleLarge` · `Text/Primary`
   - "Dữ liệu trong file thay toàn bộ dữ liệu đang có trên máy, không…" · `BodyMedium` · `Text/Body`
-  - **Button/Secondary** `33,536 · 294×50` · bo 18, → 10.7 Khôi phục từ file
+  - **Button/Secondary** `33,517 · 294×50` · bo 18, → 10.7 Khôi phục từ file
     - icon `download-simple` 22 dp
     - "Chọn file" · `BodyLargeBold` · `Primary/Main`
 - **ConfirmSheet** `0,488 · 360×312` · bo 28
@@ -623,7 +623,7 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 |---|---|
 | `restore_sheet_sao_luu_va_khoi_phuc` | Sao lưu và khôi phục |
 | `restore_sheet_sao_luu_cua_may` | Sao lưu của máy |
-| `restore_sheet_android_sao_luu_cua_google_tren_ip` | Android: Sao lưu của Google. Trên iPhone là iCloud. |
+| `restore_sheet_theo_sao_luu_cua_google` | Theo Sao lưu của Google. |
 | `restore_sheet_xuat_file_sao_luu` | Xuất file sao lưu |
 | `restore_sheet_n_ngay_gio_n_su_kien_va_cai_dat_tr` | {n} ngày giỗ, {n} sự kiện và cài đặt, trong một file .zip. Mở được trên Android và iPhone. (có dữ liệu) |
 | `restore_sheet_kem_anh_nguoi_da_khuat` | Kèm ảnh người đã khuất |
@@ -811,3 +811,4 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 | 16 | 10.8 dòng "Văn khấn" ghi "Nguồn: [đơn vị biên soạn] · duyệt: [tên]" | "Nguồn và người duyệt ghi ở trang từng bài" | Nguồn, người duyệt là của từng bài trong gói nội dung; chữ trong ngoặc vuông của bản vẽ là chỗ giữ (7-10c) |
 | 17 | 10.9 chưa có đường dẫn chính sách, email góp ý, mã App Store | Ba giá trị để trống, gom một chỗ (`AppInfoManager`: `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`; `IosAppInfoManager.APP_STORE_ID`); bấm khi còn trống thì toast "Mục này sẽ có ở bản phát hành". Android "Đánh giá app" mở trang Google Play theo tên gói. Email báo sai chữ 6.6 dùng chung `FEEDBACK_EMAIL` | Khang chọn để trống, điền trước bản phát hành (08/12/2026) |
 | 18 | 10.9 danh sách giấy phép | Kotlin và kotlinx, Compose Multiplatform, AndroidX, Koin, Ktor, Okio, Kermit, Haze: Apache License 2.0; Compottie, Phosphor Icons: MIT; Archivo: SIL OFL 1.1 (kiểm giấy phép từng repo trên GitHub 08/12/2026) | Soạn tay trong tài nguyên (quyết định 6) |
+| 19 | Câu ở thẻ "Sao lưu của máy" | Mỗi máy một câu: Android "Theo Sao lưu của Google.", iPhone "Theo sao lưu iCloud."; trước đó một câu nhắc cả hai. Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Bản vẽ 10.6, 10.7 là câu Android |

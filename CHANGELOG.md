@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Chỉ hiện tuỳ chọn của hệ điều hành đang chạy
+
+- Bỏ khung chọn "Android / iPhone" ở hướng dẫn thêm widget (1.6, 11.1); 11.1 trên iPhone không còn "Màu chữ" và câu nhắc Android; sheet chọn tiếng (7.4) chỉ hiện "Vẫn kêu khi gạt im lặng" trên iPhone; 10.6 ghi đúng Sao lưu của Google hoặc iCloud. Bản vẽ, ảnh màn, spec cập nhật theo. Chi tiết: `plans/build-log.md` dòng "Chỉ hiện đúng hệ điều hành".
+
 ### M-iOS (máy văn phòng): widget iOS bản đầu
 
 - `iosApp`: target Widget Extension `HoaDangWidget` + App Group; 4 widget SwiftUI (Ngày nhỏ, Ngày ngang, Tháng, Đếm ngược) đọc `widgets.json` do Kotlin ghi, đổi ngày mỗi nửa đêm, chạm mở đúng màn. `core:platform`: `IosWidgetManager`; 10.6 Sao lưu, 10.8 Nội dung, 11.1 Widget nay chạy được trên iOS. Bố cục bám bản vẽ 11.3 và widget màn hình khoá làm tiếp. Chi tiết: `plans/build-log.md` dòng "M-iOS widget".

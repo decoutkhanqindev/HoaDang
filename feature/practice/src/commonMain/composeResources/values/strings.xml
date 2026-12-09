@@ -64,7 +64,6 @@
     <string name="instrument_mute">Tắt tiếng</string>
     <string name="instrument_mute_note">Chỉ còn rung và hình; không đổi âm lượng của máy</string>
     <string name="instrument_silent_mode">Vẫn kêu khi gạt im lặng</string>
-    <string name="instrument_silent_mode_note">Chỉ có trên iPhone</string>
     <string name="instrument_goal_title">Mục tiêu mỗi lần</string>
     <string name="instrument_goal_custom">Tuỳ chỉnh</string>
     <string name="instrument_goal_custom_label">Số lần (1–9.999)</string>

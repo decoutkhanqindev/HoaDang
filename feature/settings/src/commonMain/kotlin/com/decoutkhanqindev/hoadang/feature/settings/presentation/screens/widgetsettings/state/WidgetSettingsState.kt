@@ -21,5 +21,4 @@ data class WidgetSettingsState(
     val preview: WidgetRender? = null,
     val isIos: Boolean = false,
     val showHowTo: Boolean = false,
-    val howToPlatformIndex: Int = 0,
 )

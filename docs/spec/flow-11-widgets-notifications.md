@@ -69,28 +69,27 @@
 - "Độ mờ" · `BodySmall` · `Text/Muted`
 - **Slider** `78,558 · 220×26` · nhãn "Độ mờ nền"
 - "60%" · `BodySmallBold` · `Primary/Deep`
-- "Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo …" · `LabelLarge` · `Text/Muted`
 - "MÀU CHỮ" · `LabelMediumSemiBold` · `Text/Muted`
-- **GlassTabs** `16,672 · 328×50` · bo 20
+- **GlassTabs** `16,628 · 328×50` · bo 20
   - "Sáng" · `BodyLargeMedium` · `Text/Muted`
   - "Tối" · `BodyLargeMedium` · `Text/Muted`
   - "Theo máy" · `BodyLargeBold` · `Primary/Deep`
 - "CỠ CHỮ" · `LabelMediumSemiBold` · `Text/Muted`
-- **GlassTabs** `16,766 · 328×50` · bo 20
+- **GlassTabs** `16,722 · 328×50` · bo 20
   - "Vừa" · `BodyLargeMedium` · `Text/Muted`
   - "Lớn" · `BodyLargeBold` · `Primary/Deep`
   - "Rất lớn" · `BodyLargeMedium` · `Text/Muted`
 - "DÒNG THỨ HAI" · `LabelMediumSemiBold` · `Text/Muted`
-- **GlassTabs** `16,860 · 328×50` · bo 20
+- **GlassTabs** `16,816 · 328×50` · bo 20
   - "Giờ hoàng đạo" · `BodyLargeBold` · `Primary/Deep`
   - "Câu mỗi ngày" · `BodyLargeMedium` · `Text/Muted`
-- **Group** `16,924 · 328×66` · bo 20
-  - **Row** `33,927 · 294×60`
+- **Group** `16,880 · 328×66` · bo 20
+  - **Row** `33,883 · 294×60`
     - icon `calendar-check` 24 dp
     - "Hiện dòng sự kiện" · `BodyLargeSemiBold` · `Text/Primary`
     - "Giỗ, dịp lễ, mùng 1 sắp tới" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,941 · 52×32` · nhãn "Hiện dòng sự kiện", bật, bo 16
-- **Button/Text** `105,1000 · 150×48` · → 1.6 Gợi ý widget
+    - **Switch/On** `275,897 · 52×32` · nhãn "Hiện dòng sự kiện", bật, bo 16
+- **Button/Text** `105,956 · 150×48` · → 1.6 Gợi ý widget
   - icon `info` 18 dp
   - "Cách thêm widget" · `BodyMediumBold` · `Primary/Main`
 <!-- /auto -->
@@ -100,8 +99,10 @@
 - Màn đẩy (từ 10.1), cuộn (khung 1060); thanh trên ‹ + "Widget".
 - "CHỌN WIDGET ĐỂ CHỈNH": 4 chip (2 × 2) "Ngày nhỏ", "Ngày ngang", "Tháng", "Đếm ngược"; mở sẵn widget đang có trên màn hình chính (nhiều thì loại đầu theo thứ tự đó; chưa có thì "Ngày ngang").
 - Xem trước: widget đang chọn vẽ lại bằng Compose theo kích thước thật (Android 4 × 2 ô; iOS medium), dữ liệu hôm nay, áp ngay mọi chỉnh bên dưới.
-- "NỀN" (chỉ Android): chip "Trong suốt / Kính mờ / Trắng / Tối"; `AppSliderRow` "Độ mờ" (0–100%, hiện "60%"); câu "Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo hệ thống." Trên iOS chỉ hiện câu này (quyết định 1).
-- "MÀU CHỮ": "Sáng / Tối / Theo máy". "CỠ CHỮ": "Vừa / Lớn / Rất lớn".
+- "NỀN" (chỉ Android): chip "Trong suốt / Kính mờ / Trắng / Tối"; `AppSliderRow` "Độ mờ" (0–100%, hiện "60%"). iOS không có mục này (quyết định 1).
+- "MÀU CHỮ" (chỉ Android): "Sáng / Tối / Theo máy". "CỠ CHỮ": "Vừa / Lớn / Rất lớn".
+- iOS: xem trước vẽ như widget iPhone (nền trắng / tối theo chế độ sáng / tối của máy, chữ theo máy).
+- Sheet "Cách thêm widget": 3 bước của hệ điều hành đang chạy, không có khung chọn "Android / iPhone" (flow-01 quyết định 8).
 - "DÒNG THỨ HAI" (chỉ widget ngày ngang): "Giờ hoàng đạo / Câu mỗi ngày".
 - "MỐC ĐẾM NGƯỢC" (chỉ widget đếm ngược; bản vẽ chưa có, quyết định 2): danh sách chọn một: "Việc gần nhất (tự chọn)", từng ngày giỗ, từng dịp lễ đang nhắc, "Mùng 1 hoặc rằm kế tiếp".
 - `AppSwitchRow` "Hiện dòng sự kiện" · "Giỗ, dịp lễ, mùng 1 sắp tới" (không có ở widget đếm ngược).
@@ -151,7 +152,6 @@
 | `widget_settings_trang` | Trắng |
 | `widget_settings_toi` | Tối |
 | `widget_settings_do_mo` | Độ mờ |
-| `widget_settings_tuy_chon_nen_chi_co_tren_android_t` | Tuỳ chọn nền chỉ có trên Android. Trên iPhone, nền widget theo hệ thống. |
 | `widget_settings_mau_chu` | MÀU CHỮ |
 | `widget_settings_sang` | Sáng |
 | `widget_settings_theo_may` | Theo máy |
@@ -515,7 +515,7 @@ Ba thông báo mẫu của ba ngày khác nhau (chữ do `ReminderPlanner` ghép
 
 | # | Chỗ lệch / thiếu | Quyết định | Lý do |
 |---|---|---|---|
-| 1 | Nền widget trên iOS | Chỉ Android có tuỳ chọn nền; iOS hiện câu giải thích | Câu trong bản vẽ 11.1 |
+| 1 | Nền, màu chữ của widget trên iOS | Chỉ Android có "NỀN" và "MÀU CHỮ"; widget iPhone nền theo hệ thống (`containerBackground`), chữ theo chế độ sáng / tối của máy (chữ "Sáng" trên nền trắng sẽ không đọc được). Bỏ câu "Tuỳ chọn nền chỉ có trên Android…" ở cả hai máy. Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Trước 09/12/2026: iOS hiện câu giải thích, Android cũng hiện câu đó dưới mục Nền |
 | 2 | "Widget đếm ngược chọn mốc" (user-flow 11.1) chưa vẽ | Mục "MỐC ĐẾM NGƯỢC" khi chọn chip "Đếm ngược"; mặc định "Việc gần nhất" | Theo user-flow |
 | 3 | Bản vẽ 11.4 ghi thông báo dịp lễ lúc 18:00 | Theo PRD: 9:00 | PRD mục 8.1 |
 | 4 | "Cách thêm widget" ở 11.1 dẫn tới 1.6 (bước của lần đầu mở app) | Mở sheet có cùng khung hướng dẫn (`AppWidgetHowTo`), không mở lại onboarding | Không đưa người dùng vào luồng lần đầu |

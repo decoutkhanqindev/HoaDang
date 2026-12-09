@@ -13,6 +13,7 @@ data class InstrumentState(
     val auto: InstrumentAutoState = InstrumentAutoState(),
     val sound: InstrumentSoundState = InstrumentSoundState(),
     val goalSheet: InstrumentGoalState = InstrumentGoalState(),
+    val isIos: Boolean = false,
 ) {
     val soundId: String get() = soundIdByInstrument[instrument.id] ?: instrument.soundIds.first()
 }

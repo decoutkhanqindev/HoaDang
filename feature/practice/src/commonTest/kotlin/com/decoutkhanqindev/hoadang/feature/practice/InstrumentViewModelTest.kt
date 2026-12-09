@@ -57,6 +57,7 @@ class InstrumentViewModelTest {
     private fun instrumentTest(
         start: String = "2026-12-08T08:00",
         settings: FakePracticeSettingsRepository = FakePracticeSettingsRepository(),
+        isIos: Boolean = false,
         block: suspend TestScope.(Subject) -> Unit,
     ) = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
@@ -70,6 +71,7 @@ class InstrumentViewModelTest {
                 recordPracticeSessionUseCase = RecordPracticeSessionUseCase(practice),
                 soundManager = FakeSoundManager(),
                 screenAwakeManager = awake,
+                appInfoManager = FakeAppInfoManager(isIos = isIos),
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
                 timeZone = { TimeZone.UTC },
             )

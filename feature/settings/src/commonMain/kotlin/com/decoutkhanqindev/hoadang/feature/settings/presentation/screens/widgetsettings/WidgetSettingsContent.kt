@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -94,7 +93,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_t
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_toi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_trang
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_trong_suot
-import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_tuy_chon_nen_chi_co_tren_android
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_viec_gan_nhat
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_vua
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_widget
@@ -147,6 +145,7 @@ fun WidgetSettingsContent(
                 background = state.background,
                 opacityPercent = state.opacityPercent,
                 textColor = state.textColor,
+                isIos = state.isIos,
                 modifier = Modifier.padding(top = 12.dp),
             )
             if (!state.isIos) {
@@ -170,18 +169,14 @@ fun WidgetSettingsContent(
                     )
                 }
             }
-            BasicText(
-                text = stringResource(Res.string.widget_settings_tuy_chon_nen_chi_co_tren_android),
-                modifier = Modifier.padding(start = 4.dp, top = 6.dp, end = 4.dp),
-                color = { c.textMuted },
-                style = LabelLarge,
-            )
-            SettingsSection(title = stringResource(Res.string.widget_settings_mau_chu)) {
-                AppSegmentedTabs(
-                    options = WidgetTextColorValue.entries.map { stringResource(textColorTitle(it)) },
-                    selectedIndex = state.textColor.ordinal,
-                    onSelect = { onIntent(WidgetSettingsIntent.SelectTextColor(WidgetTextColorValue.entries[it])) },
-                )
+            if (!state.isIos) {
+                SettingsSection(title = stringResource(Res.string.widget_settings_mau_chu)) {
+                    AppSegmentedTabs(
+                        options = WidgetTextColorValue.entries.map { stringResource(textColorTitle(it)) },
+                        selectedIndex = state.textColor.ordinal,
+                        onSelect = { onIntent(WidgetSettingsIntent.SelectTextColor(WidgetTextColorValue.entries[it])) },
+                    )
+                }
             }
             SettingsSection(title = stringResource(Res.string.widget_settings_co_chu)) {
                 AppSegmentedTabs(
@@ -253,9 +248,7 @@ fun WidgetSettingsContent(
                 onAction = { onIntent(WidgetSettingsIntent.DismissHowTo) },
             )
             AppWidgetHowTo(
-                selectedIndex = state.howToPlatformIndex,
-                onSelect = { onIntent(WidgetSettingsIntent.SelectHowToPlatform(it)) },
-                steps = howToSteps(state.howToPlatformIndex),
+                steps = howToSteps(state.isIos),
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
@@ -279,17 +272,17 @@ private fun targetTitle(target: CountdownTargetUiModel): String = when (target.k
 }
 
 @Composable
-private fun howToSteps(platformIndex: Int): List<String> = if (platformIndex == 0) {
-    listOf(
-        stringResource(Res.string.widget_settings_android_buoc_1),
-        stringResource(Res.string.widget_settings_android_buoc_2),
-        stringResource(Res.string.widget_settings_android_buoc_3),
-    )
-} else {
+private fun howToSteps(isIos: Boolean): List<String> = if (isIos) {
     listOf(
         stringResource(Res.string.widget_settings_iphone_buoc_1),
         stringResource(Res.string.widget_settings_iphone_buoc_2),
         stringResource(Res.string.widget_settings_iphone_buoc_3),
+    )
+} else {
+    listOf(
+        stringResource(Res.string.widget_settings_android_buoc_1),
+        stringResource(Res.string.widget_settings_android_buoc_2),
+        stringResource(Res.string.widget_settings_android_buoc_3),
     )
 }
 
@@ -323,6 +316,18 @@ private fun textSizeTitle(value: WidgetTextSizeValue): StringResource = when (va
 @Composable
 private fun WidgetSettingsContentPreview() {
     Theme(isDark = false) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender()), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1060)
+@Composable
+private fun WidgetSettingsContentIosPreview() {
+    Theme(isDark = false) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender(), isIos = true), onIntent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 1060)
+@Composable
+private fun WidgetSettingsContentIosDarkPreview() {
+    Theme(isDark = true) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender(), isIos = true), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1060)
@@ -396,9 +401,10 @@ private fun previewRender() = WidgetRender(
                 isToday = day == 8,
                 isMoonDay = day == 9 || day == 23,
                 hasMark = day == 16,
+                hasAnniversary = day == 16,
             )
         },
     ),
-    countdown = WidgetCountdownRender(title = "Giỗ bà nội", daysLeft = 8, lunarDate = "8/11", solarDate = "Thứ Tư 16/12"),
+    countdown = WidgetCountdownRender(kind = WidgetRender.COUNTDOWN_MEMORIAL, title = "Giỗ bà nội", daysLeft = 8, lunarDate = "8/11", solarDate = "Thứ Tư 16/12"),
 )
 

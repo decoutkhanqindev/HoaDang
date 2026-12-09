@@ -40,8 +40,8 @@ class CompositeScenarioTest {
     }
 
     @Test
-    fun `widget how to switches platform tabs`() = runComposeUiTest {
-        widgetHowToTabsScenario()
+    fun `widget how to displays steps`() = runComposeUiTest {
+        widgetHowToStepsScenario()
     }
 
     @Test

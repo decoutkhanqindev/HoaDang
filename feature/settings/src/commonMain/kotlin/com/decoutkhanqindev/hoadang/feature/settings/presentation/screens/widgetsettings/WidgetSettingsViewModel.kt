@@ -43,7 +43,7 @@ class WidgetSettingsViewModel(
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<WidgetSettingsState, WidgetSettingsIntent, WidgetSettingsEffect>(
-    WidgetSettingsState(isIos = appInfoManager.isIos, howToPlatformIndex = if (appInfoManager.isIos) 1 else 0),
+    WidgetSettingsState(isIos = appInfoManager.isIos),
 ) {
 
     private var settings: WidgetSettings? = null
@@ -65,7 +65,6 @@ class WidgetSettingsViewModel(
         is WidgetSettingsIntent.SelectCountdownTarget -> changeSettings(isSnapshotRebuilt = true) { copy(countdownTarget = intent.id) }
         WidgetSettingsIntent.ShowHowTo -> updateState { copy(showHowTo = true) }
         WidgetSettingsIntent.DismissHowTo -> updateState { copy(showHowTo = false) }
-        is WidgetSettingsIntent.SelectHowToPlatform -> updateState { copy(howToPlatformIndex = intent.index) }
         WidgetSettingsIntent.NavigateBack -> sendEffect(WidgetSettingsEffect.NavigateBack)
     }
 

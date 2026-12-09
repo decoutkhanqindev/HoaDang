@@ -63,6 +63,7 @@ val featureSettingsModule = module {
             importBackupUseCase = get(),
             recordBackupExportUseCase = get(),
             fileTransferManager = get(),
+            appInfoManager = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

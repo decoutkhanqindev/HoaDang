@@ -137,7 +137,7 @@ Quy ước chung (rule `compose-ui.md`): tham số tuỳ chọn đầu tiên là
 | `AppReaderSettingsSheet` | `(isVisible, fontStep, background, lineSpacing, isKeepScreenOn, onFontStepChange, onBackgroundSelect, onLineSpacingSelect, onKeepScreenOnChange, onDismiss)` | Sheet 6.2 (flow-06), lớp tối 0,2 | Áp ngay | Ô nền `Role.RadioButton` |
 | `AppReportTypoSheet` | `(isVisible, excerpt, sourceLine, note, onNoteChange, codeLine, onSendEmail, onSendForm, onDismiss)` | Sheet 6.6 (flow-06) | | |
 | `AppReaderMoreSheet` | `(isVisible, shareLabel, onShare, onReport, onDismiss)` | Sheet "Thêm" 2 hàng (flow-06 quyết định 1) | | |
-| `AppWidgetHowTo` | `(selectedPlatform, onSelectPlatform, steps, modifier)` | Khung "Android / iPhone" + 3 bước có số (1.6, flow-01) | | Nút chuyển `Role.Tab` |
+| `AppWidgetHowTo` | `(steps, modifier)` | Thẻ kính 3 bước có số của máy đang dùng (1.6, 11.1; flow-01 quyết định 8) | | |
 | `AppSoundPickerSheet` | `(isVisible, title, options, selectedId, onSelect, onPreview, onDismiss)` | Sheet 9.3 (flow-09): hàng chọn một + nút tròn 44 "Nghe thử" | Chọn thì phát thử | Hàng `Role.RadioButton`, nút nghe thử có nhãn riêng |
 | `AppReminderSheet` | `(isVisible, title, daysBefore, time, isEveningEnabled: Boolean?, eveningLine, summary, onDaysChange, onTimeChange, onToggleEvening, onConfirm, onDismiss)` | Sheet 4.6 (flow-04); `isEveningEnabled == null` thì ẩn hàng chiều hôm trước (sự kiện) | Stepper giữ để lặp | Nút "Bớt", "Thêm"; chip đọc "Trước N ngày" |
 

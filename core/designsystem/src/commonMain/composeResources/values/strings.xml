@@ -73,8 +73,6 @@
     <string name="report_typo_note_placeholder">Ví dụ: chữ “khổ ách” bị in thành “khổ ác”</string>
     <string name="report_typo_send_email">Gửi email</string>
     <string name="report_typo_send_form">Biểu mẫu</string>
-    <string name="widget_howto_android">Android</string>
-    <string name="widget_howto_iphone">iPhone</string>
     <string name="sound_picker_preview">Nghe thử %1$s</string>
     <string name="sound_picker_hint">Chạm nút tròn để nghe thử</string>
     <string name="share_sheet_share">Chia sẻ</string>
