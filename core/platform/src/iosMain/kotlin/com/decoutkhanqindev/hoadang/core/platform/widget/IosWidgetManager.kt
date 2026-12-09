@@ -127,12 +127,13 @@ private fun WidgetMonthRender.toJson(): Map<String, Any> = mapOf(
             "isInMonth" to cell.isInMonth,
             "isToday" to cell.isToday,
             "isMoonDay" to cell.isMoonDay,
-            "hasMark" to cell.hasMark,
+            "hasAnniversary" to cell.hasAnniversary,
         )
     },
 )
 
 private fun WidgetCountdownRender.toJson(): Map<String, Any> = listOfNotNull(
+    "kind" to kind,
     "title" to title,
     "daysLeft" to daysLeft,
     lunarDate?.let { "lunarDate" to it },

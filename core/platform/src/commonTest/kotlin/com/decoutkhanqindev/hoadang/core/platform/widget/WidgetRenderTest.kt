@@ -157,6 +157,44 @@ class WidgetRenderTest {
     }
 
     @Test
+    fun `countdown kind follows its target`() {
+        val today = LocalDate(2026, 12, 8)
+        fun kindOf(target: NotificationTarget) = snapshotWithCountdown(today, WidgetCountdown("Mốc", today, 0, target))
+            .toWidgetRender(WidgetRender.TYPE_COUNTDOWN, today)
+            .countdown?.kind
+
+        assertEquals(WidgetRender.COUNTDOWN_MEMORIAL, kindOf(NotificationTarget.Memorial(1)))
+        assertEquals(WidgetRender.COUNTDOWN_FESTIVAL, kindOf(NotificationTarget.Festival("tet")))
+        assertEquals(WidgetRender.COUNTDOWN_EVENT, kindOf(NotificationTarget.PersonalEvent(1)))
+        assertEquals(WidgetRender.COUNTDOWN_MOON_NEW, kindOf(NotificationTarget.Prayer(null, today)))
+    }
+
+    @Test
+    fun `countdown to a full moon day uses the full moon kind`() {
+        val today = LocalDate(2026, 12, 8)
+        val fullMoon = LocalDate(2026, 12, 23)
+        val days = listOf(
+            widgetDay(today, LunarDate(30, 10, 2026, false), CanChi(Can.BINH, Chi.TIGER)),
+            widgetDay(fullMoon, LunarDate(15, 11, 2026, false), CanChi(Can.BINH, Chi.TIGER)),
+        )
+        val snapshot = snapshotWithDays(today, days)
+            .copy(countdown = WidgetCountdown("Rằm", fullMoon, 15, NotificationTarget.Prayer(null, fullMoon)))
+
+        assertEquals(WidgetRender.COUNTDOWN_MOON_FULL, snapshot.toWidgetRender(WidgetRender.TYPE_COUNTDOWN, today).countdown?.kind)
+    }
+
+    @Test
+    fun `month cell keeps anniversary apart from occasion`() {
+        val grid = monthGrid(2026, 12, listOf(LocalDate(2026, 12, 16), LocalDate(2026, 12, 24)))
+        val cells = grid.cells.mapIndexed { index, cell -> cell.copy(hasAnniversary = index == 0, hasOccasion = index == 1) }
+        val snapshot = snapshotWithMonths(LocalDate(2026, 12, 8), listOf(grid.copy(cells = cells)))
+        val render = snapshot.toWidgetRender(WidgetRender.TYPE_MONTH, LocalDate(2026, 12, 8))
+
+        assertEquals(listOf(true, false), render.month?.cells?.map { it.hasAnniversary })
+        assertEquals(listOf(true, true), render.month?.cells?.map { it.hasMark })
+    }
+
+    @Test
     fun `widgetDates returns dates from today to end of last month`() {
         val day1 = widgetDay(LocalDate(2026, 12, 8), LunarDate(30, 10, 2026, false), CanChi(Can.BINH, Chi.TIGER))
         val day2 = widgetDay(LocalDate(2026, 12, 9), LunarDate(1, 11, 2026, false), CanChi(Can.DINH, Chi.CAT))

@@ -5,36 +5,37 @@ struct WidgetPalette {
     let text: Color
     let muted: Color
     let primary: Color
+    let primaryLight: Color
+    let primaryDeep: Color
     let accent: Color
+    let accentDeep: Color
+    let onPrimary: Color
+    let line: Color
 
-    static func of(_ style: WidgetStyle, scheme: ColorScheme) -> WidgetPalette {
-        switch style.textColor {
-        case "light":
-            return WidgetPalette(text: WidgetColor.lightText, muted: WidgetColor.lightMuted, primary: WidgetColor.lightPrimary, accent: WidgetColor.lightAccent)
-        case "dark":
-            return WidgetPalette(text: WidgetColor.darkText, muted: WidgetColor.darkMuted, primary: WidgetColor.darkPrimary, accent: WidgetColor.darkAccent)
-        default:
-            return scheme == .dark
-                ? WidgetPalette(text: WidgetColor.lightText, muted: WidgetColor.lightMuted, primary: WidgetColor.lightPrimary, accent: WidgetColor.lightAccent)
-                : WidgetPalette(text: WidgetColor.darkText, muted: WidgetColor.darkMuted, primary: WidgetColor.darkPrimary, accent: WidgetColor.darkAccent)
-        }
-    }
-}
-
-enum WidgetColor {
-    static let lightText = Color(hex: 0xEAF0F8)
-    static let lightMuted = Color(hex: 0x9CA8BB)
-    static let lightPrimary = Color(hex: 0xC3D5F7)
-    static let lightAccent = Color(hex: 0xF7A49D)
-    static let darkText = Color(hex: 0x161B26)
-    static let darkMuted = Color(hex: 0x4E5768)
-    static let darkPrimary = Color(hex: 0x163B78)
-    static let darkAccent = Color(hex: 0xA6211E)
-    static let todayDay = Color(hex: 0x1F4E9E)
-    static let todayNight = Color(hex: 0x86AAEE)
-
-    static func today(scheme: ColorScheme) -> Color {
-        scheme == .dark ? todayNight : todayDay
+    static func of(scheme: ColorScheme) -> WidgetPalette {
+        scheme == .dark
+            ? WidgetPalette(
+                text: Color(hex: 0xEAF0F8),
+                muted: Color(hex: 0x9CA8BB),
+                primary: Color(hex: 0x86AAEE),
+                primaryLight: Color(hex: 0xA9C3F4),
+                primaryDeep: Color(hex: 0xC3D5F7),
+                accent: Color(hex: 0xF2867E),
+                accentDeep: Color(hex: 0xF7A49D),
+                onPrimary: Color(hex: 0x0E1522),
+                line: Color.white.opacity(0.1)
+            )
+            : WidgetPalette(
+                text: Color(hex: 0x161B26),
+                muted: Color(hex: 0x4E5768),
+                primary: Color(hex: 0x1F4E9E),
+                primaryLight: Color(hex: 0x4A74BD),
+                primaryDeep: Color(hex: 0x163B78),
+                accent: Color(hex: 0xC62828),
+                accentDeep: Color(hex: 0xA6211E),
+                onPrimary: Color.white,
+                line: Color(hex: 0x1F4E9E).opacity(0.14)
+            )
     }
 }
 
@@ -49,8 +50,31 @@ extension Color {
 }
 
 extension Text {
-    func widgetFont(_ size: Double, scale: Double, isBold: Bool = false) -> Text {
-        font(.system(size: size * scale, weight: isBold ? .bold : .medium))
+    func number(_ size: Double, scale: Double, tracking: Double = 0) -> Text {
+        font(.custom("ArchivoExtraCondensed-ExtraBold", fixedSize: size * scale)).tracking(size * scale * tracking)
+    }
+
+    func body(_ size: Double, _ weight: Font.Weight, scale: Double, tracking: Double = 0) -> Text {
+        let name = switch weight {
+        case .bold: "Archivo-Bold"
+        case .semibold: "Archivo-SemiBold"
+        default: "Archivo-Medium"
+        }
+        return font(.custom(name, fixedSize: size * scale)).tracking(size * scale * tracking)
+    }
+}
+
+struct WidgetIcon: View {
+    let name: String
+    let size: Double
+    let color: Color
+
+    var body: some View {
+        Image(name)
+            .resizable()
+            .renderingMode(.template)
+            .frame(width: size, height: size)
+            .foregroundColor(color)
     }
 }
 
@@ -62,17 +86,34 @@ struct WidgetSurface<Content: View>: View {
     var body: some View {
         Group {
             if let item = entry.item, let style = entry.style {
-                content(item, style, WidgetPalette.of(style, scheme: scheme))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .containerBackground(.background, for: .widget)
+                content(item, style, WidgetPalette.of(scheme: scheme))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 Text("Mở Hoa Đăng để xem lịch")
-                    .font(.system(size: 13, weight: .medium))
+                    .body(13, .medium, scale: 1)
                     .multilineTextAlignment(.center)
+                    .padding(16)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .containerBackground(.background, for: .widget)
             }
         }
+        .containerBackground(.background, for: .widget)
+        .widgetURL(entry.launchURL)
+    }
+}
+
+struct LockSurface<Content: View>: View {
+    let entry: HoaDangEntry
+    @ViewBuilder let content: (WidgetDay) -> Content
+
+    var body: some View {
+        Group {
+            if let day = entry.item?.day {
+                content(day)
+            } else {
+                Text("Mở Hoa Đăng")
+            }
+        }
+        .containerBackground(.clear, for: .widget)
         .widgetURL(entry.launchURL)
     }
 }

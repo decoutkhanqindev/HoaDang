@@ -104,6 +104,7 @@ class IosWidgetManagerTest {
         assertTrue(text.contains("\"version\":1"))
         assertTrue(text.contains("\"isInMonth\":1"), text.substringAfter("cells").take(250))
         assertTrue(text.contains("\"isQuoteLine\":0"), text.takeLast(400))
+        assertTrue(text.contains("\"hasAnniversary\":0"), text.substringAfter("cells").take(250))
         assertEquals(1, reloadCount)
         url?.let { NSFileManager.defaultManager.removeItemAtURL(it, null) }
     }

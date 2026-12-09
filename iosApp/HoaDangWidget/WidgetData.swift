@@ -16,22 +16,16 @@ struct WidgetItem: Decodable {
 }
 
 struct WidgetStyle: Decodable {
-    let background: String
-    let opacity: Double
-    let textColor: String
     let textScale: Double
     let isEventLineVisible: Bool
     let isQuoteLine: Bool
 
     enum CodingKeys: String, CodingKey {
-        case background, opacity, textColor, textScale, isEventLineVisible, isQuoteLine
+        case textScale, isEventLineVisible, isQuoteLine
     }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        background = try container.decode(String.self, forKey: .background)
-        opacity = try container.decode(Double.self, forKey: .opacity)
-        textColor = try container.decode(String.self, forKey: .textColor)
         textScale = try container.decode(Double.self, forKey: .textScale)
         isEventLineVisible = try container.decodeFlag(.isEventLineVisible)
         isQuoteLine = try container.decodeFlag(.isQuoteLine)
@@ -67,10 +61,10 @@ struct WidgetCell: Decodable, Hashable {
     let isInMonth: Bool
     let isToday: Bool
     let isMoonDay: Bool
-    let hasMark: Bool
+    let hasAnniversary: Bool
 
     enum CodingKeys: String, CodingKey {
-        case solarDay, lunarDay, isInMonth, isToday, isMoonDay, hasMark
+        case solarDay, lunarDay, isInMonth, isToday, isMoonDay, hasAnniversary
     }
 
     init(from decoder: Decoder) throws {
@@ -80,7 +74,7 @@ struct WidgetCell: Decodable, Hashable {
         isInMonth = try container.decodeFlag(.isInMonth)
         isToday = try container.decodeFlag(.isToday)
         isMoonDay = try container.decodeFlag(.isMoonDay)
-        hasMark = try container.decodeFlag(.hasMark)
+        hasAnniversary = try container.decodeFlag(.hasAnniversary)
     }
 }
 
@@ -92,6 +86,7 @@ extension KeyedDecodingContainer {
 }
 
 struct WidgetCountdown: Decodable {
+    let kind: String
     let title: String
     let daysLeft: Int
     let lunarDate: String?
@@ -103,6 +98,8 @@ enum WidgetKind {
     static let dayWide = "day_wide"
     static let month = "month"
     static let countdown = "countdown"
+    static let lockInline = "lock_inline"
+    static let lockRect = "lock_rect"
 }
 
 enum WidgetStore {
@@ -132,8 +129,9 @@ struct HoaDangEntry: TimelineEntry {
     let date: Date
     let item: WidgetItem?
     let kind: String
+    let source: String
 
-    var style: WidgetStyle? { item?.styles[kind] }
+    var style: WidgetStyle? { item?.styles[source] }
 
     var launchURL: URL? {
         var components = URLComponents()
@@ -141,7 +139,7 @@ struct HoaDangEntry: TimelineEntry {
         components.host = "widget"
         components.queryItems = [
             URLQueryItem(name: "type", value: kind),
-            URLQueryItem(name: "target", value: item?.launches[kind]),
+            URLQueryItem(name: "target", value: item?.launches[source]),
         ]
         return components.url
     }
@@ -149,20 +147,25 @@ struct HoaDangEntry: TimelineEntry {
 
 struct HoaDangProvider: TimelineProvider {
     let kind: String
+    var source: String? = nil
+
+    private func entry(_ date: Date, _ item: WidgetItem?) -> HoaDangEntry {
+        HoaDangEntry(date: date, item: item, kind: kind, source: source ?? kind)
+    }
 
     func placeholder(in context: Context) -> HoaDangEntry {
-        HoaDangEntry(date: .now, item: WidgetStore.load()?.entries.first, kind: kind)
+        entry(.now, WidgetStore.load()?.entries.first)
     }
 
     func getSnapshot(in context: Context, completion: @escaping (HoaDangEntry) -> Void) {
-        completion(currentEntries().first ?? HoaDangEntry(date: .now, item: nil, kind: kind))
+        completion(currentEntries().first ?? entry(.now, nil))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<HoaDangEntry>) -> Void) {
         let entries = currentEntries()
         if entries.isEmpty {
             let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: .now)) ?? .now
-            completion(Timeline(entries: [HoaDangEntry(date: .now, item: nil, kind: kind)], policy: .after(tomorrow)))
+            completion(Timeline(entries: [entry(.now, nil)], policy: .after(tomorrow)))
         } else {
             completion(Timeline(entries: entries, policy: .atEnd))
         }
@@ -172,7 +175,7 @@ struct HoaDangProvider: TimelineProvider {
         let today = Calendar.current.startOfDay(for: .now)
         let entries = (WidgetStore.load()?.entries ?? []).compactMap { item -> HoaDangEntry? in
             guard let date = WidgetStore.startOfDay(item.date) else { return nil }
-            return HoaDangEntry(date: date, item: item, kind: kind)
+            return entry(date, item)
         }
         let current = entries.last { $0.date <= today }
         return (current.map { [$0] } ?? []) + entries.filter { $0.date > today }

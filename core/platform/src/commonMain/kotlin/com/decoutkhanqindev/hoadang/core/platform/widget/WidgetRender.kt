@@ -8,6 +8,7 @@ import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.domain.model.MonthGrid
+import com.decoutkhanqindev.hoadang.core.domain.model.NotificationTarget
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetCountdown
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetDay
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
@@ -30,6 +31,11 @@ data class WidgetRender(
         val TYPES = listOf(TYPE_DAY_SMALL, TYPE_DAY_WIDE, TYPE_MONTH, TYPE_COUNTDOWN)
         const val WIDE_MODE_QUOTE = "quote"
         const val FULL_MOON_DAY = 15
+        const val COUNTDOWN_MEMORIAL = "memorial"
+        const val COUNTDOWN_FESTIVAL = "festival"
+        const val COUNTDOWN_MOON_NEW = "moon_new"
+        const val COUNTDOWN_MOON_FULL = "moon_full"
+        const val COUNTDOWN_EVENT = "event"
         val DEFAULT_STYLE = WidgetStyle(
             background = "glass",
             opacity = 0.6f,
@@ -80,9 +86,11 @@ data class WidgetCellRender(
     val isToday: Boolean,
     val isMoonDay: Boolean,
     val hasMark: Boolean,
+    val hasAnniversary: Boolean,
 )
 
 data class WidgetCountdownRender(
+    val kind: String,
     val title: String,
     val daysLeft: Int,
     val lunarDate: String?,
@@ -148,6 +156,7 @@ private fun MonthGrid.toRender(date: LocalDate): WidgetMonthRender = WidgetMonth
             isToday = cell.day.date == date,
             isMoonDay = lunar.day == 1 || lunar.day == WidgetRender.FULL_MOON_DAY,
             hasMark = cell.hasAnniversary || cell.hasOccasion,
+            hasAnniversary = cell.hasAnniversary,
         )
     },
 )
@@ -156,6 +165,12 @@ private fun WidgetCountdown.toRender(snapshot: WidgetSnapshot, date: LocalDate):
     val lunar = snapshot.days.firstOrNull { it.day.date == this.date }?.day?.lunar
     val daysRemaining = date.daysUntil(this.date)
     return WidgetCountdownRender(
+        kind = when (target) {
+            is NotificationTarget.Memorial -> WidgetRender.COUNTDOWN_MEMORIAL
+            is NotificationTarget.Festival -> WidgetRender.COUNTDOWN_FESTIVAL
+            is NotificationTarget.Prayer -> if (lunar?.day == WidgetRender.FULL_MOON_DAY) WidgetRender.COUNTDOWN_MOON_FULL else WidgetRender.COUNTDOWN_MOON_NEW
+            is NotificationTarget.PersonalEvent -> WidgetRender.COUNTDOWN_EVENT
+        },
         title = title,
         daysLeft = daysRemaining,
         lunarDate = lunar?.let { lunarDayMonth(it.day, it.month, it.isLeapMonth) },

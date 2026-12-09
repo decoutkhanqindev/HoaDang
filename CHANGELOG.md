@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### M-iOS (máy văn phòng): widget iOS theo bản vẽ 11.3
+
+- 4 widget màn hình chính dùng phông Archivo, icon và màu của app như bản vẽ 11.3 (dải đầu tờ lịch, giờ hoàng đạo có icon, lưới tháng có dấu mùng 1 / rằm / giỗ, icon đếm ngược theo loại mốc); thêm 2 widget màn hình khoá (dòng trên giờ, ô chữ nhật). Chi tiết: `plans/build-log.md` dòng "M-iOS widget 11.3".
+
 ### Chỉ hiện tuỳ chọn của hệ điều hành đang chạy
 
 - Bỏ khung chọn "Android / iPhone" ở hướng dẫn thêm widget (1.6, 11.1); 11.1 trên iPhone không còn "Màu chữ" và câu nhắc Android; sheet chọn tiếng (7.4) chỉ hiện "Vẫn kêu khi gạt im lặng" trên iPhone; 10.6 ghi đúng Sao lưu của Google hoặc iCloud. Bản vẽ, ảnh màn, spec cập nhật theo. Chi tiết: `plans/build-log.md` dòng "Chỉ hiện đúng hệ điều hành".
