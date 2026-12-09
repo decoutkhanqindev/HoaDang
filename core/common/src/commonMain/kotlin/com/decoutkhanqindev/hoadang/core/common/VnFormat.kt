@@ -58,6 +58,8 @@ fun daysLeft(n: Int): String = when (n) {
     else -> "còn $n ngày"
 }
 
+fun anniversaryTitle(name: String): String = "Giỗ $name"
+
 fun time24(time: LocalTime): String =
     "${time.hour.toString().padStart(2, '0')}:${time.minute.toString().padStart(2, '0')}"
 

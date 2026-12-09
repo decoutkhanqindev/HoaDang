@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Gọi người đã khuất theo quan hệ
+
+- Thông báo nhắc, widget, danh sách Sắp tới và mốc đếm ngược gọi "giỗ bà nội", "giỗ cha"… như bản vẽ thay vì họ tên; quan hệ "Khác" dùng tên tự đặt. Văn khấn vẫn điền họ tên. Chi tiết: `plans/build-log.md` dòng "Gọi người đã khuất theo quan hệ".
+
 ### Widget cập nhật ngay khi đổi ngày giỗ, sự kiện
 
 - Thêm, sửa, xoá, khôi phục ngày giỗ hoặc sự kiện riêng giờ ghi lại dữ liệu widget ngay (trước đây chờ mở lại app hoặc qua nửa đêm), cả Android và iPhone. Chi tiết: `plans/build-log.md` dòng "Widget cập nhật khi đổi giỗ / sự kiện".

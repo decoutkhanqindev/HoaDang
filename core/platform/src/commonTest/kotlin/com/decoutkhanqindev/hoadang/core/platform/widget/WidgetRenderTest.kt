@@ -242,6 +242,25 @@ class WidgetRenderTest {
         assertEquals(listOf(LocalDate(2027, 1, 31)), snapshot.widgetDates())
     }
 
+    @Test
+    fun `eventLine uses anniversaryTitle for ANNIVERSARY kind`() {
+        val items = listOf(
+            com.decoutkhanqindev.hoadang.core.domain.model.UpcomingItem(
+                kind = com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind.ANNIVERSARY,
+                date = LocalDate(2026, 12, 16),
+                title = "bà nội",
+                subtitle = "",
+                targetId = "1",
+            )
+        )
+        val day = widgetDay(LocalDate(2026, 12, 8), LunarDate(30, 10, 2026, false), CanChi(Can.BINH, Chi.TIGER))
+            .copy(items = items)
+        val snapshot = snapshotWithDays(LocalDate(2026, 12, 8), listOf(day))
+        val render = snapshot.toWidgetRender(WidgetRender.TYPE_DAY_WIDE, LocalDate(2026, 12, 8))
+
+        assertEquals("còn 8 ngày · Giỗ bà nội", render.day?.eventLine)
+    }
+
     private fun widgetDay(date: LocalDate, lunar: LunarDate, dayCanChi: CanChi): WidgetDay = WidgetDay(
         day = com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay(
             date = date,

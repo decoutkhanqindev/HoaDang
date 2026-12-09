@@ -162,7 +162,7 @@ object ReminderPlanner {
                     kind = NotificationKind.ANNIVERSARY,
                     date = d,
                     lunar = LunarCalendar.toLunar(d),
-                    name = deceased.fullName,
+                    name = deceased.callName,
                     daysBefore = reminder.daysBefore,
                     target = NotificationTarget.Memorial(deceased.id)
                 ))
@@ -174,7 +174,7 @@ object ReminderPlanner {
                         kind = NotificationKind.ANNIVERSARY_EVENING,
                         date = d,
                         lunar = LunarCalendar.toLunar(d),
-                        name = deceased.fullName,
+                        name = deceased.callName,
                         daysBefore = 1,
                         target = NotificationTarget.Memorial(deceased.id)
                     ))

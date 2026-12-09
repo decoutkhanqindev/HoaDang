@@ -21,7 +21,7 @@ class GetCountdownTargetsUseCase(
                 CountdownTarget(
                     id = BuildWidgetSnapshotUseCase.DECEASED_PREFIX + person.id,
                     kind = CountdownTargetKind.DECEASED,
-                    title = person.fullName,
+                    title = person.callName,
                 ),
             )
         }

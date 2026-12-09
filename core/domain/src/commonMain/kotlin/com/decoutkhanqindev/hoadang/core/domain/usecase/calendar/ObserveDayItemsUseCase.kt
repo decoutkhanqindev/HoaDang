@@ -46,7 +46,7 @@ class ObserveDayItemsUseCase(
                         items.add(UpcomingItem(
                             kind = UpcomingKind.ANNIVERSARY,
                             date = date,
-                            title = deceased.fullName,
+                            title = deceased.callName,
                             subtitle = lunarDateText(nextLunar.day, nextLunar.month, nextLunar.isLeapMonth),
                             targetId = deceased.id.toString()
                         ))

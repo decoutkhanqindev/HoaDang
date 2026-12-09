@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.domain.usecase.widget
 
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.common.anniversaryTitle
 import com.decoutkhanqindev.hoadang.core.common.lunarDayName
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
@@ -82,7 +83,7 @@ class BuildWidgetSnapshotUseCase(
     private fun anniversaryCountdown(deceased: Deceased, today: LocalDate, rules: AnniversaryRules): WidgetCountdown? {
         val anniversary = nextAnniversary(deceased, today, rules) ?: return null
         return WidgetCountdown(
-            title = deceased.fullName,
+            title = anniversaryTitle(deceased.callName),
             date = anniversary.nextDate,
             daysLeft = anniversary.daysLeft,
             target = NotificationTarget.Memorial(deceased.id),

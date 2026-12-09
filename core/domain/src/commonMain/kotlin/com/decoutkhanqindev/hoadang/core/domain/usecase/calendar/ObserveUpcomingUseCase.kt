@@ -81,7 +81,7 @@ class ObserveUpcomingUseCase(
                     UpcomingItem(
                         kind = UpcomingKind.ANNIVERSARY,
                         date = it.nextDate,
-                        title = it.deceased.fullName,
+                        title = it.deceased.callName,
                         subtitle = subtitleOf(it.nextLunar),
                         targetId = it.deceased.id.toString(),
                     )

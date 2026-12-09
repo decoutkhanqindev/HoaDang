@@ -572,6 +572,35 @@ class ReminderPlannerTest {
         assertTrue(result.any { it.target == NotificationTarget.Memorial(1L) })
     }
 
+    @Test
+    fun `anniversary notification uses callName not fullName`() {
+        val ongNoi = Deceased(
+            id = 1L,
+            fullName = "Nguyễn Văn Tên Đầy Đủ",
+            relation = Relation.PATERNAL_GRANDFATHER,
+            customRelation = null,
+            deathDate = LunarDate(8, 11, 1998, false),
+            photoPath = null,
+            note = null,
+            reminder = AnniversaryReminder()
+        )
+        val input = ReminderPlanInput(
+            now = LocalDateTime(LocalDate(2026, 12, 8), LocalTime(10, 0)),
+            settings = defaultSettings,
+            deceased = listOf(ongNoi),
+            events = emptyList(),
+            occasions = listOf(mung1, ram),
+            anniversaryRules = defaultRules,
+            limits = androidLimits,
+            bellMarkCount = 0
+        )
+        val result = ReminderPlanner.plan(input)
+
+        val anniversary = result.find { it.kind == NotificationKind.ANNIVERSARY }
+        assertNotNull(anniversary)
+        assertEquals("ông nội", anniversary.name)
+    }
+
     private fun List<PlannedNotification>.isSortedByAtAndPriority(): Boolean {
         for (i in 0 until size - 1) {
             val curr = this[i]

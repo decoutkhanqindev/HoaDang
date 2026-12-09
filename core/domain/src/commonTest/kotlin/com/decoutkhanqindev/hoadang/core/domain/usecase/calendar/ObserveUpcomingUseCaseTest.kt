@@ -71,7 +71,7 @@ class ObserveUpcomingUseCaseTest {
         val result = useCase()(today, 10, setOf(UpcomingKind.ANNIVERSARY)).first()
 
         assertEquals(
-            listOf(UpcomingItem(UpcomingKind.ANNIVERSARY, LocalDate(2027, 1, 7), "Người 2", "30 tháng 11", "2")),
+            listOf(UpcomingItem(UpcomingKind.ANNIVERSARY, LocalDate(2027, 1, 7), "bà nội", "30 tháng 11", "2")),
             result,
         )
     }

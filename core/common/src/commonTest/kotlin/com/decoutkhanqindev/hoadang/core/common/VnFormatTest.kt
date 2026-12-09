@@ -131,4 +131,11 @@ class VnFormatTest {
         assertEquals("10 tháng 4 nhuận", lunarDateText(10, 4, true))
         assertEquals("8 tháng 4 nhuận", lunarDateText(8, 4, true))
     }
+
+    @Test
+    fun `anniversaryTitle prefixes Giỗ before name`() {
+        assertEquals("Giỗ bà nội", anniversaryTitle("bà nội"))
+        assertEquals("Giỗ ông ngoại", anniversaryTitle("ông ngoại"))
+        assertEquals("Giỗ Nguyễn Văn A", anniversaryTitle("Nguyễn Văn A"))
+    }
 }

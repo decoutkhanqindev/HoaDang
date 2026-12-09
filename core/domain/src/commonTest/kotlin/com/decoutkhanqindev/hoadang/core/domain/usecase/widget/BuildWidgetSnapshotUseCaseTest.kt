@@ -53,7 +53,7 @@ class BuildWidgetSnapshotUseCaseTest {
     @Test
     fun `auto countdown picks the nearest anniversary`() = runTest {
         assertEquals(
-            WidgetCountdown("Nguyễn Thị Lan", LocalDate(2026, 12, 16), 8, NotificationTarget.Memorial(1)),
+            WidgetCountdown("Giỗ bà nội", LocalDate(2026, 12, 16), 8, NotificationTarget.Memorial(1)),
             countdownFor("auto"),
         )
     }

@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.platform.widget
 
+import com.decoutkhanqindev.hoadang.core.common.anniversaryTitle
 import com.decoutkhanqindev.hoadang.core.common.daysLeft
 import com.decoutkhanqindev.hoadang.core.common.dayMonth
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
@@ -9,6 +10,7 @@ import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.domain.model.MonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.NotificationTarget
+import com.decoutkhanqindev.hoadang.core.domain.model.UpcomingKind
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetCountdown
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetDay
 import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
@@ -137,7 +139,10 @@ private fun WidgetDay.toRender(snapshot: WidgetSnapshot, date: LocalDate): Widge
         dayCanChi = canChiName(day.dayCanChi),
         goodHours = goodHours.map(::chiName),
         quote = quote?.text,
-        eventLine = nextItem?.let { "${daysLeft(date.daysUntil(it.date))} · ${it.title}" },
+        eventLine = nextItem?.let {
+            val title = if (it.kind == UpcomingKind.ANNIVERSARY) anniversaryTitle(it.title) else it.title
+            "${daysLeft(date.daysUntil(it.date))} · $title"
+        },
     )
 }
 
