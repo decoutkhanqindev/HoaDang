@@ -108,13 +108,14 @@ class MemorialViewModelTest {
             val occasions = FakeOccasionRepository()
             val prayers = FakePrayerRepository(listOf(prayer("van_khan_gio_dau"), prayer("van_khan_gio_thuong")))
             val scheduler = FakeReminderScheduler()
+            val widgetUpdater = FakeWidgetUpdater()
             val viewModel = MemorialViewModel(
                 deceasedId = deceasedId,
                 observeMemorialUseCase = ObserveMemorialUseCase(deceased, content),
                 getAnniversaryPrayerUseCase = GetAnniversaryPrayerUseCase(content, prayers),
                 observeOfferingChecklistUseCase = ObserveOfferingChecklistUseCase(occasions),
                 toggleOfferingItemUseCase = ToggleOfferingItemUseCase(occasions),
-                saveDeceasedUseCase = SaveDeceasedUseCase(deceased, scheduler),
+                saveDeceasedUseCase = SaveDeceasedUseCase(deceased, scheduler, widgetUpdater),
                 portraitManager = FakePortraitManager(),
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
                 timeZone = { TimeZone.UTC },

@@ -9,4 +9,8 @@ class FakeWidgetUpdater : WidgetUpdater {
     override suspend fun refresh() {
         refreshCount++
     }
+
+    fun reset() {
+        refreshCount = 0
+    }
 }

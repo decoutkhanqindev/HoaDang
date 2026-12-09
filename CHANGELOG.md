@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 09/12/2026
 
+### Widget cập nhật ngay khi đổi ngày giỗ, sự kiện
+
+- Thêm, sửa, xoá, khôi phục ngày giỗ hoặc sự kiện riêng giờ ghi lại dữ liệu widget ngay (trước đây chờ mở lại app hoặc qua nửa đêm), cả Android và iPhone. Chi tiết: `plans/build-log.md` dòng "Widget cập nhật khi đổi giỗ / sự kiện".
+
 ### M-iOS (máy văn phòng): icon app và màn khởi động iOS
 
 - App iOS có icon (sáng, tối, tô màu) và màn khởi động tĩnh nền lịch + dấu app, nối sang màn chờ. Test iOS của cả 20 module đạt (850 test). Chi tiết: `plans/build-log.md` dòng "M-iOS icon, màn khởi động, kiểm".

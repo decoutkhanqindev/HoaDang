@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedSaveResult
 import com.decoutkhanqindev.hoadang.core.domain.model.Relation
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.repository.DeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.validation.DeceasedValidator
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedInput
@@ -13,6 +14,7 @@ import kotlinx.datetime.LocalDate
 class SaveDeceasedUseCase(
     private val deceasedRepository: DeceasedRepository,
     private val reminderScheduler: ReminderScheduler,
+    private val widgetUpdater: WidgetUpdater,
 ) {
     companion object {
         private const val MIN_DAYS_BEFORE = 1
@@ -48,6 +50,7 @@ class SaveDeceasedUseCase(
 
         val savedId = deceasedRepository.save(deceased)
         reminderScheduler.reschedule()
+        widgetUpdater.refresh()
         DeceasedSaveResult.Saved(savedId)
     }
 }

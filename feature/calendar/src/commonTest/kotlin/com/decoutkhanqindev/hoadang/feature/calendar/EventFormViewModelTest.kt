@@ -70,7 +70,7 @@ class EventFormViewModelTest {
             val viewModel = EventFormViewModel(
                 args = args,
                 getPersonalEventUseCase = GetPersonalEventUseCase(events),
-                savePersonalEventUseCase = SavePersonalEventUseCase(events, FakeReminderScheduler()),
+                savePersonalEventUseCase = SavePersonalEventUseCase(events, FakeReminderScheduler(), FakeWidgetUpdater()),
                 convertLunarToSolarUseCase = ConvertLunarToSolarUseCase(calendar),
                 convertSolarToLunarUseCase = ConvertSolarToLunarUseCase(calendar),
                 clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),

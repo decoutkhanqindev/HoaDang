@@ -5,12 +5,14 @@ import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEventSaveResult
 import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventRepository
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.validation.PersonalEventValidator
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEventInput
 
 class SavePersonalEventUseCase(
     private val personalEventRepository: PersonalEventRepository,
     private val reminderScheduler: ReminderScheduler,
+    private val widgetUpdater: WidgetUpdater,
 ) {
     companion object {
         private const val MIN_DAYS_BEFORE = 1
@@ -38,6 +40,7 @@ class SavePersonalEventUseCase(
 
         val savedId = personalEventRepository.save(event)
         reminderScheduler.reschedule()
+        widgetUpdater.refresh()
         PersonalEventSaveResult.Saved(savedId)
     }
 }

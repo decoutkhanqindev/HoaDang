@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.domain.fake.FakeDeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeOccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakePortraitStorage
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.fake.FakeWidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.fake.SampleData
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
@@ -17,14 +18,15 @@ class DeleteRestoreDeceasedUseCaseTest {
     private val occasionRepository = FakeOccasionRepository(SampleData.occasions)
     private val portraitStorage = FakePortraitStorage()
     private val reminderScheduler = FakeReminderScheduler()
+    private val widgetUpdater = FakeWidgetUpdater()
     private val contentRepository = FakeContentRepository(
         anniversaryRulesValue = SampleData.anniversaryRules
     )
     private val deleteUseCase = DeleteDeceasedUseCase(
-        deceasedRepository, occasionRepository, portraitStorage, reminderScheduler
+        deceasedRepository, occasionRepository, portraitStorage, reminderScheduler, widgetUpdater
     )
     private val restoreUseCase = RestoreDeceasedUseCase(
-        deceasedRepository, occasionRepository, portraitStorage, reminderScheduler
+        deceasedRepository, occasionRepository, portraitStorage, reminderScheduler, widgetUpdater
     )
 
     @Test
@@ -39,6 +41,7 @@ class DeleteRestoreDeceasedUseCaseTest {
         assertEquals("trash/1.jpg", result.trashPhotoPath)
         assertEquals(2, result.offeringChecks.size)
         assertEquals(1, reminderScheduler.rescheduleCount)
+        assertEquals(1, widgetUpdater.refreshCount)
 
         assertNull(deceasedRepository.get(1))
     }
@@ -52,10 +55,12 @@ class DeleteRestoreDeceasedUseCaseTest {
 
         reminderScheduler.reset()
         portraitStorage.reset()
+        widgetUpdater.reset()
 
         restoreUseCase(deleted).getOrThrow()
 
         assertEquals(1, reminderScheduler.rescheduleCount)
+        assertEquals(1, widgetUpdater.refreshCount)
         assertEquals(1, portraitStorage.restoreCount)
 
         val restored = deceasedRepository.get(1)

@@ -81,7 +81,7 @@ class DeceasedFormViewModelTest {
             val viewModel = DeceasedFormViewModel(
                 args = args,
                 getDeceasedUseCase = GetDeceasedUseCase(deceased),
-                saveDeceasedUseCase = SaveDeceasedUseCase(deceased, FakeReminderScheduler()),
+                saveDeceasedUseCase = SaveDeceasedUseCase(deceased, FakeReminderScheduler(), FakeWidgetUpdater()),
                 previewAnniversaryUseCase = PreviewAnniversaryUseCase(FakeContentRepository()),
                 convertLunarToSolarUseCase = ConvertLunarToSolarUseCase(calendar),
                 convertSolarToLunarUseCase = ConvertSolarToLunarUseCase(calendar),

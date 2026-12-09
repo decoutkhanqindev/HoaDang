@@ -43,6 +43,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.RecentPrayer
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
 import kotlinx.coroutines.flow.map
 import kotlin.time.Instant
 
@@ -223,6 +224,15 @@ class FakeReminderScheduler : ReminderScheduler {
 
     override suspend fun reschedule() {
         count++
+    }
+}
+
+class FakeWidgetUpdater : WidgetUpdater {
+    var refreshCount = 0
+        private set
+
+    override suspend fun refresh() {
+        refreshCount++
     }
 }
 

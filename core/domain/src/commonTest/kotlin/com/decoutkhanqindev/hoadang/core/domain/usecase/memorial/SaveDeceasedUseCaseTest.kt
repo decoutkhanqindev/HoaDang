@@ -3,12 +3,12 @@ package com.decoutkhanqindev.hoadang.core.domain.usecase.memorial
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeDeceasedRepository
 import com.decoutkhanqindev.hoadang.core.domain.fake.FakeReminderScheduler
+import com.decoutkhanqindev.hoadang.core.domain.fake.FakeWidgetUpdater
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedError
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedInput
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedSaveResult
 import com.decoutkhanqindev.hoadang.core.domain.model.Relation
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
@@ -19,7 +19,8 @@ import kotlin.test.assertTrue
 class SaveDeceasedUseCaseTest {
     private val deceasedRepository = FakeDeceasedRepository()
     private val reminderScheduler = FakeReminderScheduler()
-    private val useCase = SaveDeceasedUseCase(deceasedRepository, reminderScheduler)
+    private val widgetUpdater = FakeWidgetUpdater()
+    private val useCase = SaveDeceasedUseCase(deceasedRepository, reminderScheduler, widgetUpdater)
 
     @Test
     fun `T5 invalid input empty name returns Invalid`() = runTest {
@@ -41,6 +42,7 @@ class SaveDeceasedUseCaseTest {
         assertTrue(DeceasedError.FULL_NAME_MISSING in result.errors)
         assertEquals(0, deceasedRepository.saveCount)
         assertEquals(0, reminderScheduler.rescheduleCount)
+        assertEquals(0, widgetUpdater.refreshCount)
     }
 
     @Test
@@ -62,6 +64,7 @@ class SaveDeceasedUseCaseTest {
         assertIs<DeceasedSaveResult.Saved>(result)
         assertEquals(1L, result.id)
         assertEquals(1, reminderScheduler.rescheduleCount)
+        assertEquals(1, widgetUpdater.refreshCount)
 
         val saved = deceasedRepository.get(result.id)
         assertEquals("Nguyễn Thị Lan", saved?.fullName)
