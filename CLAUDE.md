@@ -28,6 +28,7 @@ báo lại.
 - Test một module: `./gradlew :<module>:allTests`; chạy riêng một class khi đang sửa
 - Kiểm rule: `bash tools/check-rules.sh` (phải ra 0 vi phạm)
 - Build, cài Android: `./gradlew :androidApp:assembleDebug`; iOS: mở `iosApp/` bằng Xcode
+- XCUITest iOS: `xcodebuild test -project iosApp/iosApp.xcodeproj -scheme iosApp -destination "platform=iOS Simulator,name=iPhone 17" -only-testing:iosAppUITests` (test-plan mục 4.3)
 - Build treo → `./gradlew --stop`. Báo thiếu resource dù file còn → `./gradlew --stop` rồi
   `./gradlew clean :androidApp:assembleDebug --no-configuration-cache`
 

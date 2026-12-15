@@ -90,7 +90,7 @@ Máy dựng tài liệu này không có Xcode. Compile phần Kotlin cho iOS (`:
 
 1. `./gradlew :shared:compileKotlinIosSimulatorArm64` và `allTests` của mọi module (gồm `iosSimulatorArm64Test`).
 2. Chạy `iosApp` trên simulator, đi hết 12 luồng theo journey; chụp màn chính của mỗi luồng, so với ảnh bản vẽ (`ui_compare.py --figma <ảnh bản vẽ> --preview <ảnh simulator>`; khổ iPhone khác 360 dp nên chỉ để soát lệch lớn).
-3. XCUITest: widget (thêm, đổi ngày lúc 0:00), thông báo (chạm mở đúng màn, nút "Tắt hôm nay"), PHPicker, bảng chia sẻ, chọn tệp sao lưu.
+3. XCUITest (target `iosAppUITests`, `iosApp/iosAppUITests/`; chạy: `xcodebuild test -project iosApp/iosApp.xcodeproj -scheme iosApp -destination "platform=iOS Simulator,name=iPhone 17" -only-testing:iosAppUITests`, dùng simulator khác máy đang dùng tay): XCUITest đọc được cây trợ năng của Compose (nhãn = chữ / `contentDescription`). Đã tự động (15/12/2026): tab Lễ Việt, bảng chia sẻ của trang dịp lễ (`ActivityListView`), hộp lưu tệp khi xuất sao lưu và hộp chọn tệp khi khôi phục (`Browse View (Picker)`, `DOCPicker.actionButton`), PHPicker ở form ngày giỗ rồi tới màn "Canh khung ảnh" (`photosView_content_scroll_view`, ảnh mẫu của simulator). Hộp hệ thống nhận theo định danh, không theo chữ (chữ đổi theo ngôn ngữ máy). Kiểm tay: widget (thêm, đổi ngày lúc 0:00) vì phải lái màn chỉnh của SpringBoard; thông báo (chạm mở đúng màn, nút "Tắt hôm nay") vì không có cách bắn thông báo trong vài giây (chuông ≥ 15 phút, hết giờ thiền ≥ một buổi).
 4. Máy thật iPhone: chuông khi khoá máy (8 giờ, PRD F11), gạt im lặng, trễ âm thanh, VoiceOver, Dynamic Type lớn nhất, giảm chuyển động.
 
 ## 5. Dữ liệu và đồng hồ mẫu

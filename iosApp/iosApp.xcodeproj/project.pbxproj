@@ -18,6 +18,13 @@
 			remoteGlobalIDString = 7A0000000000000000000017;
 			remoteInfo = HoaDangWidget;
 		};
+		7A0000000000000000000028 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A0000000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7A0000000000000000000008;
+			remoteInfo = iosApp;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -38,6 +45,7 @@
 		7A0000000000000000000001 /* HoaDang.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoaDang.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A0000000000000000000002 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		7A0000000000000000000014 /* HoaDangWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoaDangWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7A0000000000000000000022 /* iosAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -82,6 +90,15 @@
 			path = HoaDangWidget;
 			sourceTree = "<group>";
 		};
+		7A0000000000000000000023 /* iosAppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = iosAppUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +116,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A0000000000000000000026 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -108,6 +132,7 @@
 				7A0000000000000000000007 /* Configuration */,
 				7A0000000000000000000003 /* iosApp */,
 				7A0000000000000000000015 /* HoaDangWidget */,
+				7A0000000000000000000023 /* iosAppUITests */,
 				7A0000000000000000000006 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -117,6 +142,7 @@
 			children = (
 				7A0000000000000000000001 /* HoaDang.app */,
 				7A0000000000000000000014 /* HoaDangWidget.appex */,
+				7A0000000000000000000022 /* iosAppUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -179,6 +205,29 @@
 			productReference = 7A0000000000000000000014 /* HoaDangWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		7A0000000000000000000024 /* iosAppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A000000000000000000002A /* Build configuration list for PBXNativeTarget "iosAppUITests" */;
+			buildPhases = (
+				7A0000000000000000000025 /* Sources */,
+				7A0000000000000000000026 /* Frameworks */,
+				7A0000000000000000000027 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7A0000000000000000000029 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				7A0000000000000000000023 /* iosAppUITests */,
+			);
+			name = iosAppUITests;
+			packageProductDependencies = (
+			);
+			productName = iosAppUITests;
+			productReference = 7A0000000000000000000022 /* iosAppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -194,6 +243,10 @@
 					};
 					7A0000000000000000000017 = {
 						CreatedOnToolsVersion = 16.0;
+					};
+					7A0000000000000000000024 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 7A0000000000000000000008;
 					};
 				};
 			};
@@ -213,6 +266,7 @@
 			targets = (
 				7A0000000000000000000008 /* iosApp */,
 				7A0000000000000000000017 /* HoaDangWidget */,
+				7A0000000000000000000024 /* iosAppUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -226,6 +280,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		7A000000000000000000001A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A0000000000000000000027 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -271,6 +332,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7A0000000000000000000025 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -278,6 +346,11 @@
 			isa = PBXTargetDependency;
 			target = 7A0000000000000000000017 /* HoaDangWidget */;
 			targetProxy = 7A0000000000000000000020 /* PBXContainerItemProxy */;
+		};
+		7A0000000000000000000029 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7A0000000000000000000008 /* iosApp */;
+			targetProxy = 7A0000000000000000000028 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -465,6 +538,40 @@
 			};
 			name = Release;
 		};
+		7A000000000000000000002B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7A0000000000000000000002 /* Config.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(TEAM_ID)";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Debug;
+		};
+		7A000000000000000000002C /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7A0000000000000000000002 /* Config.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "$(TEAM_ID)";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = iosApp;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -491,6 +598,15 @@
 			buildConfigurations = (
 				7A000000000000000000001C /* Debug */,
 				7A000000000000000000001D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A000000000000000000002A /* Build configuration list for PBXNativeTarget "iosAppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A000000000000000000002B /* Debug */,
+				7A000000000000000000002C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

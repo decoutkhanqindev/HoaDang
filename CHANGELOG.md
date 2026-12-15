@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 15/12/2026
 
+### Kiểm tự động trên iPhone (XCUITest)
+
+- Thêm bộ kiểm giao diện tự động trên iPhone: mở tab, bảng chia sẻ, hộp lưu / chọn file sao lưu, chọn ảnh người đã khuất tới màn canh khung. Widget và thông báo vẫn kiểm tay. Chi tiết: `plans/build-log.md` dòng "M-iOS XCUITest".
+
 ### Tự thêm món sắm lễ ở trang ngày giỗ
 
 - Trang ngày giỗ cho thêm món riêng vào "Sắm lễ" như trang dịp lễ: món bạn thêm giữ cho mọi lần giỗ của người đó, đánh dấu được, xoá được (có hỏi lại). Ngày giỗ có bài văn khấn không kèm danh sách sắm lễ vẫn thêm được món. Xoá ngày giỗ rồi bấm "Hoàn tác" thì món tự thêm cũng trở lại. Chi tiết: `plans/build-log.md` dòng "Sắm lễ ngày giỗ: món tự thêm".
