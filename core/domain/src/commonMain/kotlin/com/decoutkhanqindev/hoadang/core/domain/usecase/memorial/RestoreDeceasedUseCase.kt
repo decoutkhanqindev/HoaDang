@@ -22,6 +22,7 @@ class RestoreDeceasedUseCase(
         val deceasedToRestore = deleted.deceased.copy(photoPath = photoPath)
         deceasedRepository.restore(deceasedToRestore)
         occasionRepository.restoreOfferingChecks(deleted.offeringChecks)
+        occasionRepository.restoreCustomOfferings(deleted.customOfferings)
         reminderScheduler.reschedule()
         widgetUpdater.refresh()
     }

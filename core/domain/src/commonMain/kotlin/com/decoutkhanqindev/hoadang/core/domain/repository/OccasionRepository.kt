@@ -24,4 +24,10 @@ interface OccasionRepository {
     suspend fun addCustomOffering(key: String, text: String)
 
     suspend fun removeCustomOffering(key: String, id: Long)
+
+    suspend fun customOfferingsOf(key: String): List<CustomOffering>
+
+    suspend fun deleteCustomOfferings(key: String)
+
+    suspend fun restoreCustomOfferings(offerings: List<CustomOffering>)
 }

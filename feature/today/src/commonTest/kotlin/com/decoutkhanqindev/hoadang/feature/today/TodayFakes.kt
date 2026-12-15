@@ -143,6 +143,12 @@ class FakeOccasionRepository : OccasionRepository {
 
     override suspend fun removeCustomOffering(key: String, id: Long) = Unit
 
+    override suspend fun customOfferingsOf(key: String): List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering> = emptyList()
+
+    override suspend fun deleteCustomOfferings(key: String) = Unit
+
+    override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
+
     private fun moonOccasion(id: String, day: Int, prayerId: String) = Occasion(
         id = id,
         name = id,

@@ -18,6 +18,7 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
@@ -180,6 +181,7 @@ class FakePortraitManager : PortraitManager {
 
 class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()) : OccasionRepository {
     val checks = MutableStateFlow<List<OfferingCheck>>(emptyList())
+    val customOfferings = MutableStateFlow<List<CustomOffering>>(emptyList())
 
     override suspend fun occasions(): List<Occasion> = occasions
 
@@ -203,12 +205,28 @@ class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()
         this.checks.value = this.checks.value + checks
     }
 
-    override fun customOfferings(key: String): kotlinx.coroutines.flow.Flow<List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>> =
-        kotlinx.coroutines.flow.flowOf(emptyList())
+    override fun customOfferings(key: String): Flow<List<CustomOffering>> =
+        customOfferings.map { list -> list.filter { it.key == key } }
 
-    override suspend fun addCustomOffering(key: String, text: String) = Unit
+    override suspend fun addCustomOffering(key: String, text: String) {
+        val id = (customOfferings.value.maxOfOrNull { it.id } ?: 0L) + 1
+        customOfferings.value = customOfferings.value + CustomOffering(id = id, key = key, text = text)
+    }
 
-    override suspend fun removeCustomOffering(key: String, id: Long) = Unit
+    override suspend fun removeCustomOffering(key: String, id: Long) {
+        customOfferings.value = customOfferings.value.filterNot { it.id == id }
+        checks.value = checks.value.filterNot { it.key == key && it.itemIndex == -id.toInt() }
+    }
+
+    override suspend fun customOfferingsOf(key: String): List<CustomOffering> = customOfferings.value.filter { it.key == key }
+
+    override suspend fun deleteCustomOfferings(key: String) {
+        customOfferings.value = customOfferings.value.filterNot { it.key == key }
+    }
+
+    override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) {
+        customOfferings.value = customOfferings.value + offerings
+    }
 }
 
 class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : PrayerRepository {

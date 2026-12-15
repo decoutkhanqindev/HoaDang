@@ -9,6 +9,10 @@ sealed interface MemorialEffect {
         data class NavigateBack(val isMissing: Boolean = false) : Page
     }
 
+    sealed interface Offering : MemorialEffect {
+        data object ShowMessage : Offering
+    }
+
     sealed interface Reminder : MemorialEffect {
         data object ShowMessage : Reminder
     }

@@ -960,7 +960,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 - Đầu trang: `AppPortraitFrame` 98 (thanh treo xanh, vòm 4:5) + cột phải: quan hệ (tiêu đề 28), họ tên, "Mất ngày 8 tháng 11 năm Mậu Dần (1998)" (`lunarFull` + năm dương), nhãn loại giỗ (`AppBadge` nhuộm đỏ "Giỗ thường · năm thứ 28").
 - Khối khắc (`AppGlass` kiểu khắc, bo 16): "NGÀY GIỖ NĂM NAY", "8 tháng 11 âm" (tiêu đề 25), "Thứ Tư, 16/12/2026"; triện 88 bên phải (số 46 + "ngày nữa", đỏ hay xanh theo cùng luật 4.1); vạch; hàng nhắc (icon chuông, "Nhắc trước 7 ngày lúc 9:00" / "và chiều hôm trước lúc 18:00", mũi tên) → 4.6.
 - `AppPrimaryButton` "Văn khấn giỗ thường" (icon `hd-scroll`; chữ theo loại: "Văn khấn giỗ đầu", "Văn khấn giỗ hết").
-- Khối "Sắm lễ": tiêu đề + các `AppCheckRow` (đánh dấu: triện đỏ đóng xuống, gạch ngang chữ; motion-spec mục 8).
+- Khối "Sắm lễ": tiêu đề + các `AppCheckRow` (đánh dấu: triện đỏ đóng xuống, gạch ngang chữ; motion-spec mục 8), cuối khối hàng "+ Thêm món" (`AppAddRow`) để tự thêm món (quyết định 18).
 - Có ghi chú thì thêm khối kính "Ghi chú" sau "Sắm lễ" (quyết định 11).
 
 **Trạng thái**
@@ -970,7 +970,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 | Mặc định | Có dữ liệu | Như bản vẽ |
 | Hôm nay là ngày giỗ | `daysLeft == 0` | Triện "Hôm nay"; nút văn khấn đứng đầu như bản vẽ |
 | Chưa có ảnh | `photoPath == null` | Đèn hoa sen trong khung |
-| Không có sắm lễ | Bài văn khấn không có `offerings` | Ẩn khối "Sắm lễ" |
+| Không có sắm lễ | Bài văn khấn không có `offerings` và chưa tự thêm món | Khối "Sắm lễ" chỉ còn tiêu đề và "+ Thêm món" (quyết định 18) |
 | Người đã bị xoá | `ObserveMemorialUseCase` trả `null` (vd mở từ thông báo cũ) | Quay về màn trước, toast "Mục này không còn" (như `LaunchTarget`, shared-common-ui U11) |
 | Đã đổi nhắc | "Xong" ở 4.6 | Hàng nhắc đổi chữ, toast "Đã đổi giờ nhắc" |
 
@@ -1591,3 +1591,4 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
 | 15 | Bản vẽ 4.1 ghi tên sự kiện "Sinh nhật mẹ (âm lịch)" còn 4.8 là "Sinh nhật mẹ" | Hiện đúng tên người dùng gõ; âm / dương nằm ở dòng phụ | Không tự thêm chữ vào tên |
 | 16 | Xoá ngày giỗ rồi hiện Hoàn tác ở màn khác | 4.7 gửi yêu cầu qua `ResultEventBus`, 4.1 xoá và giữ toast (shared-architecture mục 2.4) | Toast của Aodamn nằm ở từng Screen (`SnackbarHostState` của Screen); màn 4.7 đã đóng thì không hiện được |
 | 17 | Gọi người đã khuất ở thông báo, widget, Sắp tới, mốc đếm ngược | Theo quan hệ như bản vẽ ("Còn 7 ngày tới giỗ bà nội", widget "GIỖ BÀ NỘI", "Giỗ bà nội · còn 8 ngày"): `Deceased.callName` ở `core:domain` = nhãn quan hệ viết thường (ông nội, bà nội, ông ngoại, bà ngoại, cha, mẹ); "Khác" lấy quan hệ tự đặt, không có thì họ tên. Văn khấn vẫn điền họ tên thật. Widget dựng "Giỗ …" bằng `anniversaryTitle` ở `core:common` (widget không đọc được `strings.xml`, như `daysLeft`) | Khang chốt 09/12/2026; trước đó mọi nơi dùng họ tên |
+| 18 | Tự thêm món sắm lễ cho ngày giỗ (Khang yêu cầu 15/12/2026, sau 5.2) | Như trang dịp lễ (flow-05 quyết định 7): "+ Thêm món" mở sheet nhập tên (`AppInputSheet`, tối đa 60 ký tự); món tự thêm ở cuối, dòng phụ "Món bạn thêm", nút × hỏi lại trước khi xoá; giữ cho mọi lần giỗ của người này (khoá `deceased:<id>`), đánh dấu vẫn theo từng lần giỗ. Khối "Sắm lễ" luôn hiện (kể cả khi bài khấn không có `offerings`) để thêm được món. Xoá người đã khuất thì xoá cả món tự thêm, "Hoàn tác" khôi phục đúng `id` (`DeletedDeceased.customOfferings`) | Mỗi nhà cúng giỗ một khác; không để mất món khi hoàn tác xoá |

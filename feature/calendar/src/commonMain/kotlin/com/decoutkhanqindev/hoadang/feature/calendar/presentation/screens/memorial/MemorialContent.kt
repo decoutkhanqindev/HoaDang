@@ -27,15 +27,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.daysLeft
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppAddRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBadge
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppCheckRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppInputSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReminderSheet
@@ -52,6 +56,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_pencil_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_trash
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.memorial_days_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.memorial_today
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLarge
@@ -68,6 +73,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
 import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.AnniversaryKindValue
@@ -80,6 +86,7 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.summary
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.timeLabel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialOfferingState
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialState
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_death_line
@@ -91,6 +98,18 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_edit
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_next_lunar
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_note
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_add
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_add_confirm
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_add_subtitle
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_add_title
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_mine
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_name_count
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_name_label
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_name_placeholder
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_remove
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_remove_confirm
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_remove_text
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_remove_title
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_photo_description
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_prayer_final
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_prayer_first
@@ -153,13 +172,11 @@ fun MemorialContent(
                         icon = DesignRes.drawable.ic_hd_scroll,
                     )
                 }
-                if (state.page.offerings.isNotEmpty()) {
-                    OfferingsBlock(
-                        offerings = state.page.offerings,
-                        onToggle = { onIntent(MemorialIntent.Page.ToggleOffering(it)) },
-                        modifier = Modifier.padding(top = 16.dp),
-                    )
-                }
+                OfferingsBlock(
+                    offerings = state.page.offerings,
+                    onIntent = onIntent,
+                    modifier = Modifier.padding(top = 16.dp),
+                )
                 state.page.note?.let { note ->
                     NoteBlock(note = note, modifier = Modifier.padding(top = 16.dp))
                 }
@@ -192,6 +209,15 @@ fun MemorialContent(
             onDismiss = { onIntent(MemorialIntent.Delete.DismissDeleteConfirm) },
         )
         ReminderSheet(sheet = state.reminder, onIntent = onIntent)
+        AddOfferingSheet(offering = state.offering, onIntent = onIntent)
+        AppConfirmSheet(
+            isVisible = state.offering.showRemoveOffering,
+            title = stringResource(Res.string.memorial_offerings_remove_title, state.offering.removingOffering?.text.orEmpty()),
+            description = stringResource(Res.string.memorial_offerings_remove_text),
+            confirmLabel = stringResource(Res.string.memorial_offerings_remove_confirm),
+            onConfirm = { onIntent(MemorialIntent.Offering.ConfirmRemoveOffering) },
+            onDismiss = { onIntent(MemorialIntent.Offering.DismissRemoveOffering) },
+        )
         AppToastHost(
             state = toastState,
             modifier = Modifier
@@ -345,7 +371,7 @@ private fun ReminderRow(
 @Composable
 private fun OfferingsBlock(
     offerings: List<OfferingItemUiModel>,
-    onToggle: (Int) -> Unit,
+    onIntent: (MemorialIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
@@ -355,17 +381,73 @@ private fun OfferingsBlock(
         shape = RoundedCornerShape20dp,
     ) {
         Column(modifier = Modifier.padding(start = 17.dp, top = 14.dp, end = 17.dp, bottom = 6.dp)) {
-            BasicText(text = stringResource(Res.string.memorial_offerings), color = { c.textPrimary }, style = TitleLarge)
-            offerings.forEachIndexed { position, item ->
-                AppCheckRow(
-                    text = item.text,
-                    isChecked = item.isChecked,
-                    onCheckedChange = { onToggle(item.index) },
-                    hasDivider = position < offerings.lastIndex,
-                )
+            BasicText(
+                text = stringResource(Res.string.memorial_offerings),
+                modifier = Modifier
+                    .padding(bottom = 4.dp)
+                    .semantics { heading() },
+                color = { c.textPrimary },
+                style = TitleLarge,
+            )
+            offerings.forEach { item ->
+                OfferingRow(item = item, onIntent = onIntent)
             }
+            AppAddRow(
+                text = stringResource(Res.string.memorial_offerings_add),
+                onClick = { onIntent(MemorialIntent.Offering.ShowAddOffering) },
+            )
         }
     }
+}
+
+@Composable
+private fun OfferingRow(
+    item: OfferingItemUiModel,
+    onIntent: (MemorialIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val customId = item.customId
+
+    AppCheckRow(
+        text = item.text,
+        subtitle = if (customId != null) stringResource(Res.string.memorial_offerings_mine) else null,
+        isChecked = item.isChecked,
+        onCheckedChange = { onIntent(MemorialIntent.Offering.ToggleOffering(item.index)) },
+    ) {
+        if (customId != null) {
+            AppIconButton(
+                icon = DesignRes.drawable.ic_x,
+                contentDescription = stringResource(Res.string.memorial_offerings_remove, item.text),
+                onClick = { onIntent(MemorialIntent.Offering.ShowRemoveOffering(customId)) },
+                tint = c.textFaint,
+                iconSize = 18.dp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AddOfferingSheet(
+    offering: MemorialOfferingState,
+    onIntent: (MemorialIntent) -> Unit,
+) {
+    AppInputSheet(
+        isVisible = offering.showAddOffering,
+        title = stringResource(Res.string.memorial_offerings_add_title),
+        actionLabel = stringResource(Res.string.memorial_offerings_add_confirm),
+        label = stringResource(Res.string.memorial_offerings_name_label),
+        value = offering.newOfferingName,
+        onValueChange = { onIntent(MemorialIntent.Offering.ChangeOfferingName(it)) },
+        onConfirm = { onIntent(MemorialIntent.Offering.ConfirmAddOffering) },
+        onDismiss = { onIntent(MemorialIntent.Offering.DismissAddOffering) },
+        subtitle = stringResource(Res.string.memorial_offerings_add_subtitle),
+        placeholder = stringResource(Res.string.memorial_offerings_name_placeholder),
+        hint = stringResource(
+            Res.string.memorial_offerings_name_count,
+            offering.newOfferingName.length,
+            AddCustomOfferingUseCase.MAX_LENGTH,
+        ),
+    )
 }
 
 @Composable

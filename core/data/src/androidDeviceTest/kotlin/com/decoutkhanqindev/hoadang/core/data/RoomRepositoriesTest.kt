@@ -225,4 +225,21 @@ class RoomRepositoriesTest {
         val checksAfterRemove = repository.offeringChecks("tet", LocalDate(2026, 12, 16)).first()
         assertTrue(checksAfterRemove.isEmpty())
     }
+
+    @Test
+    fun `custom offerings of one key can be taken out and put back with their ids`() = runTest {
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
+        repository.addCustomOffering("deceased:1", "Xôi gấc")
+        repository.addCustomOffering("deceased:2", "Hoa cúc")
+        val taken = repository.customOfferingsOf("deceased:1")
+
+        repository.deleteCustomOfferings("deceased:1")
+
+        assertTrue(repository.customOfferingsOf("deceased:1").isEmpty())
+        assertEquals(listOf("Hoa cúc"), repository.customOfferingsOf("deceased:2").map { it.text })
+
+        repository.restoreCustomOfferings(taken)
+
+        assertEquals(taken, repository.customOfferingsOf("deceased:1"))
+    }
 }

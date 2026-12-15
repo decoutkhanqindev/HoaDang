@@ -165,6 +165,16 @@ class FakeOccasionRepository(
         customs.value = customs.value.filterNot { it.id == id }
         checks.value = checks.value.mapValues { (entryKey, indices) -> if (entryKey.first == key) indices - (-id.toInt()) else indices }
     }
+
+    override suspend fun customOfferingsOf(key: String): List<CustomOffering> = customs.value.filter { it.key == key }
+
+    override suspend fun deleteCustomOfferings(key: String) {
+        customs.value = customs.value.filterNot { it.key == key }
+    }
+
+    override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) {
+        customs.value = customs.value + offerings
+    }
 }
 
 class FakePrayerRepository(

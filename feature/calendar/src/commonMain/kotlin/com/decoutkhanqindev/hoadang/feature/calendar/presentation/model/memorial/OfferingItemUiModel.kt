@@ -4,4 +4,5 @@ data class OfferingItemUiModel(
     val index: Int,
     val text: String,
     val isChecked: Boolean,
+    val customId: Long? = null,
 )

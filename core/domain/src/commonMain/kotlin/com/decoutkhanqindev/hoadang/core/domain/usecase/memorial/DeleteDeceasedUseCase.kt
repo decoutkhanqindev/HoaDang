@@ -20,11 +20,13 @@ class DeleteDeceasedUseCase(
         val deceased = deceasedRepository.get(id) ?: error("Deceased not found: $id")
         val key = Deceased.offeringKey(id)
         val checks = occasionRepository.offeringChecksOf(key)
+        val customOfferings = occasionRepository.customOfferingsOf(key)
         deceasedRepository.delete(id)
         occasionRepository.deleteOfferingChecks(key)
+        occasionRepository.deleteCustomOfferings(key)
         val trashPhotoPath = deceased.photoPath?.let { portraitStorage.moveToTrash(it) }
         reminderScheduler.reschedule()
         widgetUpdater.refresh()
-        DeletedDeceased(deceased, checks, trashPhotoPath)
+        DeletedDeceased(deceased, checks, trashPhotoPath, customOfferings)
     }
 }

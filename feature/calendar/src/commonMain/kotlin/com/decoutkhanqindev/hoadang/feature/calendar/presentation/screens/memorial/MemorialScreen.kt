@@ -18,6 +18,7 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memori
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_item_missing
+import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_offerings_add_failed
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.memorial_reminder_changed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -47,6 +48,7 @@ fun MemorialScreen(
             block = { effect ->
                 when (effect) {
                     is MemorialEffect.Page -> onPage(effect, backStack, onMessage)
+                    is MemorialEffect.Offering -> onOffering(effect, toastState)
                     is MemorialEffect.Reminder -> onReminder(effect, toastState)
                     is MemorialEffect.Delete -> onDelete(effect, onDeleteRequested)
                 }
@@ -73,6 +75,12 @@ private suspend fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<
             if (effect.isMissing) onMessage(getString(Res.string.memorial_item_missing))
             backStack.navigateBack()
         }
+    }
+}
+
+private fun CoroutineScope.onOffering(effect: MemorialEffect.Offering, toastState: AppToastState) {
+    when (effect) {
+        MemorialEffect.Offering.ShowMessage -> launch { toastState.show(getString(Res.string.memorial_offerings_add_failed)) }
     }
 }
 

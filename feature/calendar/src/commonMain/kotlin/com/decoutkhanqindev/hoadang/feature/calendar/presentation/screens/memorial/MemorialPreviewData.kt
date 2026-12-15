@@ -46,6 +46,7 @@ object MemorialPreviewData {
                 OfferingItemUiModel(index = 1, text = "Mâm cơm cúng", isChecked = false),
                 OfferingItemUiModel(index = 2, text = "Trầu cau, rượu, nước", isChecked = false),
                 OfferingItemUiModel(index = 3, text = "Vàng mã (tuỳ gia đình)", isChecked = false),
+                OfferingItemUiModel(index = -1, text = "Xôi gấc", isChecked = false, customId = 1L),
             ),
         ),
     )

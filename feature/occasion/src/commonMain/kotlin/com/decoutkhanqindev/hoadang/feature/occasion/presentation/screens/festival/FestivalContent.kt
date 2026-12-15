@@ -10,14 +10,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -25,31 +23,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.daysLeft
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppAddRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppCheckRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppInputSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextField
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -62,12 +55,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
@@ -340,7 +331,10 @@ private fun OfferingsSection(
             items.forEach { item ->
                 OfferingRow(item = item, onIntent = onIntent)
             }
-            AddOfferingRow(onClick = { onIntent(FestivalIntent.Offering.ShowAddOffering) })
+            AppAddRow(
+                text = stringResource(OccasionRes.string.occasion_offerings_add),
+                onClick = { onIntent(FestivalIntent.Offering.ShowAddOffering) },
+            )
             if (checkedCount > 0) {
                 BasicText(
                     text = stringResource(OccasionRes.string.occasion_offerings_keep, instanceDate.day, instanceDate.month.number, instanceDate.year),
@@ -380,63 +374,27 @@ private fun OfferingRow(
 }
 
 @Composable
-private fun AddOfferingRow(onClick: () -> Unit) {
-    val c = LocalAppColors.current
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 50.dp)
-            .onClick(action = onClick)
-            .semantics(mergeDescendants = true) { role = Role.Button },
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(modifier = Modifier.size(28.dp), contentAlignment = Alignment.Center) {
-            Spacer(
-                modifier = Modifier
-                    .size(20.dp)
-                    .drawIcon(painterResource(DesignRes.drawable.ic_plus)) { c.primaryMain },
-            )
-        }
-        BasicText(
-            text = stringResource(OccasionRes.string.occasion_offerings_add),
-            color = { c.primaryMain },
-            style = BodyMediumBold,
-        )
-    }
-}
-
-@Composable
 private fun AddOfferingSheet(
     offering: FestivalOfferingState,
     onIntent: (FestivalIntent) -> Unit,
 ) {
-    AppSheet(
+    AppInputSheet(
         isVisible = offering.showAddOffering,
-        onDismissRequest = { onIntent(FestivalIntent.Offering.DismissAddOffering) },
-    ) {
-        AppSheetHeader(
-            title = stringResource(OccasionRes.string.occasion_offerings_add_title),
-            subtitle = stringResource(OccasionRes.string.occasion_offerings_add_subtitle),
-            actionLabel = stringResource(OccasionRes.string.occasion_offerings_add_confirm),
-            onAction = { onIntent(FestivalIntent.Offering.ConfirmAddOffering) },
-            isActionEnabled = offering.newOfferingName.isNotBlank(),
-        )
-        AppTextField(
-            label = stringResource(OccasionRes.string.occasion_offerings_name_label),
-            value = offering.newOfferingName,
-            onValueChange = { onIntent(FestivalIntent.Offering.ChangeOfferingName(it)) },
-            modifier = Modifier.padding(top = 4.dp, bottom = 20.dp),
-            placeholder = stringResource(OccasionRes.string.occasion_offerings_name_placeholder),
-            hint = stringResource(
-                OccasionRes.string.occasion_offerings_name_count,
-                offering.newOfferingName.length,
-                AddCustomOfferingUseCase.MAX_LENGTH,
-            ),
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-        )
-    }
+        title = stringResource(OccasionRes.string.occasion_offerings_add_title),
+        actionLabel = stringResource(OccasionRes.string.occasion_offerings_add_confirm),
+        label = stringResource(OccasionRes.string.occasion_offerings_name_label),
+        value = offering.newOfferingName,
+        onValueChange = { onIntent(FestivalIntent.Offering.ChangeOfferingName(it)) },
+        onConfirm = { onIntent(FestivalIntent.Offering.ConfirmAddOffering) },
+        onDismiss = { onIntent(FestivalIntent.Offering.DismissAddOffering) },
+        subtitle = stringResource(OccasionRes.string.occasion_offerings_add_subtitle),
+        placeholder = stringResource(OccasionRes.string.occasion_offerings_name_placeholder),
+        hint = stringResource(
+            OccasionRes.string.occasion_offerings_name_count,
+            offering.newOfferingName.length,
+            AddCustomOfferingUseCase.MAX_LENGTH,
+        ),
+    )
 }
 
 @Composable

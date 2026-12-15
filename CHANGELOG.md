@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 15/12/2026
+
+### Tự thêm món sắm lễ ở trang ngày giỗ
+
+- Trang ngày giỗ cho thêm món riêng vào "Sắm lễ" như trang dịp lễ: món bạn thêm giữ cho mọi lần giỗ của người đó, đánh dấu được, xoá được (có hỏi lại). Ngày giỗ có bài văn khấn không kèm danh sách sắm lễ vẫn thêm được món. Xoá ngày giỗ rồi bấm "Hoàn tác" thì món tự thêm cũng trở lại. Chi tiết: `plans/build-log.md` dòng "Sắm lễ ngày giỗ: món tự thêm".
+
 ## 09/12/2026
 
 ### Tự thêm món sắm lễ, trang dịp lễ theo bản vẽ

@@ -68,6 +68,12 @@ private fun festivalViewModel(
         override suspend fun addCustomOffering(key: String, text: String) = Unit
 
         override suspend fun removeCustomOffering(key: String, id: Long) = Unit
+
+        override suspend fun customOfferingsOf(key: String): List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering> = emptyList()
+
+        override suspend fun deleteCustomOfferings(key: String) = Unit
+
+        override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
     }
     val prayerRepo = object : PrayerRepository {
         override suspend fun categories(): List<com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory> = emptyList()

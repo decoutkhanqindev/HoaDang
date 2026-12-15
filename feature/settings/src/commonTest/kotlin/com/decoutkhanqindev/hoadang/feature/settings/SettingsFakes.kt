@@ -188,6 +188,12 @@ class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()
     override suspend fun addCustomOffering(key: String, text: String) = Unit
 
     override suspend fun removeCustomOffering(key: String, id: Long) = Unit
+
+    override suspend fun customOfferingsOf(key: String): List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering> = emptyList()
+
+    override suspend fun deleteCustomOfferings(key: String) = Unit
+
+    override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
 }
 
 class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo(fullName = "", address = "")) : DevoteeSettingsRepository {

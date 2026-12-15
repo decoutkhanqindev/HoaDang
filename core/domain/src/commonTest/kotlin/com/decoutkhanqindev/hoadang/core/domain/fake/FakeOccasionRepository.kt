@@ -80,4 +80,16 @@ class FakeOccasionRepository(
         current[key] = list ?: emptyList()
         _customOfferings.value = current
     }
+
+    override suspend fun customOfferingsOf(key: String): List<CustomOffering> = _customOfferings.value[key].orEmpty()
+
+    override suspend fun deleteCustomOfferings(key: String) {
+        _customOfferings.value = _customOfferings.value - key
+    }
+
+    override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) {
+        _customOfferings.value = offerings.groupBy { it.key }.entries.fold(_customOfferings.value) { acc, (key, items) ->
+            acc + (key to acc[key].orEmpty() + items)
+        }
+    }
 }

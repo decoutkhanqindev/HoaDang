@@ -11,7 +11,10 @@ import com.decoutkhanqindev.hoadang.core.domain.model.Relation
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetAnniversaryPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveMemorialUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.eveningDate
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.remindDate
@@ -41,6 +44,7 @@ import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Clock
@@ -59,6 +63,7 @@ class MemorialViewModelTest {
         val deceased: FakeDeceasedRepository,
         val scheduler: FakeReminderScheduler,
         val effects: List<MemorialEffect>,
+        val occasions: FakeOccasionRepository,
     )
 
     private fun deceased(id: Long, deathDate: LunarDate) = Deceased(
@@ -115,6 +120,9 @@ class MemorialViewModelTest {
                 getAnniversaryPrayerUseCase = GetAnniversaryPrayerUseCase(content, prayers),
                 observeOfferingChecklistUseCase = ObserveOfferingChecklistUseCase(occasions),
                 toggleOfferingItemUseCase = ToggleOfferingItemUseCase(occasions),
+                observeCustomOfferingsUseCase = ObserveCustomOfferingsUseCase(occasions),
+                addCustomOfferingUseCase = AddCustomOfferingUseCase(occasions),
+                removeCustomOfferingUseCase = RemoveCustomOfferingUseCase(occasions),
                 saveDeceasedUseCase = SaveDeceasedUseCase(deceased, scheduler, widgetUpdater),
                 portraitManager = FakePortraitManager(),
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
@@ -124,7 +132,7 @@ class MemorialViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
             try {
                 runCurrent()
-                block(Subject(viewModel, deceased, scheduler, effects))
+                block(Subject(viewModel, deceased, scheduler, effects, occasions))
             } finally {
                 viewModel.viewModelScope.cancel()
             }
@@ -163,14 +171,14 @@ class MemorialViewModelTest {
     }
 
     @Test
-    fun `F04-10 a kind without a prayer hides the prayer and the offerings`() = memorialTest(deceasedId = 2, start = "2027-11-01T06:30") { subject ->
+    fun `F04-10 a kind without a prayer has no prayer and no listed offerings`() = memorialTest(deceasedId = 2, start = "2027-11-01T06:30") { subject ->
         assertNull(subject.state.page.prayerId)
         assertTrue(subject.state.page.offerings.isEmpty())
     }
 
     @Test
     fun `F04-10 offerings checked for this anniversary are cleared for the next one`() = memorialTest { subject ->
-        send(subject, MemorialIntent.Page.ToggleOffering(0))
+        send(subject, MemorialIntent.Offering.ToggleOffering(0))
         assertEquals(listOf(true, false), subject.state.page.offerings.map { it.isChecked })
 
         advanceTimeBy(9.days)
@@ -274,5 +282,50 @@ class MemorialViewModelTest {
 
         assertNull(subject.state.reminder.remindDate)
         assertEquals(LocalDate(2026, 12, 15), subject.state.reminder.eveningDate)
+    }
+
+    @Test
+    fun `a custom offering joins the list for every anniversary while marks reset`() = memorialTest { subject ->
+        send(subject, MemorialIntent.Offering.ShowAddOffering)
+        send(subject, MemorialIntent.Offering.ChangeOfferingName(" Xôi gấc "))
+        send(subject, MemorialIntent.Offering.ConfirmAddOffering)
+
+        assertFalse(subject.state.offering.showAddOffering)
+        val added = subject.state.page.offerings.last()
+        assertEquals("Xôi gấc", added.text)
+        assertNotNull(added.customId)
+        send(subject, MemorialIntent.Offering.ToggleOffering(added.index))
+        assertTrue(subject.state.page.offerings.last().isChecked)
+
+        advanceTimeBy(9.days)
+        runCurrent()
+
+        assertEquals("Xôi gấc", subject.state.page.offerings.last().text)
+        assertFalse(subject.state.page.offerings.last().isChecked)
+    }
+
+    @Test
+    fun `removing a custom offering asks first then drops it and its mark`() = memorialTest { subject ->
+        send(subject, MemorialIntent.Offering.ChangeOfferingName("Xôi gấc"))
+        send(subject, MemorialIntent.Offering.ConfirmAddOffering)
+        val added = subject.state.page.offerings.last()
+        val customId = assertNotNull(added.customId)
+        send(subject, MemorialIntent.Offering.ToggleOffering(added.index))
+
+        send(subject, MemorialIntent.Offering.ShowRemoveOffering(customId))
+        assertTrue(subject.state.offering.showRemoveOffering)
+        send(subject, MemorialIntent.Offering.ConfirmRemoveOffering)
+
+        assertFalse(subject.state.offering.showRemoveOffering)
+        assertEquals(2, subject.state.page.offerings.size)
+        assertTrue(subject.occasions.checks.value.none { it.itemIndex == added.index })
+    }
+
+    @Test
+    fun `a kind without a prayer still takes custom offerings`() = memorialTest(deceasedId = 2, start = "2027-11-01T06:30") { subject ->
+        send(subject, MemorialIntent.Offering.ChangeOfferingName("Hoa cúc vàng"))
+        send(subject, MemorialIntent.Offering.ConfirmAddOffering)
+
+        assertEquals(listOf("Hoa cúc vàng"), subject.state.page.offerings.map { it.text })
     }
 }

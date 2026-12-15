@@ -78,4 +78,14 @@ internal class OccasionRepositoryImpl(
         offeringCheckDao.deleteByItemIndex(key, -id.toInt())
         customOfferingDao.delete(id)
     }
+
+    override suspend fun customOfferingsOf(key: String): List<CustomOffering> =
+        logOnFailure { customOfferingDao.getByKey(key).map { it.toDomain() } }
+
+    override suspend fun deleteCustomOfferings(key: String) = logOnFailure { customOfferingDao.deleteByKey(key) }
+
+    override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) = logOnFailure {
+        val createdAtMillis = clock.now().toEpochMilliseconds()
+        customOfferingDao.insertAll(offerings.map { it.toEntity(createdAtMillis) })
+    }
 }

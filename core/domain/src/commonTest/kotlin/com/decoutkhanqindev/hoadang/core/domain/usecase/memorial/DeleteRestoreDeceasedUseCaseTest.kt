@@ -12,6 +12,7 @@ import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class DeleteRestoreDeceasedUseCaseTest {
     private val deceasedRepository = FakeDeceasedRepository()
@@ -66,5 +67,21 @@ class DeleteRestoreDeceasedUseCaseTest {
         val restored = deceasedRepository.get(1)
         assertEquals("portraits/1.jpg", restored?.photoPath)
         assertEquals(1L, restored?.id)
+    }
+
+    @Test
+    fun `delete removes custom offerings and restore brings them back with their ids`() = runTest {
+        deceasedRepository.setDeceased(listOf(SampleData.baNoi))
+        occasionRepository.addCustomOffering("deceased:1", "Bánh chưng")
+        val added = occasionRepository.customOfferingsOf("deceased:1").single()
+
+        val deleted = deleteUseCase(1).getOrThrow()
+
+        assertEquals(listOf(added), deleted.customOfferings)
+        assertTrue(occasionRepository.customOfferingsOf("deceased:1").isEmpty())
+
+        restoreUseCase(deleted).getOrThrow()
+
+        assertEquals(listOf(added), occasionRepository.customOfferingsOf("deceased:1"))
     }
 }

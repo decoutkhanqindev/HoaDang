@@ -8,3 +8,10 @@ internal fun CustomOfferingEntity.toDomain(): CustomOffering = CustomOffering(
     key = occasionKey,
     text = text,
 )
+
+internal fun CustomOffering.toEntity(createdAtMillis: Long): CustomOfferingEntity = CustomOfferingEntity(
+    id = id,
+    occasionKey = key,
+    text = text,
+    createdAtMillis = createdAtMillis,
+)

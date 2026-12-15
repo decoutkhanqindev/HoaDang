@@ -18,6 +18,12 @@ interface CustomOfferingDao {
     @Query("DELETE FROM custom_offering WHERE id = :id")
     suspend fun delete(id: Long)
 
+    @Query("SELECT * FROM custom_offering WHERE occasion_key = :occasionKey ORDER BY id")
+    suspend fun getByKey(occasionKey: String): List<CustomOfferingEntity>
+
+    @Query("DELETE FROM custom_offering WHERE occasion_key = :occasionKey")
+    suspend fun deleteByKey(occasionKey: String)
+
     @Query("SELECT * FROM custom_offering")
     suspend fun getAll(): List<CustomOfferingEntity>
 

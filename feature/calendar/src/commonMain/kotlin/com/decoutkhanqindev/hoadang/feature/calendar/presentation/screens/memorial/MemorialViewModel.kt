@@ -6,6 +6,7 @@ import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.model.Anniversary
+import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryReminder
 import com.decoutkhanqindev.hoadang.core.domain.model.Deceased
 import com.decoutkhanqindev.hoadang.core.domain.model.DeceasedInput
@@ -15,6 +16,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.GetAnniversaryP
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.ObserveMemorialUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.memorial.SaveDeceasedUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
@@ -24,15 +28,16 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorial.toMemorialHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
+import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialOfferingState
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialPageState
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -46,6 +51,9 @@ class MemorialViewModel(
     private val getAnniversaryPrayerUseCase: GetAnniversaryPrayerUseCase,
     private val observeOfferingChecklistUseCase: ObserveOfferingChecklistUseCase,
     private val toggleOfferingItemUseCase: ToggleOfferingItemUseCase,
+    private val observeCustomOfferingsUseCase: ObserveCustomOfferingsUseCase,
+    private val addCustomOfferingUseCase: AddCustomOfferingUseCase,
+    private val removeCustomOfferingUseCase: RemoveCustomOfferingUseCase,
     private val saveDeceasedUseCase: SaveDeceasedUseCase,
     private val portraitManager: PortraitManager,
     private val clock: Clock,
@@ -56,6 +64,7 @@ class MemorialViewModel(
         val prayer: Prayer?,
         val photo: ImageBitmap?,
         val checked: Set<Int>,
+        val customOfferings: List<CustomOffering>,
     )
 
     private var pageJob: Job? = null
@@ -70,16 +79,28 @@ class MemorialViewModel(
 
     override fun onIntent(intent: MemorialIntent) = when (intent) {
         is MemorialIntent.Page -> onPageIntent(intent)
+        is MemorialIntent.Offering -> onOfferingIntent(intent)
         is MemorialIntent.Reminder -> onReminderIntent(intent)
         is MemorialIntent.Delete -> onDeleteIntent(intent)
     }
 
     private fun onPageIntent(intent: MemorialIntent.Page) = when (intent) {
         MemorialIntent.Page.NavigateToPrayer -> navigateToPrayer()
-        is MemorialIntent.Page.ToggleOffering -> toggleOffering(intent.index)
         MemorialIntent.Page.NavigateToEdit -> sendEffect(MemorialEffect.Page.NavigateToEdit(deceasedId))
         MemorialIntent.Page.NavigateBack -> sendEffect(MemorialEffect.Page.NavigateBack())
         MemorialIntent.Page.TickClock -> tickClock()
+    }
+
+    private fun onOfferingIntent(intent: MemorialIntent.Offering) = when (intent) {
+        is MemorialIntent.Offering.ToggleOffering -> toggleOffering(intent.index)
+        MemorialIntent.Offering.ShowAddOffering -> updateOffering { copy(showAddOffering = true, newOfferingName = "") }
+        MemorialIntent.Offering.DismissAddOffering -> updateOffering { copy(showAddOffering = false) }
+        is MemorialIntent.Offering.ChangeOfferingName ->
+            updateOffering { copy(newOfferingName = intent.name.take(AddCustomOfferingUseCase.MAX_LENGTH)) }
+        MemorialIntent.Offering.ConfirmAddOffering -> confirmAddOffering()
+        is MemorialIntent.Offering.ShowRemoveOffering -> showRemoveOffering(intent.customId)
+        MemorialIntent.Offering.DismissRemoveOffering -> updateOffering { copy(showRemoveOffering = false) }
+        MemorialIntent.Offering.ConfirmRemoveOffering -> confirmRemoveOffering()
     }
 
     private fun onReminderIntent(intent: MemorialIntent.Reminder) = when (intent) {
@@ -120,8 +141,11 @@ class MemorialViewModel(
                             .onFailure { e -> log(tag).w(e) { "Read the prayer of ${found.kind} failed" } }
                             .getOrNull()
                         val photo = found.deceased.photoPath?.let { portraitManager.load(it) }
-                        observeOfferingChecklistUseCase(Deceased.offeringKey(deceasedId), found.nextDate)
-                            .map { checked -> PageData(found, prayer, photo, checked) }
+                        val key = Deceased.offeringKey(deceasedId)
+                        combine(
+                            observeOfferingChecklistUseCase(key, found.nextDate),
+                            observeCustomOfferingsUseCase(key),
+                        ) { checked, customs -> PageData(found, prayer, photo, checked, customs) }
                     }
                 }
                 .collectCatching(
@@ -136,9 +160,13 @@ class MemorialViewModel(
 
     private fun showPage(data: PageData) {
         anniversary = data.anniversary
-        val offerings = data.prayer?.offerings.orEmpty().mapIndexed { index, item ->
+        val builtIn = data.prayer?.offerings.orEmpty().mapIndexed { index, item ->
             OfferingItemUiModel(index = index, text = item.text, isChecked = index in data.checked)
         }
+        val custom = data.customOfferings.map { item ->
+            OfferingItemUiModel(index = item.checkIndex, text = item.text, isChecked = item.checkIndex in data.checked, customId = item.id)
+        }
+        val offerings = builtIn + custom
         updateState {
             copy(
                 isLoading = false,
@@ -169,6 +197,37 @@ class MemorialViewModel(
             toggleOfferingItemUseCase(Deceased.offeringKey(deceasedId), found.nextDate, index)
                 .onFailure { e -> log(tag).w(e) { "Toggle offering $index of deceased $deceasedId failed" } }
         }
+    }
+
+    private fun confirmAddOffering() {
+        val name = state.value.offering.newOfferingName
+        if (name.isBlank()) return
+        updateOffering { copy(showAddOffering = false) }
+        viewModelScope.launch(NonCancellable) {
+            addCustomOfferingUseCase(Deceased.offeringKey(deceasedId), name)
+                .onFailure { e ->
+                    log(tag).w(e) { "Add custom offering to deceased $deceasedId failed" }
+                    sendEffect(MemorialEffect.Offering.ShowMessage)
+                }
+        }
+    }
+
+    private fun showRemoveOffering(customId: Long) {
+        val item = state.value.page.offerings.firstOrNull { it.customId == customId } ?: return
+        updateOffering { copy(showRemoveOffering = true, removingOffering = item) }
+    }
+
+    private fun confirmRemoveOffering() {
+        val customId = state.value.offering.removingOffering?.customId ?: return
+        updateOffering { copy(showRemoveOffering = false) }
+        viewModelScope.launch(NonCancellable) {
+            removeCustomOfferingUseCase(Deceased.offeringKey(deceasedId), customId)
+                .onFailure { e -> log(tag).w(e) { "Remove custom offering $customId of deceased $deceasedId failed" } }
+        }
+    }
+
+    private fun updateOffering(block: MemorialOfferingState.() -> MemorialOfferingState) {
+        updateState { copy(offering = offering.block()) }
     }
 
     private fun showReminderSheet() {
