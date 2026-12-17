@@ -1,6 +1,6 @@
 # Điểm dừng (resume)
 
-Cập nhật 08/12/2026, gói handoff 006 (máy nhà → máy văn phòng). Gói trước: 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
+Cập nhật 17/12/2026, gói handoff 007 (máy văn phòng → máy nhà). Gói trước: 006 (08/12/2026, máy nhà → máy văn phòng), 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu
 
@@ -31,13 +31,28 @@ Cập nhật 08/12/2026, gói handoff 006 (máy nhà → máy văn phòng). Gói
 | M4 nhóm 2 + spike Android (6 bước, Khang bảo làm ở máy nhà 01/12/2026: 1 spike; 2 `ScreenAwakeManager`, `FileTransferManager`; 3 `SoundManager`; 4 `BellManager`; 5 `PortraitManager`; 6 `WidgetManager`) | Bước 1 spike xong 02/12/2026 (`plans/spike-m4-android.md`; Khang duyệt khai quyền báo thức chính xác và phương án A, shared-platform quyết định 13); bước 2 `ScreenAwakeManager`, `FileTransferManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 2"); cả hai đã commit, push; bước 3 `SoundManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 3"; tiếng tạm, shared-platform quyết định 14); bước 4 `BellManager` xong 02/12/2026 (`build-log.md` dòng "M4 nhóm 2, bước 4"; quyết định 15); bước 3–4 đã commit, push; bước 5 `PortraitManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 5"; quyết định 16); bước 6 `WidgetManager` xong 02/12/2026, đã commit, push (`build-log.md` dòng "M4 nhóm 2, bước 6"; quyết định 17). M4 nhóm 2 xong phần Android; iOS lùi sang M-iOS (danh sách nợ ở mục 14) |
 | M7: luồng 3–10 và luồng 1 (11 bước, hai làn; Khang duyệt 02/12/2026, cho tự commit, push mỗi luồng) | Đang làm ở máy nhà từ 02/12/2026: 7-1, 7-7 xong (`build-log.md` dòng "M7-1 + M7-7"), 7-2 (3.3–3.7) xong (dòng "M7-2"), đều đã commit, push; Khang bảo Claude tự viết tiếp (Kiro chưa cài lại); 7-8a (7.1–7.6) và 7-8b (chuỗi hạt 7.7–7.11) xong, đã commit, push (dòng "M7-8a", "M7-8b"; câu niệm trong `phrases.json` là chữ mẫu); 7-3 (4.1–4.3, 4.7, 4.9, kèm 4.6 mở từ 4.7) xong, đã commit, push (dòng "M7-3"); 7-4a (form 4.4–4.6) xong, đã commit, push (dòng "M7-4a"); 7-4b + 7-4c (ảnh 4.10–4.12, sự kiện 4.8) xong, đã commit, push (dòng "M7-4b + M7-4c"); luồng 4 xong; 7-5a (màn đọc 6.1–6.7) xong, đã commit, push (dòng "M7-5a"); 7-5b (văn khấn 5.4–5.7) xong, đã commit, push (dòng "M7-5b"); 7-5c (lời khấn 5.8–5.9) xong, đã commit, push (dòng "M7-5c"); luồng 5 xong; 7-6 (tủ kinh 8.1–8.4) xong, đã commit, push (dòng "M7-6"); làn 1 xong; 7-9 (thiền, chuông chánh niệm 9.1–9.10) xong, đã commit, push (dòng "M7-9"); máy văn phòng 08/12/2026: 7-10a … 7-11 xong, đã commit, chưa push (dòng "M7-10a" … "M7-11"); hết M7; M8-1 xong (dòng "M8-1"), kế tiếp M8-2 (rà toàn app); chi tiết mục "Việc kế tiếp" số 15 |
 | M8: widget và rà toàn app (2 bước) | Xong ở máy văn phòng 08/12/2026: M8-1 (`6172cd7`), M8-2 (`build-log.md` dòng "M8-2"); đã commit, chưa push |
-| M-iOS | Đang làm ở máy văn phòng từ 08/12/2026: iOS-1 (`e1229d0`), iOS-2 (`86649dc`), iOS-3, sửa crash lúc mở app (`b266484`), event mở app (`5f7d919`), widget bản đầu (`f6bcb37`), chỉ hiện tuỳ chọn đúng máy (`ee7f62e`), widget theo 11.3 + màn hình khoá (`20bfb6f`), canvas bản 14 (`6978dbf`), icon + màn khởi động (`23ab6c4`), widget cập nhật khi đổi giỗ (`dc96a62`), gọi người đã khuất theo quan hệ, làm mờ trên iOS, sheet làm mờ nền (`e342d81`), onboarding 1.3 / 1.6 theo bản vẽ, nền mờ cả màn sau sheet, xem trước widget 11.1 theo bản vẽ (mặt widget dùng chung `AppWidget*`), 11.1 trên AVD (màu chữ "Theo máy" theo nền, cỡ chữ 200%), widget Glance Android theo 11.2, sắm lễ tự thêm món + trang dịp lễ theo bản vẽ (CSDL bản 2), món tự thêm ở trang ngày giỗ, XCUITest 5 ca (15/12/2026) đã commit, chưa push; đã xem trên AVD `hoadang` (nền mờ sau sheet, onboarding 1.3 / 1.6); test iOS 20 module đạt (850); spike vuốt back, Room trên iOS đạt; chuông thiền khi app ở nền đạt; đã đi hết luồng trên simulator; còn: kiểm Dynamic Type đổi lúc app đang chạy trên máy thật; chờ quyền thư viện Ảnh (chia sẻ ảnh tờ lịch); widget màn hình khoá cần máy thật, widget màn hình khoá trên máy thật; đã chạy thử trên simulator (`build-log.md` dòng "M-iOS chạy thử"); widget iOS và lưu ảnh chờ Khang cho thêm entitlement / quyền (mục "Việc kế tiếp") |
+| M-iOS | Làm ở máy văn phòng 08/12 – 17/12/2026, đã commit, chưa push (40 commit sau `7ff6095`, danh sách ở `CHANGELOG.md` mục 08/12 … 17/12): 12 Manager iOS, chạm thông báo, widget WidgetKit theo 11.3 + 2 widget màn hình khoá, icon + màn khởi động, XCUITest 5 ca; ngoài kế hoạch: nền mờ sau sheet, onboarding 1.3 / 1.6, xem trước widget 11.1, widget Glance theo 11.2, món sắm lễ tự thêm (CSDL bản 2), gọi người đã khuất theo quan hệ; dọn nợ 17/12 (`launchNonCancellable`, xoá dấu sắm lễ cũ). Đạt: test iOS và test host mọi module, spike vuốt back và Room trên iOS, chuông khi app ở nền, đi hết luồng trên simulator. Phần code làm được trên simulator đã xong; còn lại cần máy thật hoặc Khang (mục "Việc kế tiếp") |
 
-Dừng 01/12/2026 ở máy văn phòng để đóng gói 005 mang về máy nhà (Khang bảo). Sau khi nhận gói 004, máy văn phòng làm hai việc ngoài kế hoạch, cả hai chưa commit: đổi kiến trúc theo `plans/architecture-review-2026-12-01.md` (`build-log.md` dòng "Đổi kiến trúc theo review 01/12") và effect qua Channel (dòng "Effect qua Channel"). `HEAD` = `origin/main` = `33b1459`. Kế tiếp vẫn là M4 nhóm 2 + spike Android (mục 14 dưới đây), sau khi commit hai việc trên. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang` và simulator iOS.
+Dừng 17/12/2026 ở máy văn phòng để đóng gói 007 mang về máy nhà (Khang bảo). `HEAD` = `230f6e4` + commit ghi chuyển máy 007, hơn `origin/main` (`7ff6095`) 41 commit, chưa push. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang` và simulator iOS, Kiro không chạy.
 
 ## Việc kế tiếp (theo thứ tự)
 
-Làm trước, khi nhận gói 006 ở máy văn phòng:
+Làm trước, khi nhận gói 007 ở máy nhà:
+
+- Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 17/12/2026, trước khi đóng gói 007)". `git status` sẽ còn thay đổi chưa commit, không thuộc phiên đóng gói, đọc kỹ trước khi làm:
+  - từ 09/12/2026, không rõ phiên nào: `.claude/rules/navigation.md` (rule back đóng sheet ở `App.kt` giữ trong `if (sheetHost.hasOpenSheet)`), `tools/check-rules.sh` (check đi kèm), `AppNavDisplay.kt`, `MainNavDisplay.kt`, `AppScenario.kt` (`ResultEventBus` cấp qua `LocalResultEventBus` thay vì truyền tham số);
+  - cây hiện tại build và test đạt cùng phần này (mục kiểm dưới). Khang xem rồi quyết commit hay bỏ;
+  - `gradle.properties` (Android Studio thêm `org.gradle.tooling.parallel=true`) và `gradle/gradle-daemon-jvm.properties` (JDK 25 cho daemon) là tệp riêng máy văn phòng, không đưa vào gói (như gói 006).
+- Push: 41 commit chưa push, Khang quyết lúc nào push (`git push origin main`).
+- Theo build-plan, M-iOS là mốc cuối. Phần còn lại:
+  - lượt kiểm Android 11 (API 30, ca D11), còn nợ từ M8: cần image `system-images/android-30/google_apis/arm64-v8a` (`android sdk install`), tạo AVD `hoadang-api30` bằng `emu.sh up hoadang --api 30`; hỏi Khang trước khi tải;
+  - iPhone thật (test-plan 4.3): chuông thiền khi khoá máy, gạt im lặng, độ trễ âm thanh, VoiceOver, Dynamic Type đổi khi app đang chạy, giảm chuyển động, widget màn hình khoá, chạm thông báo mở đúng màn và nút "Tắt hôm nay";
+  - kiểm tay (XCUITest không tự động được): widget, thông báo;
+  - món sắm lễ tự thêm ở trang ngày giỗ chưa thử trên iPhone (đã thử trên AVD).
+- Việc ngoài code chặn nghiệm thu (build-plan mục 8): gói nội dung đã duyệt (đang dùng gói mẫu), quy tắc giỗ và lịch vạn sự, tiếng pháp khí thật (9 tiếng tạm), tệp Lottie, nơi đặt gói cập nhật. Trước phát hành điền `AppInfoManager.PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `IosAppInfoManager.APP_STORE_ID`.
+- Ghi chú phiên máy văn phòng 08/12 – 17/12: `context/notes/may-van-phong-2026-12-08-17.md` (bài học, lệnh Kiro). Bản vẽ không đổi từ canvas bản 14 (09/12/2026); `context/canvas/` là bản dựng mới nhất.
+
+Đã làm khi nhận gói 006 ở máy văn phòng (giữ để tra):
 
 - Kiểm theo mục "Kiểm lần cuối (máy nhà, 08/12/2026, trước khi đóng gói 006)". `HEAD` = `origin/main` = `7ff6095`; mọi code đã push. Chưa commit: `plans/resume.md`, `HANDOFF.md`, `CHANGELOG.md` (ghi chuyển máy 006), commit khi Khang bảo (`docs: record handoff 006`).
 - Kế tiếp M7 bước 7-10 (luồng 10, F12 bước 2–4: 10.1–10.9), rồi 7-11 (luồng 1). Hỏi Khang trước khi bắt đầu từng bước; quyền tự commit, push của M7 ghi trong memory `hoadang-m7-auto-commit` (`context/memory/`).
@@ -101,14 +116,28 @@ Làm trước, khi nhận gói 006 ở máy văn phòng:
 ## Câu hỏi đang chờ Khang
 
 - Ai review phần Swift (build-plan mục 10 câu 9). Máy văn phòng đã có Xcode 27.2 (30/11/2026); Khang chưa muốn làm M-iOS sớm.
-- Tải system image Android 11 (API 30) cho ca D11 (hỏi trước khi tải; skill `android-emulator`: Khang cài qua SDK Manager của Android Studio). M8-2 chưa chạy được ca này.
-- M-iOS chờ Khang: cho thêm `NSPhotoLibraryAddUsageDescription` để lưu ảnh tờ lịch (2.6, 2.7). Widget iOS: bản đầu và lượt theo bản vẽ 11.3 + 2 widget màn hình khoá xong 09/12/2026 (`build-log.md` dòng "M-iOS widget", "M-iOS widget 11.3"); khung xem trước 11.1 vẽ theo 11.2 / 11.3 xong 09/12/2026 (`build-log.md` dòng "Xem trước widget 11.1 theo bản vẽ"); còn kiểm widget màn hình khoá trên máy thật. Chờ Khang cho publish lại canvas (link canvas đang công khai, bản vẽ đã đổi 1.6, 7.4, 10.6, 10.7, 11.1).
+- Tải system image Android 11 (API 30) cho ca D11 (hỏi trước khi tải; cài qua `android sdk install system-images/android-30/google_apis/arm64-v8a` hoặc SDK Manager của Android Studio). M8-2 chưa chạy được ca này.
+- M-iOS chờ Khang: cho thêm `NSPhotoLibraryAddUsageDescription` để lưu ảnh tờ lịch (2.6, 2.7). Widget iOS: bản đầu và lượt theo bản vẽ 11.3 + 2 widget màn hình khoá xong 09/12/2026 (`build-log.md` dòng "M-iOS widget", "M-iOS widget 11.3"); khung xem trước 11.1 vẽ theo 11.2 / 11.3 xong 09/12/2026 (`build-log.md` dòng "Xem trước widget 11.1 theo bản vẽ"); còn kiểm widget màn hình khoá trên máy thật. ~~Chờ Khang cho publish lại canvas~~: bản 14 đã publish 09/12/2026 sau lần đổi bản vẽ cuối, từ đó bản vẽ không đổi.
 - Tiếng pháp khí thật (PRD: thu âm hoặc mua giấy phép) thay 9 tiếng tạm (shared-platform quyết định 14). Đo độ trễ gõ mõ (P7, F09-15) cần máy Android thật tầm trung: ở nhà có máy không.
 - Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; máy văn phòng chạy Kiro bằng `grok-4.7` (01/12/2026).
 - Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
 - ~~Kiro ở máy nhà hết hạn mức tháng~~: 02/12/2026 gọi lại được (tháng mới); M7 giao Kiro `glm-5` theo build-plan mục 7.
-- Commit hai việc 01/12/2026 (mục "Việc kế tiếp"): chờ Khang bảo.
+- ~~Commit hai việc 01/12/2026~~: đã commit ở máy nhà 01/12/2026.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
+
+## Kiểm lần cuối (máy văn phòng, 17/12/2026, trước khi đóng gói 007)
+
+Chạy trên cây có cả thay đổi chưa commit từ 09/12/2026 (mục "Việc kế tiếp").
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue` (Xcode 27.2) | Đạt, 112 giây (nhiều task test dùng kết quả đã có cùng ngày, đầu vào không đổi). 20 module có test: test host 953, test iOS 890, 0 fail |
+| `./gradlew :core:data:connectedAndroidDeviceTest`, `:core:database` (AVD `hoadang`, 17/12 và 09/12/2026) | `core:data` 21/21 (thêm ca xoá dấu sắm lễ theo ngày); `core:database` migration 1→2 đạt |
+| `xcodebuild test … -only-testing:iosAppUITests` (simulator iPhone 17, 15/12/2026) | 5/5 đạt |
+| `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
+| Kiro review ANR (READ-ONLY) cho bước dọn nợ 17/12 | FINDINGS none |
+
+Khi nhận ở máy nhà: `git status` như ghi ở mục "Việc kế tiếp" (không có `gradle.properties`, `gradle/gradle-daemon-jvm.properties`). Chạy lại dòng đầu bảng; máy Windows không chạy được test iOS và XCUITest.
 
 ## Kiểm lần cuối (máy nhà, 08/12/2026, trước khi đóng gói 006)
 
@@ -286,5 +315,6 @@ Cảnh báo lúc build, soát khi review:
 ## Tệp đã review / chưa review
 
 - Đã review: mọi tệp đã commit (`git log`).
+- Chưa review, chưa commit: thay đổi từ 09/12/2026 của một phiên khác (`navigation.md`, `check-rules.sh` phần check back đóng sheet, `AppNavDisplay.kt`, `MainNavDisplay.kt`, `AppScenario.kt`), xem mục "Việc kế tiếp".
 - Việc đổi kiến trúc theo review, effect qua Channel và tệp chuyển máy 004, 005: đã commit, push ở máy nhà 01/12/2026.
 - Không commit `gradle.properties` (dòng Android Studio) và `gradle/gradle-daemon-jvm.properties`. Git báo `tools/handoff/pack.sh`, `unpack.sh` đổi quyền 644 → 755: bản trong index mất bit thực thi khi commit ở máy nhà, nội dung không đổi.

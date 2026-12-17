@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 17/12/2026
 
+### Chuyển máy 007 (máy văn phòng → máy nhà)
+
+- Gói 007 mang M-iOS gần xong về máy nhà. Từ gói 006 (`7ff6095`) có 41 commit, chưa push. Thay đổi chưa commit từ 09/12/2026 của một phiên khác (back đóng sheet, `LocalResultEventBus`) đi theo gói để Khang quyết. Việc còn lại: `plans/resume.md` mục "Việc kế tiếp"; ghi chú phiên: `context/notes/may-van-phong-2026-12-08-17.md`; cách đóng gói: `HANDOFF.md` mục 8 dòng 007.
+
 ### Dọn nợ code
 
 - Thay `launch(NonCancellable)` (bị deprecate, sẽ thành lỗi biên dịch) bằng helper `launchNonCancellable` ở 8 ViewModel; thêm check vào `tools/check-rules.sh`.
