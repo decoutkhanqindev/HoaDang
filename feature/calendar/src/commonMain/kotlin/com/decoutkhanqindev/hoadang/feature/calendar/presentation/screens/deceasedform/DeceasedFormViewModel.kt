@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.decea
 
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.Analytics
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.common.weekdayName
@@ -38,7 +39,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceas
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormState
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedPhotoState
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -293,7 +293,7 @@ class DeceasedFormViewModel(
             reminder = current.reminder.toAnniversaryReminder(loaded?.reminder ?: AnniversaryReminder()),
         )
         updateState { copy(isSaving = true) }
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             photoFileJob?.join()
             saveDeceasedUseCase(input, today)
                 .onSuccess { result ->
@@ -372,7 +372,7 @@ class DeceasedFormViewModel(
         updateState { copy(hasChanges = true, photo = photo.copy(pendingTmpPath = tmpPath)) }
         loadPhoto(tmpPath)
         if (previous != null && previous != tmpPath) {
-            viewModelScope.launch(NonCancellable) { portraitManager.delete(previous) }
+            viewModelScope.launchNonCancellable { portraitManager.delete(previous) }
         }
     }
 
@@ -386,12 +386,12 @@ class DeceasedFormViewModel(
     private fun removePhoto() {
         val photo = state.value.photo
         if (photo.currentPath == null) return
-        removedTmpPath?.let { old -> viewModelScope.launch(NonCancellable) { portraitManager.delete(old) } }
+        removedTmpPath?.let { old -> viewModelScope.launchNonCancellable { portraitManager.delete(old) } }
         removedTmpPath = photo.pendingTmpPath
         updateState { copy(hasChanges = true, photo = this.photo.copy(pendingTmpPath = null, photoPath = null, image = null, showPortraitSheet = false)) }
         val savedPath = photo.photoPath
         if (savedPath != null) {
-            photoFileJob = viewModelScope.launch(NonCancellable) {
+            photoFileJob = viewModelScope.launchNonCancellable {
                 val trashPath = portraitManager.moveToTrash(savedPath)
                 updateState { copy(photo = this.photo.copy(trashPath = trashPath)) }
             }
@@ -406,9 +406,9 @@ class DeceasedFormViewModel(
         updateState { copy(photo = photo.copy(pendingTmpPath = tmpPath ?: photo.pendingTmpPath)) }
         tmpPath?.let(::loadPhoto)
         val previous = photoFileJob
-        photoFileJob = viewModelScope.launch(NonCancellable) {
+        photoFileJob = viewModelScope.launchNonCancellable {
             previous?.join()
-            val trashPath = state.value.photo.trashPath ?: return@launch
+            val trashPath = state.value.photo.trashPath ?: return@launchNonCancellable
             val restored = portraitManager.restoreFromTrash(trashPath)
             updateState { copy(photo = photo.copy(photoPath = restored, trashPath = null)) }
             if (tmpPath == null && restored != null) loadPhoto(restored)
@@ -417,7 +417,7 @@ class DeceasedFormViewModel(
 
     private fun confirmDiscard() {
         updateState { copy(showDiscardConfirm = false, hasChanges = false) }
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             photoFileJob?.join()
             val photo = state.value.photo
             photo.pendingTmpPath?.let { portraitManager.delete(it) }

@@ -139,6 +139,9 @@ check ".collectLatest { } thô" \
 check "withContext(...) thô" \
   "withContextCatching(context = ..., block = ..., catch = ...)" \
   'grep -rn "withContext(" $SRC --include="*.kt" | grep -v "/CoroutineExt\.kt"'
+check "launch(NonCancellable) (bị deprecate)" \
+  "launchNonCancellable { } của core:common" \
+  'grep -rn "launch(NonCancellable" $SRC --include="*.kt"'
 check "Thời gian kiểu JVM trong commonMain" \
   "kotlinx-datetime (Clock, LocalDate), TimeSource.Monotonic" \
   'grep -rn "System\.currentTimeMillis\|java\.time\.\|java\.util\." $COMMON --include="*.kt"'

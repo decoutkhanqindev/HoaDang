@@ -1,7 +1,12 @@
 package com.decoutkhanqindev.hoadang.core.common
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.test.Test
@@ -115,5 +120,32 @@ class CoroutineExtTest {
         assertFailsWith<CancellationException> {
             flow.collect { }
         }
+    }
+
+    @Test
+    fun `launchNonCancellable finishes its work when the scope is cancelled midway`() = runTest {
+        val scope = CoroutineScope(StandardTestDispatcher(testScheduler))
+        var isDone = false
+
+        scope.launchNonCancellable {
+            delay(1_000)
+            isDone = true
+        }
+        scope.cancel()
+        advanceUntilIdle()
+
+        assertTrue(isDone)
+    }
+
+    @Test
+    fun `launchNonCancellable still runs when the scope is already cancelled`() = runTest {
+        val scope = CoroutineScope(StandardTestDispatcher(testScheduler))
+        scope.cancel()
+        var isDone = false
+
+        scope.launchNonCancellable { isDone = true }
+        advanceUntilIdle()
+
+        assertTrue(isDone)
     }
 }

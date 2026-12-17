@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala
 
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.model.MalaProgress
@@ -24,7 +25,6 @@ import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.s
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaSettingsState
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaState
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -301,7 +301,7 @@ class MalaViewModel(
         unrecordedBeads = 0
         unrecorded = Duration.ZERO
         val now = clock.now()
-        return viewModelScope.launch(NonCancellable) {
+        return viewModelScope.launchNonCancellable {
             recordPracticeSessionUseCase(
                 PracticeSession(
                     id = 0,
@@ -316,7 +316,7 @@ class MalaViewModel(
 
     private fun saveProgress(isInProgress: Boolean) {
         val current = state.value
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             saveMalaProgressUseCase(MalaProgress(bead = current.bead, round = current.round, isInProgress = isInProgress))
                 .onFailure { e -> log(tag).w(e) { "Save mala progress failed" } }
         }

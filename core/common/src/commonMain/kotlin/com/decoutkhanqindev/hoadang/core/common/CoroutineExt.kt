@@ -1,9 +1,14 @@
 package com.decoutkhanqindev.hoadang.core.common
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
@@ -32,6 +37,9 @@ suspend inline fun <T> withContextCatching(
         catch(e)
     }
 }
+
+fun CoroutineScope.launchNonCancellable(block: suspend CoroutineScope.() -> Unit): Job =
+    launch(start = CoroutineStart.UNDISPATCHED) { withContext(NonCancellable, block) }
 
 suspend inline fun <T> Flow<T>.collectCatching(
     crossinline block: suspend (T) -> Unit,

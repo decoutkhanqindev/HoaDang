@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memor
 
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.model.DeletedDeceased
@@ -22,7 +23,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memori
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorials.state.MemorialsIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorials.state.MemorialsState
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -107,7 +107,7 @@ class MemorialsViewModel(
     }
 
     private fun deleteDeceased(deceasedId: Long) {
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             deleteDeceasedUseCase(deceasedId)
                 .onSuccess { deleted ->
                     val deceased = deleted.deceased
@@ -120,7 +120,7 @@ class MemorialsViewModel(
     }
 
     private fun deleteEvent(eventId: Long) {
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             deletePersonalEventUseCase(eventId)
                 .onSuccess { event ->
                     val token = keepForUndo(UndoSnapshot.Event(event))
@@ -138,7 +138,7 @@ class MemorialsViewModel(
 
     private fun undoToastResult(undoToken: Long, isUndone: Boolean) {
         val snapshot = undoSnapshots.remove(undoToken) ?: return
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             when (snapshot) {
                 is UndoSnapshot.Deceased -> if (isUndone) {
                     restoreDeceasedUseCase(snapshot.deleted)

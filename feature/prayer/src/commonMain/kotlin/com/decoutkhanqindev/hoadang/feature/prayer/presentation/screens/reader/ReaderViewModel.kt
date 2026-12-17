@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
@@ -21,7 +22,6 @@ import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.s
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderState
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -190,7 +190,7 @@ class ReaderViewModel(
         saveJob = null
         val position = pendingPosition ?: return
         pendingPosition = null
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             saveReadingPositionUseCase(type, contentId, position.partIndex, position.offset)
                 .onFailure { e -> log(tag).w(e) { "Reading position was not saved" } }
         }

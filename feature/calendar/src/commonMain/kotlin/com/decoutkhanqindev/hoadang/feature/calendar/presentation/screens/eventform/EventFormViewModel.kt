@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventform
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
 import com.decoutkhanqindev.hoadang.core.common.solarDate
@@ -30,7 +31,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventf
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventform.state.EventFormIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.eventform.state.EventFormState
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -287,7 +287,7 @@ class EventFormViewModel(
             ),
         )
         updateState { copy(isSaving = true) }
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             savePersonalEventUseCase(input)
                 .onSuccess { result ->
                     when (result) {

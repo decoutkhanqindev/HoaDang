@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
@@ -54,7 +55,6 @@ import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayer_favorite_rem
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.report_form_unavailable
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.report_no_email_app
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -447,7 +447,7 @@ class PrayerViewModel(
         saveJob = null
         val position = pendingPosition ?: return
         pendingPosition = null
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             saveReadingPositionUseCase(ContentType.PRAYER, prayerId, position.partIndex, position.offset)
                 .onFailure { e -> log(tag).w(e) { "Reading position was not saved" } }
         }

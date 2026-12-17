@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memor
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
+import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.untilMidnight
 import com.decoutkhanqindev.hoadang.core.domain.model.Anniversary
@@ -33,7 +34,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memori
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
@@ -193,7 +193,7 @@ class MemorialViewModel(
 
     private fun toggleOffering(index: Int) {
         val found = anniversary ?: return
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             toggleOfferingItemUseCase(Deceased.offeringKey(deceasedId), found.nextDate, index)
                 .onFailure { e -> log(tag).w(e) { "Toggle offering $index of deceased $deceasedId failed" } }
         }
@@ -203,7 +203,7 @@ class MemorialViewModel(
         val name = state.value.offering.newOfferingName
         if (name.isBlank()) return
         updateOffering { copy(showAddOffering = false) }
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             addCustomOfferingUseCase(Deceased.offeringKey(deceasedId), name)
                 .onFailure { e ->
                     log(tag).w(e) { "Add custom offering to deceased $deceasedId failed" }
@@ -220,7 +220,7 @@ class MemorialViewModel(
     private fun confirmRemoveOffering() {
         val customId = state.value.offering.removingOffering?.customId ?: return
         updateOffering { copy(showRemoveOffering = false) }
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             removeCustomOfferingUseCase(Deceased.offeringKey(deceasedId), customId)
                 .onFailure { e -> log(tag).w(e) { "Remove custom offering $customId of deceased $deceasedId failed" } }
         }
@@ -243,7 +243,7 @@ class MemorialViewModel(
         val newReminder = sheet.toAnniversaryReminder(deceased.reminder)
         updateState { copy(reminder = reminder.copy(isVisible = false)) }
         if (newReminder == deceased.reminder) return
-        viewModelScope.launch(NonCancellable) {
+        viewModelScope.launchNonCancellable {
             saveDeceasedUseCase(deceased.toInput(newReminder), today)
                 .onSuccess { result ->
                     when (result) {
