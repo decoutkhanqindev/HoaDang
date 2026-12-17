@@ -79,7 +79,7 @@ Làm trước, khi nhận gói 006 ở máy văn phòng:
     - màn Onboarding tạm gọi UseCase từ Screen: thay bằng `OnboardingViewModel` khi làm onboarding thật;
     - `LogAnalytics` đã nối Koin (`commonModule`), `day_view` đã gửi; `notification_open`, `app_open` làm ở M8;
     - hộp xin quyền thật (P6), chia sẻ / lưu ảnh (P11) kiểm khi có màn 1.5, 2.8, 2.6;
-    - xoá dòng `offering_check` cũ hơn 1 năm khi mở app (`OfferingCheckDao.deleteBefore`) chưa có nơi gọi;
+    - ~~xoá dòng `offering_check` cũ hơn 1 năm khi mở app chưa có nơi gọi~~ (`PurgeOldOfferingChecksUseCase` gọi lúc mở app, 17/12/2026);
     - dựng sẵn chỉ mục FTS lúc mở app thì gọi trong `Dispatchers.Default`;
     - `ContentPackLoader` chưa có bản tải về (`checkForUpdate` trả `false` tới khi chốt nơi host).
 
@@ -89,7 +89,7 @@ Làm trước, khi nhận gói 006 ở máy văn phòng:
     - Tệp dùng chung (UseCase mới, Koin của `shared`, điều hướng, design system) chỉ Claude sửa, làm trước khi giao làn cần. Đã thêm cho 7-7: `ToggleOccasionReminderUseCase` (ghi `occasionEnabled` qua `ReminderSettingsRepository` rồi đặt lại nhắc, thay việc feature ghi `NotificationPrefs` mà F06 ghi, theo ADR-002), `GetPrayersByIdsUseCase`.
     - Kiro ở máy nhà: 02/12/2026 15:34 `kiro-cli.exe` biến mất khỏi `AppData\Local\Kiro-Cli` (hai phiên M7 dừng vì mất mạng); Khang cần cài lại. Tới khi có lại, Claude tự viết (build-plan mục 7 bước 5).
     - Làn 2 trước 7-8, 7-9, 7-10, 7-11: domain mới có hàm đọc cài đặt tu tập, thiền, hiển thị, tín chủ; Claude thêm hàm ghi qua domain (ADR-002) trước khi làm màn.
-    - Nợ nhỏ: ~~hàm tính nửa đêm lặp ở ViewModel~~ (gom về `core:common` ở 7-3); ảnh thẻ giỗ nạp lại mỗi lần danh sách đổi; bản sao ảnh gốc ở `portraits/tmp` chờ `cleanTemp`; sự kiện lặp ngày 30 âm khi tháng năm nay thiếu; email, biểu mẫu báo sai chữ chờ Khang; icon thanh trạng thái trên nền đọc Tối; gói nội dung mẫu ghi `category` của dịp là mã (`yearly`) thay vì chữ ("Tết"); bảng chọn ngày chép từ `feature:today` sang `feature:prayer` (7-5c); `launch(NonCancellable)` deprecated ở `ReaderViewModel`, `PrayerViewModel`.
+    - Nợ nhỏ: ~~hàm tính nửa đêm lặp ở ViewModel~~ (gom về `core:common` ở 7-3); ảnh thẻ giỗ nạp lại mỗi lần danh sách đổi; bản sao ảnh gốc ở `portraits/tmp` chờ `cleanTemp`; sự kiện lặp ngày 30 âm khi tháng năm nay thiếu; email, biểu mẫu báo sai chữ chờ Khang; icon thanh trạng thái trên nền đọc Tối; gói nội dung mẫu ghi `category` của dịp là mã (`yearly`) thay vì chữ ("Tết"); bảng chọn ngày chép từ `feature:today` sang `feature:prayer` (7-5c); ~~`launch(NonCancellable)` deprecated ở 8 ViewModel~~ (đổi sang `launchNonCancellable`, 17/12/2026).
     - Không nằm trong M7: widget Glance, giao diện thông báo (M8); iOS (M-iOS); máy thật; nội dung thật (gói mẫu, tiếng tạm).
 
 ## Quyết định chờ áp

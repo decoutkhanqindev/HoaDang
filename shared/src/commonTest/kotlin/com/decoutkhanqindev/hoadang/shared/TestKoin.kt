@@ -179,6 +179,8 @@ private class EmptyOccasionRepository : OccasionRepository {
     override suspend fun deleteCustomOfferings(key: String) = Unit
 
     override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
 }
 
 private class FixedAppShellSettingsRepository : AppShellSettingsRepository {

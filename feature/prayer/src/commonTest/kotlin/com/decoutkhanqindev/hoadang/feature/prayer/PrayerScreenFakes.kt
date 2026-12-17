@@ -9,7 +9,6 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingItem
-import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.PrayerBlock
 import com.decoutkhanqindev.hoadang.core.domain.model.PrayerField
 import com.decoutkhanqindev.hoadang.core.domain.repository.CalendarRepository
@@ -93,6 +92,8 @@ internal class FakeOccasionRepository : OccasionRepository {
     override suspend fun deleteCustomOfferings(key: String) = Unit
 
     override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
 }
 
 internal const val FILL_PRAYER_ID = "van_khan_mung1"

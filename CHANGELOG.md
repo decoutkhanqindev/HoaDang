@@ -5,6 +5,13 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 17/12/2026
+
+### Dọn nợ code
+
+- Thay `launch(NonCancellable)` (bị deprecate, sẽ thành lỗi biên dịch) bằng helper `launchNonCancellable` ở 8 ViewModel; thêm check vào `tools/check-rules.sh`.
+- Mở app thì xoá dấu sắm lễ cũ hơn 1 năm (trước đây đã có hàm nhưng chưa nơi nào gọi). Chi tiết: `plans/build-log.md` dòng "M-iOS nợ code".
+
 ## 15/12/2026
 
 ### Kiểm tự động trên iPhone (XCUITest)

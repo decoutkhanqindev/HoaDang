@@ -8,7 +8,6 @@ import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
-import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
@@ -53,7 +52,6 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.number
 import kotlinx.datetime.plus
-import kotlin.time.Clock
 
 class FakeDisplaySettingsRepository(settings: DisplaySettings = defaultDisplaySettings()) : DisplaySettingsRepository {
     val state = MutableStateFlow(settings)
@@ -175,6 +173,8 @@ class FakeOccasionRepository : OccasionRepository {
     override suspend fun deleteCustomOfferings(key: String) = Unit
 
     override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
 }
 
 class FakeContentRepository : ContentRepository {

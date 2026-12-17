@@ -55,6 +55,9 @@ internal class OccasionRepositoryImpl(
 
     override suspend fun deleteOfferingChecks(key: String) = logOnFailure { offeringCheckDao.deleteByOccasion(key) }
 
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) =
+        logOnFailure { offeringCheckDao.deleteBefore(date.toString()) }
+
     override suspend fun restoreOfferingChecks(checks: List<OfferingCheck>) =
         logOnFailure { offeringCheckDao.insertAll(checks.map { it.toEntity() }) }
 

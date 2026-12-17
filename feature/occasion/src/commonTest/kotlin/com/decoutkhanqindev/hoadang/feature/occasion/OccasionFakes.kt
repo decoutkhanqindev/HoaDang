@@ -175,6 +175,8 @@ class FakeOccasionRepository(
     override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) {
         customs.value = customs.value + offerings
     }
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
 }
 
 class FakePrayerRepository(

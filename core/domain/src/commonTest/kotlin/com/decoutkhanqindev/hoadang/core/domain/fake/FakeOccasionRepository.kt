@@ -92,4 +92,8 @@ class FakeOccasionRepository(
             acc + (key to acc[key].orEmpty() + items)
         }
     }
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) {
+        _offeringChecks.value = _offeringChecks.value.filterKeys { (_, instanceDate) -> instanceDate >= date }
+    }
 }

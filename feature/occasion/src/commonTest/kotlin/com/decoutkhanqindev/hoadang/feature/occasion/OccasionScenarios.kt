@@ -4,19 +4,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
-import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
-import com.decoutkhanqindev.hoadang.core.domain.model.OfferingItem
-import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.OccasionRepository
 import com.decoutkhanqindev.hoadang.core.domain.repository.PrayerRepository
-import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
-import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
@@ -74,6 +68,8 @@ private fun festivalViewModel(
         override suspend fun deleteCustomOfferings(key: String) = Unit
 
         override suspend fun restoreCustomOfferings(offerings: List<com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering>) = Unit
+
+        override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
     }
     val prayerRepo = object : PrayerRepository {
         override suspend fun categories(): List<com.decoutkhanqindev.hoadang.core.domain.model.ContentCategory> = emptyList()

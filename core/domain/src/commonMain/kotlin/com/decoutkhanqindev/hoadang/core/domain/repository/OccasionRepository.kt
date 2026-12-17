@@ -17,6 +17,8 @@ interface OccasionRepository {
 
     suspend fun deleteOfferingChecks(key: String)
 
+    suspend fun deleteOfferingChecksBefore(date: LocalDate)
+
     suspend fun restoreOfferingChecks(checks: List<OfferingCheck>)
 
     fun customOfferings(key: String): Flow<List<CustomOffering>>

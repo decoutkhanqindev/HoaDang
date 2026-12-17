@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.PurgeOldOfferingChecksUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
@@ -67,6 +68,10 @@ object AndroidEntryPoints {
     fun onAppOpened() {
         scope.launch { rescheduleAll() }
         scope.launch { get<PortraitManager>().cleanTemp() }
+        scope.launch {
+            get<PurgeOldOfferingChecksUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
+                .onFailure { throwable -> log(TAG).w(throwable) { "Purge old offering checks failed" } }
+        }
     }
 
     fun showReminder(intent: Intent, result: BroadcastReceiver.PendingResult) {

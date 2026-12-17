@@ -34,6 +34,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.GetReminderOcca
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveCustomOfferingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOccasionsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ObserveOfferingChecklistUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.PurgeOldOfferingChecksUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.RemoveCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.ToggleOfferingItemUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObserveInProgressUseCase
@@ -167,6 +168,7 @@ val domainModule = module {
     factoryOf(::ObserveReminderSettingsUseCase)
     factoryOf(::PlanBellsUseCase)
     factoryOf(::SkipMindfulnessBellsUseCase)
+    factoryOf(::PurgeOldOfferingChecksUseCase)
     factoryOf(::ToggleOccasionReminderUseCase)
     factoryOf(::PlanRemindersUseCase)
     factoryOf(::CompleteOnboardingUseCase)

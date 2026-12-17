@@ -6,6 +6,7 @@ import com.decoutkhanqindev.hoadang.core.common.withContextCatching
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.PurgeOldOfferingChecksUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.navigation.LaunchTarget
 import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
@@ -57,6 +58,10 @@ internal object IosEntryPoints : Tag {
         }
         rescheduleAll()
         scope.launch { get<PortraitManager>().cleanTemp() }
+        scope.launch {
+            get<PurgeOldOfferingChecksUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
+                .onFailure { throwable -> log(tag).w(throwable) { "Purge old offering checks failed" } }
+        }
         val center = NSNotificationCenter.defaultCenter
         observers.forEach(center::removeObserver)
         observers = listOf(

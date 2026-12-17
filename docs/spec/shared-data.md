@@ -84,6 +84,7 @@ Interface hạ tầng do domain khai, Manager ở `core:platform` cài (rule `ar
 | `ObserveOccasionsUseCase(today)` | 5.1, 3.7, 10.4 | `Flow<List<OccasionInstance>>` |
 | `ObserveOfferingChecklistUseCase(key, instanceDate)`, `ToggleOfferingItemUseCase(key, instanceDate, index)` | 4.7, 5.2, 5.3 | Đánh dấu theo từng lần lễ (ngày dương của lần đó), nên giữ tới hết ngày lễ rồi lần sau bắt đầu trống (PRD F06); `key` là `occasionId` (mâm chay: `occasionId:chay`), hoặc `deceased:<id>` cho ngày giỗ; món tự thêm đánh dấu với `index = CustomOffering.checkIndex` (`-id`) |
 | `ObserveCustomOfferingsUseCase(key)`, `AddCustomOfferingUseCase(key, text)`, `RemoveCustomOfferingUseCase(key, id)` | 5.2 | Món sắm lễ tự thêm theo `key` (như trên), giữ qua mọi lần lễ; thêm: cắt khoảng trắng, rỗng thì lỗi, tối đa `MAX_LENGTH = 60`; xoá: xoá món và mọi dấu `-id` của `key` (flow-05 quyết định 7) |
+| `PurgeOldOfferingChecksUseCase(today)` | Mở app | Xoá dấu sắm lễ có `instance_date` trước `today` trừ `KEEP_YEARS = 1` năm, gồm cả dấu món tự thêm; gọi từ `AndroidEntryPoints.onAppOpened()` và `IosEntryPoints` |
 | `GetPrayerUseCase(id, context)` | 5.8, 5.9 | `Result<FilledPrayer>`: điền ngày, tín chủ, người đã khuất; trường thiếu để trống có đánh dấu (5.9) |
 | `SearchPrayersUseCase(query)`, `SearchSutrasUseCase(query)` | 5.5, 8.4 | Bỏ dấu (`foldVietnamese`), chỉ mục FTS |
 | `GetPrayerCategoriesUseCase`, `GetPrayersByCategoryUseCase(categoryId)`, `ObservePrayerFavoritesUseCase`, `ObserveRecentPrayersUseCase(limit)` | 5.4, 5.7 | Nhóm có `name`, `count`, `iconKey`; bài có `minutes`, `whenToUse` ngắn; yêu thích và gần đây lấy từ `reading_state` (`isFavorite`, `lastOpenedAt`) với `contentType = prayer` |
@@ -107,7 +108,7 @@ Gói `androidx.room3`, `sqlite-bundled`, KSP, `@ConstructedBy`, export schema, k
 |---|---|---|
 | `deceased` | `id` PK tự tăng, `full_name`, `relation`, `custom_relation`, `death_day`, `death_month`, `death_year`, `death_is_leap`, `photo_path`, `note`, `remind_days_before`, `remind_minute_of_day`, `evening_before_enabled`, `evening_minute_of_day`, `created_at`, `updated_at` | `death_month` |
 | `personal_event` | `id`, `title`, `calendar_type`, `day`, `month`, `year`, `is_leap`, `is_yearly`, `remind_days_before`, `remind_minute_of_day`, `created_at` | |
-| `offering_check` | `occasion_id`, `instance_date` (ngày dương của lần lễ, `yyyy-MM-dd`), `item_index` (PK ghép), `checked_at` | `occasion_id` chứa `deceased:<id>` với ngày giỗ, `<occasionId>:chay` với mâm chay; `item_index` âm (`-id`) là món tự thêm; xoá dòng có `instance_date` cũ hơn 1 năm khi mở app |
+| `offering_check` | `occasion_id`, `instance_date` (ngày dương của lần lễ, `yyyy-MM-dd`), `item_index` (PK ghép), `checked_at` | `occasion_id` chứa `deceased:<id>` với ngày giỗ, `<occasionId>:chay` với mâm chay; `item_index` âm (`-id`) là món tự thêm; xoá dòng có `instance_date` trước hôm nay trừ 1 năm khi mở app (`PurgeOldOfferingChecksUseCase`) |
 | `custom_offering` | `id` (PK tự tăng), `occasion_key` (index), `text`, `created_at` | Món sắm lễ tự thêm (bản 2); `occasion_key` cùng dạng `occasion_id` ở trên |
 | `reading_state` | `content_type`, `content_id` (PK ghép), `part_index`, `char_offset`, `is_favorite`, `last_opened_at` | `last_opened_at` |
 | `practice_session` | `id`, `type`, `started_at`, `duration_seconds`, `count` | `started_at` |

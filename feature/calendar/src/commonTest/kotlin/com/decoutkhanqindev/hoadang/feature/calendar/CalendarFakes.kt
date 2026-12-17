@@ -17,7 +17,6 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
 import com.decoutkhanqindev.hoadang.core.domain.model.LunarMonthGrid
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.Occasion
-import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
 import com.decoutkhanqindev.hoadang.core.domain.model.CustomOffering
 import com.decoutkhanqindev.hoadang.core.domain.model.OfferingCheck
 import com.decoutkhanqindev.hoadang.core.domain.model.PersonalEvent
@@ -227,6 +226,8 @@ class FakeOccasionRepository(private val occasions: List<Occasion> = emptyList()
     override suspend fun restoreCustomOfferings(offerings: List<CustomOffering>) {
         customOfferings.value = customOfferings.value + offerings
     }
+
+    override suspend fun deleteOfferingChecksBefore(date: LocalDate) = Unit
 }
 
 class FakePrayerRepository(private val prayers: List<Prayer> = emptyList()) : PrayerRepository {

@@ -242,4 +242,18 @@ class RoomRepositoriesTest {
 
         assertEquals(taken, repository.customOfferingsOf("deceased:1"))
     }
+
+    @Test
+    fun `offering marks before a date are removed and later ones are kept`() = runTest {
+        val repository = OccasionRepositoryImpl(loader, db.offeringCheckDao(), db.customOfferingDao(), clock)
+        repository.toggleOffering("tet", LocalDate(2025, 1, 30), 0)
+        repository.toggleOffering("deceased:1", LocalDate(2025, 6, 1), -2)
+        repository.toggleOffering("tet", LocalDate(2026, 2, 17), 1)
+
+        repository.deleteOfferingChecksBefore(LocalDate(2025, 12, 17))
+
+        assertTrue(repository.offeringChecks("tet", LocalDate(2025, 1, 30)).first().isEmpty())
+        assertTrue(repository.offeringChecks("deceased:1", LocalDate(2025, 6, 1)).first().isEmpty())
+        assertEquals(setOf(1), repository.offeringChecks("tet", LocalDate(2026, 2, 17)).first())
+    }
 }
