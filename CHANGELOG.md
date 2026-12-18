@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 18/12/2026
 
+### Chuyển máy 008 (máy văn phòng → máy nhà, thay gói 007)
+
+- Gói 007 chưa gửi; đóng lại thành gói 008 sau lượt kiểm Android 11. Từ gói 006 (`7ff6095`) có 44 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 008, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 008)".
+
 ### Kiểm trên Android 11 (API 30)
 
 - Chạy đủ test trên máy và đi 11 luồng trên máy ảo Android 11; kính nền đục (D11) đạt. Chi tiết: `plans/build-log.md` dòng "M8 Android 11 (API 30)".
