@@ -155,7 +155,7 @@ Mỗi dòng là một chỗ hai nền tảng làm khác nhau; cột "Màn" chỉ
 |---|---|---|---|---|
 | Quay lại | Back của hệ thống, predictive back (`NavDisplay` + `PredictiveBackHandler`) | Vuốt từ mép trái; cách nối cử chỉ iOS với Navigation 3 là spike (tech-design mục 13.2, 17) | Mọi màn đẩy; form có xác nhận bỏ thay đổi | `iOS · sim` (kịch bản back), `Máy thật` (cảm giác vuốt) |
 | Chia sẻ chữ / ảnh | Sharesheet | `UIActivityViewController` | 2.6, 2.7, 5.2, 5.8, 6.1, 8.3 | `iOS · XCUITest` |
-| Lưu ảnh vào thư viện | MediaStore, không quyền | Cần quyền thêm ảnh (chờ Khang duyệt thêm quyền) | 2.6, 2.7 | `Máy thật` |
+| Lưu ảnh vào thư viện | MediaStore, không quyền | `PHPhotoLibrary` mức chỉ thêm, hỏi quyền lần đầu (`NSPhotoLibraryAddUsageDescription`, Khang duyệt 18/12/2026) | 2.6, 2.7 | `iOS · sim` (đã kiểm 18/12/2026), `Máy thật` |
 | Chọn ảnh | Photo Picker | PHPicker, không quyền | 4.4, 4.12 | `iOS · XCUITest`, `Máy thật` (HEIC, ảnh lớn) |
 | Rung | `HapticFeedbackConstants` theo API | `UIFeedbackGenerator` (iPad không rung) | Mọi chạm có `haptic.*` | `Máy thật` |
 | Âm thanh pháp khí | `SoundPool` | `AVAudioPlayer` + `mixWithOthers`; tuỳ chọn kêu khi gạt im lặng | 7.2–7.11 | `Máy thật` |
