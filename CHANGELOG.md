@@ -7,9 +7,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 18/12/2026
 
-### Chuyển máy 009 (máy văn phòng → máy nhà, thay gói 007, 008)
+### Chuyển máy 010 (máy văn phòng → máy nhà, thay gói 007, 008, 009)
 
-- Gói 007, 008 chưa gửi; đóng lại thành gói 009 sau khi sửa 3 điểm còn lại của lượt Android 11. Từ gói 006 (`7ff6095`) có 46 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 009, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 009)".
+- Gói 007, 008, 009 chưa gửi; đóng lại thành gói 010 sau khi làm nốt phần còn lại trên simulator. Từ gói 006 (`7ff6095`) có 51 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 010, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 010)".
+
+### iOS: thanh trạng thái, lưu ảnh, sửa crash
+
+- Màn nền tối trên iPhone có chữ thanh trạng thái sáng; nút "Lưu ảnh" tờ lịch / câu mỗi ngày lưu vào Ảnh (hỏi quyền thêm ảnh lần đầu); sửa crash khi bấm "Tắt hôm nay" ở thông báo chuông chánh niệm. Đi simulator các ca của máy thật làm được (chuông khi khoá máy, chạm thông báo, giảm chuyển động, cỡ chữ lớn nhất); phần còn lại ghi nợ máy thật. Chi tiết: `plans/build-log.md` dòng "M-iOS phần còn lại trên simulator".
+- Commit thay đổi điều hướng từ 09/12/2026 (back đóng sheet, kết quả điều hướng của tab chính) sau khi review.
 
 ### Sửa 3 điểm còn lại trên Android 11
 
