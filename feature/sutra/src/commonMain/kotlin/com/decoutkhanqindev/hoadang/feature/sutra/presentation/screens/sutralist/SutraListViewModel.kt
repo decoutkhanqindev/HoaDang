@@ -83,16 +83,20 @@ class SutraListViewModel(
     private fun toggleFavorite(sutraId: String) {
         if (sutraId in pendingToggles) return
         val item = state.value.items.firstOrNull { it.sutraId == sutraId } ?: return
-        pendingToggles[sutraId] = !item.isFavorite
+        val newFavorite = !item.isFavorite
+        pendingToggles[sutraId] = newFavorite
+        updateState { copy(items = items.map { if (it.sutraId == sutraId) it.copy(isFavorite = newFavorite) else it }) }
         viewModelScope.launch {
             toggleFavoriteUseCase(ContentType.SUTRA, sutraId)
                 .onSuccess {
-                    val message = if (item.isFavorite) Res.string.sutra_favorite_removed else Res.string.sutra_favorite_added
+                    pendingToggles -= sutraId
+                    val message = if (newFavorite) Res.string.sutra_favorite_added else Res.string.sutra_favorite_removed
                     sendEffect(SutraListEffect.ShowMessage(message))
                 }
                 .onFailure { e ->
                     log(tag).w(e) { "Favorite of $sutraId could not be toggled" }
                     pendingToggles -= sutraId
+                    updateState { copy(items = items.map { if (it.sutraId == sutraId) it.copy(isFavorite = !newFavorite) else it }) }
                     sendEffect(SutraListEffect.ShowMessage(Res.string.sutra_favorite_failed))
                 }
         }

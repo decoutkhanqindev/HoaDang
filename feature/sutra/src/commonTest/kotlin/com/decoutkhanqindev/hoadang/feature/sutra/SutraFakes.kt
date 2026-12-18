@@ -53,6 +53,7 @@ import kotlinx.datetime.LocalDate
 internal class FakeReadingStateRepository : ReadingStateRepository {
     val states = MutableStateFlow<Map<String, ReadingState>>(emptyMap())
     var isBroken = false
+    var toggleShouldFail = false
 
     fun put(contentId: String, partIndex: Int = 0, offset: Int = 0, isFavorite: Boolean = false) {
         states.update { it + (contentId to ReadingState(ContentType.SUTRA, contentId, partIndex, offset, isFavorite, lastOpenedAt = null)) }
@@ -66,7 +67,7 @@ internal class FakeReadingStateRepository : ReadingStateRepository {
     }
 
     override suspend fun toggleFavorite(contentType: ContentType, contentId: String) {
-        if (isBroken) error("Broken")
+        if (isBroken || toggleShouldFail) error("Broken")
         val current = states.value[contentId]
         put(contentId, current?.partIndex ?: 0, current?.offset ?: 0, current?.isFavorite != true)
     }

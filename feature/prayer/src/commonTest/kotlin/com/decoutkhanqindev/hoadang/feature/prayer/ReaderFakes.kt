@@ -44,6 +44,7 @@ internal class FakeReadingStateRepository(
 ) : ReadingStateRepository {
     val states = MutableStateFlow<Map<String, ReadingState>>(emptyMap())
     val saved = mutableListOf<Pair<Int, Int>>()
+    var toggleShouldFail = false
 
     override fun observe(contentType: ContentType, contentId: String): Flow<ReadingState?> = states.map { it[contentId] }
 
@@ -53,6 +54,7 @@ internal class FakeReadingStateRepository(
     }
 
     override suspend fun toggleFavorite(contentType: ContentType, contentId: String) {
+        if (toggleShouldFail) error("Toggle failed")
         favoriteIds.value = if (contentId in favoriteIds.value) favoriteIds.value - contentId else favoriteIds.value + contentId
     }
 

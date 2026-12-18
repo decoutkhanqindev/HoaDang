@@ -84,16 +84,20 @@ class PrayerCategoryViewModel(
     private fun toggleFavorite(prayerId: String) {
         if (prayerId in pendingToggles) return
         val item = state.value.items.firstOrNull { it.prayerId == prayerId } ?: return
-        pendingToggles[prayerId] = !item.isFavorite
+        val newFavorite = !item.isFavorite
+        pendingToggles[prayerId] = newFavorite
+        updateState { copy(items = items.map { if (it.prayerId == prayerId) it.copy(isFavorite = newFavorite) else it }) }
         viewModelScope.launch {
             toggleFavoriteUseCase(ContentType.PRAYER, prayerId)
                 .onSuccess {
-                    val message = if (item.isFavorite) Res.string.prayer_favorite_removed else Res.string.prayer_favorite_added
+                    pendingToggles -= prayerId
+                    val message = if (newFavorite) Res.string.prayer_favorite_added else Res.string.prayer_favorite_removed
                     sendEffect(PrayerCategoryEffect.ShowMessage(message))
                 }
                 .onFailure { e ->
                     log(tag).w(e) { "Favorite of $prayerId could not be toggled" }
                     pendingToggles -= prayerId
+                    updateState { copy(items = items.map { if (it.prayerId == prayerId) it.copy(isFavorite = !newFavorite) else it }) }
                     sendEffect(PrayerCategoryEffect.ShowMessage(Res.string.prayer_favorite_failed))
                 }
         }
