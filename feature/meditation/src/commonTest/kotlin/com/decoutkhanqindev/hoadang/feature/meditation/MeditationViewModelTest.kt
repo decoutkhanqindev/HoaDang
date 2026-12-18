@@ -169,7 +169,7 @@ class MeditationViewModelTest {
     ) { subject ->
         assertEquals(10 * 60, subject.viewModel.state.value.remainingSeconds)
         assertTrue(subject.sound.played.isEmpty())
-        assertTrue(subject.bells.scheduled.isEmpty())
+        assertEquals(listOf(SessionBells(instantAt("2026-12-08T06:40"), 20, 5)), subject.bells.scheduled)
     }
 
     @Test
@@ -190,5 +190,13 @@ class MeditationViewModelTest {
 
         assertTrue(subject.viewModel.state.value.isPaused)
         assertEquals(15 * 60, subject.viewModel.state.value.remainingSeconds)
+        assertTrue(subject.bells.scheduled.isEmpty())
+    }
+
+    @Test
+    fun `a running session restores its bells when reopened`() = meditationTest(
+        active = MeditationSession(instantAt("2026-12-08T06:20"), 20 * 60, pausedAt = null, pausedTotalSeconds = 0),
+    ) { subject ->
+        assertEquals(listOf(SessionBells(instantAt("2026-12-08T06:40"), 20, 5)), subject.bells.scheduled)
     }
 }

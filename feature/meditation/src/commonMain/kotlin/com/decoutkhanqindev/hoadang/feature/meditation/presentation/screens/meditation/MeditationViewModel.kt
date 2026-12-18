@@ -69,13 +69,14 @@ class MeditationViewModel(
         val active = getActiveMeditationUseCase()
             .onFailure { e -> log(tag).w(e) { "Read active meditation failed" } }
             .getOrNull()
+        if (active != null && active.pausedAt == null && active.endAt() > clock.now()) scheduleBells(active, loaded)
         val current = active ?: startSession(loaded)
         session = current
         updateState {
             copy(
                 isLoading = false,
                 plannedSeconds = current.plannedSeconds,
-                intervalMinutes = intervalMinutes(loaded, current),
+                intervalMinutes = current.intervalMinutes(loaded),
                 isPaused = current.pausedAt != null,
             )
         }
@@ -202,16 +203,11 @@ class MeditationViewModel(
         bellManager.scheduleSessionBells(
             endAt = current.endAt(),
             durationMinutes = current.plannedSeconds / SECONDS_PER_MINUTE,
-            intervalMinutes = intervalMinutes(settings, current),
+            intervalMinutes = current.intervalMinutes(settings),
             intervalBellId = settings.intervalBellId,
             endBellId = settings.endBellId,
         )
     }
-
-    private fun intervalMinutes(settings: MeditationSettings, current: MeditationSession): Int? =
-        settings.intervalMinutes.takeIf {
-            settings.isIntervalEnabled && it > 0 && it * SECONDS_PER_MINUTE < current.plannedSeconds
-        }
 
     companion object {
         const val SECONDS_PER_MINUTE = MeditationState.SECONDS_PER_MINUTE

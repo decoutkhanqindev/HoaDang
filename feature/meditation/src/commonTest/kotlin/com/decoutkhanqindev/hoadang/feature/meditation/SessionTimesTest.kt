@@ -2,7 +2,6 @@ package com.decoutkhanqindev.hoadang.feature.meditation
 
 import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSession
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.SessionTimes
-import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.endAt
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.hasCrossedIntervalMark
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.timesAt
 import kotlin.test.Test

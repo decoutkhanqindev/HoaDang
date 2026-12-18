@@ -4,9 +4,12 @@ import android.content.BroadcastReceiver
 import android.content.Intent
 import android.view.View
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.GetActiveMeditationUseCase
+import com.decoutkhanqindev.hoadang.core.domain.usecase.meditation.ObserveMeditationSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.PurgeOldOfferingChecksUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SkipMindfulnessBellsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.AndroidActivityBridge
@@ -27,6 +30,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -143,11 +147,33 @@ object AndroidEntryPoints {
         get<ReminderScheduler>().reschedule()
         get<BellScheduler>().reschedule()
         get<WidgetUpdater>().refresh()
+        rescheduleSessionBells()
+    }
+
+    private suspend fun rescheduleSessionBells() {
+        val session = get<GetActiveMeditationUseCase>()
+            .invoke()
+            .onFailure { e -> log(TAG).w(e) { "Read active meditation failed" } }
+            .getOrNull()
+        if (session == null || session.pausedAt != null) return
+        val now = Clock.System.now()
+        if (session.endAt() <= now) return
+        val settings = suspendRunCatching { get<ObserveMeditationSettingsUseCase>()().first() }
+            .onFailure { e -> log(TAG).w(e) { "Read meditation settings failed" } }
+            .getOrNull() ?: return
+        get<AndroidBellManager>().scheduleSessionBells(
+            endAt = session.endAt(),
+            durationMinutes = session.plannedSeconds / SECONDS_PER_MINUTE,
+            intervalMinutes = session.intervalMinutes(settings),
+            intervalBellId = settings.intervalBellId,
+            endBellId = settings.endBellId,
+        )
     }
 
     const val EVENT_WIDGET_ADDED = "widget_added"
     const val EVENT_WIDGET_REMOVED = "widget_removed"
     private const val PARAM_TYPE = "type"
     private const val TAG = "AndroidEntryPoints"
+    private const val SECONDS_PER_MINUTE = 60
     private const val RECEIVER_TIMEOUT_MILLIS = 9_000L
 }
