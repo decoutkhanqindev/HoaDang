@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import org.koin.mp.KoinPlatform
@@ -81,7 +82,9 @@ object AndroidEntryPoints {
     fun showReminder(intent: Intent, result: BroadcastReceiver.PendingResult) {
         scope.launch {
             try {
-                get<AndroidReminderManager>().show(intent)
+                withTimeoutOrNull(RECEIVER_TIMEOUT_MILLIS) {
+                    get<AndroidReminderManager>().show(intent)
+                } ?: run { log(TAG).w { "showReminder timed out" } }
             } finally {
                 result.finish()
             }
@@ -91,7 +94,9 @@ object AndroidEntryPoints {
     fun rescheduleAlarms(result: BroadcastReceiver.PendingResult) {
         scope.launch {
             try {
-                rescheduleAll()
+                withTimeoutOrNull(RECEIVER_TIMEOUT_MILLIS) {
+                    rescheduleAll()
+                } ?: run { log(TAG).w { "rescheduleAlarms timed out" } }
             } finally {
                 result.finish()
             }
@@ -101,14 +106,16 @@ object AndroidEntryPoints {
     fun handleBell(intent: Intent, result: BroadcastReceiver.PendingResult) {
         scope.launch {
             try {
-                val bells = get<AndroidBellManager>()
-                if (bells.isSkipToday(intent)) {
-                    get<SkipMindfulnessBellsUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
-                        .onSuccess { bells.dismissMindfulness() }
-                        .onFailure { throwable -> log(TAG).e(throwable) { "Skip mindfulness bells failed" } }
-                } else {
-                    bells.ring(intent)
-                }
+                withTimeoutOrNull(RECEIVER_TIMEOUT_MILLIS) {
+                    val bells = get<AndroidBellManager>()
+                    if (bells.isSkipToday(intent)) {
+                        get<SkipMindfulnessBellsUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
+                            .onSuccess { bells.dismissMindfulness() }
+                            .onFailure { throwable -> log(TAG).e(throwable) { "Skip mindfulness bells failed" } }
+                    } else {
+                        bells.ring(intent)
+                    }
+                } ?: run { log(TAG).w { "handleBell timed out" } }
             } finally {
                 result.finish()
             }
@@ -118,7 +125,9 @@ object AndroidEntryPoints {
     fun refreshWidgets(result: BroadcastReceiver.PendingResult) {
         scope.launch {
             try {
-                get<WidgetUpdater>().refresh()
+                withTimeoutOrNull(RECEIVER_TIMEOUT_MILLIS) {
+                    get<WidgetUpdater>().refresh()
+                } ?: run { log(TAG).w { "refreshWidgets timed out" } }
             } finally {
                 result.finish()
             }
@@ -140,4 +149,5 @@ object AndroidEntryPoints {
     const val EVENT_WIDGET_REMOVED = "widget_removed"
     private const val PARAM_TYPE = "type"
     private const val TAG = "AndroidEntryPoints"
+    private const val RECEIVER_TIMEOUT_MILLIS = 9_000L
 }
