@@ -248,6 +248,7 @@ private fun AppSheetLayer(
     val metrics = remember { AppSheetMetrics() }
     val closeLabel = stringResource(Res.string.action_close)
     val closingVelocity = with(LocalDensity.current) { 1000.dp.toPx() }
+    val isBlurEnabled = HazeBlurDefaults.isBlurEnabledByDefault()
     val transition = rememberTransition(visibleState, label = "AppSheet")
     val sheetProgress = transition.animateFloat(
         transitionSpec = {
@@ -313,7 +314,7 @@ private fun AppSheetLayer(
             modifier = Modifier
                 .fillMaxSize()
                 .then(
-                    if (backdrop != null && HazeBlurDefaults.isBlurEnabledByDefault()) {
+                    if (backdrop != null && isBlurEnabled) {
                         Modifier.hazeBlur(input = backdrop, style = backdropStyle)
                     } else {
                         Modifier
@@ -351,7 +352,11 @@ private fun AppSheetLayer(
                             translationY = dragOffset.floatValue
                         }
                     }
-                    .appGlass(shape = RoundedCornerTopShape28dp, fill = c.glass78)
+                    .appGlass(
+                        shape = RoundedCornerTopShape28dp,
+                        fill = if (isBlurEnabled) c.glass78 else c.glassSolid,
+                        isBlurred = isBlurEnabled,
+                    )
                     .pointerInput(Unit) { detectTapGestures { } }
                     .then(
                         if (isDragEnabled) {

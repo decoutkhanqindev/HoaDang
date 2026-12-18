@@ -8,9 +8,11 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
@@ -48,14 +50,21 @@ fun PrayerScreen(
     val tag = LocalTag.current
     val toastState = rememberAppToastState()
     val screenAwakeManager = koinInject<ScreenAwakeManager>()
+    val systemBarsManager = koinInject<SystemBarsManager>()
     val shareManager = koinInject<ShareManager>()
     val systemSettingsManager = koinInject<SystemSettingsManager>()
     val appInfoManager = koinInject<AppInfoManager>()
     val isKeepScreenOn = state.reader.isKeepScreenOn
+    val isDark = state.reader.background == AppReaderBackground.DARK
 
     LifecycleResumeEffect(screenAwakeManager, isKeepScreenOn) {
         screenAwakeManager.setKeepAwake(PrayerViewModel.AWAKE_OWNER, isKeepScreenOn)
         onPauseOrDispose { screenAwakeManager.setKeepAwake(PrayerViewModel.AWAKE_OWNER, isEnabled = false) }
+    }
+
+    LifecycleResumeEffect(systemBarsManager, isDark) {
+        systemBarsManager.setDarkBackground(tag, isDark)
+        onPauseOrDispose { systemBarsManager.setDarkBackground(tag, isDark = false) }
     }
 
     LifecycleResumeEffect(viewModel) {

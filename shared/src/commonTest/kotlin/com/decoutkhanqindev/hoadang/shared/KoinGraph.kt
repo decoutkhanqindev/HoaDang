@@ -121,6 +121,7 @@ import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.screen.ScreenAwakeManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
@@ -148,6 +149,7 @@ internal val graphTypes: List<KClass<*>> = listOf(
     SystemSettingsManager::class,
     ShareManager::class,
     ScreenAwakeManager::class,
+    SystemBarsManager::class,
     FileTransferManager::class,
     SoundManager::class,
     BellManager::class,

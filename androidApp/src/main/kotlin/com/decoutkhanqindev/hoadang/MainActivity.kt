@@ -3,16 +3,20 @@ package com.decoutkhanqindev.hoadang
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.decoutkhanqindev.hoadang.core.platform.BackupFileRequester
 import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
@@ -83,6 +87,19 @@ class MainActivity : ComponentActivity() {
         }
         AndroidEntryPoints.attachActivity(window.decorView, notificationPermission, backupFiles, imagePicker)
         setContent {
+            val isDarkSystemBars = AndroidEntryPoints.isDarkSystemBars.collectAsStateWithLifecycle().value
+            SideEffect {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT,
+                    ) { isDarkSystemBars },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT,
+                    ) { isDarkSystemBars },
+                )
+            }
             App(launchIntent = launchIntent, onLaunchIntentHandled = { launchIntent = null })
         }
     }

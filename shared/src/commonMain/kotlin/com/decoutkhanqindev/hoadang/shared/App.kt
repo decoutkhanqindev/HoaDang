@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -22,6 +23,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppSheetHost
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.motion.MotionManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.ui.LocalLotusBackdropState
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
 import com.decoutkhanqindev.hoadang.core.ui.LotusBackdropState
@@ -37,17 +39,22 @@ fun App(
     val dataStoreManager: DataStoreManager = koinInject()
     val motionManager: MotionManager = koinInject()
     val hapticManager: HapticManager = koinInject()
+    val systemBarsManager: SystemBarsManager = koinInject()
     val displayPrefs by dataStoreManager.display.collectAsStateWithLifecycle()
     val motionLevel by motionManager.level.collectAsStateWithLifecycle()
 
     val display = displayPrefs ?: return
 
+    val isDark = when (display.themeMode) {
+        "dark" -> true
+        "light" -> false
+        else -> isSystemInDarkTheme()
+    }
+
+    SideEffect { systemBarsManager.setDarkBackground("theme", isDark) }
+
     Theme(
-        isDark = when (display.themeMode) {
-            "dark" -> true
-            "light" -> false
-            else -> isSystemInDarkTheme()
-        },
+        isDark = isDark,
         fontScaleFactor = when (display.fontLevel) {
             "large" -> 1.15f
             "xlarge" -> 1.3f

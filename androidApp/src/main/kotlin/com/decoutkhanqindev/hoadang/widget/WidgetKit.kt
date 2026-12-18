@@ -2,6 +2,9 @@ package com.decoutkhanqindev.hoadang.widget
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.PorterDuff
+import android.graphics.drawable.Icon
+import android.os.Build
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -10,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import androidx.glance.GlanceModifier
+import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
@@ -100,6 +104,18 @@ fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {
     }
 }
 
+fun WidgetRenderStyle.backgroundArgb(context: Context): Int? {
+    val alpha = (opacity * 255).toInt()
+    val tone = { color: Int -> ColorUtils.setAlphaComponent(context.getColor(color), alpha) }
+    return when (background) {
+        WidgetPalette.BACKGROUND_TRANSPARENT -> null
+        WidgetPalette.BACKGROUND_GLASS ->
+            tone(if (context.resources.configuration.isNightModeActive) R.color.widget_glass_night else R.color.widget_glass_day)
+        WidgetPalette.BACKGROUND_DARK -> tone(R.color.widget_dark_background)
+        else -> tone(R.color.widget_white)
+    }
+}
+
 fun launchModifier(context: Context, view: WidgetView?): GlanceModifier {
     val intent = Intent(context, MainActivity::class.java)
         .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -116,13 +132,23 @@ fun WidgetSurface(
     view: WidgetView?,
     content: @Composable () -> Unit,
 ) {
-    val background = view?.render?.style?.backgroundColor(context)
+    val style = view?.render?.style
     val base = GlanceModifier
         .fillMaxSize()
         .cornerRadius(24.dp)
         .then(launchModifier(context, view))
+    val modifier = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        style?.backgroundColor(context)?.let { base.background(it) } ?: base
+    } else {
+        style?.backgroundArgb(context)?.let { argb ->
+            val icon = Icon.createWithResource(context, R.drawable.widget_background)
+                .setTint(argb)
+                .setTintMode(PorterDuff.Mode.SRC_IN)
+            base.background(ImageProvider(icon))
+        } ?: base
+    }
     Box(
-        modifier = if (background != null) base.background(background) else base,
+        modifier = modifier,
         contentAlignment = Alignment.TopStart,
     ) {
         if (view == null) {

@@ -16,6 +16,7 @@ import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequeste
 import com.decoutkhanqindev.hoadang.core.platform.bell.AndroidBellManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.AndroidReminderManager
+import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.platform.widget.AndroidWidgetManager
 import com.decoutkhanqindev.hoadang.shared.widget.WidgetView
 import com.decoutkhanqindev.hoadang.shared.widget.toWidgetView
@@ -24,6 +25,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -35,6 +37,8 @@ object AndroidEntryPoints {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
+
+    val isDarkSystemBars: StateFlow<Boolean> get() = get<SystemBarsManager>().isDarkBackground
 
     fun attachActivity(
         view: View,
