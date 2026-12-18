@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.shared
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationManager
+import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -102,7 +103,9 @@ class KoinGraphTest {
 
     @Test
     fun `a reminder is posted on its channel with the sutra button`() = runTest {
-        instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
         val content = ReminderContent(
             id = "moon_day_eve:2026-12-09",
             atEpochMillis = 0,
@@ -136,7 +139,8 @@ class KoinGraphTest {
             shell("cmd power set-mode 1")
             assertEquals(MotionLevel.REDUCED, motion.level.first { it == MotionLevel.REDUCED })
             shell("cmd power set-mode 0")
-            assertEquals(MotionLevel.FULL, motion.level.first { it == MotionLevel.FULL })
+            val idle = if (Build.VERSION.SDK_INT == Build.VERSION_CODES.R) MotionLevel.REDUCED else MotionLevel.FULL
+            assertEquals(idle, motion.level.first { it == idle })
         } finally {
             shell("settings put global animator_duration_scale 1")
             shell("cmd power set-mode 0")

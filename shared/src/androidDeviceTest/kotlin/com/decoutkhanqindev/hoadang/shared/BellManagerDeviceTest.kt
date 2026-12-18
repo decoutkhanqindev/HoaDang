@@ -8,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.decoutkhanqindev.hoadang.core.common.log
@@ -67,7 +68,9 @@ class BellManagerDeviceTest {
     fun `session bells still fire without the exact alarm permission and post on the alarm channel`() = runTest(timeout = 6.minutes) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
-        instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
         val manager = AndroidBellManager(
             context = context,
             planBells = PlanBellsUseCase(NoMindfulness(), NotificationLimits(horizonDays = 60, pendingBudget = null, repeatingBellBudget = null)),
