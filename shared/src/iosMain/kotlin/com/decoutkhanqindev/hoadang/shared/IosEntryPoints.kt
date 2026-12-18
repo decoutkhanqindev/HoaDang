@@ -93,7 +93,7 @@ internal object IosEntryPoints : Tag {
         val request = response.notification.request
         when (response.actionIdentifier) {
             IosNotifications.ACTION_SKIP_TODAY -> {
-                scope.launch {
+                scope.launch(Dispatchers.Main) {
                     get<SkipMindfulnessBellsUseCase>()(Clock.System.todayIn(TimeZone.currentSystemDefault()))
                         .onFailure { throwable -> log(tag).e(throwable) { "Skip mindfulness bells failed" } }
                     center.removeDeliveredNotificationsWithIdentifiers(listOf(request.identifier))
