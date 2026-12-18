@@ -7,9 +7,13 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 18/12/2026
 
-### Chuyển máy 010 (máy văn phòng → máy nhà, thay gói 007, 008, 009)
+### Chuyển máy 011 (máy văn phòng → máy nhà, thay gói 007 – 010)
 
-- Gói 007, 008, 009 chưa gửi; đóng lại thành gói 010 sau khi làm nốt phần còn lại trên simulator. Từ gói 006 (`7ff6095`) có 51 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 010, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 010)".
+- Gói 007 – 010 chưa gửi; đóng lại thành gói 011 sau khi sửa Dynamic Type trên iOS. Từ gói 006 (`7ff6095`) có 53 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 011, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 011)".
+
+### iOS: cỡ chữ đổi theo máy ngay khi app đang chạy
+
+- Đổi cỡ chữ (Dynamic Type) trong Cài đặt của iPhone thì app đổi theo ngay, không phải mở lại app. Chi tiết: `plans/build-log.md` dòng "M-iOS Dynamic Type khi đang chạy".
 
 ### iOS: thanh trạng thái, lưu ảnh, sửa crash
 
