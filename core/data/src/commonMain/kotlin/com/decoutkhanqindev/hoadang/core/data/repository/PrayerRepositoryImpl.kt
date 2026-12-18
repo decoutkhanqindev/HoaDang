@@ -48,19 +48,23 @@ internal class PrayerRepositoryImpl(
             .orFallback(this, emptyList())
 
     override fun observeRecent(limit: Int): Flow<List<RecentPrayer>> =
-        readingStateDao.observeRecent(type, limit)
+        readingStateDao.observeRecent(type, limit + RECENT_LOOKAHEAD)
             .map { states ->
                 val byId = prayersOf(states.map(ReadingStateEntity::contentId)).associateBy { it.id }
                 states.mapNotNull { state ->
                     val prayer = byId[state.contentId] ?: return@mapNotNull null
                     val openedAt = state.lastOpenedAtMillis ?: return@mapNotNull null
                     RecentPrayer(prayer, Instant.fromEpochMilliseconds(openedAt))
-                }
+                }.take(limit)
             }
             .orFallback(this, emptyList())
 
     private suspend fun prayersOf(ids: List<String>): List<Prayer> = readPack(contentPackLoader, emptyList()) { pack ->
         val byId = pack.prayers.associateBy { it.id }
         ids.mapNotNull { byId[it]?.toDomain() }
+    }
+
+    private companion object {
+        const val RECENT_LOOKAHEAD = 10
     }
 }
