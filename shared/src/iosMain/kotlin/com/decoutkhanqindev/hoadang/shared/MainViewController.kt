@@ -67,7 +67,12 @@ fun MainViewController(launchTarget: String? = null): UIViewController {
     val content = ComposeUIViewController {
         val target by IosEntryPoints.launchTargets.collectAsStateWithLifecycle()
         val launchRequest = remember(target) { target?.let(::LaunchRequest) }
-        App(launchRequest, onLaunchRequestHandled = { IosEntryPoints.launchTargets.value = null })
+        val systemFontScale by IosEntryPoints.systemFontScale.collectAsStateWithLifecycle()
+        App(
+            launchRequest = launchRequest,
+            onLaunchRequestHandled = { IosEntryPoints.launchTargets.value = null },
+            systemFontScale = systemFontScale,
+        )
     }
     return StatusBarHostViewController(content).also(IosEntryPoints::attachStatusBar)
 }

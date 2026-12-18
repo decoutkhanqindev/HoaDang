@@ -27,9 +27,11 @@ import kotlinx.datetime.todayIn
 import org.koin.mp.KoinPlatform
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSSystemTimeZoneDidChangeNotification
+import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationDidBecomeActiveNotification
 import platform.UIKit.UIApplicationSignificantTimeChangeNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
+import platform.UIKit.UIContentSizeCategoryDidChangeNotification
 import platform.UserNotifications.UNNotification
 import platform.UserNotifications.UNNotificationPresentationOptionBanner
 import platform.UserNotifications.UNNotificationPresentationOptionList
@@ -44,6 +46,7 @@ import kotlin.time.Clock
 internal object IosEntryPoints : Tag {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val launchTargets = MutableStateFlow<LaunchTarget?>(null)
+    val systemFontScale = MutableStateFlow(fontScaleOf(UIApplication.sharedApplication.preferredContentSizeCategory))
     private val notificationDelegate = NotificationDelegate()
     private var observers: List<Any> = emptyList()
     private var isLaunchTracked = false
@@ -71,7 +74,10 @@ internal object IosEntryPoints : Tag {
             UIApplicationSignificantTimeChangeNotification,
             NSSystemTimeZoneDidChangeNotification,
         ).map { name -> center.addObserverForName(name, null, null) { rescheduleAll() } } +
-            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { trackLaunch(link = null, widgetType = null, target = null) }
+            center.addObserverForName(UIApplicationDidBecomeActiveNotification, null, null) { trackLaunch(link = null, widgetType = null, target = null) } +
+            center.addObserverForName(UIContentSizeCategoryDidChangeNotification, null, null) {
+                systemFontScale.value = fontScaleOf(UIApplication.sharedApplication.preferredContentSizeCategory)
+            }
     }
 
     private fun rescheduleAll() {

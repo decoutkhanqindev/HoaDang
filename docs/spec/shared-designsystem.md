@@ -53,6 +53,7 @@ Theo tên của Aodamn: `RoundedCornerShape<N>dp`, `RoundedCornerTopShape<N>dp`.
 fun Theme(
     isDark: Boolean = isSystemInDarkTheme(),
     fontScaleFactor: Float = 1f,
+    systemFontScale: Float? = null,
     motionLevel: MotionLevel = MotionLevel.FULL,
     onHaptic: (HapticToken) -> Unit = {},
     content: @Composable () -> Unit,

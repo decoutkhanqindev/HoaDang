@@ -27,6 +27,7 @@ val LocalAppSheetHost = staticCompositionLocalOf<AppSheetHostState?> { null }
 fun Theme(
     isDark: Boolean = isSystemInDarkTheme(),
     fontScaleFactor: Float = 1f,
+    systemFontScale: Float? = null,
     motionLevel: MotionLevel = MotionLevel.FULL,
     onHaptic: (HapticToken) -> Unit = {},
     content: @Composable () -> Unit,
@@ -36,8 +37,8 @@ fun Theme(
     val fonts = rememberAppFonts()
     val typography = remember(fonts) { appTypography(fonts) }
     val density = LocalDensity.current
-    val scaledDensity = remember(density, fontScaleFactor) {
-        Density(density.density, density.fontScale * fontScaleFactor)
+    val scaledDensity = remember(density, systemFontScale, fontScaleFactor) {
+        Density(density.density, (systemFontScale ?: density.fontScale) * fontScaleFactor)
     }
     val colorScheme = remember(isDark) {
         (if (isDark) darkColorScheme() else lightColorScheme()).copy(

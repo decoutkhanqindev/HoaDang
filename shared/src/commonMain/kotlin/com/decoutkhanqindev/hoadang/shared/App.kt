@@ -35,6 +35,7 @@ import org.koin.compose.koinInject
 fun App(
     launchRequest: LaunchRequest? = null,
     onLaunchRequestHandled: () -> Unit = {},
+    systemFontScale: Float? = null,
 ) {
     val dataStoreManager: DataStoreManager = koinInject()
     val motionManager: MotionManager = koinInject()
@@ -60,6 +61,7 @@ fun App(
             "xlarge" -> 1.3f
             else -> 1f
         },
+        systemFontScale = systemFontScale,
         motionLevel = motionLevel,
         onHaptic = { token -> if (display.isHapticEnabled) hapticManager.perform(token) },
     ) {
