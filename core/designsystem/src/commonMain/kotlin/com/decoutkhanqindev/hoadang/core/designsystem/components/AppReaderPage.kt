@@ -5,13 +5,17 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.add
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -139,7 +143,9 @@ fun AppReaderPage(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             state = listState,
-            contentPadding = PaddingValues(start = 22.dp, top = 22.dp, end = 22.dp, bottom = 56.dp),
+            contentPadding = WindowInsets.navigationBars
+                .add(WindowInsets(left = 22.dp, top = 22.dp, right = 22.dp, bottom = 56.dp))
+                .asPaddingValues(),
         ) {
             if (header != null) {
                 item(key = "header", contentType = "header") { header() }
@@ -179,6 +185,7 @@ fun AppReaderPage(
             Row(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
+                    .windowInsetsPadding(WindowInsets.navigationBars)
                     .fillMaxWidth()
                     .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),

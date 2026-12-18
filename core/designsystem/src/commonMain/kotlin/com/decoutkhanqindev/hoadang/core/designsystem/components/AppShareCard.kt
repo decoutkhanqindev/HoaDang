@@ -58,8 +58,10 @@ fun AppShareCard(
             .aspectRatio(0.8f)
             .clip(RoundedCornerShape20dp)
             .drawWithContent {
+                val scaleX = 1080f / size.width
+                val scaleY = 1350f / size.height
                 exportLayer.record(size = IntSize(1080, 1350)) {
-                    scale(1080f / size.width, 1350f / size.height, pivot = Offset.Zero) {
+                    scale(scaleX, scaleY, pivot = Offset.Zero) {
                         this@drawWithContent.drawContent()
                     }
                 }

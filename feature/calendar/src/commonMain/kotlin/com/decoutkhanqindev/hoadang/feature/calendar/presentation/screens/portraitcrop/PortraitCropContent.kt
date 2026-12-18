@@ -304,7 +304,7 @@ private fun RoundButton(
     val c = LocalAppColors.current
 
     Column(
-        modifier = Modifier.onClick(shape = RoundedCornerShape26dp, action = onClick),
+        modifier = Modifier.onClick(action = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(

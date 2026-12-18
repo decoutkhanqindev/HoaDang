@@ -5,6 +5,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 18/12/2026
+
+### Kiểm trên Android 11 (API 30)
+
+- Chạy đủ test trên máy và đi 11 luồng trên máy ảo Android 11; kính nền đục (D11) đạt. Chi tiết: `plans/build-log.md` dòng "M8 Android 11 (API 30)".
+- Sửa ảnh chia sẻ tờ lịch / câu mỗi ngày chỉ vẽ ở góc trên trái (mọi nền tảng); nút Xoay / Đặt lại ở màn canh ảnh mất biểu tượng trên Android 11 và nhãn bị cắt; thẻ "Thêm họ tên" của văn khấn ở nền đọc Tối không đọc được trên Android 11; thanh tiến độ trang đọc lọt sau thanh điều hướng 3 nút.
+- Hai test trên máy chỉ đúng từ Android 13 nay chạy được trên Android 11.
+
 ## 17/12/2026
 
 ### Chuyển máy 007 (máy văn phòng → máy nhà)

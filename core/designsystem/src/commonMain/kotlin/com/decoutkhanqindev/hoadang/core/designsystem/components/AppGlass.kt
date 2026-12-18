@@ -72,7 +72,7 @@ fun Modifier.appGlass(
             } else Modifier
         )
         .background(
-            if (!isBlurEnabled) c.glassOpaque else fill
+            if (isBlurred && !isBlurEnabled) c.glassOpaque else fill
         )
         .then(
             if (tint == null) {

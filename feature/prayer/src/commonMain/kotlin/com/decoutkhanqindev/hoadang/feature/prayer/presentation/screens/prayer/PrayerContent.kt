@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -80,7 +81,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LightAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
@@ -370,34 +373,41 @@ private fun PrayerPage(
                     )
                 }
                 if (fill.showDevoteeCard) {
-                    AppGlass(
-                        modifier = Modifier
-                            .padding(top = 12.dp)
-                            .fillMaxWidth(),
-                        shape = RoundedCornerShape18dp,
-                        tint = AppGlassTint.PRIMARY,
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 8.dp, bottom = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                    val devoteeCardColors = when (background) {
+                        AppReaderBackground.LIGHT -> c
+                        AppReaderBackground.IVORY -> LightAppColors
+                        AppReaderBackground.DARK -> DarkAppColors
+                    }
+                    CompositionLocalProvider(LocalAppColors provides devoteeCardColors) {
+                        AppGlass(
+                            modifier = Modifier
+                                .padding(top = 12.dp)
+                                .fillMaxWidth(),
+                            shape = RoundedCornerShape18dp,
+                            tint = AppGlassTint.PRIMARY,
                         ) {
-                            Spacer(
-                                modifier = Modifier
-                                    .size(22.dp)
-                                    .drawIcon(userIcon) { accentColor },
-                            )
-                            BasicText(
-                                text = devoteeCardLabel,
-                                modifier = Modifier.weight(1f),
-                                color = { textColor },
-                                style = BodySmallSemiBold,
-                            )
-                            AppTextButton(
-                                text = devoteeAddLabel,
-                                onClick = { onIntent(PrayerIntent.Fill.NavigateToDevoteeInfo) },
-                                color = accentColor,
-                            )
+                            Row(
+                                modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 8.dp, bottom = 4.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Spacer(
+                                    modifier = Modifier
+                                        .size(22.dp)
+                                        .drawIcon(userIcon) { accentColor },
+                                )
+                                BasicText(
+                                    text = devoteeCardLabel,
+                                    modifier = Modifier.weight(1f),
+                                    color = { textColor },
+                                    style = BodySmallSemiBold,
+                                )
+                                AppTextButton(
+                                    text = devoteeAddLabel,
+                                    onClick = { onIntent(PrayerIntent.Fill.NavigateToDevoteeInfo) },
+                                    color = accentColor,
+                                )
+                            }
                         }
                     }
                 }
