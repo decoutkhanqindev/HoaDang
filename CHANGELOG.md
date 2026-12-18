@@ -7,9 +7,13 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 18/12/2026
 
-### Chuyển máy 008 (máy văn phòng → máy nhà, thay gói 007)
+### Chuyển máy 009 (máy văn phòng → máy nhà, thay gói 007, 008)
 
-- Gói 007 chưa gửi; đóng lại thành gói 008 sau lượt kiểm Android 11. Từ gói 006 (`7ff6095`) có 44 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 008, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 008)".
+- Gói 007, 008 chưa gửi; đóng lại thành gói 009 sau khi sửa 3 điểm còn lại của lượt Android 11. Từ gói 006 (`7ff6095`) có 46 commit, chưa push. Cách đóng gói và kiểm: `HANDOFF.md` mục 8 dòng 009, `plans/resume.md` mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 009)".
+
+### Sửa 3 điểm còn lại trên Android 11
+
+- Widget bo góc trên Android 11; màn nền tối (thiền, canh ảnh, trang đọc nền Tối, giao diện tối chọn trong app) có chữ thanh trạng thái sáng và thanh 3 nút tối; sheet nền đặc khi máy không làm mờ. Chi tiết: `plans/build-log.md` dòng "M8 Android 11: 3 điểm còn lại".
 
 ### Kiểm trên Android 11 (API 30)
 

@@ -1,6 +1,6 @@
 # Điểm dừng (resume)
 
-Cập nhật 18/12/2026, gói handoff 008 (thay gói 007 chưa gửi) (máy văn phòng → máy nhà). Gói trước: 006 (08/12/2026, máy nhà → máy văn phòng), 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
+Cập nhật 18/12/2026, gói handoff 009 (thay gói 007, 008 chưa gửi) (máy văn phòng → máy nhà). Gói trước: 006 (08/12/2026, máy nhà → máy văn phòng), 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu
 
@@ -33,19 +33,19 @@ Cập nhật 18/12/2026, gói handoff 008 (thay gói 007 chưa gửi) (máy văn
 | M8: widget và rà toàn app (2 bước) | Xong ở máy văn phòng 08/12/2026: M8-1 (`6172cd7`), M8-2 (`build-log.md` dòng "M8-2"); đã commit, chưa push |
 | M-iOS | Làm ở máy văn phòng 08/12 – 17/12/2026, đã commit, chưa push (40 commit sau `7ff6095`, danh sách ở `CHANGELOG.md` mục 08/12 … 17/12): 12 Manager iOS, chạm thông báo, widget WidgetKit theo 11.3 + 2 widget màn hình khoá, icon + màn khởi động, XCUITest 5 ca; ngoài kế hoạch: nền mờ sau sheet, onboarding 1.3 / 1.6, xem trước widget 11.1, widget Glance theo 11.2, món sắm lễ tự thêm (CSDL bản 2), gọi người đã khuất theo quan hệ; dọn nợ 17/12 (`launchNonCancellable`, xoá dấu sắm lễ cũ). Đạt: test iOS và test host mọi module, spike vuốt back và Room trên iOS, chuông khi app ở nền, đi hết luồng trên simulator. Phần code làm được trên simulator đã xong; còn lại cần máy thật hoặc Khang (mục "Việc kế tiếp") |
 
-Dừng 18/12/2026 ở máy văn phòng để đóng gói 008 mang về máy nhà (thay gói 007 chưa gửi; Khang chọn làm tiếp lượt Android 11 trước khi về). `HEAD` = `8e26683` + commit ghi chuyển máy 008, hơn `origin/main` (`7ff6095`) 44 commit, chưa push. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang-api30`, không có simulator iOS, Kiro không chạy cho repo này.
+Dừng 18/12/2026 ở máy văn phòng để đóng gói 009 mang về máy nhà (thay gói 007, 008 chưa gửi; Khang chọn làm tiếp lượt Android 11 rồi bảo sửa nốt 3 điểm còn lại). `HEAD` = `ea63391` + commit ghi chuyển máy 009, hơn `origin/main` (`7ff6095`) 46 commit, chưa push. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang-api30`, không có simulator iOS, Kiro không chạy cho repo này.
 
 ## Việc kế tiếp (theo thứ tự)
 
-Làm trước, khi nhận gói 008 ở máy nhà:
+Làm trước, khi nhận gói 009 ở máy nhà:
 
-- Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 008)". `git status` sẽ còn thay đổi chưa commit, không thuộc phiên đóng gói, đọc kỹ trước khi làm:
+- Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 009)". `git status` sẽ còn thay đổi chưa commit, không thuộc phiên đóng gói, đọc kỹ trước khi làm:
   - từ 09/12/2026, không rõ phiên nào: `.claude/rules/navigation.md` (rule back đóng sheet ở `App.kt` giữ trong `if (sheetHost.hasOpenSheet)`), `tools/check-rules.sh` (check đi kèm), `AppNavDisplay.kt`, `MainNavDisplay.kt`, `AppScenario.kt` (`ResultEventBus` cấp qua `LocalResultEventBus` thay vì truyền tham số);
   - cây hiện tại build và test đạt cùng phần này (mục kiểm dưới). Khang xem rồi quyết commit hay bỏ;
   - `gradle.properties` (Android Studio thêm `org.gradle.tooling.parallel=true`) và `gradle/gradle-daemon-jvm.properties` (JDK 25 cho daemon) là tệp riêng máy văn phòng, không đưa vào gói (như gói 006).
-- Push: 44 commit chưa push, Khang quyết lúc nào push (`git push origin main`).
+- Push: 46 commit chưa push, Khang quyết lúc nào push (`git push origin main`).
 - Theo build-plan, M-iOS là mốc cuối. Phần còn lại:
-  - ~~lượt kiểm Android 11 (API 30, ca D11)~~: xong 18/12/2026 ở máy văn phòng (`build-log.md` dòng "M8 Android 11 (API 30)"); máy nhà muốn chạy lại thì tải image `system-images/android-30/google_apis/arm64-v8a` rồi `emu.sh up hoadang --api 30`. Còn chờ Khang: widget góc vuông trên Android 11, màn nền tối để chữ thanh trạng thái tối và thanh 3 nút sáng (cùng dòng build-log);
+  - ~~lượt kiểm Android 11 (API 30, ca D11)~~: xong 18/12/2026 ở máy văn phòng (`build-log.md` dòng "M8 Android 11 (API 30)"); máy nhà muốn chạy lại thì tải image `system-images/android-30/google_apis/arm64-v8a` rồi `emu.sh up hoadang --api 30`. 3 điểm còn lại (widget góc vuông, thanh hệ thống trên màn nền tối, sheet lộ chữ) đã sửa cùng ngày (dòng "M8 Android 11: 3 điểm còn lại"); thanh trạng thái iOS trên màn nền tối chưa áp (shared-platform quyết định 21), kiểm trên iPhone;
   - iPhone thật (test-plan 4.3): chuông thiền khi khoá máy, gạt im lặng, độ trễ âm thanh, VoiceOver, Dynamic Type đổi khi app đang chạy, giảm chuyển động, widget màn hình khoá, chạm thông báo mở đúng màn và nút "Tắt hôm nay";
   - kiểm tay (XCUITest không tự động được): widget, thông báo;
   - món sắm lễ tự thêm ở trang ngày giỗ chưa thử trên iPhone (đã thử trên AVD).
@@ -125,17 +125,18 @@ Làm trước, khi nhận gói 008 ở máy nhà:
 - ~~Commit hai việc 01/12/2026~~: đã commit ở máy nhà 01/12/2026.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
 
-## Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 008)
+## Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 009)
 
 Chạy trên cây có cả thay đổi chưa commit từ 09/12/2026 (mục "Việc kế tiếp").
 
 | Lệnh | Kết quả |
 |---|---|
-| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue` (Xcode 27.2) | Đạt, 58 giây. 20 module có test: test host 953, test iOS 890, 0 fail |
+| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue` (Xcode 27.2) | Đạt, 29 giây. 20 module có test: test host 958, test iOS 895, 0 fail |
 | `ANDROID_SERIAL=<api30> ./gradlew :core:database:connectedAndroidDeviceTest :core:data:connectedAndroidDeviceTest :shared:connectedAndroidDeviceTest` (AVD `hoadang-api30`, Android 11) | `core:database` 8, `core:data` 21, `shared` 9 đạt (sau khi sửa 2 test chỉ đúng từ Android 13) |
 | Đi 11 luồng + D11 trên AVD `hoadang-api30` | Đạt sau khi sửa 5 lỗi (`build-log.md` dòng "M8 Android 11 (API 30)"); không crash |
 | `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
 | Review đợt sửa | `/code-review` medium không có phát hiện quan trọng; perf: Kiro READ-ONLY, đã sửa đọc inset trong composition; ANR không áp |
+| Sửa 3 điểm còn lại (widget bo góc, thanh hệ thống, sheet đặc) | Kiểm trên AVD `hoadang-api30` đạt; `/code-review` medium không có phát hiện quan trọng; perf và ANR: Kiro READ-ONLY, không có việc cần sửa (`build-log.md` dòng "M8 Android 11: 3 điểm còn lại") |
 
 Khi nhận ở máy nhà: `git status` như ghi ở mục "Việc kế tiếp" (không có `gradle.properties`, `gradle/gradle-daemon-jvm.properties`). Chạy lại dòng đầu bảng; máy Windows không chạy được test iOS và XCUITest.
 
