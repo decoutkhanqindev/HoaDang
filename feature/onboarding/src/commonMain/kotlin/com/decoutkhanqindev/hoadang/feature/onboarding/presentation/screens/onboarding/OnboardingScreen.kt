@@ -13,6 +13,7 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateTo
+import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.OnboardingStepValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingEffect
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingState
@@ -35,7 +36,13 @@ fun OnboardingScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is OnboardingEffect.NavigateToStep -> stepBackStack.add(effect.step.destination)
+                    is OnboardingEffect.NavigateToStep -> {
+                        val currentTop = stepBackStack.lastOrNull()
+                        val expectedTop = OnboardingStepValue.entries.getOrNull(effect.step.ordinal - 1)?.destination
+                        if (currentTop == expectedTop) {
+                            stepBackStack.add(effect.step.destination)
+                        }
+                    }
                     OnboardingEffect.NavigateToToday -> backStack.navigateTo(AppDestination.MainDestination(), preserveState = false)
                     OnboardingEffect.RequestNotificationPermission -> launch {
                         val status = permissionManager.requestNotification()
