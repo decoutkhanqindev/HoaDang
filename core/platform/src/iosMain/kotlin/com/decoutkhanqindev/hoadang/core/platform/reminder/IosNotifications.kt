@@ -13,17 +13,21 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.number
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.getString
+import platform.Foundation.NSData
 import platform.Foundation.NSDateComponents
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSLibraryDirectory
 import platform.Foundation.NSUserDomainMask
 import platform.Foundation.URLByAppendingPathComponent
+import platform.Foundation.dataWithContentsOfURL
 import platform.Foundation.writeToURL
 import platform.UserNotifications.UNAuthorizationStatusAuthorized
 import platform.UserNotifications.UNAuthorizationStatusEphemeral
@@ -131,25 +135,19 @@ object IosNotifications : Tag {
         if (delivered.isNotEmpty()) center.removeDeliveredNotificationsWithIdentifiers(delivered)
     }
 
+    private val checkedSounds = mutableSetOf<String>()
+    private val soundsLock = Mutex()
+
     @OptIn(ExperimentalResourceApi::class)
     internal suspend fun soundOf(soundId: String): UNNotificationSound = withContextCatching(
         context = Dispatchers.IO,
         block = {
-            val path = IosSoundResources.pathOf(soundId) ?: error("Unknown sound $soundId")
             val fileName = IosSoundResources.fileNameOf(soundId)
-            val manager = NSFileManager.defaultManager
-            val library = manager.URLForDirectory(
-                directory = NSLibraryDirectory,
-                inDomain = NSUserDomainMask,
-                appropriateForURL = null,
-                create = true,
-                error = null,
-            ) ?: error("Library directory unavailable")
-            val directory = library.URLByAppendingPathComponent(SOUNDS_DIR) ?: error("Sounds directory unavailable")
-            val target = directory.URLByAppendingPathComponent(fileName) ?: error("Sound path unavailable")
-            if (!manager.fileExistsAtPath(target.path.orEmpty())) {
-                manager.createDirectoryAtURL(directory, withIntermediateDirectories = true, attributes = null, error = null)
-                if (!Res.readBytes(path).toNSData().writeToURL(target, atomically = true)) error("Sound $soundId not copied")
+            soundsLock.withLock {
+                if (soundId !in checkedSounds) {
+                    copySound(soundId, fileName)
+                    checkedSounds += soundId
+                }
             }
             UNNotificationSound.soundNamed(fileName)
         },
@@ -158,6 +156,26 @@ object IosNotifications : Tag {
             UNNotificationSound.defaultSound
         },
     )
+
+    @OptIn(ExperimentalResourceApi::class)
+    private suspend fun copySound(soundId: String, fileName: String) {
+        val path = IosSoundResources.pathOf(soundId) ?: error("Unknown sound $soundId")
+        val sourceData = Res.readBytes(path).toNSData()
+        val manager = NSFileManager.defaultManager
+        val library = manager.URLForDirectory(
+            directory = NSLibraryDirectory,
+            inDomain = NSUserDomainMask,
+            appropriateForURL = null,
+            create = true,
+            error = null,
+        ) ?: error("Library directory unavailable")
+        val directory = library.URLByAppendingPathComponent(SOUNDS_DIR) ?: error("Sounds directory unavailable")
+        val target = directory.URLByAppendingPathComponent(fileName) ?: error("Sound path unavailable")
+        val isSame = manager.fileExistsAtPath(target.path.orEmpty()) && NSData.dataWithContentsOfURL(target) == sourceData
+        if (isSame) return
+        manager.createDirectoryAtURL(directory, withIntermediateDirectories = true, attributes = null, error = null)
+        if (!sourceData.writeToURL(target, atomically = true)) error("Sound $soundId not copied")
+    }
 }
 
 internal val DayOfWeek.appleWeekday: Int
