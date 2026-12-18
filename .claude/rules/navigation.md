@@ -23,3 +23,8 @@ paths:
   mỗi tab là Screen đủ bộ. Lần đầu mở app theo `OnboardingNavDisplay` (back stack riêng).
 - Mở app từ thông báo / widget: nền tảng đổi Intent / URL / payload thành `LaunchTarget` rồi truyền vào
   `App(launchTarget)`; chỉ `shared` đẩy destination. Feature không đọc Intent / URL.
+- Back của Screen: gọi `NavigationBackHandler` không điều kiện, bật tắt bằng `isBackEnabled` (KDoc của thư viện).
+  Ngoại lệ là back đóng sheet ở `App.kt`: giữ trong `if (sheetHost.hasOpenSheet)`, không đổi sang `isBackEnabled`.
+  Dispatcher chọn handler đang bật được đăng ký gần nhất, mà handler chỉ đăng ký một lần lúc vào composition; gọi cố
+  định thì `NavDisplay` của tab (đăng ký sau splash) thắng, back lùi tab thay vì đóng sheet. Compose chưa mở
+  `PRIORITY_OVERLAY` của dispatcher (navigationevent 1.1.1) (Khang chốt 09/12/2026).

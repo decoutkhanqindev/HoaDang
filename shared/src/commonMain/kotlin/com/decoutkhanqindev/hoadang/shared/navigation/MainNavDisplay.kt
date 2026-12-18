@@ -28,8 +28,6 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.result.ResultEffect
-import androidx.navigation3.runtime.result.ResultEventBus
-import androidx.navigation3.runtime.result.rememberResultEventBusNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBottomBar
@@ -72,7 +70,6 @@ import org.jetbrains.compose.resources.stringResource
 fun MainNavDisplay(
     backStack: NavBackStack<NavKey>,
     initialTab: MainTabValue,
-    resultEventBus: ResultEventBus,
 ) {
     val tabBackStack = rememberNavBackStack(appSavedStateConfiguration, *tabStackOf(initialTab).toTypedArray())
     val selectedTab = MainTabValue.entries.find { it.destination == tabBackStack.lastOrNull() } ?: MainTabValue.TODAY
@@ -82,7 +79,7 @@ fun MainNavDisplay(
     val todayReselections = remember { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     val bottomBarInset = 68.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-    ResultEffect<NavResult.MainTabRequested>(resultEventBus) { tabBackStack.selectTab(it.tab) }
+    ResultEffect<NavResult.MainTabRequested> { tabBackStack.selectTab(it.tab) }
 
     Box(
         modifier = Modifier
@@ -96,7 +93,6 @@ fun MainNavDisplay(
                     entryDecorators = listOf(
                         rememberSaveableStateHolderNavEntryDecorator(),
                         rememberViewModelStoreNavEntryDecorator(),
-                        rememberResultEventBusNavEntryDecorator(resultEventBus),
                         rememberScreenVisibilityNavEntryDecorator(screenMotion),
                     ),
                     entryProvider = entryProvider {

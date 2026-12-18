@@ -149,7 +149,6 @@ fun AppNavDisplay(
                         MainNavDisplay(
                             backStack = backStack,
                             initialTab = MainTabValue.entries.firstOrNull { it.name == dest.initialTab } ?: MainTabValue.TODAY,
-                            resultEventBus = resultEventBus,
                         )
                     }
                     screen<DayDetailDestination> { dest -> DayDetailScreen(backStack, dest.dateIso) }

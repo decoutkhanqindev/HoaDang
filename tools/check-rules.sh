@@ -119,6 +119,9 @@ check "backStack.remove..." \
 check "rememberNavBackStack không có SavedStateConfiguration" \
   "rememberNavBackStack(config, start) (iOS không có serialization bằng reflection)" \
   'grep -rn "rememberNavBackStack(" $SRC --include="*.kt" | grep -vi "config"'
+check "Back đóng sheet ở App.kt bật bằng isBackEnabled" \
+  "giữ NavigationBackHandler trong if (sheetHost.hasOpenSheet) để đăng ký lại mỗi lần mở sheet (navigation.md)" \
+  'grep -n -A3 "NavigationBackHandler(" /dev/null $(find ./shared -path "*/commonMain/*" -name "App.kt" -not -path "*/build/*") | grep "isBackEnabled"'
 check "LiveData / Hilt / navigation-compose" \
   "StateFlow · Koin · Navigation 3" \
   'grep -rn "LiveData\|dagger\.hilt\|navigation\.compose" $SRC --include="*.kt"'
