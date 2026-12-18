@@ -64,11 +64,12 @@ fun initKoinIos(widgetCenter: WidgetCenterBridge) {
 
 fun MainViewController(launchTarget: String? = null): UIViewController {
     launchTarget?.let(LaunchTarget::decode)?.allowedFromOutside()?.let { IosEntryPoints.launchTargets.value = it }
-    return ComposeUIViewController {
+    val content = ComposeUIViewController {
         val target by IosEntryPoints.launchTargets.collectAsStateWithLifecycle()
         val launchRequest = remember(target) { target?.let(::LaunchRequest) }
         App(launchRequest, onLaunchRequestHandled = { IosEntryPoints.launchTargets.value = null })
     }
+    return StatusBarHostViewController(content).also(IosEntryPoints::attachStatusBar)
 }
 
 fun openWidgetUrl(url: String) {

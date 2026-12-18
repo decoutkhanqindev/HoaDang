@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.shared
 
 import com.decoutkhanqindev.hoadang.core.common.Tag
+import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.withContextCatching
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
@@ -13,6 +14,7 @@ import com.decoutkhanqindev.hoadang.core.platform.bell.IosBellManager
 import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.platform.reminder.IosNotifications
 import com.decoutkhanqindev.hoadang.core.platform.reminder.NotificationLink
+import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.shared.navigation.allowedFromOutside
 import com.decoutkhanqindev.hoadang.shared.navigation.toLaunchTarget
 import kotlinx.coroutines.CoroutineScope
@@ -111,6 +113,15 @@ internal object IosEntryPoints : Tag {
         val target = link.toLaunchTarget().allowedFromOutside()
         launchTargets.value = target
         trackLaunch(link = link, widgetType = null, target = target)
+    }
+
+    fun attachStatusBar(host: StatusBarHostViewController) {
+        scope.launch(Dispatchers.Main) {
+            get<SystemBarsManager>().isDarkBackground.collectCatching(
+                block = { host.isDarkBackground = it },
+                catch = { throwable -> log(tag).e(throwable) { "Status bar style update failed" } },
+            )
+        }
     }
 
     fun openWidget(widgetType: String, target: LaunchTarget) {
