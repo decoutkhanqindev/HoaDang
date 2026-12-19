@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.material3.Text
 import androidx.compose.ui.tooling.preview.Preview
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldEFD06E
@@ -50,6 +51,22 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
+fun AppColors.goldRimBrush(size: Size): Brush {
+    val angle = 155.0 * PI / 180.0
+    val dirX = sin(angle).toFloat()
+    val dirY = -cos(angle).toFloat()
+    val halfLength = (abs(size.width * dirX) + abs(size.height * dirY)) / 2f
+    val center = Offset(size.width / 2f, size.height / 2f)
+    return Brush.linearGradient(
+        0f to goldLight,
+        0.38f to goldMid,
+        0.58f to GoldEFD06E,
+        1f to goldDeep,
+        start = center - Offset(dirX, dirY) * halfLength,
+        end = center + Offset(dirX, dirY) * halfLength,
+    )
+}
+
 @Composable
 fun Modifier.appGoldRim(
     shape: Shape,
@@ -60,19 +77,7 @@ fun Modifier.appGoldRim(
     return drawWithCache {
         val strokeWidth = width.toPx()
         val inset = strokeWidth / 2f
-        val angle = 155.0 * PI / 180.0
-        val dirX = sin(angle).toFloat()
-        val dirY = -cos(angle).toFloat()
-        val halfLength = (abs(size.width * dirX) + abs(size.height * dirY)) / 2f
-        val center = Offset(size.width / 2f, size.height / 2f)
-        val brush = Brush.linearGradient(
-            0f to c.goldLight,
-            0.38f to c.goldMid,
-            0.58f to GoldEFD06E,
-            1f to c.goldDeep,
-            start = center - Offset(dirX, dirY) * halfLength,
-            end = center + Offset(dirX, dirY) * halfLength,
-        )
+        val brush = c.goldRimBrush(size)
         val outline = shape.createOutline(Size(size.width - strokeWidth, size.height - strokeWidth), layoutDirection, this)
         val stroke = Stroke(strokeWidth)
 

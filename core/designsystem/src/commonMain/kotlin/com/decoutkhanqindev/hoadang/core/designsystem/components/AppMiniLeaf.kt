@@ -23,8 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha95
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade6E9468Alpha92
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number100
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number14
@@ -55,7 +57,7 @@ fun AppMiniLeaf(
                 .fillMaxWidth()
                 .heightIn(min = 30.dp)
                 .drawWithCache {
-                    val strip = Brush.verticalGradient(0f to c.leafStripTop, 1f to c.leafStripBottom)
+                    val strip = Brush.verticalGradient(0f to Jade6E9468Alpha92, 1f to Jade4A7550Alpha95)
                     onDrawBehind { drawRect(strip) }
                 }
                 .padding(horizontal = 12.dp),
@@ -74,11 +76,11 @@ fun AppMiniLeaf(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             BasicText(text = solarDay, color = { c.primaryDeep }, maxLines = 1, style = Number100)
-            BasicText(text = lunarDate, color = { c.accentRedDeep }, maxLines = 1, style = HeadlineLarge)
+            BasicText(text = lunarDate, color = { c.accentRedDeep }, maxLines = 1, style = DisplayMedium)
             BasicText(
                 text = lunarYear,
                 color = { c.textMuted },
-                style = BodyLargeMedium.copy(textAlign = TextAlign.Center),
+                style = BodyXLargeMedium.copy(textAlign = TextAlign.Center),
             )
         }
     }

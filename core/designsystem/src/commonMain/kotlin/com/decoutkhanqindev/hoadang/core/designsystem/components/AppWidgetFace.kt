@@ -51,6 +51,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.widget_face_ngay
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.CaptionMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha30
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha95
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade6E9468Alpha92
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
@@ -80,6 +83,8 @@ fun appWidgetFaceColors(): AppWidgetFaceColors {
         primary = c.primaryMain,
         primaryDeep = c.primaryDeep,
         accent = c.accentRedDeep,
+        line = c.divider,
+        tear = Jade4A7550Alpha30,
     )
 }
 
@@ -102,7 +107,7 @@ fun AppWidgetDaySmall(
                 .fillMaxWidth()
                 .weight(0.2f)
                 .drawWithCache {
-                    val strip = Brush.verticalGradient(listOf(c.primaryLight, c.primaryMain))
+                    val strip = Brush.verticalGradient(listOf(Jade6E9468Alpha92, Jade4A7550Alpha95))
                     onDrawBehind { drawRect(strip) }
                 }
                 .padding(horizontal = 12.dp),
@@ -146,8 +151,6 @@ fun AppWidgetDayWide(
     colors: AppWidgetFaceColors = appWidgetFaceColors(),
     textScale: Float = 1f,
 ) {
-    val c = LocalAppColors.current
-
     Column(modifier = modifier.clearAndSetSemantics {}) {
         Row(
             modifier = Modifier
@@ -174,7 +177,7 @@ fun AppWidgetDayWide(
                     .drawBehind {
                         val dot = 2.dp.toPx()
                         drawLine(
-                            color = c.tearLine,
+                            color = colors.tear,
                             start = Offset(size.width / 2, 0f),
                             end = Offset(size.width / 2, size.height),
                             strokeWidth = size.width,
@@ -306,8 +309,6 @@ fun AppWidgetMonth(
         stringResource(Res.string.weekday_short_sunday),
     )
 
-    val divider = LocalAppColors.current.divider
-
     Column(
         modifier = modifier
             .clearAndSetSemantics {}
@@ -347,7 +348,7 @@ fun AppWidgetMonth(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .drawBehind { drawLine(divider, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) },
+                    .drawBehind { drawLine(colors.line, Offset.Zero, Offset(size.width, 0f), strokeWidth = 1.dp.toPx()) },
             ) {
                 week.forEachIndexed { column, cell ->
                     MonthFaceCell(

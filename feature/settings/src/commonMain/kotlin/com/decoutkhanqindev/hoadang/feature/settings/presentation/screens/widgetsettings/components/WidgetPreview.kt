@@ -22,6 +22,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetDaySma
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetDayWide
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetFaceColors
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetMonth
+import com.decoutkhanqindev.hoadang.core.designsystem.components.appWidgetFaceColors
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
@@ -33,6 +34,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha10
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha50
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha78
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
@@ -112,15 +114,14 @@ private fun previewColors(
     background: WidgetBackgroundValue,
     isIos: Boolean,
 ): AppWidgetFaceColors {
-    val c = LocalAppColors.current
     val isLight = !isIos && when {
         textColor != WidgetTextColorValue.SYSTEM -> textColor == WidgetTextColorValue.LIGHT
         else -> background == WidgetBackgroundValue.DARK || background == WidgetBackgroundValue.TRANSPARENT
     }
     return if (isLight) {
-        AppWidgetFaceColors(White, WhiteAlpha78, White, White, White)
+        AppWidgetFaceColors(White, WhiteAlpha78, White, White, White, line = WhiteAlpha10, tear = WhiteAlpha50)
     } else {
-        AppWidgetFaceColors(c.textPrimary, c.textMuted, c.primaryMain, c.primaryDeep, c.accentRedDeep)
+        appWidgetFaceColors()
     }
 }
 

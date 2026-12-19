@@ -1,21 +1,15 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -23,13 +17,10 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_lamp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue4A74BD
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_app_mark
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C3014Alpha22
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha25
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24Percent
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha06
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha18
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import org.jetbrains.compose.resources.painterResource
 
 @Composable
@@ -37,41 +28,21 @@ fun AppLogo(
     modifier: Modifier = Modifier,
     size: Dp = 56.dp,
 ) {
-    val lamp = painterResource(Res.drawable.ill_lotus_lamp)
-
-    Spacer(
+    Image(
+        painter = painterResource(Res.drawable.ill_app_mark),
+        contentDescription = null,
         modifier = modifier
             .size(size)
             .dropShadow(
                 shape = RoundedCornerShape24Percent,
                 shadow = Shadow(
                     radius = size * 0.2f,
-                    color = Scrim0F141EAlpha18,
+                    color = Brown3C3014Alpha22,
                     offset = DpOffset(0.dp, maxOf(1.dp, size * 0.06f)),
                 ),
             )
             .clip(RoundedCornerShape24Percent)
-            .background(White)
-            .drawWithCache {
-                val side = this.size.minDimension
-                val band = side * 0.3f
-                val hole = maxOf(2.dp.toPx(), side * 0.085f)
-                val holeOffset = side * 0.12f + hole / 2
-                val lampSize = side * 0.74f
-                val lampLeft = (side - lampSize) / 2
-                val lampTop = band + (side - band - lampSize) / 2 + side * 0.02f
-                val bandBrush = Brush.verticalGradient(listOf(Blue4A74BD, Blue1F4E9E), endY = band)
-
-                onDrawBehind {
-                    drawRect(bandBrush, size = Size(side, band))
-                    drawCircle(White, hole / 2, Offset(side / 2 - holeOffset, band / 2))
-                    drawCircle(White, hole / 2, Offset(side / 2 + holeOffset, band / 2))
-                    translate(lampLeft, lampTop) {
-                        with(lamp) { draw(Size(lampSize, lampSize)) }
-                    }
-                }
-            }
-            .border(1.dp, Scrim0F141EAlpha06, RoundedCornerShape24Percent),
+            .border(1.dp, GoldC09423Alpha25, RoundedCornerShape24Percent),
     )
 }
 

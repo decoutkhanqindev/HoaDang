@@ -2,7 +2,6 @@ package com.decoutkhanqindev.hoadang.core.designsystem.components
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -14,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -27,19 +27,22 @@ import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.IncenseSystem
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue8197C3
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueBCCAE4
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC8D5EA
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueF4F7FB
+import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha25
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3B3631
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown6A6450
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown78705C
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown78705CAlpha00
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown8B4A2E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldD9B24A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade2F5537
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade6E9468
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha00
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightEmberE89A55
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightEmberE89A55Alpha00
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlin.math.min
 
 @Composable
@@ -89,9 +92,9 @@ fun AppIncense(
                 )
             }
             val bodyBrush = Brush.linearGradient(
-                0f to BlueF4F7FB,
-                0.55f to BlueBCCAE4,
-                1f to Blue8197C3,
+                0f to Jade6E9468,
+                0.55f to Jade4A7550,
+                1f to Jade2F5537,
                 start = Offset(126f, 336f),
                 end = Offset(174f, 408f),
             )
@@ -102,8 +105,15 @@ fun AppIncense(
                 radius = 22f,
             )
             val puff = Brush.radialGradient(
-                0f to NightDDE5F2,
-                1f to NightDDE5F2Alpha00,
+                0f to Brown78705C,
+                1f to Brown78705CAlpha00,
+                center = Offset.Zero,
+                radius = 1f,
+            )
+            val bowlShadow = Brush.radialGradient(
+                0f to BlackAlpha35,
+                0.5f to BlackAlpha25,
+                1f to Color.Transparent,
                 center = Offset.Zero,
                 radius = 1f,
             )
@@ -124,7 +134,7 @@ fun AppIncense(
                         val radius = particle.radius.dp.toPx()
                         translate(smokeX + particle.x.dp.toPx(), smokeY + particle.y.dp.toPx()) {
                             scale(radius, radius, pivot = Offset.Zero) {
-                                drawCircle(puff, radius = 1f, center = Offset.Zero, alpha = particle.alpha)
+                                drawCircle(puff, radius = 1f, center = Offset.Zero, alpha = particle.alpha * 0.75f)
                             }
                         }
                     }
@@ -133,11 +143,11 @@ fun AppIncense(
                     scale(unit, unit, pivot = Offset.Zero) {
                         val ashTop = tip - ash
                         if (ashTop > IncenseSystem.STICK_TOP) {
-                            drawLine(NightDDE5F2, Offset(150f, 40f), Offset(150f, ashTop), 3f, StrokeCap.Round, ghost, alpha = 0.22f)
+                            drawLine(Brown6A6450, Offset(150f, 40f), Offset(150f, ashTop), 3f, StrokeCap.Round, ghost, alpha = 0.35f)
                         }
                         drawLine(Brown8B4A2E, Offset(150f, tip), Offset(150f, 340f), 4f, StrokeCap.Round)
                         if (ash > 0f) {
-                            drawLine(NightDDE5F2, Offset(150f, ashTop), Offset(150f, tip), 4f, StrokeCap.Round, alpha = 0.5f)
+                            drawLine(Brown6A6450, Offset(150f, ashTop), Offset(150f, tip), 4f, StrokeCap.Round, alpha = 0.5f)
                         }
                         if (emberAlpha > 0f) {
                             translate(150f, tip) {
@@ -147,7 +157,10 @@ fun AppIncense(
                                 }
                             }
                         }
-                        drawOval(BlueC8D5EA, Offset(70f, 326f), Size(160f, 22f))
+                        translate(150f, 382f) {
+                            scale(112f, 58f, pivot = Offset.Zero) { drawCircle(bowlShadow, radius = 1f, center = Offset.Zero) }
+                        }
+                        drawOval(GoldD9B24A, Offset(70f, 326f), Size(160f, 22f))
                         drawOval(Brown3B3631, Offset(80f, 330f), Size(140f, 13f))
                         if (hasPhysics) {
                             val pieces = system.ashPieces
@@ -156,7 +169,7 @@ fun AppIncense(
                                 val half = piece.visibleLength / 2f
                                 rotate(piece.angleDegrees, pivot = Offset(piece.x, piece.y)) {
                                     drawLine(
-                                        NightDDE5F2,
+                                        Brown6A6450,
                                         Offset(piece.x, piece.y - half),
                                         Offset(piece.x, piece.y + half),
                                         4f,
@@ -167,8 +180,8 @@ fun AppIncense(
                             }
                         }
                         drawPath(body, bodyBrush)
-                        drawRect(Blue1F4E9E, Offset(78f, 350f), Size(144f, 3f), alpha = 0.75f)
-                        drawRect(Blue1F4E9E, Offset(94f, 358f), Size(112f, 1.5f), alpha = 0.45f)
+                        drawRect(GoldF6DD79, Offset(78f, 350f), Size(144f, 3f), alpha = 0.85f)
+                        drawRect(GoldF6DD79, Offset(94f, 358f), Size(112f, 1.5f), alpha = 0.51f)
                     }
                 }
             }
@@ -179,7 +192,7 @@ fun AppIncense(
 @Preview(widthDp = 120, heightDp = 140)
 @Composable
 private fun AppIncenseSmallPreview() {
-    Theme {
+    AppPreviewBox {
         AppIncense(burnedFraction = { 0f }, modifier = Modifier.size(96.dp, 134.dp), isBurning = false, hasSmoke = false)
     }
 }

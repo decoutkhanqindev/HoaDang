@@ -52,8 +52,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape10dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha12
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha20
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim2A2618Alpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim2A2618Alpha20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleMedium
 import org.jetbrains.compose.resources.stringResource
@@ -76,7 +76,7 @@ fun AppReaderSettingsSheet(
         isVisible = isVisible,
         onDismissRequest = onDismiss,
         modifier = modifier,
-        scrimColor = Scrim0F141EAlpha20,
+        scrimColor = Scrim2A2618Alpha20,
     ) {
         AppReaderSettingsSheetContent(
             fontStep = fontStep,
@@ -253,7 +253,7 @@ private fun AppReaderBackgroundOption(
             modifier = Modifier
                 .size(width = 52.dp, height = 40.dp)
                 .background(fill, RoundedCornerShape10dp)
-                .border(1.dp, Scrim0F141EAlpha12, RoundedCornerShape10dp)
+                .border(1.dp, Scrim2A2618Alpha12, RoundedCornerShape10dp)
                 .clearAndSetSemantics {},
             contentAlignment = Alignment.Center,
         ) {

@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_portrait_lantern
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_lantern
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -33,7 +33,7 @@ fun AppIllustration(
 @Composable
 private fun AppIllustrationSamples() {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppIllustration(image = Res.drawable.ill_portrait_lantern)
+        AppIllustration(image = Res.drawable.hd_lantern)
     }
 }
 

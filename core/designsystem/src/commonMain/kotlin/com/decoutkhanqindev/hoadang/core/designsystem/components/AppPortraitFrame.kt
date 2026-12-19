@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -32,9 +33,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_portrait_lantern
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_lantern
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ArchPortraitShape
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF1E8D0
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFBF7EC
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerBottomShape4dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import org.jetbrains.compose.resources.painterResource
@@ -82,7 +85,10 @@ fun AppPortraitFrame(
                     layout(constraints.maxWidth, placeable.height) { placeable.placeRelative(-extra, 0) }
                 }
                 .clip(RoundedCornerShape3dp)
-                .background(Brush.verticalGradient(0f to c.primaryGradientTop, 1f to c.primaryGradientBottom)),
+                .drawWithCache {
+                    val metal = c.goldRimBrush(this.size)
+                    onDrawBehind { drawRect(metal) }
+                },
         )
         Box(
             modifier = Modifier
@@ -108,15 +114,15 @@ fun AppPortraitFrame(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Brush.verticalGradient(0f to c.surfaceTint, 1f to c.surfaceGlass)),
+                            .background(Brush.verticalGradient(0f to PaperF1E8D0, 1f to PaperFBF7EC)),
                         contentAlignment = Alignment.BottomCenter,
                     ) {
                         Image(
-                            painter = painterResource(Res.drawable.ill_portrait_lantern),
+                            painter = painterResource(Res.drawable.hd_lantern),
                             contentDescription = null,
                             modifier = Modifier
                                 .padding(bottom = frameHeight * 0.06f)
-                                .fillMaxWidth(0.8f)
+                                .fillMaxWidth(0.86f)
                                 .aspectRatio(1f),
                         )
                     }

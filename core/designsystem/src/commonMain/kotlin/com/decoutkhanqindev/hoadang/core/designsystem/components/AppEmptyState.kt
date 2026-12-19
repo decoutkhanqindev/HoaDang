@@ -22,8 +22,6 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_portrait_lantern
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -87,7 +85,7 @@ private fun AppEmptyStateSamples() {
     AppEmptyState(
         title = "Chưa có ngày giỗ",
         text = "Thêm người thân để app nhắc trước ngày giỗ.",
-        art = { AppIllustration(image = Res.drawable.ill_portrait_lantern) },
+        art = { AppPortraitFrame(size = 96.dp, photo = null) },
     ) {
         AppPrimaryButton(text = "Thêm ngày giỗ", onClick = {}, modifier = Modifier.fillMaxWidth())
     }
