@@ -12,31 +12,19 @@ struct WidgetPalette {
     let onPrimary: Color
     let line: Color
 
-    static func of(scheme: ColorScheme) -> WidgetPalette {
-        scheme == .dark
-            ? WidgetPalette(
-                text: Color(hex: 0xEAF0F8),
-                muted: Color(hex: 0x9CA8BB),
-                primary: Color(hex: 0x86AAEE),
-                primaryLight: Color(hex: 0xA9C3F4),
-                primaryDeep: Color(hex: 0xC3D5F7),
-                accent: Color(hex: 0xF2867E),
-                accentDeep: Color(hex: 0xF7A49D),
-                onPrimary: Color(hex: 0x0E1522),
-                line: Color.white.opacity(0.1)
-            )
-            : WidgetPalette(
-                text: Color(hex: 0x161B26),
-                muted: Color(hex: 0x4E5768),
-                primary: Color(hex: 0x1F4E9E),
-                primaryLight: Color(hex: 0x4A74BD),
-                primaryDeep: Color(hex: 0x163B78),
-                accent: Color(hex: 0xC62828),
-                accentDeep: Color(hex: 0xA6211E),
-                onPrimary: Color.white,
-                line: Color(hex: 0x1F4E9E).opacity(0.14)
-            )
-    }
+    static let paper = WidgetPalette(
+        text: Color(hex: 0x2A2A1E),
+        muted: Color(hex: 0x6B6650),
+        primary: Color(hex: 0x4A7550),
+        primaryLight: Color(hex: 0x6E9468),
+        primaryDeep: Color(hex: 0x2F5537),
+        accent: Color(hex: 0xB4574A),
+        accentDeep: Color(hex: 0x9A4236),
+        onPrimary: Color(hex: 0xFBF3DC),
+        line: Color(hex: 0xC09423).opacity(0.22)
+    )
+
+    static let background = Color(hex: 0xFCF8EE)
 }
 
 extension Color {
@@ -51,14 +39,14 @@ extension Color {
 
 extension Text {
     func number(_ size: Double, scale: Double, tracking: Double = 0) -> Text {
-        font(.custom("ArchivoExtraCondensed-ExtraBold", fixedSize: size * scale)).tracking(size * scale * tracking)
+        font(.custom("Lora-Bold", fixedSize: size * scale)).tracking(size * scale * tracking)
     }
 
     func body(_ size: Double, _ weight: Font.Weight, scale: Double, tracking: Double = 0) -> Text {
         let name = switch weight {
-        case .bold: "Archivo-Bold"
-        case .semibold: "Archivo-SemiBold"
-        default: "Archivo-Medium"
+        case .bold: "Lora-Bold"
+        case .semibold: "Lora-SemiBold"
+        default: "Lora-Medium"
         }
         return font(.custom(name, fixedSize: size * scale)).tracking(size * scale * tracking)
     }
@@ -79,24 +67,24 @@ struct WidgetIcon: View {
 }
 
 struct WidgetSurface<Content: View>: View {
-    @Environment(\.colorScheme) private var scheme
     let entry: HoaDangEntry
     @ViewBuilder let content: (WidgetItem, WidgetStyle, WidgetPalette) -> Content
 
     var body: some View {
         Group {
             if let item = entry.item, let style = entry.style {
-                content(item, style, WidgetPalette.of(scheme: scheme))
+                content(item, style, WidgetPalette.paper)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 Text("Mở Hoa Đăng để xem lịch")
                     .body(13, .medium, scale: 1)
+                    .foregroundColor(WidgetPalette.paper.text)
                     .multilineTextAlignment(.center)
                     .padding(16)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .containerBackground(.background, for: .widget)
+        .containerBackground(WidgetPalette.background, for: .widget)
         .widgetURL(entry.launchURL)
     }
 }

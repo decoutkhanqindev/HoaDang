@@ -6,40 +6,41 @@ Tài liệu "sẵn sàng để code", chưa hiện thực. Bám rule [`compose-u
 
 ### 1.1 `Colors.kt`
 
-Tên theo cách của Aodamn: màu gốc đặt theo sắc + mã (vd `Blue1F4E9E`), biến thể độ trong là `<Màu>Alpha<NN>`; không `.copy(alpha = …)` ngoài file này (rule `compose-ui.md`).
+Tên theo cách của Aodamn: màu gốc đặt theo sắc + mã (vd `Jade4A7550`), biến thể độ trong là `<Màu>Alpha<NN>`; không `.copy(alpha = …)` ngoài file này (rule `compose-ui.md`).
 
-| Vai trò (token, README "Token màu") | Sáng | Tối |
-|---|---|---|
-| `Background/Ground` | `Ground E8ECF2` | `Ground 0E1522` |
-| `Surface/Glass` | `White` | `Glass 1A2436` |
-| `Surface/Line` | `Line CFD7E3` | `Line 2E3B52` |
-| `Surface/Tint` | `Tint DDE6F4` | `Tint 24314A` |
-| `Primary/Main` | `Blue 1F4E9E` | `Blue 86AAEE` |
-| `Primary/Light` | `Blue 4A74BD` | `Blue A9C3F4` |
-| `Primary/Deep` | `Blue 163B78` | `Blue C3D5F7` |
-| `Accent/Red` | `Red C62828` | `Red F2867E` |
-| `Accent/Red deep` | `Red A6211E` | `Red F7A49D` |
-| `Accent/Red tint` | `Red FBE2DF` | `Red 3A2428` |
-| `Ink/On primary` | `White` | `Ink 0E1522` |
-| `Text/Primary` | `Ink 161B26` | `Grey EAF0F8` |
-| `Text/Body` | `Slate 2D3546` | `Grey CDD6E4` |
-| `Text/Muted` | `Slate 4E5768` | `Grey 9CA8BB` |
-| `Text/Faint` (chỉ icon mũi tên, đường kẻ) | `Grey 8A92A2` | `Grey 6E7A8D` |
-| `Status/Danger` | `Red A63A2C` | `Red F29384` |
-| `Reader/Paper` | `Paper F7F1E2`; chữ `Brown 2E2414`, phụ `Brown 6E5E46` | như sáng (nền ngà là lựa chọn của màn đọc, không theo giao diện) |
-| `Night/Ground`, `Night/Glow`, `Night/Text`, `Night/Ember` | `0D1524`, `1A2740`, `DDE5F2`, `E89A55` | như sáng (màn thiền luôn nền đêm) |
-| Lửa (đèn hoa sen, nến) | `Flame F5B041`, lõi `Flame FFF3D1`, quầng `Glow FFC45C` | như sáng |
+Bản v2 "sen giấy dó" (Khang duyệt 19/12/2026): chỉ một bộ màu `LightAppColors`, bỏ giao diện tối và `DarkAppColors` (trước đó sáng / tối, tech-design mục 18 việc 1, 28/11/2026). Trang đọc nền Tối (6.4) và thẻ tín chủ trên trang đó dùng `ReaderDarkAppColors`. Bảng đủ (bản 14 → v2, biến bản vẽ, field `AppColors`), viền kim loại, chất liệu thẻ giấy, màu từng component: [`design/revamp-v2/tokens.md`](../design/revamp-v2/tokens.md).
 
-Biến thể độ trong cần có (lấy từ bản vẽ): kính `WhiteAlpha72`, `WhiteAlpha78`, `WhiteAlpha82`, `WhiteAlpha86`, `WhiteAlpha90`, viền `WhiteAlpha85`, `WhiteAlpha95`; nhuộm kính `Blue1F4E9EAlpha20`, `…Alpha10`, `RedC62828Alpha20`, `…Alpha10`; kính chọn `Blue1F4E9EAlpha12`, `…Alpha30`; đường kẻ `Blue1F4E9EAlpha14`; lớp tối `Scrim0F141EAlpha35` (sheet), `Scrim080C16Alpha66` (canh ảnh 4.11); hoa sen nền `RedC62828Alpha92`, `Blue1F4E9EAlpha92` (sáng), `…Alpha55` (tối); bản tối: `Glass1A2436Alpha72`, `…Alpha86`, viền `BlueC8DCFFAlpha20`. Thêm biến thể khác thì thêm `val` vào file này.
+| Vai trò (token, README "Token màu") | Màu v2 |
+|---|---|
+| `Background/Ground` | `Paper F3E8D2` (nền dưới tranh giấy `paper_backdrop.webp`) |
+| `Surface/Glass` | `Paper FCF8EE` |
+| `Surface/Line` | `Paper E3D3A6` |
+| `Surface/Tint` | `Jade E3EAD6` |
+| `Primary/Main` | `Jade 4A7550` |
+| `Primary/Light` | `Jade 6E9468` |
+| `Primary/Deep` | `Jade 2F5537` |
+| `Accent/Red` | `Lotus B4574A` |
+| `Accent/Red deep` | `Lotus 9A4236` |
+| `Accent/Red tint` | `Lotus F4DED3` |
+| `Ink/On primary` | `Cream FBF3DC` |
+| `Text/Primary` | `Ink 2A2A1E` |
+| `Text/Body` | `Ink 4A4735` |
+| `Text/Muted` | `Ink 6B6650` |
+| `Text/Faint` (chỉ icon mũi tên, đường kẻ) | `Ink 9C967B` |
+| `Status/Danger` | `Red A63A2C` |
+| `Reader/Paper` | `Paper FBF6EA` (3 nền trang đọc: tokens.md mục 4.6) |
+| `Gold/Light`, `Gold/Main`, `Gold/Mid`, `Gold/Deep`, `Gold/Text` | `F6DD79`, `D9B24A`, `C09423`, `906D16`, `7A5C12` (viền kim loại 155°: `F6DD79` 0, `C09423` 0,38, `EFD06E` 0,58, `906D16` 1) |
+| `Night/Ember` | `E89A55` (đốm than đầu nén nhang) |
 
-**Giao diện sáng / tối: đã chốt** (tech-design mục 18 việc 1, 28/11/2026): `AppColors` (vai trò → màu) có `LightAppColors`, `DarkAppColors` trong `Colors.kt`, cấp qua `LocalAppColors` trong `Theme.kt`. Bảng trên đủ giá trị cho cả hai bản.
+Biến thể độ trong theo tokens.md mục 3, 4: thẻ giấy `PaperF9F3E4Alpha82` (lớp phủ `…Alpha94`), viền `GoldC09423Alpha34`, lớp sáng `WhiteAlpha55`; lớp tối `Scrim2A2618Alpha35` (sheet), `Scrim2A2618Alpha12` (chuyển màn), `Ink1C1E16Alpha84` (canh ảnh 4.11); quầng chữ trên tranh `PaperFAF4E6Alpha95`. Thêm biến thể khác thì thêm `val` vào file này.
 
 ### 1.2 `Typography.kt`
 
-- Font TTF tĩnh từng độ đậm, đủ dấu tiếng Việt, ở `composeResources/font/` (rule `compose-ui.md`): một font Archivo cho toàn app (Khang chốt 30/11/2026), Archivo 400, 500, 600, 700 cho chữ và Archivo ExtraCondensed 800 cho số lịch, bộ đếm. Giấy phép SIL Open Font License (Google Fonts), tệp giấy phép ở `tools/fonts/`.
-- `AppFonts(archivo, archivoExtraCondensed)` trong `Typography.kt`, khai `FontFamily(Font(...))` như Aodamn.
-- Kiểu chữ: bảng "Kiểu chữ" trong [README](README.md) (gom 115 tổ hợp của bản vẽ còn 56 kiểu theo vai trò, chênh không quá 1 sp với chữ, không quá 8% với số lớn). Mỗi kiểu là một `val XxxYyy = TextStyle(fontFamily, fontWeight, fontSize = N.sp, lineHeight = M.sp)`; số (Anton) chỉ có độ đậm 400, bản vẽ có chỗ đậm giả 700 thì dùng 400.
-- Chữ hoa giãn (nhãn nhóm, thứ trên tờ lịch) là kiểu của component (`AppSectionLabel`, `DayLeaf`): `LabelMediumSemiBold` + `letterSpacing = 0.06.em` + chữ hoa, khai thêm `val Eyebrow`.
+- Font TTF tĩnh từng độ đậm, đủ dấu tiếng Việt, ở `composeResources/font/` (rule `compose-ui.md`): một font Lora cho toàn app (bản v2, Khang duyệt 19/12/2026; trước đó Archivo, chốt 30/11/2026), Lora 400, 500, 600, 700 cho chữ, số lịch và bộ đếm dùng Lora 700. Giấy phép SIL Open Font License, tệp giấy phép và nguồn tải ở `tools/fonts/`.
+- `AppFonts(lora)` trong `Typography.kt`, khai `FontFamily(Font(...))` như Aodamn.
+- Kiểu chữ: bảng "Kiểu chữ" trong [README](README.md) (gom 115 tổ hợp của bản vẽ còn 56 kiểu theo vai trò, chênh không quá 1 sp với chữ, không quá 8% với số lớn). Mỗi kiểu là một `val XxxYyy = TextStyle(fontFamily, fontWeight, fontSize = N.sp, lineHeight = M.sp)`; số (`Number*`) là Lora 700.
+- Chữ hoa giãn (nhãn nhóm, thứ trên tờ lịch) là kiểu của component (`AppSectionLabel`, `DayLeaf`): Lora 700 12 / 16 + `letterSpacing = 0.08.em` + chữ hoa, màu `Gold/Text` (`val Eyebrow`).
+- Chữ nằm thẳng trên tranh nền có quầng sáng: `TextStyle.withHalo()` (một `Shadow` 8 dp `#FAF4E6` @0,95, README revamp-v2 Q6).
 - `sp` theo cỡ chữ hệ thống, không khoá (rule); mức cỡ chữ trong app (1.3, 10.2) nhân thêm qua `LocalDensity` của `Theme` (gợi ý của người viết: `fontScale` nhân 1,0 / 1,15 / 1,3).
 
 ### 1.3 `Shapes.kt`
@@ -51,7 +52,6 @@ Theo tên của Aodamn: `RoundedCornerShape<N>dp`, `RoundedCornerTopShape<N>dp`.
 ```kotlin
 @Composable
 fun Theme(
-    isDark: Boolean = isSystemInDarkTheme(),
     fontScaleFactor: Float = 1f,
     systemFontScale: Float? = null,
     motionLevel: MotionLevel = MotionLevel.FULL,
@@ -62,12 +62,16 @@ val LocalAppColors = staticCompositionLocalOf<AppColors> { error("No AppColors p
 val LocalMotionLevel = staticCompositionLocalOf { MotionLevel.FULL }
 val LocalHaptic = staticCompositionLocalOf<(HapticToken) -> Unit> { {} }
 val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
+val LocalAppSheetHost = staticCompositionLocalOf<AppSheetHostState?> { null }
+val LocalPaperBackdrop = staticCompositionLocalOf<AppPaperBackdropState?> { null }
 ```
+
+- `LocalPaperBackdrop`: ảnh tranh nền đã giải mã một lần ngoài luồng chính (`App()` của `shared` tạo `AppPaperBackdropState` và gọi `load`); `AppPaperBackdrop` của từng màn và khung ảnh chia sẻ đọc từ đây (README revamp-v2 Q2, Q3).
 
 - Cầu nối Material 3 như Aodamn (`MaterialTheme(colorScheme, typography, shapes)`) chỉ cho component Material bên trong `AppXxx`; UI không gọi `MaterialTheme.*` (rule).
 - `LocalMotionLevel` nằm ở đây (không ở `core:ui`) vì component dùng chung cần đọc; Screen lấy mức từ `MotionManager` rồi truyền vào `Theme` ở `shared`.
 - Rung: component gọi `LocalHaptic.current(HapticToken.X)`; `shared` truyền `onHaptic = hapticManager::perform` (giữ lambda ổn định bằng `remember`). Preview, test dùng mặc định không rung. `HapticToken` ở `core:common` vì cả `core:designsystem` lẫn `core:platform` cần, và đó là module duy nhất cả hai được phụ thuộc (quyết định 5).
-- Làm mờ: `Theme` cấp một `LocalHazeState` cho cả app. Mỗi màn có hai lớp nguồn: lớp nền (mặt đất + hoa sen, nền đặc `ground`) gắn `Modifier.appBlurSource()` (zIndex 0), nội dung cuộn gắn `Modifier.appBlurSource(zIndex = 1f)`; thanh trên, sheet, toast nằm ngoài hai lớp. Kính nằm trong nội dung (thẻ, hàng, nút) chỉ làm mờ lớp nền (Haze chỉ lấy nguồn có zIndex thấp hơn nguồn cha); `AppTopBar` khi cuộn và `AppBottomBar` làm mờ cả nền lẫn nội dung (quyết định 7).
+- Làm mờ: `Theme` cấp một `LocalHazeState` cho cả app. Mỗi màn có hai lớp nguồn: lớp nền (tranh giấy `AppPaperBackdrop`, nền đặc `ground` khi chưa giải mã xong) gắn `Modifier.appBlurSource()` (zIndex 0), nội dung cuộn gắn `Modifier.appBlurSource(zIndex = 1f)`; thanh trên, sheet, toast nằm ngoài hai lớp. Kính nằm trong nội dung (thẻ, hàng, nút) chỉ làm mờ lớp nền (Haze chỉ lấy nguồn có zIndex thấp hơn nguồn cha); `AppTopBar` khi cuộn và `AppBottomBar` làm mờ cả nền lẫn nội dung (quyết định 7).
 
 ## 2. Chuyển động (`motion/`)
 
@@ -124,10 +128,10 @@ Quy ước chung (rule `compose-ui.md`): tham số tuỳ chọn đầu tiên là
 | `AppFoldRow` | `(title, isExpanded, onToggle, modifier, subtitle)` | Hàng cao 50, mũi tên xoay 180° | `Base` | "Mở rộng" / "Thu gọn" |
 | `AppEmptyState` | `(art, title, text, modifier, actions)` | Hình, tiêu đề `HeadlineMedium`, chữ `BodyMedium` `Text/Muted`, nút | Vào: mờ dần + trôi lên 12 dp (`Enter`) | Tiêu đề là heading |
 | `AppToastHost`, `AppToast` | (Aodamn) | Kính 0,8 bo 18, rộng 328, ở trên thanh tab 16; chữ `BodyMedium`, hành động `BodyMediumBold` `Primary/Main` | Tự ẩn 4 s; toast mới thay toast cũ | `liveRegion` lịch sự |
-| `AppSheet` | `(isVisible, onDismissRequest, modifier, isDragEnabled = true, content)` (Aodamn) | Kính 0,78 bo trên 28 (làm mờ nền phía sau), tay nắm 44×5, đệm 10 / 16 / 24, rộng tối đa 640; lớp tối `Scrim0F141EAlpha35` kèm làm mờ cả màn 4 (quyết định 21) | Mở `Enter`, đóng `Base`; kéo theo tay, quá 30% chiều cao hoặc nhanh hơn 1000 dp/s là đóng (`haptic.threshold` khi qua ngưỡng), chưa tới thì về chỗ `Base`; mức Giảm mờ dần 150 ms, Tối thiểu không hoạt ảnh | Tiêu đề sheet là heading; Back đóng; khi sheet mở, trợ năng chỉ đọc sheet và nút "Đóng" của lớp tối (quyết định 20) |
+| `AppSheet` | `(isVisible, onDismissRequest, modifier, isDragEnabled = true, content)` (Aodamn) | Kính 0,78 bo trên 28 (làm mờ nền phía sau), tay nắm 44×5, đệm 10 / 16 / 24, rộng tối đa 640; lớp tối `Scrim2A2618Alpha35` kèm làm mờ cả màn 4 (quyết định 21) | Mở `Enter`, đóng `Base`; kéo theo tay, quá 30% chiều cao hoặc nhanh hơn 1000 dp/s là đóng (`haptic.threshold` khi qua ngưỡng), chưa tới thì về chỗ `Base`; mức Giảm mờ dần 150 ms, Tối thiểu không hoạt ảnh | Tiêu đề sheet là heading; Back đóng; khi sheet mở, trợ năng chỉ đọc sheet và nút "Đóng" của lớp tối (quyết định 20) |
 | `AppConfirmSheet` | `(isVisible, title, description, confirmLabel, onConfirm, onDismiss)` (Aodamn) | Như `AppSheet`; nút xác nhận `AppDangerButton` khi là thao tác xoá / thay dữ liệu, nút huỷ `AppTextButton` | | |
-| `AppTieTag` | `(icon, text, onClick, modifier)` | Thẻ treo có dây buộc (Hôm nay 2.1, Tu tập 7.1) | Nhấn: đung đưa ±2° spring 400 ms | `Role.Button` |
-| `AppLogo` | `(size, modifier)` | Dấu app (`design/assets.md`): tờ lịch dải xanh, đèn hoa sen `ill_lotus_lamp` (sen hồng đỏ đỡ ngọn lửa) | | Trang trí |
+| `AppTieTag` | `(icon, text, onClick, modifier)` | Thẻ giấy bo 16, icon màu 40, đệm 12 / 10 (Hôm nay 2.1, Tu tập 7.1; bản v2 bỏ dây buộc, lỗ xỏ) | Nhấn: lún 95 % như thẻ thường (README revamp-v2 Q10; bản 14 đung đưa ±2°) | `Role.Button` |
+| `AppLogo` | `(size, modifier)` | Dấu app: icon app v2 cắt vuông `ill_app_mark.webp` (đèn sen men ngọc viền vàng trên giấy), bo 24 %, bóng `#3C3014` @0,22, viền trong 1 dp `#C09423` @0,25 (`design/revamp-v2/components.md`) | | Trang trí |
 | `AppLottie` | mục 2 | | | Trang trí |
 | `AppIllustration` | (Aodamn) | Hình minh hoạ vector | | Trang trí |
 | `AppDayLeaf` | `(weekday, monthYear, solarDay, sealLabel, lunarDay, lunarMonth, lunarYear, dayCanChi, monthCanChi, solarTerm, goodHours, currentHour, modifier, actions = null)` | Tờ lịch của 2.1 (flow-02 mục 2.1 "Ghi chú bố cục"); `actions` là hàng nút đáy, ảnh chia sẻ 2.6 truyền `null` | Đổi ngày: lật / trượt (motion-spec) | Một câu gộp (flow-02 mục trợ năng) |
@@ -152,10 +156,10 @@ Bản 2 (F28, chưa làm ở bản 1; [flow-12](flow-12-v2-read-aloud.md) quyế
 
 ## 4. Tài nguyên (`composeResources/`)
 
-- `drawable/`: `ic_hd_*` (21 icon riêng), `ill_lotus_red`, `ill_lotus_blue`, `ill_lotus_lamp` (vector có chuyển màu, thay `ill_lotus` từ 30/11/2026, `plans/lotus-redesign.md`), `ill_portrait_lantern` — xuất sẵn ở `design/assets/common/composeResources/drawable/` ([`design/assets.md`](../design/assets.md)); icon Phosphor (thao tác chung) sinh bằng `tools/icons/` như Aodamn (rule `compose-ui.md`).
+- `drawable/`: 21 icon màu `hd_*.webp` (từ 20 dp, vẽ bằng `Image` không tô), bộ nét `ic_hd_*` (dưới 20 dp), tranh nền `paper_backdrop.webp`, dấu app `ill_app_mark.webp` ([`design/revamp-v2/assets.md`](../design/revamp-v2/assets.md)); bản 14 có thêm `ill_lotus_red`, `ill_lotus_blue`, `ill_lotus_lamp`, `ill_portrait_lantern` (đã gỡ); icon Phosphor (thao tác chung) sinh bằng `tools/icons/` như Aodamn (rule `compose-ui.md`).
 - `font/`: mục 1.2. `files/lottie/`: tệp Lottie (tech-design mục 13.5).
 - Ảnh: `expect fun ImageBitmap.toPngBytes(): ByteArray` (hàm `expect` / `actual`, không phải class, theo rule `architecture.md`): Android `Bitmap.compress`, iOS mã hoá của Skia; dùng cho ảnh chia sẻ 2.6, 2.7.
-- Hoa sen nền: `ill_lotus_red` (sen hồng đỏ, dương lịch) và `ill_lotus_blue` (súng xanh, âm lịch) vẽ đủ màu, không tô; độ trong theo giao diện (sáng 0,92, tối 0,55); vị trí theo từng màn (mục "Bố cục" của màn: lớp `lotus` không có trong cây vì là lớp nền, toạ độ ghi ở ghi chú bố cục của màn).
+- Tranh nền (bản v2, thay hai hoa sen sau kính): `AppPaperBackdrop(veil)` vẽ `paper_backdrop.webp` (853 × 1844) phủ kín theo toạ độ cửa sổ nên đứng yên khi chuyển màn; `veil` là lớp phủ riêng của màn (thiền `PaperF3E8D2Alpha42`, canh ảnh 4.11 `Ink1C1E16Alpha84`).
 
 ## 5. Kế hoạch test
 
@@ -183,7 +187,7 @@ Bản 2 (F28, chưa làm ở bản 1; [flow-12](flow-12-v2-read-aloud.md) quyế
 | 3 | Token chuyển động | `object AppMotion` trong `motion/` | Theme chỉ có 4 file; file Compose không khai `val` cấp file |
 | 4 | Nút phụ (kính viền) | `AppSecondaryButton` dùng chung khung `AppButtonBox` của Aodamn | Rule liệt kê nút chính / nguy hiểm / chữ; bản vẽ cần nút phụ |
 | 5 | Component tự rung mà `HapticManager` ở `core:platform` (M2c-2, 29/11/2026) | `enum class HapticToken` ở `core:common`; `Theme(onHaptic)` cấp `LocalHaptic`; `shared` nối `HapticManager::perform` ở M5 (Khang chọn) | `core:designsystem` chỉ được phụ thuộc `core:common`; một enum dùng chung thay vì hai enum dịch qua lại |
-| 6 | `AppGlass(alpha: Float)` cần `.copy(alpha)` mà rule cấm | `AppColors` có vai trò kính theo bản vẽ (`glass72`, `glass78`, `glass80`, `glass82`, `glass86`, `glassOpaque`, `glassSolid`, `glassSheen`, `glassHighlight`, `glassShadow`, `glassTint*`, `pick*` và màu từng component, 51 vai trò, sáng / tối); `AppGlass` / `Modifier.appGlass` nhận `fill: Color` và `tint: AppGlassTint?` (`PRIMARY`, `RED`); kính chọn là `Modifier.appGlassPick` | Giữ rule; mọi rgba của `lib.py` có tên. Nhuộm `DANGER` của huy hiệu gộp vào `RED` |
+| 6 | `AppGlass(alpha: Float)` cần `.copy(alpha)` mà rule cấm | `AppColors` có vai trò kính theo bản vẽ (`glass72`, `glass78`, `glass80`, `glass82`, `glass86`, `glassOpaque`, `glassSolid`, `glassSheen`, `glassHighlight`, `glassShadow`, `glassTint*`, `pick*` và màu từng component; bản v2 một bộ sáng, giá trị ở `design/revamp-v2/tokens.md`); `AppGlass` / `Modifier.appGlass` nhận `fill: Color` và `tint: AppGlassTint?` (`PRIMARY`, `RED`); kính chọn là `Modifier.appGlassPick` | Giữ rule; mọi rgba của `lib.py` có tên. Nhuộm `DANGER` của huy hiệu gộp vào `RED` |
 | 7 | Làm mờ ở đâu (giới hạn GPU, motion-spec mục 4) | `isBlurred` mặc định `true` cho mọi kính (Khang chốt 30/11/2026, trước đó chỉ thanh tab, thanh trên, thẻ lớn): kính trong nội dung làm mờ lớp nền, hai thanh làm mờ cả nội dung. Sheet làm mờ nền từ SE-4 (quyết định 20; trước đó `ModalBottomSheet` nằm ở cửa sổ riêng nên Haze không lấy được nền). Android 11 trở xuống (`HazeBlurDefaults.isBlurEnabledByDefault() == false`) mọi kính dùng `glassOpaque` (0,92) | Nhiều lớp làm mờ trên một màn (Hôm nay khoảng 10): đo khung hình trên Android đời thấp, chậm thì hạ về làm mờ có chọn lọc; tương phản chữ khi không làm mờ. Đo 30/11/2026 trên AVD (bản release, `build-log.md` dòng "Việc C"): khung giật khoảng 6% khi làm mờ đủ, 3,5% khi tắt hẳn; chỉ để hai thanh làm mờ (8%) hay làm mờ ở nửa độ phân giải (6–7%) không đỡ, vì chi phí nằm ở hai lớp nguồn và hai thanh làm mờ cả nội dung, không ở kính trong thẻ. Chưa đổi; quyết sau khi đo trên máy thật đời thấp (Macrobenchmark, M8) |
 | 8 | Kiểu của module khác trong chữ ký (`MainTabValue`, `Chi`, `LocalTime`) | `AppBottomBar(items: List<AppBottomBarItem>, selectedIndex, onSelect)`; `AppHourDial(labels, goodHourIndexes, currentHourIndex)`; `AppTimeWheel(minuteOfDay, onMinuteOfDayChange)` | `core:designsystem` chỉ phụ thuộc `core:common` (bảng module); nơi gọi map từ kiểu của mình |
 | 9 | Số đo lệch giữa bảng mục 3 và bản vẽ | Theo bản vẽ (`lib.py`) vì D2 so với bản vẽ: ô tìm kiếm bo 26, ô nhập bo 14 cao 52, ô nhiều dòng tối thiểu 96, thanh tab cách đáy 20; nút trong `AppStepper` và nút xoá chữ của `AppSearchField` tăng lên 48 dp cho vùng chạm | Bảng mục 3 viết trước bản vẽ cuối; vùng chạm là rule |

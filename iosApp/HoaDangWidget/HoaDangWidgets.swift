@@ -231,8 +231,8 @@ struct MonthGridView: View {
         .background {
             if cell.isToday {
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(palette.primary.opacity(0.14))
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(palette.primary.opacity(0.35), lineWidth: 1))
+                    .fill(LinearGradient(colors: [Color(hex: 0xECF2E2), Color(hex: 0xDEE7D0)], startPoint: .top, endPoint: .bottom))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xC09423).opacity(0.8), lineWidth: 1.2))
             }
         }
         .overlay(alignment: .topTrailing) {

@@ -63,6 +63,7 @@ Mỗi mốc: giao Kiro theo skill `kiro-hands`, Claude review diff, chạy lại
 | Q13 | Tên Effect `ShareImage` / `SaveImage` | Giữ nguyên | Lệnh của điều phối |
 | Q14 | Thẻ tín chủ đặt trên trang đọc nền Tối (5.8) | `ReaderDarkAppColors` (bản sao `LightAppColors` đổi chữ sang kem `#ECE3CB`, nhấn `#A9C29A`, kính kem mờ) | Bản vẽ không vẽ thẻ này trên nền Tối; lấy màu chữ của trang Tối (tokens 4.6) và màu cánh giờ tốt cho nhấn |
 | Q15 | Thanh trên khi cuộn, thanh tab | Giấy `#F6EEDA` @0,92 + làm mờ 18 dp + lớp sáng của thẻ giấy, kẻ `#C09423` @0,45 | `appGlass` chỉ nhận một màu nền; một lớp chuyển màu đặt dưới lớp làm mờ bị che hết (lãng phí), chọn màu đáy của dải bản vẽ cho giống nhất |
+| Q16 | Widget khi app bỏ giao diện tối | Chỉ bản sáng: widget iOS nền giấy `#FCF8EE` cố định, một bảng màu; Glance bỏ `values-night`, "Kính mờ" một màu giấy (bỏ cặp sáng / tối), "Theo máy" trên Kính mờ ra chữ tối; giữ chip nền "Tối" (`#0E1522`, chữ trắng) vì người dùng tự chọn; xem trước 11.1 theo đúng như vậy | Bản vẽ v2 chỉ có bản sáng (11.2, 11.3 nền giấy); widget theo chế độ tối của máy sẽ lệch với app đã bỏ giao diện tối (R1) |
 
 ## Ghi chú cho người code
 

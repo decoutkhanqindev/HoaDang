@@ -258,7 +258,7 @@ Cùng `ReaderScreen`, `readerBackground = ivory`. Nền màn chuyển `#EFE6D2` 
   - tap "Thêm, báo sai chữ" → 6.6 Báo sai chữ
 <!-- /auto -->
 
-Cùng `ReaderScreen`, `readerBackground = dark`, độc lập với giao diện sáng / tối của app. Nền màn `Night/Ground`; trang chuyển `rgba(26, 39, 64, 0.85)` → `rgba(13, 21, 36, 0.9)`, viền `rgba(221, 229, 242, 0.14)`; chữ `Night/Text`, chữ phụ `Night/Text` 0,78 (`NightTextAlpha78`, nguồn bản vẽ `NIGHT_SUB`); nền màn là quầng `Night/Glow` → `Night/Ground` như màn thiền; thanh trạng thái chữ sáng.
+Cùng `ReaderScreen`, `readerBackground = dark`. Bản v2 (19/12/2026): nền màn vẫn là tranh giấy như mọi màn, chỉ trang đọc tối: dọc `#2A2C22` @0,97 → `#1E2018` @0,98, viền 1 dp `#C09423` @0,4, bóng `0 10 28` đen @0,3; chữ kem `#ECE3CB`, phụ `#ECE3CB` @0,68, kẻ `#ECE3CB` @0,16, đánh dấu / tiến độ `#A9C29A` (`design/revamp-v2/tokens.md` mục 4.6); thanh trạng thái chữ tối (nền màn sáng). Bản 14: nền màn quầng đêm `Night/Glow` → `Night/Ground`, chữ `Night/Text`, thanh trạng thái chữ sáng.
 
 <!-- auto:layout 6.4 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`

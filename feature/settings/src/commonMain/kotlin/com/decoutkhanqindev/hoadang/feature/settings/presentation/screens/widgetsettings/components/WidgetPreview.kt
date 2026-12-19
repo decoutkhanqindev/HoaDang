@@ -2,7 +2,6 @@ package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widge
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,22 +28,13 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_new
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC3D5F7
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Grey9CA8BB
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GreyEAF0F8
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink161B26
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RedA6211E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RedF7A49D
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Slate4E5768
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha50
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha78
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.WidgetBackgroundValue
@@ -72,9 +62,8 @@ fun WidgetPreview(
     isIos: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val isDark = isSystemInDarkTheme()
-    val colors = previewColors(textColor, background, isIos, isDark)
-    val fill = previewFill(background, isIos, isDark)
+    val colors = previewColors(textColor, background, isIos)
+    val fill = previewFill(background, isIos)
     val (width, height) = when (type) {
         WidgetTypeValue.DAY_WIDE -> 300 to 150
         WidgetTypeValue.MONTH -> 300 to 300
@@ -122,33 +111,29 @@ private fun previewColors(
     textColor: WidgetTextColorValue,
     background: WidgetBackgroundValue,
     isIos: Boolean,
-    isDark: Boolean,
 ): AppWidgetFaceColors {
     val c = LocalAppColors.current
-    val color = when {
-        isIos -> if (isDark) WidgetTextColorValue.LIGHT else WidgetTextColorValue.DARK
-        textColor != WidgetTextColorValue.SYSTEM -> textColor
-        background == WidgetBackgroundValue.GLASS -> WidgetTextColorValue.SYSTEM
-        background == WidgetBackgroundValue.DARK || background == WidgetBackgroundValue.TRANSPARENT -> WidgetTextColorValue.LIGHT
-        else -> WidgetTextColorValue.DARK
+    val isLight = !isIos && when {
+        textColor != WidgetTextColorValue.SYSTEM -> textColor == WidgetTextColorValue.LIGHT
+        else -> background == WidgetBackgroundValue.DARK || background == WidgetBackgroundValue.TRANSPARENT
     }
-    return when (color) {
-        WidgetTextColorValue.LIGHT -> AppWidgetFaceColors(GreyEAF0F8, Grey9CA8BB, Blue86AAEE, BlueC3D5F7, RedF7A49D)
-        WidgetTextColorValue.DARK -> AppWidgetFaceColors(Ink161B26, Slate4E5768, Blue1F4E9E, Blue163B78, RedA6211E)
-        WidgetTextColorValue.SYSTEM -> AppWidgetFaceColors(c.textPrimary, c.textMuted, c.primaryMain, c.primaryDeep, c.accentRedDeep)
+    return if (isLight) {
+        AppWidgetFaceColors(White, WhiteAlpha78, White, White, White)
+    } else {
+        AppWidgetFaceColors(c.textPrimary, c.textMuted, c.primaryMain, c.primaryDeep, c.accentRedDeep)
     }
 }
 
 @Composable
-private fun previewFill(background: WidgetBackgroundValue, isIos: Boolean, isDark: Boolean): Color? {
+private fun previewFill(background: WidgetBackgroundValue, isIos: Boolean): Color? {
     val c = LocalAppColors.current
     return if (isIos) {
-        if (isDark) Ground0E1522 else White
+        c.surfaceGlass
     } else {
         when (background) {
             WidgetBackgroundValue.TRANSPARENT -> null
             WidgetBackgroundValue.GLASS -> c.glassOpaque
-            WidgetBackgroundValue.WHITE -> White
+            WidgetBackgroundValue.WHITE -> c.surfaceGlass
             WidgetBackgroundValue.DARK -> Ground0E1522
         }
     }

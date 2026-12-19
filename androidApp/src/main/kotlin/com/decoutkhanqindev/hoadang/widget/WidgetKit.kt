@@ -19,7 +19,6 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
-import androidx.glance.color.ColorProvider as dayNightColor
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -47,7 +46,6 @@ data class WidgetPalette(
     val tear: ColorProvider,
 ) {
     companion object {
-        const val NUMBER_FONT = "sans-serif-condensed"
         const val TEXT_LIGHT = "light"
         const val TEXT_DARK = "dark"
         const val BACKGROUND_TRANSPARENT = "transparent"
@@ -98,9 +96,9 @@ fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {
     val tone = { color: Int -> Color(ColorUtils.setAlphaComponent(context.getColor(color), alpha)) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS -> dayNightColor(day = tone(R.color.widget_glass_day), night = tone(R.color.widget_glass_night))
+        WidgetPalette.BACKGROUND_GLASS -> ColorProvider(tone(R.color.widget_glass))
         WidgetPalette.BACKGROUND_DARK -> ColorProvider(tone(R.color.widget_dark_background))
-        else -> ColorProvider(tone(R.color.widget_white))
+        else -> ColorProvider(tone(R.color.widget_paper))
     }
 }
 
@@ -109,10 +107,9 @@ fun WidgetRenderStyle.backgroundArgb(context: Context): Int? {
     val tone = { color: Int -> ColorUtils.setAlphaComponent(context.getColor(color), alpha) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS ->
-            tone(if (context.resources.configuration.isNightModeActive) R.color.widget_glass_night else R.color.widget_glass_day)
+        WidgetPalette.BACKGROUND_GLASS -> tone(R.color.widget_glass)
         WidgetPalette.BACKGROUND_DARK -> tone(R.color.widget_dark_background)
-        else -> tone(R.color.widget_white)
+        else -> tone(R.color.widget_paper)
     }
 }
 
@@ -173,13 +170,14 @@ fun textStyle(color: ColorProvider, size: Float, scale: Float, isBold: Boolean =
     color = color,
     fontSize = scaled(size, scale),
     fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium,
+    fontFamily = FontFamily.Serif,
 )
 
 fun numberStyle(color: ColorProvider, size: Float, scale: Float): TextStyle = TextStyle(
     color = color,
     fontSize = scaled(size, scale),
     fontWeight = FontWeight.Bold,
-    fontFamily = FontFamily(WidgetPalette.NUMBER_FONT),
+    fontFamily = FontFamily.Serif,
 )
 
 private fun scaled(size: Float, scale: Float): TextUnit = (size * scale).sp

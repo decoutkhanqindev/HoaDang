@@ -1401,7 +1401,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
 - "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này." · `LabelLarge` · `#F3EBD8` (cố định) @0.75
 <!-- /auto -->
 
-**Ghi chú bố cục.** Nền đêm (`Night/Ground`, chữ `Night/Text`); không có thanh tab. Ảnh lớn (320 × 400 ở bản vẽ) dưới lớp che tối 0,66 có lỗ vòm 228 × 285 (bán kính trên 114), viền vòm trắng 2, lưới chia ba trắng 0,35 trong vòm. Thanh trên: nút chữ "Huỷ", tiêu đề "Canh khung ảnh", nút chữ "Xong" (`Primary/Light`). Câu hướng dẫn "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to."; hai nút tròn kính 52 có chữ dưới: "Xoay" (`arrow-counter-clockwise`), "Đặt lại" (`arrow-clockwise`); `AppPrimaryButton` "Dùng ảnh này" (icon `check`); câu nhỏ "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này."
+**Ghi chú bố cục.** Nền tối: bản v2 là tranh giấy phủ `Ink1C1E16Alpha84`, chữ kem `#F3EBD8` (phụ @0,75), "Xong" `#F6DD79` (bản 14: `Night/Ground`, chữ `Night/Text`); thanh trạng thái chữ sáng; không có thanh tab. Ảnh lớn (320 × 400 ở bản vẽ) dưới lớp che tối 0,66 có lỗ vòm 228 × 285 (bán kính trên 114), viền vòm trắng 2, lưới chia ba trắng 0,35 trong vòm. Thanh trên: nút chữ "Huỷ", tiêu đề "Canh khung ảnh", nút chữ "Xong" (`Primary/Light`). Câu hướng dẫn "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to."; hai nút tròn kính 52 có chữ dưới: "Xoay" (`arrow-counter-clockwise`), "Đặt lại" (`arrow-clockwise`); `AppPrimaryButton` "Dùng ảnh này" (icon `check`); câu nhỏ "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này."
 
 **Trạng thái và tương tác**
 

@@ -207,7 +207,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 - "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay." · `BodySmall` · `Text/Muted`
 <!-- /auto -->
 
-**Ghi chú bố cục và hành vi.** Màn đẩy. "CỠ CHỮ": tờ lịch xem trước + ba ô "Vừa / Lớn / Rất lớn" (như 1.3) + "Theo cỡ chữ của máy, cộng thêm mức bạn chọn."; "GIAO DIỆN": `AppSegmentedTabs` "Sáng / Tối / Theo máy" (`DisplayPrefs.themeMode`; cách dựng giao diện tối chờ tech-design mục 18 việc 1); "NỀN MÀN ĐỌC": "Sáng / Ngà / Tối" (`readerBackground`, như 6.2); "MÀN HÔM NAY ƯU TIÊN": "Lịch và lễ / Tu tập / Cả hai" (`AppShellPrefs.interest`) + "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay.". Mọi lựa chọn ghi ngay, áp ngay (cỡ chữ, giao diện đổi cả màn đang xem).
+**Ghi chú bố cục và hành vi.** Màn đẩy. "CỠ CHỮ": tờ lịch xem trước + ba ô "Vừa / Lớn / Rất lớn" (như 1.3) + "Theo cỡ chữ của máy, cộng thêm mức bạn chọn."; "GIAO DIỆN": bỏ ở bản v2 (Khang chốt bỏ giao diện tối 19/12/2026; `DisplayPrefs.themeMode` còn lưu nhưng không đọc, README revamp-v2 Q4); "NỀN MÀN ĐỌC": "Sáng / Ngà / Tối" (`readerBackground`, như 6.2); "MÀN HÔM NAY ƯU TIÊN": "Lịch và lễ / Tu tập / Cả hai" (`AppShellPrefs.interest`) + "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay.". Mọi lựa chọn ghi ngay, áp ngay (cỡ chữ đổi cả màn đang xem).
 
 <!-- auto:strings 10.2 -->
 | Key | Chữ (tiếng Việt) |

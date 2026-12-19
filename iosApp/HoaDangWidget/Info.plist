@@ -4,10 +4,9 @@
 <dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>archivo_medium.ttf</string>
-		<string>archivo_semibold.ttf</string>
-		<string>archivo_bold.ttf</string>
-		<string>archivo_extracondensed_extrabold.ttf</string>
+		<string>lora_medium.ttf</string>
+		<string>lora_semibold.ttf</string>
+		<string>lora_bold.ttf</string>
 	</array>
 	<key>NSExtension</key>
 	<dict>

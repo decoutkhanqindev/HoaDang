@@ -475,7 +475,7 @@
   {
    "id": "app-icon",
    "kind": "launcher",
-   "desc": "Icon app: tờ lịch dải xanh hai lỗ ghim, đèn hoa sen đỏ có ngọn lửa",
+   "desc": "Icon app bản v2: đèn hoa sen 5 cánh men ngọc viền vàng kim, ngọn lửa vàng, trên nền giấy dó kem có 2 dải sương men ngọc",
    "used_in": [
     "màn hình chính",
     "store",
@@ -486,7 +486,7 @@
     "src": "src/launcher/app-icon-default.svg",
     "android_adaptive": "android/res/mipmap-anydpi-v26/ic_launcher.xml",
     "android_background": "android/res/drawable/ic_launcher_background.xml",
-    "android_foreground": "android/res/drawable/ic_launcher_foreground.xml",
+    "android_foreground": "android/res/drawable-xxxhdpi/ic_launcher_foreground.png",
     "android_monochrome": "android/res/drawable/ic_launcher_monochrome.xml",
     "android_round": "android/res/mipmap-anydpi-v26/ic_launcher_round.xml",
     "play_512": "android/play/ic_launcher_512.png",
@@ -510,13 +510,17 @@
     "ios_1024_tinted": [
      1024,
      1024
+    ],
+    "android_foreground": [
+     432,
+     432
     ]
    }
   },
   {
    "id": "splash",
    "kind": "splash",
-   "desc": "Hình đèn hoa sen ở màn chờ hệ thống (trước 1.1), nền #E8ECF2",
+   "desc": "Đèn hoa sen bản v2 ở màn chờ hệ thống (trước 1.1), nền #F3E8D2",
    "used_in": [
     "màn chờ hệ thống",
     "1.1"
@@ -524,8 +528,18 @@
    "platforms": "android + ios",
    "files": {
     "src": "src/launcher/splash-glyph.svg",
-    "android": "android/res/drawable/ic_splash.xml",
-    "ios": "ios/Assets.xcassets/LaunchLogo.imageset/launch-logo.svg"
+    "android": "android/res/drawable-xxxhdpi/ic_splash.png",
+    "ios": "ios/Assets.xcassets/LaunchMark.imageset/LaunchMark@3x.png"
+   },
+   "sizes": {
+    "android": [
+     1152,
+     1152
+    ],
+    "ios": [
+     396,
+     396
+    ]
    }
   },
   {

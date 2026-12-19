@@ -9,7 +9,7 @@
 | Dùng chung | `AppTopBar`, `AppGlass`, `AppChip`, `AppValueRow`, `AppSwitchRow`, `AppSheet`, `AppConfirmSheet`, `AppDateWheel` (một cột), `AppTimeWheel`, `AppPrimaryButton`, `AppTextButton`, `AppBadge`, `AppSeal`, `AppToastHost`; mới ở `core:designsystem` vì dùng ở 9.1 và 9.9: `AppSoundPickerSheet` (9.3); riêng module: nhang (`IncenseStick`, vật lý khói ở motion-spec mục 13) |
 | Dữ liệu | `PlanBellsUseCase`, `RecordPracticeSessionUseCase`, `ObserveTodayPracticeUseCase`; `DataStoreManager` (`MeditationPrefs`), `BellManager`, `SoundManager`, `PermissionManager`, `SystemSettingsManager` |
 | Dữ liệu mẫu | Thiền 20 phút, chuông bắt đầu "Chuông gia đình", chuông giữa buổi mỗi 5 phút, chuông kết thúc "Khánh", chuẩn bị 10 giây; đang ở 14:32 còn lại (đã 5 phút 28 giây). Chuông chánh niệm bật, mỗi 30 phút, 7:00–21:00, Thứ Hai–Thứ Bảy, "Chuông nhỏ", chuông kế tiếp 10:30 |
-| Nền đêm | 9.4–9.8 dùng nền đêm (`Night/Ground`, quầng `Night/Glow`, chữ `Night/Text`, chữ phụ `NightTextAlpha78`), không có thanh tab |
+| Nền | Bản v2 (19/12/2026): 9.4–9.8 là bản sáng, tranh giấy phủ lớp `PaperF3E8D2Alpha42`, chữ `Text/*`, thanh trạng thái chữ tối (`design/revamp-v2/flows.md` luồng 9); không có thanh tab. Bản 14: nền đêm (`Night/Ground`, quầng `Night/Glow`, chữ `Night/Text`) |
 
 ## Màn 9.1 Thiền (`MeditationSetupScreen`)
 
