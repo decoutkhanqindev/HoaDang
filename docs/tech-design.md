@@ -115,7 +115,7 @@ Tên module chốt lúc khởi tạo; bảng này để chia việc, không ph�
 | `core:data` | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:common` |
 | `core:platform` | `core:domain`, `core:common` |
 | `core:designsystem` | `core:common` |
-| `core:ui` | `core:designsystem`, `core:navigation`, `core:common` |
+| `core:ui` | `core:domain` (bảng chọn ngày dùng chung), `core:designsystem`, `core:navigation`, `core:common` |
 | `core:navigation` | Không module nào của app |
 | `feature:*` | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`; Manager của `core:platform` (inject thẳng như Aodamn). **Không** `core:data`, `core:database`, `core:content`, không feature khác |
 | `shared` | Mọi module ở trên |

@@ -89,12 +89,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.ui.datepicker.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.dayLeafSharedKey
-import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
@@ -200,7 +200,12 @@ fun TodayContent(
         DatePickerSheet(
             isVisible = state.picker.showDatePicker,
             picker = state.picker.picker,
-            onIntent = onIntent,
+            onModeChange = { onIntent(TodayIntent.Picker.ChangePickerMode(it)) },
+            onSelectDate = { onIntent(TodayIntent.Picker.SelectPickerDate(it)) },
+            onChangeMonth = { onIntent(TodayIntent.Picker.ChangePickerMonth(it)) },
+            onSelectToday = { onIntent(TodayIntent.Picker.SelectPickerToday) },
+            onConfirm = { onIntent(TodayIntent.Picker.ConfirmPickerDate) },
+            onDismiss = { onIntent(TodayIntent.Picker.DismissDatePicker) },
         )
         ShareSheets(state = state, shareLayer = shareLayer, onIntent = onIntent)
         AppToastHost(

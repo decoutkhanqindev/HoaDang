@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state
 
-import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.datepicker.DatePickerUiModel
+import com.decoutkhanqindev.hoadang.core.ui.datepicker.DatePickerUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerDateUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerParagraphUiModel

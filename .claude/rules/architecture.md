@@ -15,7 +15,7 @@ Clean Architecture + MVI theo Aodamn, nhưng ranh giới layer là module Gradle
 | `core:data` | `XxxRepositoryImpl`, mapper, dựng dữ liệu cho widget | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:common` |
 | `core:platform` | Manager phụ thuộc nền tảng (nhắc, âm thanh, rung, chia sẻ, mở cài đặt, quyền thông báo, widget) | `core:domain`, `core:common` |
 | `core:designsystem` | Theme, `AppXxx`, `AppModifiers`, icon, font | `core:common` |
-| `core:ui` | `BaseViewModel`, `LaunchedWithLifecycleEffect`, `LocalTag` / `AppTagProvider`, `NavExt` | `core:designsystem`, `core:navigation`, `core:common` |
+| `core:ui` | `BaseViewModel`, `LaunchedWithLifecycleEffect`, `LocalTag` / `AppTagProvider`, `NavExt`, bảng chọn ngày dùng chung `DatePickerSheet` + `DatePickerUiModel` | `core:domain` (bảng chọn ngày; Khang chốt 19/12/2026), `core:designsystem`, `core:navigation`, `core:common` |
 | `core:navigation` | `AppDestination` (sealed, mọi màn) | Không module nào của app |
 | `feature:*` | Presentation của một nhóm màn | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`, Manager của `core:platform` |
 | `shared` | `App()`, `AppNavDisplay`, `initKoin()`, framework iOS | Mọi module trên |

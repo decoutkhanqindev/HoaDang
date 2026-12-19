@@ -1,6 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state
 
-import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DatePickerUiModel
+import com.decoutkhanqindev.hoadang.core.ui.datepicker.DatePickerUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel

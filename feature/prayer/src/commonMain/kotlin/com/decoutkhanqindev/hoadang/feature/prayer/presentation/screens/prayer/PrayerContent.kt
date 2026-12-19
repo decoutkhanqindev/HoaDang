@@ -91,11 +91,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.core.ui.datepicker.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerBlockUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerParagraphUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReadingPositionUiModel
-import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.components.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerState
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.Res
@@ -511,7 +511,12 @@ private fun PrayerSheets(
     DatePickerSheet(
         isVisible = state.fill.showDatePicker,
         picker = state.fill.picker,
-        onIntent = onIntent,
+        onModeChange = { onIntent(PrayerIntent.Fill.ChangePickerMode(it)) },
+        onSelectDate = { onIntent(PrayerIntent.Fill.SelectPickerDate(it)) },
+        onChangeMonth = { onIntent(PrayerIntent.Fill.ChangePickerMonth(it)) },
+        onSelectToday = { onIntent(PrayerIntent.Fill.SelectPickerToday) },
+        onConfirm = { onIntent(PrayerIntent.Fill.ConfirmPickerDate) },
+        onDismiss = { onIntent(PrayerIntent.Fill.DismissDatePicker) },
     )
     AppReaderMoreSheet(
         isVisible = state.more.showMoreSheet,
