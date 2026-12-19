@@ -35,6 +35,8 @@ Cập nhật 18/12/2026, gói handoff 011 (thay gói 007 – 010 chưa gửi) (m
 
 Dừng 18/12/2026 ở máy văn phòng để đóng gói 011 mang về máy nhà (thay gói 007 – 010 chưa gửi; Khang bảo làm nốt phần còn lại ở máy văn phòng rồi sửa phát hiện Dynamic Type). `HEAD` = `0262dd2` + commit ghi chuyển máy 011, hơn `origin/main` (`7ff6095`) 53 commit, chưa push. Không có việc nền nào của Hoa Đăng đang chạy: đã `./gradlew --stop`, tắt AVD `hoadang-api30`, không có simulator iOS, Kiro không chạy cho repo này.
 
+Tiếp ở máy văn phòng 19/12/2026 (gói 011 tạm hoãn, Khang bảo sửa thẳng repo máy văn phòng): việc A, dọn code thử được trên AVD / simulator, xong 2 đợt (`build-log.md` dòng "Dọn code đợt 1 (việc A)", "Dọn code đợt 2 (việc A)"): 9 commit sửa + 1 commit tài liệu, làm trong worktree `.claude/worktrees/a-cleanup` (nhánh `a-cleanup`), gộp lên `main` bằng `merge --ff-only` (Khang cho phép), chưa push. Revamp UI do session khác lo, việc A không đụng.
+
 ## Việc kế tiếp (theo thứ tự)
 
 Làm trước, khi nhận gói 011 ở máy nhà:
@@ -42,7 +44,8 @@ Làm trước, khi nhận gói 011 ở máy nhà:
 - Kiểm theo mục "Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 011)". Thay đổi chưa commit từ 09/12/2026 đã review và commit (`0d48747`); `git status` chỉ còn hai tệp riêng máy văn phòng nếu có. `git status` sẽ còn thay đổi chưa commit, không thuộc phiên đóng gói, đọc kỹ trước khi làm:
   - các tệp từ 09/12/2026 (rule back đóng sheet, check đi kèm, `AppNavDisplay.kt`, `MainNavDisplay.kt`, `AppScenario.kt`): Khang bảo review rồi commit (18/12/2026), đã commit `0d48747`;
   - `gradle.properties` (Android Studio thêm `org.gradle.tooling.parallel=true`) và `gradle/gradle-daemon-jvm.properties` (JDK 25 cho daemon) là tệp riêng máy văn phòng, không đưa vào gói (như gói 006).
-- Push: 53 commit chưa push, Khang quyết lúc nào push (`git push origin main`).
+- Push: 63 commit chưa push (53 tới gói 011 + 10 của việc A 19/12/2026), Khang quyết lúc nào push (`git push origin main`).
+- Việc A còn lại, chờ Khang quyết (`build-log.md` dòng "Dọn code đợt 2 (việc A)", đoạn "Không làm trong việc A"): bảng chọn ngày chép giữa `feature:today` và `feature:prayer`, đọc `CompositionLocal` trong item lazy, nợ chuyển động theo motion-spec (code UI, nên gộp vào revamp); tên Effect `ShareImage` / `SaveImage`; ảnh xem trước widget làm ở đợt rà phát hành. Chưa kiểm trên máy: mở nguội iOS bằng chạm thông báo chỉ gửi một `app_open`, onboarding Back trong 600 ms chờ.
 - Theo build-plan, M-iOS là mốc cuối. Phần còn lại:
   - ~~lượt kiểm Android 11 (API 30, ca D11)~~: xong 18/12/2026 ở máy văn phòng (`build-log.md` dòng "M8 Android 11 (API 30)"); máy nhà muốn chạy lại thì tải image `system-images/android-30/google_apis/arm64-v8a` rồi `emu.sh up hoadang --api 30`. 3 điểm còn lại (widget góc vuông, thanh hệ thống trên màn nền tối, sheet lộ chữ) đã sửa cùng ngày (dòng "M8 Android 11: 3 điểm còn lại"); thanh trạng thái iOS trên màn nền tối chưa áp (shared-platform quyết định 21), kiểm trên iPhone;
   - iPhone thật (test-plan 4.3), còn: gạt im lặng, độ trễ âm thanh, VoiceOver, widget màn hình khoá (Dynamic Type đổi khi app đang chạy đã sửa 18/12/2026, `build-log.md` dòng "M-iOS Dynamic Type khi đang chạy"; nên kiểm lại trên máy thật). Đã làm trên simulator 18/12/2026: chuông khi khoá máy, chạm thông báo mở đúng màn và nút "Tắt hôm nay" (sửa crash), giảm chuyển động, cỡ chữ lớn nhất (`build-log.md` dòng "M-iOS phần còn lại trên simulator");
