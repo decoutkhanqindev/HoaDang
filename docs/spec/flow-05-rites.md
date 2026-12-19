@@ -56,15 +56,15 @@
   - **Seal** `33,202 · 76×76` · bo 12
     - "1" · `Number44` · `Accent/Red deep`
     - "tháng 11" · `LabelSmallBold` · `Accent/Red deep`
-  - "NGÀY MAI · THỨ TƯ 9/12" · `LabelMediumSemiBold` · `Accent/Red deep`
+  - "NGÀY MAI · THỨ TƯ 9/12" · `LabelMediumBold` · `Accent/Red deep`
   - "Mùng 1 tháng 11" · `HeadlineSmall` · `Text/Primary`
   - "Văn khấn mùng 1, sắm lễ hương hoa, trầu cau" · `BodySmall` · `Text/Muted`
-  - **Button/Primary** `33,294 · 142×46` · bo 18, → 5.8 Văn khấn mùng 1
+  - **Button/Primary** `33,294 · 142×46` · bo 16, → 5.8 Văn khấn mùng 1
     - icon `hd-scroll` 22 dp
     - "Văn khấn" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,294 · 142×46` · bo 18, → 5.2 Trang dịp lễ
+  - **Button/Secondary** `185,294 · 142×46` · bo 16, → 5.2 Trang dịp lễ
     - icon `hd-tray` 22 dp
-    - "Sắm lễ" · `BodyLargeBold` · `Primary/Main`
+    - "Sắm lễ" · `BodyLargeBold` · `Primary/Deep`
 - "Cả năm" · `TitleLarge` · `Text/Primary`
 - **Link** "T4 23 th 12 Rằm tháng 11 15 tháng 11 âm · còn 15 ngày" `31,407 · 298×67` · nhãn "Rằm tháng 11", → 5.2 Trang dịp lễ
   - "T4" · `LabelSmallBold` · `Text/Muted`
@@ -109,17 +109,17 @@
   - "3 tháng 3 âm · còn 122 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
 - **BottomNav/Lễ Việt** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `93,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `179,717 · 86×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `179,717 · 85×58` · nhãn "Lễ Việt", bo 18, → 5.1 Dịp lễ
+    - icon `hd-rites` 32 dp
     - "Lễ Việt" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -167,10 +167,10 @@
 | Tết Nguyên Tiêu | Link | 298×67 | → 5.2 Trang dịp lễ |
 | Thanh minh, tảo mộ | Link | 298×67 | → 5.2 Trang dịp lễ |
 | Tết Hàn Thực | Link | 298×66 | → 5.2 Trang dịp lễ |
-| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 86×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 83×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 85×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Đo lường.** Không có event riêng (5.2 gửi `occasion_view`).
@@ -246,52 +246,53 @@
   - "Dịp lễ" · `HeadlineSmall` · `Text/Primary`
   - **IconButton** `308,32 · 48×48` · nhãn "Chia sẻ", bo 24
     - icon `share-network` 24 dp
-- **Glass** `16,92 · 328×202` · bo 20
-  - "TẾT · 23 THÁNG CHẠP" · `LabelMediumSemiBold` · `Accent/Red deep`
+- **Glass** `16,92 · 328×225` · bo 20
+  - "TẾT · 23 THÁNG CHẠP" · `LabelMediumBold` · `Accent/Red deep`
   - "Tết ông Công ông Táo" · `HeadlineLarge` · `Text/Primary`
   - "Thứ Bảy, 30/1/2027" · `BodyLargeSemiBold` · `Text/Body`
   - **Seal** `255,109 · 72×72` · bo 12
     - "53" · `Number30` · `Primary/Deep`
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
   - "Ngày tiễn Táo quân về trời. Gia đình dọn dẹp gian bếp, làm mâm …" · `BodyMedium` · `Text/Body`
-- **Glass** `16,308 · 328×377` · bo 20
+- **Glass** `16,331 · 328×377` · bo 20
   - "Sắm lễ" · `TitleLarge` · `Text/Primary`
   - "0/5 đã có" · `LabelLargeSemiBold` · `Text/Muted`
-  - **GlassTabs** `33,360 · 296×50` · bo 20
+  - **GlassTabs** `33,383 · 296×50` · bo 20
     - "Mâm mặn" · `BodyLargeBold` · `Primary/Deep`
     - "Mâm chay" · `BodyLargeMedium` · `Text/Muted`
-  - **CheckRow** `33,414 · 294×53` · tắt
+  - **CheckRow** `33,437 · 294×53` · tắt
     - "Mũ ông Công, áo, hia (giấy)" · `BodyLargeMedium` · `Text/Primary`
     - "Một bộ cho mỗi vị" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,467 · 294×53` · tắt
+  - **CheckRow** `33,490 · 294×53` · tắt
     - "Cá chép" · `BodyLargeMedium` · `Text/Primary`
     - "Cá sống thả ở ao hồ sạch, hoặc cá giấy" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,520 · 294×51` · tắt
+  - **CheckRow** `33,543 · 294×51` · tắt
     - "Hương, hoa, nến, trầu cau" · `BodyLargeMedium` · `Text/Primary`
-  - **CheckRow** `33,571 · 294×53` · tắt
+  - **CheckRow** `33,594 · 294×53` · tắt
     - "Mâm cỗ mặn: gà luộc, xôi, canh" · `BodyLargeMedium` · `Text/Primary`
     - "Chuyển sang mâm chay nếu nhà ăn chay" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,624 · 294×50` · tắt
+  - **CheckRow** `33,647 · 294×50` · tắt
     - "Rượu, nước, hoa quả" · `BodyLargeMedium` · `Text/Primary`
-- "BÀI KHẤN" · `LabelMediumSemiBold` · `Text/Muted`
-- **Group** `16,727 · 328×85` · bo 20
-  - **Row** `33,730 · 294×79` · nhãn "Văn khấn ông Công ông Táo", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+- "BÀI KHẤN" · `LabelMediumBold` · `Gold/Text`
+- **Group** `16,750 · 328×85` · bo 20
+  - **Row** `33,753 · 294×79` · nhãn "Văn khấn ông Công ông Táo", → 5.8 Văn khấn mùng 1
+    - icon `hd-scroll` 32 dp
     - "Văn khấn ông Công ông Táo" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đọc trước mâm cúng, khoảng 4 phút" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **Glass** `16,826 · 328×169` · bo 20
+- **Glass** `16,849 · 328×169` · bo 20
   - "Lưu ý" · `TitleLarge` · `Text/Primary`
   - icon `info` 18 dp
   - "Cúng trước 12 giờ trưa ngày 23 tháng Chạp." · `BodyMedium` · `Text/Body`
   - icon `info` 18 dp
   - "Thả cá ở nơi nước sạch, không thả cả túi ni lông." · `BodyMedium` · `Text/Body`
-- **Group** `16,1009 · 328×66` · bo 20
-  - **Row** `33,1012 · 294×60`
-    - icon `bell-ringing` 24 dp
+- **Group** `16,1032 · 328×85` · bo 20
+  - **Row** `33,1035 · 294×79`
+    - **Medal** `33,1059 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Nhắc dịp này" · `BodyLargeSemiBold` · `Text/Primary`
     - "Trước 7 ngày và trước 1 ngày" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,1026 · 52×32` · nhãn "Nhắc dịp này", bật, bo 16
+    - **Switch/On** `275,1059 · 52×32` · nhãn "Nhắc dịp này", bật, bo 16
 <!-- /auto -->
 
 **Ghi chú bố cục**
@@ -403,57 +404,58 @@
 Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã đánh. Thanh trên đổi nền kính, tiêu đề là tên dịp. Câu dưới danh sách: "Đánh dấu được giữ tới hết ngày 30/1/2027." (ngày của lần lễ; PRD F06: giữ tới hết ngày lễ).
 
 <!-- auto:layout 5.3 -->
-- **Glass** `16,-158 · 328×202` · bo 20
-  - "TẾT · 23 THÁNG CHẠP" · `LabelMediumSemiBold` · `Accent/Red deep`
+- **Glass** `16,-158 · 328×225` · bo 20
+  - "TẾT · 23 THÁNG CHẠP" · `LabelMediumBold` · `Accent/Red deep`
   - "Tết ông Công ông Táo" · `HeadlineLarge` · `Text/Primary`
   - "Thứ Bảy, 30/1/2027" · `BodyLargeSemiBold` · `Text/Body`
   - **Seal** `255,-141 · 72×72` · bo 12
     - "53" · `Number30` · `Primary/Deep`
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
   - "Ngày tiễn Táo quân về trời. Gia đình dọn dẹp gian bếp, làm mâm …" · `BodyMedium` · `Text/Body`
-- **Glass** `16,58 · 328×403` · bo 20
+- **Glass** `16,81 · 328×403` · bo 20
   - "Sắm lễ" · `TitleLarge` · `Text/Primary`
   - "2/5 đã có" · `LabelLargeSemiBold` · `Text/Muted`
-  - **GlassTabs** `33,110 · 296×50` · bo 20
+  - **GlassTabs** `33,133 · 296×50` · bo 20
     - "Mâm mặn" · `BodyLargeBold` · `Primary/Deep`
     - "Mâm chay" · `BodyLargeMedium` · `Text/Muted`
-  - **CheckRow** `33,164 · 294×53` · tắt
+  - **CheckRow** `33,187 · 294×53` · tắt
     - "Mũ ông Công, áo, hia (giấy)" · `BodyLargeMedium` · `Text/Primary`
     - "Một bộ cho mỗi vị" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,217 · 294×53` · tắt
+  - **CheckRow** `33,240 · 294×53` · tắt
     - "Cá chép" · `BodyLargeMedium` · `Text/Primary`
     - "Cá sống thả ở ao hồ sạch, hoặc cá giấy" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,270 · 294×51` · bật
-    - **Seal** `33,281 · 28×28` · bo 12
+  - **CheckRow** `33,293 · 294×51` · bật
+    - **Seal** `33,304 · 28×28` · bo 12
       - icon `check` 15 dp
     - "Hương, hoa, nến, trầu cau" · `BodyLargeMedium` · `Text/Muted`
-  - **CheckRow** `33,321 · 294×53` · tắt
+  - **CheckRow** `33,344 · 294×53` · tắt
     - "Mâm cỗ mặn: gà luộc, xôi, canh" · `BodyLargeMedium` · `Text/Primary`
     - "Chuyển sang mâm chay nếu nhà ăn chay" · `BodySmall` · `Text/Muted`
-  - **CheckRow** `33,374 · 294×50` · bật
-    - **Seal** `33,385 · 28×28` · bo 12
+  - **CheckRow** `33,397 · 294×50` · bật
+    - **Seal** `33,408 · 28×28` · bo 12
       - icon `check` 15 dp
     - "Rượu, nước, hoa quả" · `BodyLargeMedium` · `Text/Muted`
   - "Đánh dấu được giữ tới hết ngày 30/1/2027." · `LabelLarge` · `Text/Muted`
-- "BÀI KHẤN" · `LabelMediumSemiBold` · `Text/Muted`
-- **Group** `16,503 · 328×85` · bo 20
-  - **Row** `33,506 · 294×79` · nhãn "Văn khấn ông Công ông Táo", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+- "BÀI KHẤN" · `LabelMediumBold` · `Gold/Text`
+- **Group** `16,526 · 328×85` · bo 20
+  - **Row** `33,529 · 294×79` · nhãn "Văn khấn ông Công ông Táo", → 5.8 Văn khấn mùng 1
+    - icon `hd-scroll` 32 dp
     - "Văn khấn ông Công ông Táo" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đọc trước mâm cúng, khoảng 4 phút" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **Glass** `16,602 · 328×169` · bo 20
+- **Glass** `16,625 · 328×169` · bo 20
   - "Lưu ý" · `TitleLarge` · `Text/Primary`
   - icon `info` 18 dp
   - "Cúng trước 12 giờ trưa ngày 23 tháng Chạp." · `BodyMedium` · `Text/Body`
   - icon `info` 18 dp
   - "Thả cá ở nơi nước sạch, không thả cả túi ni lông." · `BodyMedium` · `Text/Body`
-- **Group** `16,785 · 328×66` · bo 20
-  - **Row** `33,788 · 294×60`
-    - icon `bell-ringing` 24 dp
+- **Group** `16,808 · 328×85` · bo 20
+  - **Row** `33,811 · 294×79`
+    - **Medal** `33,835 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Nhắc dịp này" · `BodyLargeSemiBold` · `Text/Primary`
     - "Trước 7 ngày và trước 1 ngày" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,802 · 52×32` · nhãn "Nhắc dịp này", bật, bo 16
+    - **Switch/On** `275,835 · 52×32` · nhãn "Nhắc dịp này", bật, bo 16
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 5.1 Dịp lễ
@@ -539,75 +541,78 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
   - icon `magnifying-glass` 22 dp
   - "Tìm văn khấn" · `BodyLarge` · `Text/Muted`
 - "Yêu thích" · `TitleLarge` · `Text/Primary`
-- **Link** "Văn khấn mùng 1 Mùng 1 và rằm" `16,251 · 159×112` · nhãn "Văn khấn mùng 1", bo 18, → 5.8 Văn khấn mùng 1
+- **Link** "Văn khấn mùng 1 Mùng 1 và rằm" `16,251 · 159×114` · nhãn "Văn khấn mùng 1", bo 18, → 5.8 Văn khấn mùng 1
   - icon `heart` 20 dp
   - "Văn khấn mùng 1" · `BodyMediumBold` · `Text/Primary`
   - "Mùng 1 và rằm" · `LabelLarge` · `Text/Muted`
-- **Link** "Văn khấn Thần Tài Thần linh trong nhà" `185,251 · 159×112` · nhãn "Văn khấn Thần Tài", bo 18, → 5.8 Văn khấn mùng 1
+- **Link** "Văn khấn Thần Tài Thần linh trong nhà" `185,251 · 159×114` · nhãn "Văn khấn Thần Tài", bo 18, → 5.8 Văn khấn mùng 1
   - icon `heart` 20 dp
   - "Văn khấn Thần Tài" · `BodyMediumBold` · `Text/Primary`
   - "Thần linh trong nhà" · `LabelLarge` · `Text/Muted`
 - "Xem gần đây" · `TitleLarge` · `Text/Primary`
-- **Group** `16,416 · 328×66` · bo 20
-  - **Row** `33,419 · 294×60` · nhãn "Văn khấn giỗ thường", → 5.8 Văn khấn mùng 1
-    - icon `clock` 24 dp
+- **Group** `16,418 · 328×66` · bo 20
+  - **Row** `33,421 · 294×60` · nhãn "Văn khấn giỗ thường", → 5.8 Văn khấn mùng 1
+    - **Medal** `33,435 · 32×32` · bo 50%
+      - icon `clock` 17 dp
     - "Văn khấn giỗ thường" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đọc hôm qua · Giỗ" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
 - "Theo nhóm" · `TitleLarge` · `Text/Primary`
-- **Group** `16,535 · 328×422` · bo 20
-  - **Row** `33,538 · 294×52` · nhãn "Mùng 1 và rằm", → 5.7 Nhóm văn khấn
-    - icon `hd-moon-full` 24 dp
+- **Group** `16,537 · 328×422` · bo 20
+  - **Row** `33,540 · 294×52` · nhãn "Mùng 1 và rằm", → 5.7 Nhóm văn khấn
+    - icon `hd-moon-full` 32 dp
     - "Mùng 1 và rằm" · `BodyLargeSemiBold` · `Text/Primary`
     - "8 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,590 · 294×52` · nhãn "Tết", → 5.7 Nhóm văn khấn
-    - icon `sparkle` 24 dp
+  - **Row** `33,592 · 294×52` · nhãn "Tết", → 5.7 Nhóm văn khấn
+    - icon `hd-tray` 32 dp
     - "Tết" · `BodyLargeSemiBold` · `Text/Primary`
     - "10 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,642 · 294×52` · nhãn "Tiết lễ trong năm", → 5.7 Nhóm văn khấn
-    - icon `hd-festival` 24 dp
+  - **Row** `33,644 · 294×52` · nhãn "Tiết lễ trong năm", → 5.7 Nhóm văn khấn
+    - icon `hd-festival` 32 dp
     - "Tiết lễ trong năm" · `BodyLargeSemiBold` · `Text/Primary`
     - "9 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,694 · 294×52` · nhãn "Giỗ", → 5.7 Nhóm văn khấn
-    - icon `hd-portrait` 24 dp
+  - **Row** `33,696 · 294×52` · nhãn "Giỗ", → 5.7 Nhóm văn khấn
+    - icon `hd-portrait` 32 dp
     - "Giỗ" · `BodyLargeSemiBold` · `Text/Primary`
     - "3 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,746 · 294×52` · nhãn "Nhà cửa và làm ăn", → 5.7 Nhóm văn khấn
-    - icon `shield-check` 24 dp
+  - **Row** `33,748 · 294×52` · nhãn "Nhà cửa và làm ăn", → 5.7 Nhóm văn khấn
+    - **Medal** `33,758 · 32×32` · bo 50%
+      - icon `shield-check` 17 dp
     - "Nhà cửa và làm ăn" · `BodyLargeSemiBold` · `Text/Primary`
     - "5 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,798 · 294×52` · nhãn "Gia đình", → 5.7 Nhóm văn khấn
-    - icon `heart` 24 dp
+  - **Row** `33,800 · 294×52` · nhãn "Gia đình", → 5.7 Nhóm văn khấn
+    - **Medal** `33,810 · 32×32` · bo 50%
+      - icon `heart` 17 dp
     - "Gia đình" · `BodyLargeSemiBold` · `Text/Primary`
     - "5 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,850 · 294×52` · nhãn "Thần linh trong nhà", → 5.7 Nhóm văn khấn
-    - icon `hd-incense` 24 dp
+  - **Row** `33,852 · 294×52` · nhãn "Thần linh trong nhà", → 5.7 Nhóm văn khấn
+    - icon `hd-incense` 32 dp
     - "Thần linh trong nhà" · `BodyLargeSemiBold` · `Text/Primary`
     - "4 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,902 · 294×52` · nhãn "Đi lễ chùa, đình, đền", → 5.7 Nhóm văn khấn
-    - icon `hd-bell` 24 dp
+  - **Row** `33,904 · 294×52` · nhãn "Đi lễ chùa, đình, đền", → 5.7 Nhóm văn khấn
+    - icon `hd-bell` 32 dp
     - "Đi lễ chùa, đình, đền" · `BodyLargeSemiBold` · `Text/Primary`
     - "6 bài" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
 - **BottomNav/Lễ Việt** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `93,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `179,717 · 86×58` · nhãn "Lễ Việt", bo 19, → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `179,717 · 85×58` · nhãn "Lễ Việt", bo 18, → 5.1 Dịp lễ
+    - icon `hd-rites` 32 dp
     - "Lễ Việt" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -633,8 +638,8 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 | Tìm văn khấn | IconButton | 48×48 | → 5.5 Tìm văn khấn |
 | Dịp lễ | Link | 156×40 (mở rộng vùng chạm lên 48) | → 5.1 Dịp lễ |
 | Tìm văn khấn | Search | 328×52 | → 5.5 Tìm văn khấn |
-| Văn khấn mùng 1 | Link | 159×112 | → 5.8 Văn khấn mùng 1 |
-| Văn khấn Thần Tài | Link | 159×112 | → 5.8 Văn khấn mùng 1 |
+| Văn khấn mùng 1 | Link | 159×114 | → 5.8 Văn khấn mùng 1 |
+| Văn khấn Thần Tài | Link | 159×114 | → 5.8 Văn khấn mùng 1 |
 | Văn khấn giỗ thường | Row | 294×60 | → 5.8 Văn khấn mùng 1 |
 | Mùng 1 và rằm | Row | 294×52 | → 5.7 Nhóm văn khấn |
 | Tết | Row | 294×52 | → 5.7 Nhóm văn khấn |
@@ -644,10 +649,10 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 | Gia đình | Row | 294×52 | → 5.7 Nhóm văn khấn |
 | Thần linh trong nhà | Row | 294×52 | → 5.7 Nhóm văn khấn |
 | Đi lễ chùa, đình, đền | Row | 294×52 | → 5.7 Nhóm văn khấn |
-| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 86×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Hôm nay | Link | 83×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 85×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 <!-- auto:strings 5.4 -->
@@ -706,31 +711,31 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 
 <!-- auto:layout 5.5 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **IconButton** `4,34 · 48×48` · nhãn "Quay lại", bo 24, → 5.4 Văn khấn
+- **IconButton** `4,34 · 45×48` · nhãn "Quay lại", bo 24, → 5.4 Văn khấn
   - icon `caret-left` 24 dp
-- **Search** `54,32 · 290×52` · bo 26
+- **Search** `51,32 · 293×52` · bo 26
   - icon `magnifying-glass` 22 dp
   - **Button** `297,38 · 40×40` · nhãn "Xoá chữ đã nhập"
     - icon `x` 18 dp
 - "4 bài · tìm cả khi gõ không dấu" · `BodySmall` · `Text/Muted`
-- **Group** `16,132 · 328×249` · bo 20
+- **Group** `16,132 · 328×271` · bo 20
   - **Row** `33,135 · 294×61` · nhãn "Văn khấn rằm", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+    - icon `hd-scroll` 32 dp
     - "Văn khấn rằm" · `BodyLargeBold` · `Primary/Deep`
     - "Mùng 1 và rằm · gia tiên" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,196 · 294×61` · nhãn "Văn khấn rằm tháng Giêng", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+    - icon `hd-scroll` 32 dp
     - "Văn khấn rằm tháng Giêng" · `BodyLargeSemiBold` · `Text/Primary`
     - "Tiết lễ trong năm" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,257 · 294×61` · nhãn "Văn khấn rằm tháng 7", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+    - icon `hd-scroll` 32 dp
     - "Văn khấn rằm tháng 7" · `BodyLargeSemiBold` · `Text/Primary`
     - "Tiết lễ trong năm · Vu Lan" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,318 · 294×60` · nhãn "Văn khấn Thần Tài ngày rằm", → 5.8 Văn khấn mùng 1
-    - icon `hd-scroll` 24 dp
+  - **Row** `33,318 · 294×82` · nhãn "Văn khấn Thần Tài ngày rằm", → 5.8 Văn khấn mùng 1
+    - icon `hd-scroll` 32 dp
     - "Văn khấn Thần Tài ngày rằm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Thần linh trong nhà" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
@@ -756,12 +761,12 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 <!-- auto:actions 5.5 -->
 | Phần tử | Component | Kích thước dp | Đích |
 |---|---|---|---|
-| Quay lại | IconButton | 48×48 | → 5.4 Văn khấn |
+| Quay lại | IconButton | 45×48 (mở rộng vùng chạm lên 48) | → 5.4 Văn khấn |
 | Xoá chữ đã nhập | Button | 40×40 (mở rộng vùng chạm lên 48) | trong màn |
 | Văn khấn rằm | Row | 294×61 | → 5.8 Văn khấn mùng 1 |
 | Văn khấn rằm tháng Giêng | Row | 294×61 | → 5.8 Văn khấn mùng 1 |
 | Văn khấn rằm tháng 7 | Row | 294×61 | → 5.8 Văn khấn mùng 1 |
-| Văn khấn Thần Tài ngày rằm | Row | 294×60 | → 5.8 Văn khấn mùng 1 |
+| Văn khấn Thần Tài ngày rằm | Row | 294×82 | → 5.8 Văn khấn mùng 1 |
 <!-- /auto -->
 
 <!-- auto:strings 5.5 -->
@@ -780,6 +785,7 @@ Cùng `FestivalScreen`, đã cuộn tới khối sắm lễ và có 2 món đã 
 
 <!-- auto:a11y 5.5 -->
 - Nhãn trình đọc màn hình: Quay lại (nút); Xoá chữ đã nhập (nút); Văn khấn rằm (nút); Văn khấn rằm tháng Giêng (nút); Văn khấn rằm tháng 7 (nút); Văn khấn Thần Tài ngày rằm (nút).
+- "Quay lại" 45×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Xoá chữ đã nhập" 40×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
@@ -809,9 +815,9 @@ Cùng `PrayerSearchScreen`. `AppEmptyState` trong khối kính: kính lúp 44 `P
 
 <!-- auto:layout 5.6 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **IconButton** `4,34 · 48×48` · nhãn "Quay lại", bo 24, → 5.4 Văn khấn
+- **IconButton** `4,34 · 45×48` · nhãn "Quay lại", bo 24, → 5.4 Văn khấn
   - icon `caret-left` 24 dp
-- **Search** `54,32 · 290×52` · bo 26
+- **Search** `51,32 · 293×52` · bo 26
   - icon `magnifying-glass` 22 dp
   - **Button** `297,38 · 40×40` · nhãn "Xoá chữ đã nhập"
     - icon `x` 18 dp
@@ -820,17 +826,17 @@ Cùng `PrayerSearchScreen`. `AppEmptyState` trong khối kính: kính lúp 44 `P
     - icon `magnifying-glass` 44 dp
     - "Chưa có bài phù hợp" · `HeadlineMedium` · `Text/Primary`
     - "Thử từ khác, hoặc xem theo nhóm bên dưới." · `BodyMedium` · `Text/Muted`
-    - **Chip/Off** `88,318 · 124×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `86,318 · 127×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Mùng 1 và rằm" · `BodySmallMedium` · `Text/Body`
-    - **Chip/Off** `219,318 · 53×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `220,318 · 54×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Tết" · `BodySmallMedium` · `Text/Body`
-    - **Chip/Off** `80,364 · 137×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `76,364 · 146×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Tiết lễ trong năm" · `BodySmallMedium` · `Text/Body`
-    - **Chip/Off** `225,364 · 55×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `229,364 · 55×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Giỗ" · `BodySmallMedium` · `Text/Body`
-    - **Chip/Off** `61,410 · 146×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `57,410 · 150×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Nhà cửa và làm ăn" · `BodySmallMedium` · `Text/Body`
-    - **Chip/Off** `215,410 · 85×38` · bo 14, → 5.7 Nhóm văn khấn
+    - **Chip/Off** `216,410 · 87×38` · bo 14, → 5.7 Nhóm văn khấn
       - "Gia đình" · `BodySmallMedium` · `Text/Body`
 <!-- /auto -->
 

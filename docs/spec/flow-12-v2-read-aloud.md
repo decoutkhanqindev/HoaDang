@@ -137,9 +137,9 @@
 - **Sheet** `0,110 · 360×690` · bo 28
   - "Giọng đọc" · `HeadlineSmall` · `Text/Primary`
   - "Bát Nhã Tâm Kinh" · `BodySmall` · `Text/Muted` · nội dung từ gói (chữ mẫu)
-  - **Button/Text** `305,138 · 38×48` · → 12.1 Đọc to · đang đọc
+  - **Button/Text** `306,138 · 37×48` · → 12.1 Đọc to · đang đọc
     - "Xong" · `BodyMediumBold` · `Primary/Main`
-  - "GIỌNG ĐỌC SẴN · KINH, CHÚ" · `LabelMediumSemiBold` · `Text/Muted`
+  - "GIỌNG ĐỌC SẴN · KINH, CHÚ" · `LabelMediumBold` · `Gold/Text`
   - **Button** "Bắc · giọng nữ Đã tải · dùng cho kinh, chú" `17,214 · 326×59` · bật
     - "Bắc · giọng nữ" · `BodyLargeBold` · `Primary/Deep`
     - "Đã tải · dùng cho kinh, chú" · `LabelLarge` · `Text/Muted`
@@ -160,14 +160,15 @@
     - "Tải 37 MB" · `LabelLarge` · `Text/Muted`
     - **Button** `299,398 · 44×44` · nhãn "Nghe thử Nam · giọng nữ", bo 22
       - icon `play` 18 dp
-  - "GIỌNG CỦA MÁY · VĂN KHẤN" · `LabelMediumSemiBold` · `Text/Muted`
+  - "GIỌNG CỦA MÁY · VĂN KHẤN" · `LabelMediumBold` · `Gold/Text`
   - **Group** `17,487 · 326×85` · bo 20
     - **Row** `34,490 · 292×79` · nhãn "Giọng tiếng Việt của máy"
-      - icon `speaker-high` 24 dp
+      - **Medal** `34,514 · 32×32` · bo 50%
+        - icon `speaker-high` 17 dp
       - "Giọng tiếng Việt của máy" · `BodyLargeSemiBold` · `Text/Primary`
       - "Dùng cho văn khấn có phần tự điền; chạy không cần mạng" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp
-  - "TỐC ĐỘ" · `LabelMediumSemiBold` · `Text/Muted`
+  - "TỐC ĐỘ" · `LabelMediumBold` · `Gold/Text`
   - **Slider** `17,614 · 328×26` · nhãn "Tốc độ đọc"
   - "0,75×" · `LabelLargeMedium` · `Text/Muted`
   - "1,0×" · `LabelLargeBold` · `Primary/Deep`
@@ -267,55 +268,56 @@
   - "Lặp lại" · `HeadlineSmall` · `Text/Primary`
   - "· mỗi biến khoảng 3 phút" · `BodySmall` · `Text/Muted`
     - "Bát Nhã Tâm Kinh" · `BodySmall` · `Text/Muted` · nội dung từ gói (chữ mẫu)
-  - **Button/Text** `305,88 · 38×48` · → 12.1 Đọc to · đang đọc
+  - **Button/Text** `306,98 · 37×48` · → 12.1 Đọc to · đang đọc
     - "Xong" · `BodyMediumBold` · `Primary/Main`
-  - "SỐ BIẾN" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Chip/Off** `17,170 · 40×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - "SỐ BIẾN" · `LabelMediumBold` · `Gold/Text`
+  - **Chip/Off** `17,189 · 38×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "1" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/Off** `63,170 · 41×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `61,189 · 40×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "3" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/On** `110,170 · 41×40` · đang chọn, bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/On** `107,189 · 39×40` · đang chọn, bo 14, → 12.1 Đọc to · đang đọc
     - "7" · `BodyMediumBold` · `Primary/Deep`
-  - **Chip/Off** `157,170 · 49×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `152,189 · 46×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "21" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/Off** `212,170 · 57×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `204,189 · 56×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "108" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/Off** `275,170 · 43×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `265,189 · 45×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "∞" · `BodyMediumMedium` · `Text/Body`
-  - **Button/Text** `17,214 · 67×48`
+  - **Button/Text** `17,233 · 62×48`
     - "Số khác…" · `BodySmallBold` · `Primary/Main`
-  - "NGHỈ GIỮA CÁC BIẾN" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Chip/Off** `17,292 · 75×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - "NGHỈ GIỮA CÁC BIẾN" · `LabelMediumBold` · `Gold/Text`
+  - **Chip/Off** `17,311 · 76×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "Không" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/Off** `98,292 · 70×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `99,311 · 71×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "2 giây" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/On** `175,292 · 72×40` · đang chọn, bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/On** `177,311 · 72×40` · đang chọn, bo 14, → 12.1 Đọc to · đang đọc
     - "5 giây" · `BodyMediumBold` · `Primary/Deep`
-  - **Chip/Off** `253,292 · 78×40` · bo 14, → 12.1 Đọc to · đang đọc
+  - **Chip/Off** `255,311 · 78×40` · bo 14, → 12.1 Đọc to · đang đọc
     - "10 giây" · `BodyMediumMedium` · `Text/Body`
-  - "PHẦN LẶP" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Button** "Phần chính Khai kinh đọc một lần, lặp phần kinh, Hồi hướng đọc …" `17,364 · 326×85` · bật
+  - "PHẦN LẶP" · `LabelMediumBold` · `Gold/Text`
+  - **Button** "Phần chính Khai kinh đọc một lần, lặp phần kinh, Hồi hướng đọc …" `17,383 · 326×85` · bật
     - "Phần chính" · `BodyLargeBold` · `Primary/Deep`
     - "Khai kinh đọc một lần, lặp phần kinh, Hồi hướng đọc một lần ở c…" · `BodySmall` · `Text/Muted`
-  - **Button** "Cả bài Lặp từ đầu tới cuối bài" `17,449 · 326×65` · tắt
+  - **Button** "Cả bài Lặp từ đầu tới cuối bài" `17,468 · 326×65` · tắt
     - "Cả bài" · `BodyLargeSemiBold` · `Text/Primary`
     - "Lặp từ đầu tới cuối bài" · `BodySmall` · `Text/Muted`
-  - **Group** `17,520 · 326×202` · bo 20
-    - **Row** `34,523 · 292×56` · nhãn "Khi đủ số biến"
-      - icon `check` 24 dp
+  - **Group** `17,539 · 326×224` · bo 20
+    - **Row** `34,542 · 292×56` · nhãn "Khi đủ số biến"
+      - **Medal** `34,554 · 32×32` · bo 50%
+        - icon `check` 17 dp
       - "Khi đủ số biến" · `BodyLargeSemiBold` · `Text/Primary`
       - "Dừng" · `BodyMediumMedium` · `Text/Muted`
       - icon `caret-right` 20 dp
-    - **Row** `34,579 · 292×61`
-      - icon `hd-khanh` 24 dp
+    - **Row** `34,598 · 292×83`
+      - icon `hd-khanh` 32 dp
       - "Tiếng khánh sau mỗi biến" · `BodyLargeSemiBold` · `Text/Primary`
       - "Một tiếng nhỏ báo hết biến" · `BodySmall` · `Text/Muted`
-      - **Switch/Off** `274,593 · 52×32` · nhãn "Tiếng khánh sau mỗi biến", tắt, bo 16
-    - **Row** `34,640 · 292×79`
-      - icon `hd-mala` 24 dp
+      - **Switch/Off** `274,623 · 52×32` · nhãn "Tiếng khánh sau mỗi biến", tắt, bo 16
+    - **Row** `34,681 · 292×79`
+      - icon `hd-mala` 32 dp
       - "Đếm vào chuỗi hạt" · `BodyLargeSemiBold` · `Text/Primary`
       - "Mỗi biến là một hạt, cộng vào số hạt hôm nay" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,664 · 52×32` · nhãn "Đếm vào chuỗi hạt", bật, bo 16
+      - **Switch/On** `274,705 · 52×32` · nhãn "Đếm vào chuỗi hạt", bật, bo 16
 <!-- /auto -->
 
 **Ghi chú.** `AppRepeatSheet` (dùng ở 5.8 và 6.1). Dòng phụ: tên bài · "mỗi biến khoảng 3 phút" (quyết định 10).
@@ -395,17 +397,17 @@
 - "Xá Lợi Tử, sắc bất dị không, không bất dị sắc, sắc tức thị khôn…" · `ReadingLarge` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "Xá Lợi Tử, thị chư pháp không tướng, bất sanh bất diệt, bất cấu…" · `ReadingLarge` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "Thị cố không trung vô sắc, vô thọ tưởng hành thức, vô nhãn nhĩ …" · `ReadingLarge` · `Text/Primary` · nội dung từ gói (chữ mẫu)
-- **Glass** `14,612 · 332×160` · bo 24
+- **Glass** `14,612 · 332×161` · bo 24
   - "3" · `Number20` · `Primary/Deep`
   - "Nghỉ giữa các biến" · `BodyMediumBold` · `Text/Primary`
   - "Biến 4 / 7 bắt đầu sau 3 giây" · `BodySmall` · `Text/Muted`
   - "+3 hạt" · `LabelLargeSemiBold` · `Text/Body`
-  - **Button/Primary** `29,711 · 146×46` · bo 18, → 12.1 Đọc to · đang đọc
+  - **Button/Primary** `29,712 · 146×46` · bo 16, → 12.1 Đọc to · đang đọc
     - icon `play` 22 dp
     - "Đọc ngay" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,711 · 146×46` · bo 18
+  - **Button/Secondary** `185,712 · 146×46` · bo 16
     - icon `pause` 22 dp
-    - "Dừng" · `BodyLargeBold` · `Primary/Main`
+    - "Dừng" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 **Ghi chú.** Thanh nổi đổi sang khối nghỉ (kính bo 24):
@@ -490,10 +492,10 @@
   - "· 21 phút" · `BodySmall` · `Text/Muted`
     - "Bát Nhã Tâm Kinh" · `BodySmall` · `Text/Muted` · nội dung từ gói (chữ mẫu)
   - "Đã cộng 7 hạt vào chuỗi hạt hôm nay" · `BodySmallSemiBold` · `Text/Body`
-  - **Button/Secondary** `31,543 · 144×46` · bo 18, → 12.1 Đọc to · đang đọc
+  - **Button/Secondary** `31,543 · 144×46` · bo 16, → 12.1 Đọc to · đang đọc
     - icon `arrow-counter-clockwise` 22 dp
-    - "Đọc lại" · `BodyLargeBold` · `Primary/Main`
-  - **Button/Primary** `185,543 · 144×46` · bo 18, → 6.1 Màn đọc
+    - "Đọc lại" · `BodyLargeBold` · `Primary/Deep`
+  - **Button/Primary** `185,543 · 144×46` · bo 16, → 6.1 Màn đọc
     - "Xong" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -539,7 +541,7 @@
     - icon `caret-left` 24 dp
   - "Thiền" · `HeadlineSmall` · `Text/Primary`
 - **Glass** `16,92 · 328×216` · bo 22
-  - "THỜI LƯỢNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THỜI LƯỢNG" · `LabelMediumBold` · `Gold/Text`
   - **Link** "20 phút" `33,139 · 190×90` · → 9.2 Thời lượng
     - "20" · `Number92` · `Primary/Deep`
     - "phút" · `BodyXLargeBold` · `Text/Muted`
@@ -554,34 +556,38 @@
     - "30" · `BodyMediumMedium` · `Text/Body`
   - **Chip/Off** `265,253 · 52×38` · bo 14
     - "45" · `BodyMediumMedium` · `Text/Body`
-- **Group** `16,332 · 328×246` · bo 20
+- **Group** `16,332 · 328×265` · bo 20
   - **Row** `33,335 · 294×63` · nhãn "Chuông bắt đầu", → 9.3 Tiếng chuông
-    - icon `bell` 24 dp
+    - **Medal** `33,350 · 32×32` · bo 50%
+      - icon `bell` 17 dp
     - "Chuông bắt đầu" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chuông gia đình" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,398 · 294×61`
-    - icon `repeat` 24 dp
+    - **Medal** `33,412 · 32×32` · bo 50%
+      - icon `repeat` 17 dp
     - "Chuông giữa buổi" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mỗi 5 phút" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,412 · 52×32` · nhãn "Chuông giữa buổi", bật, bo 16
   - **Row** `33,459 · 294×56` · nhãn "Chuông kết thúc", → 9.3 Tiếng chuông
-    - icon `bell-ringing` 24 dp
+    - **Medal** `33,471 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Chuông kết thúc" · `BodyLargeSemiBold` · `Text/Primary`
     - "Khánh" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,515 · 294×60`
-    - icon `hourglass-medium` 24 dp
+  - **Row** `33,515 · 294×79`
+    - **Medal** `33,539 · 32×32` · bo 50%
+      - icon `hourglass-medium` 17 dp
     - "Chuẩn bị 10 giây" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đếm ngược trước khi bắt đầu" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,529 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
-- **Button/Primary** `16,690 · 328×54` · bo 18, → 9.4 Đếm ngược 10 giây
+    - **Switch/On** `275,539 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
+- **Button/Primary** `16,690 · 328×54` · bo 16, → 9.4 Đếm ngược 10 giây
   - icon `play` 22 dp
   - "Bắt đầu" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,40 · 360×760` · bo 28
   - "Âm nền khi thiền" · `HeadlineSmall` · `Text/Primary`
   - "Phát nhỏ dưới tiếng chuông" · `BodySmall` · `Text/Muted`
-  - **Button/Text** `305,68 · 38×48` · → 9.1 Thiền · chuẩn bị
+  - **Button/Text** `306,68 · 37×48` · → 9.1 Thiền · chuẩn bị
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Button** "Im lặng Chỉ có chuông" `17,120 · 326×57` · tắt
     - icon `speaker-slash` 22 dp
@@ -609,21 +615,23 @@
       - icon `play` 18 dp
   - **Group** `17,414 · 326×85` · bo 20
     - **Row** `34,417 · 292×79` · nhãn "Chọn tệp trên máy"
-      - icon `folder-open` 24 dp
+      - **Medal** `34,441 · 32×32` · bo 50%
+        - icon `folder-open` 17 dp
       - "Chọn tệp trên máy" · `BodyLargeSemiBold` · `Text/Primary`
       - "MP3, M4A, WAV; chỉ phát trong app, không gửi đi đâu" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp
-  - **VolumeRow** `17,505 · 326×68`
+  - **VolumeRow** `17,505 · 326×71`
     - "Âm lượng âm nền" · `BodyMediumSemiBold` · `Text/Primary`
     - icon `speaker-low` 22 dp
-    - **Slider** `49,537 · 228×26` · nhãn "Âm lượng âm nền"
+    - **Slider** `49,540 · 228×26` · nhãn "Âm lượng âm nền"
     - icon `speaker-high` 22 dp
-  - **Group** `17,573 · 326×85` · bo 20
-    - **Row** `34,576 · 292×79`
-      - icon `speaker-low` 24 dp
+  - **Group** `17,576 · 326×85` · bo 20
+    - **Row** `34,579 · 292×79`
+      - **Medal** `34,603 · 32×32` · bo 50%
+        - icon `speaker-low` 17 dp
       - "Nhỏ dần khi hết giờ" · `BodyLargeSemiBold` · `Text/Primary`
       - "Âm nền tắt dần trong 10 giây cuối" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,600 · 52×32` · nhãn "Nhỏ dần khi hết giờ", bật, bo 16
+      - **Switch/On** `274,603 · 52×32` · nhãn "Nhỏ dần khi hết giờ", bật, bo 16
 <!-- /auto -->
 
 **Ghi chú.** Mở từ hàng "Âm nền" của 9.1 (bản 2 thêm, quyết định 18); sheet riêng của `feature:meditation`.

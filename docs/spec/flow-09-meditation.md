@@ -38,7 +38,7 @@
     - icon `caret-left` 24 dp
   - "Thiền" · `HeadlineSmall` · `Text/Primary`
 - **Glass** `16,92 · 328×216` · bo 22
-  - "THỜI LƯỢNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THỜI LƯỢNG" · `LabelMediumBold` · `Gold/Text`
   - **Link** "20 phút" `33,139 · 190×90` · → 9.2 Thời lượng
     - "20" · `Number92` · `Primary/Deep`
     - "phút" · `BodyXLargeBold` · `Text/Muted`
@@ -53,28 +53,32 @@
     - "30" · `BodyMediumMedium` · `Text/Body`
   - **Chip/Off** `265,253 · 52×38` · bo 14
     - "45" · `BodyMediumMedium` · `Text/Body`
-- **Group** `16,332 · 328×246` · bo 20
+- **Group** `16,332 · 328×265` · bo 20
   - **Row** `33,335 · 294×63` · nhãn "Chuông bắt đầu", → 9.3 Tiếng chuông
-    - icon `bell` 24 dp
+    - **Medal** `33,350 · 32×32` · bo 50%
+      - icon `bell` 17 dp
     - "Chuông bắt đầu" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chuông gia đình" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,398 · 294×61`
-    - icon `repeat` 24 dp
+    - **Medal** `33,412 · 32×32` · bo 50%
+      - icon `repeat` 17 dp
     - "Chuông giữa buổi" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mỗi 5 phút" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,412 · 52×32` · nhãn "Chuông giữa buổi", bật, bo 16
   - **Row** `33,459 · 294×56` · nhãn "Chuông kết thúc", → 9.3 Tiếng chuông
-    - icon `bell-ringing` 24 dp
+    - **Medal** `33,471 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Chuông kết thúc" · `BodyLargeSemiBold` · `Text/Primary`
     - "Khánh" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,515 · 294×60`
-    - icon `hourglass-medium` 24 dp
+  - **Row** `33,515 · 294×79`
+    - **Medal** `33,539 · 32×32` · bo 50%
+      - icon `hourglass-medium` 17 dp
     - "Chuẩn bị 10 giây" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đếm ngược trước khi bắt đầu" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,529 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
-- **Button/Primary** `16,690 · 328×54` · bo 18, → 9.4 Đếm ngược 10 giây
+    - **Switch/On** `275,539 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
+- **Button/Primary** `16,690 · 328×54` · bo 16, → 9.4 Đếm ngược 10 giây
   - icon `play` 22 dp
   - "Bắt đầu" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
@@ -165,7 +169,7 @@
     - icon `caret-left` 24 dp
   - "Thiền" · `HeadlineSmall` · `Text/Primary`
 - **Glass** `16,92 · 328×216` · bo 22
-  - "THỜI LƯỢNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THỜI LƯỢNG" · `LabelMediumBold` · `Gold/Text`
   - **Link** "20 phút" `33,139 · 190×90` · → 9.2 Thời lượng
     - "20" · `Number92` · `Primary/Deep`
     - "phút" · `BodyXLargeBold` · `Text/Muted`
@@ -180,34 +184,38 @@
     - "30" · `BodyMediumMedium` · `Text/Body`
   - **Chip/Off** `265,253 · 52×38` · bo 14
     - "45" · `BodyMediumMedium` · `Text/Body`
-- **Group** `16,332 · 328×246` · bo 20
+- **Group** `16,332 · 328×265` · bo 20
   - **Row** `33,335 · 294×63` · nhãn "Chuông bắt đầu", → 9.3 Tiếng chuông
-    - icon `bell` 24 dp
+    - **Medal** `33,350 · 32×32` · bo 50%
+      - icon `bell` 17 dp
     - "Chuông bắt đầu" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chuông gia đình" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,398 · 294×61`
-    - icon `repeat` 24 dp
+    - **Medal** `33,412 · 32×32` · bo 50%
+      - icon `repeat` 17 dp
     - "Chuông giữa buổi" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mỗi 5 phút" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,412 · 52×32` · nhãn "Chuông giữa buổi", bật, bo 16
   - **Row** `33,459 · 294×56` · nhãn "Chuông kết thúc", → 9.3 Tiếng chuông
-    - icon `bell-ringing` 24 dp
+    - **Medal** `33,471 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Chuông kết thúc" · `BodyLargeSemiBold` · `Text/Primary`
     - "Khánh" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,515 · 294×60`
-    - icon `hourglass-medium` 24 dp
+  - **Row** `33,515 · 294×79`
+    - **Medal** `33,539 · 32×32` · bo 50%
+      - icon `hourglass-medium` 17 dp
     - "Chuẩn bị 10 giây" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đếm ngược trước khi bắt đầu" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,529 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
-- **Button/Primary** `16,690 · 328×54` · bo 18, → 9.4 Đếm ngược 10 giây
+    - **Switch/On** `275,539 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
+- **Button/Primary** `16,690 · 328×54` · bo 16, → 9.4 Đếm ngược 10 giây
   - icon `play` 22 dp
   - "Bắt đầu" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,280 · 360×520` · bo 28
   - "Thời lượng" · `HeadlineSmall` · `Text/Primary`
   - "Từ 5 đến 120 phút" · `BodySmall` · `Text/Muted`
-  - **Button/Text** `305,308 · 38×48` · → 9.1 Thiền · chuẩn bị
+  - **Button/Text** `306,308 · 37×48` · → 9.1 Thiền · chuẩn bị
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Wheel** `17,366 · 326×220`
     - "10 phút" · `BodySmallMedium` · `Text/Muted`
@@ -281,7 +289,7 @@
     - icon `caret-left` 24 dp
   - "Thiền" · `HeadlineSmall` · `Text/Primary`
 - **Glass** `16,92 · 328×216` · bo 22
-  - "THỜI LƯỢNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THỜI LƯỢNG" · `LabelMediumBold` · `Gold/Text`
   - **Link** "20 phút" `33,139 · 190×90` · → 9.2 Thời lượng
     - "20" · `Number92` · `Primary/Deep`
     - "phút" · `BodyXLargeBold` · `Text/Muted`
@@ -296,34 +304,38 @@
     - "30" · `BodyMediumMedium` · `Text/Body`
   - **Chip/Off** `265,253 · 52×38` · bo 14
     - "45" · `BodyMediumMedium` · `Text/Body`
-- **Group** `16,332 · 328×246` · bo 20
+- **Group** `16,332 · 328×265` · bo 20
   - **Row** `33,335 · 294×63` · nhãn "Chuông bắt đầu", → 9.3 Tiếng chuông
-    - icon `bell` 24 dp
+    - **Medal** `33,350 · 32×32` · bo 50%
+      - icon `bell` 17 dp
     - "Chuông bắt đầu" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chuông gia đình" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,398 · 294×61`
-    - icon `repeat` 24 dp
+    - **Medal** `33,412 · 32×32` · bo 50%
+      - icon `repeat` 17 dp
     - "Chuông giữa buổi" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mỗi 5 phút" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,412 · 52×32` · nhãn "Chuông giữa buổi", bật, bo 16
   - **Row** `33,459 · 294×56` · nhãn "Chuông kết thúc", → 9.3 Tiếng chuông
-    - icon `bell-ringing` 24 dp
+    - **Medal** `33,471 · 32×32` · bo 50%
+      - icon `bell-ringing` 17 dp
     - "Chuông kết thúc" · `BodyLargeSemiBold` · `Text/Primary`
     - "Khánh" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
-  - **Row** `33,515 · 294×60`
-    - icon `hourglass-medium` 24 dp
+  - **Row** `33,515 · 294×79`
+    - **Medal** `33,539 · 32×32` · bo 50%
+      - icon `hourglass-medium` 17 dp
     - "Chuẩn bị 10 giây" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đếm ngược trước khi bắt đầu" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,529 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
-- **Button/Primary** `16,690 · 328×54` · bo 18, → 9.4 Đếm ngược 10 giây
+    - **Switch/On** `275,539 · 52×32` · nhãn "Chuẩn bị 10 giây", bật, bo 16
+- **Button/Primary** `16,690 · 328×54` · bo 16, → 9.4 Đếm ngược 10 giây
   - icon `play` 22 dp
   - "Bắt đầu" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,340 · 360×460` · bo 28
   - "Tiếng chuông bắt đầu" · `HeadlineSmall` · `Text/Primary`
   - "Chạm nút tròn để nghe thử" · `BodySmall` · `Text/Muted`
-  - **Button/Text** `305,368 · 38×48` · → 9.1 Thiền · chuẩn bị
+  - **Button/Text** `306,368 · 37×48` · → 9.1 Thiền · chuẩn bị
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Link** "Chuông gia đình Ấm, ngân vừa" `17,422 · 326×59` · bật, → 9.1 Thiền · chuẩn bị
     - "Chuông gia đình" · `BodyLargeBold` · `Primary/Deep`
@@ -402,16 +414,16 @@ Nền đêm. Góc trên: nút X "Huỷ" + "Chuẩn bị"; vòng kính 200 với 
 - "Huỷ" / back: về 9.1, không ghi gì.
 
 <!-- auto:layout 9.4 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **IconButton** `4,28 · 48×48` · nhãn "Huỷ", bo 24, → 9.1 Thiền · chuẩn bị
   - icon `x` 24 dp
-- "Chuẩn bị" · `BodyLargeSemiBold` · `Night/Text`
-- "7" · `Number100` · `Night/Text`
-- "giây" · `BodySmall` · `Night/Text` @0.78
-- "Ngồi thẳng lưng, thả lỏng vai" · `HeadlineMedium` · `Night/Text`
-- "Chuông sẽ vang khi bắt đầu" · `BodySmall` · `Night/Text` @0.78
-- **Button/Text** `155,720 · 50×48` · → 9.5 Đang thiền
-  - "Bỏ qua" · `BodyMediumBold` · `Night/Text`
+- "Chuẩn bị" · `BodyLargeSemiBold` · `Text/Primary`
+- "7" · `Number100` · `Primary/Deep`
+- "giây" · `BodySmall` · `Text/Muted`
+- "Ngồi thẳng lưng, thả lỏng vai" · `HeadlineMedium` · `Text/Primary`
+- "Chuông sẽ vang khi bắt đầu" · `BodySmall` · `Text/Muted`
+- **Button/Text** `156,720 · 48×48` · → 9.5 Đang thiền
+  - "Bỏ qua" · `BodyMediumBold` · `Text/Primary`
 <!-- /auto -->
 
 <!-- auto:strings 9.4 -->
@@ -443,17 +455,17 @@ Nền đêm. Góc trên: nút X "Huỷ" + "Chuẩn bị"; vòng kính 200 với 
 **Mục đích.** Thời gian còn lại rõ, không có gì gây phân tâm; chuông kêu đúng cả khi khoá máy (F11).
 
 <!-- auto:layout 9.5 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **IconButton** `4,28 · 48×48` · nhãn "Kết thúc buổi thiền", bo 24, → 9.7 Kết thúc buổi thiền
   - icon `x` 24 dp
-- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Night/Text`
-- "14:32" · `Number72` · `Night/Text`
-- "còn lại · nhang đã cháy 5 phút 28 giây" · `BodySmall` · `Night/Text` @0.78
-- "Chuông giữa buổi mỗi 5 phút" · `BodySmall` · `Night/Text` @0.78
-- **Link** `142,646 · 78×78` · nhãn "Tạm dừng", bo 38, → 9.6 Thiền · tạm dừng
+- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Text/Primary`
+- "14:32" · `Number72` · `Primary/Deep`
+- "còn lại · nhang đã cháy 5 phút 28 giây" · `BodySmall` · `Text/Muted`
+- "Chuông giữa buổi mỗi 5 phút" · `BodySmall` · `Text/Muted`
+- **Link** `142,646 · 80×80` · nhãn "Tạm dừng", bo 38, → 9.6 Thiền · tạm dừng
   - icon `pause` 32 dp
-- **Button/Text** `150,732 · 59×48` · → 9.7 Kết thúc buổi thiền
-  - "Kết thúc" · `BodyMediumBold` · `Night/Text`
+- **Button/Text** `149,732 · 61×48` · → 9.7 Kết thúc buổi thiền
+  - "Kết thúc" · `BodyMediumBold` · `Primary/Main`
 <!-- /auto -->
 
 **Ghi chú bố cục**
@@ -487,8 +499,8 @@ Nền đêm. Góc trên: nút X "Huỷ" + "Chuẩn bị"; vòng kính 200 với 
 | Phần tử | Component | Kích thước dp | Đích |
 |---|---|---|---|
 | Kết thúc buổi thiền | IconButton | 48×48 | → 9.7 Kết thúc buổi thiền |
-| Tạm dừng | Link | 78×78 | → 9.6 Thiền · tạm dừng |
-| Kết thúc | Button/Text | 59×48 | → 9.7 Kết thúc buổi thiền |
+| Tạm dừng | Link | 80×80 | → 9.6 Thiền · tạm dừng |
+| Kết thúc | Button/Text | 61×48 | → 9.7 Kết thúc buổi thiền |
 <!-- /auto -->
 
 <!-- auto:strings 9.5 -->
@@ -525,17 +537,17 @@ Nền đêm. Góc trên: nút X "Huỷ" + "Chuẩn bị"; vòng kính 200 với 
 Cùng `MeditationScreen`. Số và dòng phụ mờ 0,55; dòng phụ "còn lại · đã dừng ở 5 phút 28 giây"; dòng trạng thái "Đã tạm dừng" (`Night/Text` đậm); nút tròn "Tiếp tục" (icon `play`). Tạm dừng thì huỷ chuông đã đặt (`cancelSessionBells`), nhang dừng cháy; tiếp tục thì đặt lại với `endAt` mới.
 
 <!-- auto:layout 9.6 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **IconButton** `4,28 · 48×48` · nhãn "Kết thúc buổi thiền", bo 24, → 9.7 Kết thúc buổi thiền
   - icon `x` 24 dp
-- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Night/Text`
-- "14:32" · `Number72` · `Night/Text`
-- "còn lại · đã dừng ở 5 phút 28 giây" · `BodySmall` · `Night/Text` @0.78
-- "Đã tạm dừng" · `BodySmallSemiBold` · `Night/Text`
-- **Link** `142,646 · 78×78` · nhãn "Tiếp tục", bo 38, → 9.5 Đang thiền
+- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Text/Primary`
+- "14:32" · `Number72` · `Primary/Deep`
+- "còn lại · đã dừng ở 5 phút 28 giây" · `BodySmall` · `Text/Muted`
+- "Đã tạm dừng" · `BodySmallSemiBold` · `Text/Primary`
+- **Link** `142,646 · 80×80` · nhãn "Tiếp tục", bo 38, → 9.5 Đang thiền
   - icon `play` 32 dp
-- **Button/Text** `150,732 · 59×48` · → 9.7 Kết thúc buổi thiền
-  - "Kết thúc" · `BodyMediumBold` · `Night/Text`
+- **Button/Text** `149,732 · 61×48` · → 9.7 Kết thúc buổi thiền
+  - "Kết thúc" · `BodyMediumBold` · `Primary/Main`
 <!-- /auto -->
 
 <!-- auto:strings 9.6 -->
@@ -569,24 +581,24 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 | "Tiếp tục" / vuốt xuống / back | Đóng sheet, vẫn ở 9.5 |
 
 <!-- auto:layout 9.7 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **IconButton** `4,28 · 48×48` · nhãn "Kết thúc buổi thiền", bo 24, → 9.7 Kết thúc buổi thiền
   - icon `x` 24 dp
-- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Night/Text`
-- "14:32" · `Number72` · `Night/Text`
-- "còn lại · nhang đã cháy 5 phút 28 giây" · `BodySmall` · `Night/Text` @0.78
-- "Chuông giữa buổi mỗi 5 phút" · `BodySmall` · `Night/Text` @0.78
-- **Link** `142,646 · 78×78` · nhãn "Tạm dừng", bo 38, → 9.6 Thiền · tạm dừng
+- "Thiền · 20 phút" · `BodyLargeSemiBold` · `Text/Primary`
+- "14:32" · `Number72` · `Primary/Deep`
+- "còn lại · nhang đã cháy 5 phút 28 giây" · `BodySmall` · `Text/Muted`
+- "Chuông giữa buổi mỗi 5 phút" · `BodySmall` · `Text/Muted`
+- **Link** `142,646 · 80×80` · nhãn "Tạm dừng", bo 38, → 9.6 Thiền · tạm dừng
   - icon `pause` 32 dp
-- **Button/Text** `150,732 · 59×48` · → 9.7 Kết thúc buổi thiền
-  - "Kết thúc" · `BodyMediumBold` · `Night/Text`
+- **Button/Text** `149,732 · 61×48` · → 9.7 Kết thúc buổi thiền
+  - "Kết thúc" · `BodyMediumBold` · `Primary/Main`
 - **ConfirmSheet/Night** `0,580 · 360×220` · nhãn "Kết thúc buổi thiền?", bo 28
-  - "Kết thúc buổi thiền?" · `HeadlineSmall` · `Night/Text`
-  - "Đã thiền 5 phút 28 giây. Thời gian này vẫn được tính cho hôm na…" · `BodyMedium` · `Night/Text` @0.78
-  - **Button/Text** `210,699 · 57×48` · → 9.5 Đang thiền
-    - "Tiếp tục" · `BodyMediumBold` · `Night/Text`
-  - **Button/Text** `284,699 · 59×48` · → 9.8 Xong buổi thiền
-    - "Kết thúc" · `BodyMediumBold` · `Night/Ember`
+  - "Kết thúc buổi thiền?" · `HeadlineSmall` · `Text/Primary`
+  - "Đã thiền 5 phút 28 giây. Thời gian này vẫn được tính cho hôm na…" · `BodyMedium` · `Text/Muted`
+  - **Button/Text** `207,699 · 59×48` · → 9.5 Đang thiền
+    - "Tiếp tục" · `BodyMediumBold` · `Text/Primary`
+  - **Button/Text** `282,699 · 61×48` · → 9.8 Xong buổi thiền
+    - "Kết thúc" · `BodyMediumBold` · `Accent/Red deep`
 <!-- /auto -->
 
 <!-- auto:strings 9.7 -->
@@ -617,11 +629,12 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 Nền đêm; nhang cháy gần hết; "Đã thiền 20 phút" (tiêu đề 28; kết thúc sớm thì số phút đã thiền, làm tròn xuống, dưới 1 phút ghi "Đã thiền dưới 1 phút"); câu "Hơi thở chậm lại, lòng cũng lắng lại."; "Hôm nay: 20 phút thiền" (tổng trong ngày); nút kính "Xong" → về 7.1 (bỏ màn thiền khỏi back stack). Hoa sen khép (Lottie, motion-spec mục 13.5). Buổi đã ghi vào `RecordPracticeSessionUseCase` (`MEDITATION`) trước khi hiện màn này.
 
 <!-- auto:layout 9.8 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
-- "Đã thiền 20 phút" · `DisplayMedium` · `Night/Text`
-- "Hơi thở chậm lại, lòng cũng lắng lại." · `BodyLarge` · `Night/Text` @0.78
-- "Hôm nay: 20 phút thiền" · `BodySmall` · `Night/Text` @0.78
-- "Xong" · `BodyLargeBold` · `Night/Text` · → 7.1 Tu tập
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
+- "Đã thiền 20 phút" · `DisplayMedium` · `Text/Primary`
+- "Hơi thở chậm lại, lòng cũng lắng lại." · `BodyLarge` · `Text/Muted`
+- "Hôm nay: 20 phút thiền" · `BodySmall` · `Text/Muted`
+- **Button/Primary** `24,700 · 312×54` · bo 16, → 7.1 Tu tập
+  - "Xong" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
 <!-- auto:strings 9.8 -->
@@ -667,7 +680,7 @@ Nền đêm; nhang cháy gần hết; "Đã thiền 20 phút" (tiêu đề 28; k
   - "Chuông có thể kêu trễ" · `BodyMediumBold` · `Text/Primary`
   - "Android chưa cho phép báo thức chính xác. Chạm để bật." · `BodySmall` · `Text/Body`
   - icon `caret-right` 20 dp
-- "KHOẢNG CÁCH" · `LabelMediumSemiBold` · `Text/Muted`
+- "KHOẢNG CÁCH" · `LabelMediumBold` · `Gold/Text`
 - **Chip/Off** `16,314 · 76×40` · bo 14
   - "15 phút" · `BodyMediumMedium` · `Text/Body`
 - **Chip/On** `100,314 · 76×40` · đang chọn, bo 14
@@ -676,7 +689,7 @@ Nền đêm; nhang cháy gần hết; "Đã thiền 20 phút" (tiêu đề 28; k
   - "45 phút" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `268,314 · 76×40` · bo 14
   - "60 phút" · `BodyMediumMedium` · `Text/Body`
-- "KHUNG GIỜ" · `LabelMediumSemiBold` · `Text/Muted`
+- "KHUNG GIỜ" · `LabelMediumBold` · `Gold/Text`
 - **Field/Select** `16,392 · 159×76`
   - "Từ" · `LabelLargeSemiBold` · `Text/Muted`
   - **Link** "7:00" `16,416 · 159×52` · nhãn "Từ", bo 14
@@ -689,7 +702,7 @@ Nền đêm; nhang cháy gần hết; "Đã thiền 20 phút" (tiêu đề 28; k
     - icon `moon` 22 dp
     - "21:00" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-down` 20 dp
-- "NGÀY TRONG TUẦN" · `LabelMediumSemiBold` · `Text/Muted`
+- "NGÀY TRONG TUẦN" · `LabelMediumBold` · `Gold/Text`
 - **Chip/On** `16,512 · 40×40` · đang chọn, bo 14
   - "T2" · `BodySmallBold` · `Primary/Deep`
 - **Chip/On** `62,512 · 40×40` · đang chọn, bo 14
@@ -706,7 +719,7 @@ Nền đêm; nhang cháy gần hết; "Đã thiền 20 phút" (tiêu đề 28; k
   - "CN" · `BodySmallMedium` · `Text/Body`
 - **Group** `16,570 · 328×62` · bo 20
   - **Row** `33,573 · 294×56` · nhãn "Tiếng chuông", → 9.3 Tiếng chuông
-    - icon `hd-bell` 24 dp
+    - icon `hd-bell` 32 dp
     - "Tiếng chuông" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chuông nhỏ" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
@@ -825,22 +838,22 @@ Màn đẩy (chỉ Android, chỉ khi app cần xin quyền báo thức chính x
     - icon `caret-left` 24 dp
 - **Seal** `115,96 · 96×96` · bo 12
   - icon `bell-ringing` 44 dp
-- **Glass** `183,148 · 69×50` · bo 14
+- **Glass** `183,148 · 85×50` · bo 14
   - "10:30" · `Number26` · `Primary/Deep`
-- **Badge** "Chỉ trên Android" `120,226 · 120×28` · bo 10
+- **Badge** "Chỉ trên Android" `117,226 · 125×28` · bo 10
 - "Cho chuông kêu đúng giờ" · `HeadlineLarge` · `Text/Primary`
 - "Để chuông chánh niệm kêu đúng 10:30, kể cả khi màn hình đang tắ…" · `BodyLarge` · `Text/Body`
-- **Glass** `16,393 · 328×144` · bo 18
+- **Glass** `16,393 · 328×162` · bo 18
   - "1" · `Number26` · `Primary/Main`
   - "Chạm Mở cài đặt" · `BodyMediumMedium` · `Text/Primary`
   - "2" · `Number26` · `Primary/Main`
   - "Bật “Cho phép đặt báo thức và lời nhắc”" · `BodyMediumMedium` · `Text/Primary`
   - "3" · `Number26` · `Primary/Main`
   - "Quay lại app" · `BodyMediumMedium` · `Text/Primary`
-- **Button/Primary** `16,650 · 328×54` · bo 18
+- **Button/Primary** `16,650 · 328×54` · bo 16
   - icon `gear-six` 22 dp
   - "Mở cài đặt" · `BodyLargeBold` · `Ink/On primary`
-- **Button/Text** `156,712 · 49×48` · → 9.9 Chuông chánh niệm
+- **Button/Text** `156,712 · 48×48` · → 9.9 Chuông chánh niệm
   - "Để sau" · `BodyMediumBold` · `Text/Muted`
 <!-- /auto -->
 
@@ -872,11 +885,11 @@ Màn đẩy (chỉ Android, chỉ khi app cần xin quyền báo thức chính x
 Thông báo của máy, không phải màn của app. Tiêu đề "Chuông chánh niệm · 10:30", nội dung "Dừng lại một chút, thở ba hơi thật chậm.", một nút "Tắt hôm nay". Âm thanh là tiếng chuông đã chọn (âm thanh của thông báo: Android mỗi tiếng chuông một kênh, vì sau khi tạo kênh thì không đổi được âm thanh của kênh ([Android, Create and manage notification channels](https://developer.android.com/develop/ui/views/notifications/channels)); iOS tệp âm thanh < 30 giây, tech-design mục 10). Chạm thông báo → `LaunchTarget.MindfulnessBell` (`[Main(PRACTICE), MindfulnessBell]`, shared-architecture mục 2.3). "Tắt hôm nay" chạy không cần mở app (receiver / action của thông báo) → `skipUntil`, đặt lại lịch chuông.
 
 <!-- auto:layout 9.11 -->
-- "6:30" · `LabelLargeSemiBold` · `Ink/On primary`
-- "10:30" · `System` · `Ink/On primary`
-- "Thứ Ba, 8 tháng 12" · `System` · `Ink/On primary` @0.9
-- **Link** "Hoa Đăng · 10:30 Chuông chánh niệm · 10:30 Dừng lại một chút, t…" `16,230 · 328×125` · nhãn "Mở chuông chánh niệm", → 9.9 Chuông chánh niệm
-  - **Notification** `16,230 · 328×125` · bo 24
+- "6:30" · `LabelLargeSemiBold` · `#FFFFFF` (cố định)
+- "10:30" · `System` · `#FFFFFF` (cố định)
+- "Thứ Ba, 8 tháng 12" · `System` · `#FFFFFF` (cố định) @0.9
+- **Link** "Hoa Đăng · 10:30 Chuông chánh niệm · 10:30 Dừng lại một chút, t…" `16,230 · 328×128` · nhãn "Mở chuông chánh niệm", → 9.9 Chuông chánh niệm
+  - **Notification** `16,230 · 328×128` · bo 24
     - **AppMark** `32,244 · 20×20` · bo 5
     - "Hoa Đăng · 10:30" · `System` · `#4A505C` (cố định)
     - "Chuông chánh niệm · 10:30" · `System` · `#171A20` (cố định)

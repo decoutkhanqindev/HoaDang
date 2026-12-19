@@ -62,13 +62,13 @@
 - **Button** `295,156 · 40×48` · nhãn "Tháng sau"
   - icon `caret-right` 22 dp
 - "Tháng 10 và 11 âm lịch, năm Bính Ngọ" · `LabelLarge` · `Text/Muted`
-- "T2" · `Number14` · `Text/Muted`
-- "T3" · `Number14` · `Text/Muted`
-- "T4" · `Number14` · `Text/Muted`
-- "T5" · `Number14` · `Text/Muted`
-- "T6" · `Number14` · `Text/Muted`
-- "T7" · `Number14` · `Text/Muted`
-- "CN" · `Number14` · `Accent/Red`
+- "T2" · `LabelLargeBold` · `Text/Muted`
+- "T3" · `LabelLargeBold` · `Text/Muted`
+- "T4" · `LabelLargeBold` · `Text/Muted`
+- "T5" · `LabelLargeBold` · `Text/Muted`
+- "T6" · `LabelLargeBold` · `Text/Muted`
+- "T7" · `LabelLargeBold` · `Text/Muted`
+- "CN" · `LabelLargeBold` · `Accent/Red`
 - "30" · `Number23` · `Text/Muted`
 - "22" · `LabelMediumMedium` · `Text/Muted`
 - "1" · `Number23` · `Text/Primary`
@@ -101,7 +101,7 @@
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,385 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Text/Primary`
   - "8" · `LabelMediumMedium` · `Text/Muted`
 - "17" · `Number23` · `Text/Primary`
@@ -146,14 +146,14 @@
   - icon `hd-festival` 12 dp
 - "Ngày giỗ" · `LabelLarge` · `Text/Muted`
 - "Nghỉ lễ" · `LabelLarge` · `Text/Muted`
-- **Stub** `12,652 · 336×88` · nhãn "30 tháng 10 âm · Bính Thìn", bo 16, → 2.5 Chi tiết ngày
+- **Stub** `12,652 · 336×90` · nhãn "30 tháng 10 âm · Bính Thìn", bo 16, → 2.5 Chi tiết ngày
   - "THỨ BA" · `LabelMediumBold` · `Primary/Main`
   - "8" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "30 tháng 10 âm · Bính Thìn" · `BodyLargeBold` · `Text/Primary`
   - "Mai là mùng 1 tháng 11" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `12,750 · 336×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `12,752 · 336×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -161,17 +161,17 @@
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -245,12 +245,12 @@
 | Tháng trước | Button | 40×48 (mở rộng vùng chạm lên 48) | trong màn |
 | Tháng sau | Button | 40×48 (mở rộng vùng chạm lên 48) | trong màn |
 | Ngày 16/12 | Link | 44×56 (mở rộng vùng chạm lên 48) | → 3.2 Lịch · ngày có giỗ |
-| 30 tháng 10 âm · Bính Thìn | Stub | 336×88 | → 2.5 Chi tiết ngày |
-| Giỗ bà nội · còn 8 ngày | Stub | 336×88 | → 4.7 Trang ngày giỗ |
-| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
-| Lịch | Link | 86×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| 30 tháng 10 âm · Bính Thìn | Stub | 336×90 | → 2.5 Chi tiết ngày |
+| Giỗ bà nội · còn 8 ngày | Stub | 336×90 | → 4.7 Trang ngày giỗ |
+| Hôm nay | Link | 83×58 | → 2.1 Hôm nay |
+| Lịch | Link | 85×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Android / iOS.** Giống nhau; vùng vuốt lưới chừa 24 dp hai mép cho cử chỉ back.
@@ -357,13 +357,13 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - **Button** `295,156 · 40×48` · nhãn "Tháng sau"
   - icon `caret-right` 22 dp
 - "Tháng 10 và 11 âm lịch, năm Bính Ngọ" · `LabelLarge` · `Text/Muted`
-- "T2" · `Number14` · `Text/Muted`
-- "T3" · `Number14` · `Text/Muted`
-- "T4" · `Number14` · `Text/Muted`
-- "T5" · `Number14` · `Text/Muted`
-- "T6" · `Number14` · `Text/Muted`
-- "T7" · `Number14` · `Text/Muted`
-- "CN" · `Number14` · `Accent/Red`
+- "T2" · `LabelLargeBold` · `Text/Muted`
+- "T3" · `LabelLargeBold` · `Text/Muted`
+- "T4" · `LabelLargeBold` · `Text/Muted`
+- "T5" · `LabelLargeBold` · `Text/Muted`
+- "T6" · `LabelLargeBold` · `Text/Muted`
+- "T7" · `LabelLargeBold` · `Text/Muted`
+- "CN" · `LabelLargeBold` · `Accent/Red`
 - "30" · `Number23` · `Text/Muted`
 - "22" · `LabelMediumMedium` · `Text/Muted`
 - "1" · `Number23` · `Text/Primary`
@@ -396,7 +396,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,385 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Primary/Deep`
   - "8" · `LabelMediumMedium` · `Primary/Deep`
 - "17" · `Number23` · `Text/Primary`
@@ -441,33 +441,34 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - icon `hd-festival` 12 dp
 - "Ngày giỗ" · `LabelLarge` · `Text/Muted`
 - "Nghỉ lễ" · `LabelLarge` · `Text/Muted`
-- **Stub** `12,652 · 336×88` · nhãn "8 tháng 11 âm · Giáp Tý", bo 16, → 2.5 Chi tiết ngày
+- **Stub** `12,652 · 336×90` · nhãn "8 tháng 11 âm · Giáp Tý", bo 16, → 2.5 Chi tiết ngày
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "16" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "8 tháng 11 âm · Giáp Tý" · `BodyLargeBold` · `Text/Primary`
   - "Còn 8 ngày · tiết Đại tuyết" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **MemorialCard** `12,750 · 336×87` · nhãn "Ngày giỗ Bà nội", bo 18, → 4.7 Trang ngày giỗ
-  - **Portrait/Default** `25,764 · 44×59`
+- **MemorialCard** `12,752 · 336×87` · nhãn "Ngày giỗ Bà nội", bo 18, → 4.7 Trang ngày giỗ
+  - **Portrait/Default** `25,766 · 44×59`
+    - icon `hd-lantern` 33 dp
   - "Bà nội" · `TitleLarge` · `Text/Primary`
   - "8/11 âm · Thứ Tư 16/12" · `BodyMediumSemiBold` · `Text/Body`
   - "Giỗ thường · năm thứ 28" · `LabelLarge` · `Text/Muted`
-  - **Seal** `277,765 · 58×58` · bo 12
+  - **Seal** `277,767 · 58×58` · bo 12
     - "8" · `Number26` · `Accent/Red deep`
     - "ngày nữa" · `LabelSmallBold` · `Accent/Red deep`
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -552,13 +553,13 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - **Button** `295,156 · 40×48` · nhãn "Tháng sau"
   - icon `caret-right` 22 dp
 - "Tháng 10 và 11 âm lịch, năm Bính Ngọ" · `LabelLarge` · `Text/Muted`
-- "T2" · `Number14` · `Text/Muted`
-- "T3" · `Number14` · `Text/Muted`
-- "T4" · `Number14` · `Text/Muted`
-- "T5" · `Number14` · `Text/Muted`
-- "T6" · `Number14` · `Text/Muted`
-- "T7" · `Number14` · `Text/Muted`
-- "CN" · `Number14` · `Accent/Red`
+- "T2" · `LabelLargeBold` · `Text/Muted`
+- "T3" · `LabelLargeBold` · `Text/Muted`
+- "T4" · `LabelLargeBold` · `Text/Muted`
+- "T5" · `LabelLargeBold` · `Text/Muted`
+- "T6" · `LabelLargeBold` · `Text/Muted`
+- "T7" · `LabelLargeBold` · `Text/Muted`
+- "CN" · `LabelLargeBold` · `Accent/Red`
 - "30" · `Number23` · `Text/Muted`
 - "22" · `LabelMediumMedium` · `Text/Muted`
 - "1" · `Number23` · `Text/Primary`
@@ -591,7 +592,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 - "6" · `LabelMediumMedium` · `Text/Muted`
 - "15" · `Number23` · `Text/Primary`
 - "7" · `LabelMediumMedium` · `Text/Muted`
-- **Link** "16 8" `110,384 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
+- **Link** "16 8" `110,385 · 44×56` · nhãn "Ngày 16/12", bo 14, → 3.2 Lịch · ngày có giỗ
   - "16" · `Number23` · `Text/Primary`
   - "8" · `LabelMediumMedium` · `Text/Muted`
 - "17" · `Number23` · `Text/Primary`
@@ -636,14 +637,14 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - icon `hd-festival` 12 dp
 - "Ngày giỗ" · `LabelLarge` · `Text/Muted`
 - "Nghỉ lễ" · `LabelLarge` · `Text/Muted`
-- **Stub** `12,652 · 336×88` · nhãn "30 tháng 10 âm · Bính Thìn", bo 16, → 2.5 Chi tiết ngày
+- **Stub** `12,652 · 336×90` · nhãn "30 tháng 10 âm · Bính Thìn", bo 16, → 2.5 Chi tiết ngày
   - "THỨ BA" · `LabelMediumBold` · `Primary/Main`
   - "8" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "30 tháng 10 âm · Bính Thìn" · `BodyLargeBold` · `Text/Primary`
   - "Mai là mùng 1 tháng 11" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `12,750 · 336×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `12,752 · 336×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -651,21 +652,21 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,370 · 360×430` · bo 28
   - "Chọn tháng, năm" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,398 · 38×48` · → 3.1 Lịch tháng
+  - **Button/Text** `306,398 · 37×48` · → 3.1 Lịch tháng
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Wheel** `17,460 · 326×220`
     - "Tháng 10" · `BodySmallMedium` · `Text/Muted`
@@ -677,7 +678,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
     - "2027" · `BodyLargeMedium` · `Text/Muted`
     - "2028" · `BodySmallMedium` · `Text/Muted`
   - "Tháng 12/2026 ứng với tháng 10 và 11 âm lịch, năm Bính Ngọ." · `BodySmall` · `Text/Muted`
-  - **Button/Text** `123,740 · 114×48` · → 3.1 Lịch tháng
+  - **Button/Text** `122,740 · 115×48` · → 3.1 Lịch tháng
     - icon `calendar-check` 18 dp
     - "Về tháng này" · `BodyMediumBold` · `Primary/Main`
 <!-- /auto -->
@@ -751,7 +752,7 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
   - **Link** "Âm → Dương" `183,95 · 156×40` · → 3.5 Đổi ngày âm → dương
     - "Âm → Dương" · `BodyLargeMedium` · `Text/Muted`
 - **Glass** `16,148 · 328×274` · bo 20
-  - "NGÀY DƯƠNG LỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+  - "NGÀY DƯƠNG LỊCH" · `LabelMediumBold` · `Gold/Text`
   - **Wheel** `31,187 · 298×220`
     - "14" · `BodySmallMedium` · `Text/Muted`
     - "15" · `BodyLargeMedium` · `Text/Muted`
@@ -766,20 +767,20 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
     - "2026" · `BodyXLargeBold` · `Text/Primary`
     - "2027" · `BodyLargeMedium` · `Text/Muted`
     - "2028" · `BodySmallMedium` · `Text/Muted`
-- **Glass** `16,452 · 328×168` · bo 20
-  - "ÂM LỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+- **Glass** `16,452 · 328×171` · bo 20
+  - "ÂM LỊCH" · `LabelMediumBold` · `Gold/Text`
   - "8 tháng 11" · `DisplayMedium` · `Accent/Red deep`
   - "năm Bính Ngọ · Thứ Tư" · `BodyLargeSemiBold` · `Text/Body`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
   - "Giáp Tý" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
   - "Canh Tý" · `BodyLargeBold` · `Text/Primary`
-- **Button/Primary** `16,710 · 328×54` · bo 18, → 4.4 Thêm ngày giỗ
+- **Button/Primary** `16,710 · 328×54` · bo 16, → 4.4 Thêm ngày giỗ
   - icon `hd-portrait` 22 dp
   - "Tạo ngày giỗ vào ngày này" · `BodyLargeBold` · `Ink/On primary`
-- **Button/Secondary** `16,774 · 328×54` · bo 18, → 4.8 Thêm sự kiện
+- **Button/Secondary** `16,774 · 328×54` · bo 16, → 4.8 Thêm sự kiện
   - icon `calendar-plus` 22 dp
-  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Main`
+  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 **Ghi chú bố cục.** Màn đẩy, cuộn dọc (khung 860 ở bản vẽ); thanh trên ghim. `AppSegmentedTabs` "Dương → Âm / Âm → Dương"; thẻ nhập: nhãn "NGÀY DƯƠNG LỊCH", `AppDateWheel` ba cột ngày (1–31) / tháng ("Tháng 1" … "Tháng 12") / năm (1900–2100); thẻ kết quả: "ÂM LỊCH", ngày âm (`lunarDateText`, "8 tháng 11", thêm "nhuận" khi là tháng nhuận), dòng "năm Bính Ngọ · Thứ Tư", hai ô can chi NGÀY / THÁNG (năm đã nằm trong dòng trên); hai nút cuối nội dung, không ghim: "Tạo ngày giỗ vào ngày này" (`AppPrimaryButton`, icon `hd-portrait`), "Tạo sự kiện" (`AppSecondaryButton`, icon `calendar-plus`). Kiểu chữ, màu theo khối tự trích.
@@ -875,8 +876,8 @@ Cùng `DateConverterScreen`, hướng Âm → Dương. Khác 3.4:
   - **Link** "Dương → Âm" `21,95 · 156×40` · → 3.4 Đổi ngày dương → âm
     - "Dương → Âm" · `BodyLargeMedium` · `Text/Muted`
   - "Âm → Dương" · `BodyLargeBold` · `Primary/Deep`
-- **Glass** `16,148 · 328×336` · bo 20
-  - "NGÀY ÂM LỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+- **Glass** `16,148 · 328×355` · bo 20
+  - "NGÀY ÂM LỊCH" · `LabelMediumBold` · `Gold/Text`
   - **Wheel** `31,187 · 298×220`
     - "13" · `BodySmallMedium` · `Text/Muted`
     - "14" · `BodyLargeMedium` · `Text/Muted`
@@ -893,21 +894,21 @@ Cùng `DateConverterScreen`, hướng Âm → Dương. Khác 3.4:
     - "Kỷ Dậu 2029" · `BodySmallMedium` · `Text/Muted`
   - "Tháng nhuận" · `BodyLargeSemiBold` · `Text/Muted`
   - "Năm Đinh Mùi không có tháng nhuận" · `BodySmall` · `Text/Muted`
-  - **Switch/Off** `277,433 · 52×32` · nhãn "Tháng nhuận", tắt, bo 16
-- **Glass** `16,524 · 328×165` · bo 20
-  - "DƯƠNG LỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+  - **Switch/Off** `277,442 · 52×32` · nhãn "Tháng nhuận", tắt, bo 16
+- **Glass** `16,524 · 328×168` · bo 20
+  - "DƯƠNG LỊCH" · `LabelMediumBold` · `Gold/Text`
   - "20 tháng 2, 2027" · `DisplayMedium` · `Primary/Deep`
   - "Thứ Bảy · rằm tháng Giêng" · `BodyLargeSemiBold` · `Text/Body`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
   - "Canh Ngọ" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
   - "Nhâm Dần" · `BodyLargeBold` · `Text/Primary`
-- **Button/Primary** `16,710 · 328×54` · bo 18, → 4.4 Thêm ngày giỗ
+- **Button/Primary** `16,710 · 328×54` · bo 16, → 4.4 Thêm ngày giỗ
   - icon `hd-portrait` 22 dp
   - "Tạo ngày giỗ vào ngày này" · `BodyLargeBold` · `Ink/On primary`
-- **Button/Secondary** `16,774 · 328×54` · bo 18, → 4.8 Thêm sự kiện
+- **Button/Secondary** `16,774 · 328×54` · bo 16, → 4.8 Thêm sự kiện
   - icon `calendar-plus` 22 dp
-  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Main`
+  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 <!-- auto:strings 3.5 -->
@@ -973,7 +974,7 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
     - "Dương → Âm" · `BodyLargeMedium` · `Text/Muted`
   - "Âm → Dương" · `BodyLargeBold` · `Primary/Deep`
 - **Glass** `16,148 · 328×336` · bo 20
-  - "NGÀY ÂM LỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+  - "NGÀY ÂM LỊCH" · `LabelMediumBold` · `Gold/Text`
   - **Wheel** `31,187 · 298×220`
     - "28" · `BodySmallMedium` · `Text/Muted`
     - "29" · `BodyLargeMedium` · `Text/Muted`
@@ -996,12 +997,12 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
   - **Button/Text** `33,660 · 166×48` · → 3.5 Đổi ngày âm → dương
     - "Chọn 29 tháng Chạp" · `BodyMediumBold` · `Primary/Main`
     - icon `caret-right` 18 dp
-- **Button/Primary** `16,710 · 328×54` · bo 18
+- **Button/Primary** `16,710 · 328×54` · bo 16
   - icon `hd-portrait` 22 dp
   - "Tạo ngày giỗ vào ngày này" · `BodyLargeBold` · `Ink/On primary`
-- **Button/Secondary** `16,774 · 328×54` · bo 18
+- **Button/Secondary** `16,774 · 328×54` · bo 16
   - icon `calendar-plus` 22 dp
-  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Main`
+  - "Tạo sự kiện" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 <!-- auto:strings 3.6 -->
@@ -1064,25 +1065,25 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
 - icon `info` 18 dp
 - "Ngày nghỉ theo Bộ luật Lao động; lịch nghỉ Tết cụ thể theo thôn…" · `BodySmall` · `Text/Muted`
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- "THÁNG 1 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 1 · 2027" · `LabelMediumBold` · `Gold/Text`
 - "T6" · `LabelSmallBold` · `Text/Muted`
 - "1" · `Number26` · `Primary/Deep`
 - "Tết Dương lịch" · `BodyLargeBold` · `Text/Primary`
 - "còn 24 ngày" · `BodySmall` · `Text/Muted`
-- **Badge** "Nghỉ lễ" `266,244 · 63×26` · bo 10
+- **Badge** "Nghỉ lễ" `265,244 · 64×26` · bo 10
 - **Link** "T7 30 Tết ông Công ông Táo 23 tháng Chạp âm · còn 53 ngày" `31,290 · 298×64` · nhãn "Tết ông Công ông Táo", → 5.2 Trang dịp lễ
   - "T7" · `LabelSmallBold` · `Text/Muted`
   - "30" · `Number26` · `Primary/Deep`
   - "Tết ông Công ông Táo" · `BodyLargeBold` · `Text/Primary`
   - "23 tháng Chạp âm · còn 53 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 2 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 2 · 2027" · `LabelMediumBold` · `Gold/Text`
 - **Link** "T7 6 Tết Nguyên Đán Mùng 1 tháng Giêng âm · Nghỉ 5 ngày · còn 6…" `31,396 · 298×99` · nhãn "Tết Nguyên Đán", → 5.2 Trang dịp lễ
   - "T7" · `LabelSmallBold` · `Text/Muted`
   - "6" · `Number26` · `Primary/Deep`
   - "Tết Nguyên Đán" · `BodyLargeBold` · `Text/Primary`
   - "Mùng 1 tháng Giêng âm · Nghỉ 5 ngày · còn 60 ngày" · `BodySmall` · `Text/Muted`
-  - **Badge** "Nghỉ lễ" `236,432 · 63×26` · bo 10
+  - **Badge** "Nghỉ lễ" `235,432 · 64×26` · bo 10
   - icon `caret-right` 18 dp
 - **Link** "T7 20 Tết Nguyên Tiêu 15 tháng Giêng âm · còn 74 ngày" `31,495 · 298×64` · nhãn "Tết Nguyên Tiêu", → 5.2 Trang dịp lễ
   - "T7" · `LabelSmallBold` · `Text/Muted`
@@ -1090,7 +1091,7 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
   - "Tết Nguyên Tiêu" · `BodyLargeBold` · `Text/Primary`
   - "15 tháng Giêng âm · còn 74 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 4 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 4 · 2027" · `LabelMediumBold` · `Gold/Text`
 - **Link** "T2 5 Thanh minh, tảo mộ Tiết Thanh minh · còn 118 ngày" `31,601 · 298×65` · nhãn "Thanh minh, tảo mộ", → 5.2 Trang dịp lễ
   - "T2" · `LabelSmallBold` · `Text/Muted`
   - "5" · `Number26` · `Primary/Deep`
@@ -1108,60 +1109,60 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
   - "16" · `Number26` · `Primary/Deep`
   - "Giỗ Tổ Hùng Vương" · `BodyLargeBold` · `Text/Primary`
   - "10 tháng 3 âm · còn 129 ngày" · `BodySmall` · `Text/Muted`
-  - **Badge** "Nghỉ lễ" `236,768 · 63×26` · bo 10
+  - **Badge** "Nghỉ lễ" `235,768 · 64×26` · bo 10
   - icon `caret-right` 18 dp
 - "T6" · `LabelSmallBold` · `Text/Muted`
 - "30" · `Number26` · `Primary/Deep`
 - "Ngày Chiến thắng" · `BodyLargeBold` · `Text/Primary`
 - "còn 143 ngày" · `BodySmall` · `Text/Muted`
-- **Badge** "Nghỉ lễ" `266,851 · 63×26` · bo 10
-- "THÁNG 5 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- **Badge** "Nghỉ lễ" `265,851 · 64×26` · bo 10
+- "THÁNG 5 · 2027" · `LabelMediumBold` · `Gold/Text`
 - "T7" · `LabelSmallBold` · `Text/Muted`
 - "1" · `Number26` · `Primary/Deep`
 - "Ngày Quốc tế Lao động" · `BodyLargeBold` · `Text/Primary`
 - "còn 144 ngày" · `BodySmall` · `Text/Muted`
-- **Badge** "Nghỉ lễ" `266,966 · 63×26` · bo 10
+- **Badge** "Nghỉ lễ" `265,966 · 64×26` · bo 10
 - **Link** "T5 20 Lễ Phật Đản 15 tháng 4 âm · còn 163 ngày" `31,1020 · 298×64` · nhãn "Lễ Phật Đản", → 5.2 Trang dịp lễ
   - "T5" · `LabelSmallBold` · `Text/Muted`
   - "20" · `Number26` · `Primary/Deep`
   - "Lễ Phật Đản" · `BodyLargeBold` · `Text/Primary`
   - "15 tháng 4 âm · còn 163 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 6 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 6 · 2027" · `LabelMediumBold` · `Gold/Text`
 - **Link** "T4 9 Tết Đoan Ngọ 5 tháng 5 âm · còn 183 ngày" `31,1126 · 298×64` · nhãn "Tết Đoan Ngọ", → 5.2 Trang dịp lễ
   - "T4" · `LabelSmallBold` · `Text/Muted`
   - "9" · `Number26` · `Primary/Deep`
   - "Tết Đoan Ngọ" · `BodyLargeBold` · `Text/Primary`
   - "5 tháng 5 âm · còn 183 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 8 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 8 · 2027" · `LabelMediumBold` · `Gold/Text`
 - **Link** "T2 16 Lễ Vu Lan 15 tháng 7 âm · còn 251 ngày" `31,1232 · 298×64` · nhãn "Lễ Vu Lan", → 5.2 Trang dịp lễ
   - "T2" · `LabelSmallBold` · `Text/Muted`
   - "16" · `Number26` · `Primary/Deep`
   - "Lễ Vu Lan" · `BodyLargeBold` · `Text/Primary`
   - "15 tháng 7 âm · còn 251 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 9 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
+- "THÁNG 9 · 2027" · `LabelMediumBold` · `Gold/Text`
 - "T5" · `LabelSmallBold` · `Text/Muted`
 - "2" · `Number26` · `Primary/Deep`
 - "Quốc khánh" · `BodyLargeBold` · `Text/Primary`
 - "Nghỉ 2 ngày · còn 268 ngày" · `BodySmall` · `Text/Muted`
-- **Badge** "Nghỉ lễ" `266,1357 · 63×26` · bo 10
-- **Link** "T4 15 Tết Trung Thu 15 tháng 8 âm · còn 281 ngày" `31,1403 · 298×64` · nhãn "Tết Trung Thu", → 5.2 Trang dịp lễ
+- **Badge** "Nghỉ lễ" `265,1365 · 64×26` · bo 10
+- **Link** "T4 15 Tết Trung Thu 15 tháng 8 âm · còn 281 ngày" `31,1418 · 298×64` · nhãn "Tết Trung Thu", → 5.2 Trang dịp lễ
   - "T4" · `LabelSmallBold` · `Text/Muted`
   - "15" · `Number26` · `Primary/Deep`
   - "Tết Trung Thu" · `BodyLargeBold` · `Text/Primary`
   - "15 tháng 8 âm · còn 281 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- "THÁNG 11 · 2027" · `LabelMediumSemiBold` · `Text/Muted`
-- **Link** "CN 7 Tết Hạ Nguyên 10 tháng 10 âm · còn 334 ngày" `31,1509 · 298×64` · nhãn "Tết Hạ Nguyên", → 5.2 Trang dịp lễ
+- "THÁNG 11 · 2027" · `LabelMediumBold` · `Gold/Text`
+- **Link** "CN 7 Tết Hạ Nguyên 10 tháng 10 âm · còn 334 ngày" `31,1524 · 298×64` · nhãn "Tết Hạ Nguyên", → 5.2 Trang dịp lễ
   - "CN" · `LabelSmallBold` · `Accent/Red`
   - "7" · `Number26` · `Primary/Deep`
   - "Tết Hạ Nguyên" · `BodyLargeBold` · `Text/Primary`
   - "10 tháng 10 âm · còn 334 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 18 dp
-- **Glass** `16,1590 · 328×52` · bo 20
-  - **Fold** `31,1591 · 298×50`
+- **Glass** `16,1605 · 328×52` · bo 20
+  - **Fold** `31,1606 · 298×50`
     - "Đã qua trong năm 2026" · `BodyLargeBold` · `Text/Primary`
     - "11 ngày lễ, mờ đi trong danh sách" · `BodySmall` · `Text/Muted`
     - icon `caret-down` 20 dp

@@ -1,6 +1,6 @@
 {
- "app": "Hoa Đăng: lịch âm, Lễ Việt, tu tập (Lịch bloc xanh đỏ, kính mờ, hoa sen sau kính)",
- "generated": "build_handoff.py từ figma-reskin/x-spiritual, 2026-12-09",
+ "app": "Hoa Đăng: lịch âm, Lễ Việt, tu tập (Sen giấy dó, men ngọc, vàng kim)",
+ "generated": "build_handoff.py từ figma-reskin/x-spiritual-v2, 2026-12-19",
  "how_to_read": "actions = các link có thật trong thiết kế (nút/vùng bấm → màn đích). Điều hướng phải làm đúng các cạnh này. Những bước không có màn riêng (ads, hộp thoại hệ thống, camera chụp) ghi ở ads / system_steps.",
  "start": {
   "first_launch": "1.1 -> 1.2",

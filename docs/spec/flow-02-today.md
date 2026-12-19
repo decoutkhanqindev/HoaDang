@@ -53,53 +53,53 @@ Ngày mẫu trong bản vẽ: Thứ Ba 08/12/2026 = 30/10 Bính Ngọ (shared-ca
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
-- **DayLeaf** `16,86 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,138 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,86 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,140 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,146 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,274 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,276 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,461 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,466 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,461 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,466 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,461 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,466 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,556 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,556 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,640 · 328×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `16,640 · 328×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -107,27 +107,27 @@ Ngày mẫu trong bản vẽ: Thứ Ba 08/12/2026 = 30/10 Bính Ngọ (shared-ca
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - "Tu tập hôm nay" · `TitleLarge` · `Text/Primary`
-- **TieTag** `16,772 · 104×86` · bo 14, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **TieTag** `16,772 · 104×89` · bo 16, → 7.2 Gõ mõ
+  - icon `hd-mo` 40 dp
   - "Gõ mõ" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `128,772 · 104×86` · bo 14, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **TieTag** `128,772 · 104×89` · bo 16, → 8.1 Tủ kinh
+  - icon `hd-sutra` 40 dp
   - "Tụng kinh" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **TieTag** `240,772 · 104×89` · bo 16, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 40 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -200,17 +200,17 @@ Quy tắc "Sắp tới" (PRD 6.4, tối đa 3 thẻ, sắp theo ngày, cùng ng�
 | Cài đặt | IconButton | 48×48 | → 10.1 Cài đặt |
 | Chọn ngày khác | Link | 150×132 | → 2.4 Chọn ngày |
 | Hôm qua | Button/Text | 86×48 | → 2.3 Hôm nay · ngày khác |
-| Chi tiết ngày | Button/Text | 88×48 | → 2.5 Chi tiết ngày |
+| Chi tiết ngày | Button/Text | 92×48 | → 2.5 Chi tiết ngày |
 | Ngày mai | Button/Text | 88×48 | → 2.3 Hôm nay · ngày khác |
-| Mai là mùng 1 tháng 11 | Stub | 328×88 | → 5.8 Văn khấn mùng 1 |
-| Giỗ bà nội · còn 8 ngày | Stub | 328×88 | → 4.7 Trang ngày giỗ |
-| Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
-| Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
-| Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Mai là mùng 1 tháng 11 | Stub | 328×90 | → 5.8 Văn khấn mùng 1 |
+| Giỗ bà nội · còn 8 ngày | Stub | 328×90 | → 4.7 Trang ngày giỗ |
+| Gõ mõ | TieTag | 104×89 | → 7.2 Gõ mõ |
+| Tụng kinh | TieTag | 104×89 | → 8.1 Tủ kinh |
+| Thiền | TieTag | 104×89 | → 9.1 Thiền · chuẩn bị |
+| Hôm nay | Link | 85×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Chuyển động.** Vào màn từ 1.x: hoa sen trôi, phần tử vào theo trình tự (`motion.stagger` 80 ms, tối đa 5 bậc); đổi tab: mờ chéo (motion-spec mục 10). Vuốt đổi ngày `motion.enter`. Bản giảm: đổi ngày bằng mờ chéo 150 ms (motion-spec mục 4).
@@ -311,42 +311,42 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
 - Hiện "Tu tập hôm nay" (3 thẻ treo) và "Câu mỗi ngày" (thẻ kính: dấu nháy đỏ, lời `ReadingMedium`, nguồn `BodySmallSemiBold`, nút chia sẻ 48).
 
 <!-- auto:layout 2.2 -->
-- **DayLeaf** `16,-262 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,-210 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,-262 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,-208 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,-202 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,-74 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,-72 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,113 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,118 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,113 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,118 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,113 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,118 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
@@ -357,14 +357,14 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,222 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,222 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,306 · 328×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `16,306 · 328×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -372,14 +372,14 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - "Tu tập hôm nay" · `TitleLarge` · `Text/Primary`
-- **TieTag** `16,438 · 104×86` · bo 14, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **TieTag** `16,438 · 104×89` · bo 16, → 7.2 Gõ mõ
+  - icon `hd-mo` 40 dp
   - "Gõ mõ" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `128,438 · 104×86` · bo 14, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **TieTag** `128,438 · 104×89` · bo 16, → 8.1 Tủ kinh
+  - icon `hd-sutra` 40 dp
   - "Tụng kinh" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `240,438 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **TieTag** `240,438 · 104×89` · bo 16, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 40 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
 - "Câu mỗi ngày" · `TitleLarge` · `Text/Primary`
 - **Glass** `16,582 · 328×212` · bo 20
@@ -388,17 +388,17 @@ Cùng `TodayScreen`, trạng thái đã cuộn. Chỉ khác 2.1:
   - **IconButton** `277,727 · 48×48` · nhãn "Chia sẻ câu này", bo 24, → 2.7 Chia sẻ câu mỗi ngày
     - icon `share-network` 22 dp
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -492,73 +492,73 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
   - "23 tháng 12" · `HeadlineLarge` · `Text/Primary`
-  - **Chip/Off** `172,37 · 88×38` · bo 14, → 2.1 Hôm nay
+  - **Chip/Off** `170,37 · 90×38` · bo 14, → 2.1 Hôm nay
     - "Hôm nay" · `BodySmallMedium` · `Text/Body`
   - **IconButton** `260,32 · 48×48` · nhãn "Chia sẻ tờ lịch", bo 24, → 2.6 Chia sẻ tờ lịch
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
-- **DayLeaf** `16,86 · 328×424` · bo 18
-  - "THỨ TƯ" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "23" `27,138 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,86 · 328×429` · bo 18
+  - "THỨ TƯ" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "23" `27,140 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "23" · `Number150` · `Primary/Deep`
   - **Seal** `231,146 · 96×96` · bo 12
     - "NGÀY RẰM" · `LabelSmallBold` · `Accent/Red deep`
     - "15" · `Number44` · `Accent/Red deep`
     - "tháng 11" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Tân Mùi" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Canh Tý" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đông chí" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,274 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Ink/On primary`
-    - "Thìn" · `Number14` · `Text/Body`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Text/Body`
-    - "Tuất" · `Number14` · `Ink/On primary`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Tân Mùi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Canh Tý" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đông chí" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,276 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Mão, Tỵ, Thân, Tuất, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Ink/On primary`
+    - "Thìn" · `LabelLargeBold` · `Text/Body`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Text/Body`
+    - "Tuất" · `LabelLargeBold` · `Ink/On primary`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,461 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,466 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,461 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,466 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,461 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,466 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "Ngày này" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,556 · 328×92` · nhãn "Rằm tháng 11 · còn 15 ngày", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,556 · 328×90` · nhãn "Rằm tháng 11 · còn 15 ngày", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "23" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Rằm tháng 11 · còn 15 ngày" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn rằm · cúng gia tiên" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Button/Secondary** `16,642 · 328×50` · bo 18, → 4.8 Thêm sự kiện
+- **Button/Secondary** `16,642 · 328×50` · bo 16, → 4.8 Thêm sự kiện
   - icon `calendar-plus` 22 dp
-  - "Tạo sự kiện ngày này" · `BodyLargeBold` · `Primary/Main`
+  - "Tạo sự kiện ngày này" · `BodyLargeBold` · `Primary/Deep`
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -630,53 +630,53 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
-- **DayLeaf** `16,86 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,138 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,86 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,140 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,146 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,274 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,276 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,461 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,466 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,461 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,466 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,461 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,466 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,556 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,556 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,640 · 328×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `16,640 · 328×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -684,27 +684,27 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - "Tu tập hôm nay" · `TitleLarge` · `Text/Primary`
-- **TieTag** `16,772 · 104×86` · bo 14, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **TieTag** `16,772 · 104×89` · bo 16, → 7.2 Gõ mõ
+  - icon `hd-mo` 40 dp
   - "Gõ mõ" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `128,772 · 104×86` · bo 14, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **TieTag** `128,772 · 104×89` · bo 16, → 8.1 Tủ kinh
+  - icon `hd-sutra` 40 dp
   - "Tụng kinh" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **TieTag** `240,772 · 104×89` · bo 16, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 40 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,150 · 360×650` · bo 28
   - "Chọn ngày" · `HeadlineSmall` · `Text/Primary`
@@ -720,13 +720,13 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
     - icon `caret-left` 22 dp
   - **Button** `303,296 · 40×44` · nhãn "Tháng sau"
     - icon `caret-right` 22 dp
-  - "T2" · `Number14` · `Text/Muted`
-  - "T3" · `Number14` · `Text/Muted`
-  - "T4" · `Number14` · `Text/Muted`
-  - "T5" · `Number14` · `Text/Muted`
-  - "T6" · `Number14` · `Text/Muted`
-  - "T7" · `Number14` · `Text/Muted`
-  - "CN" · `Number14` · `Accent/Red`
+  - "T2" · `LabelLargeBold` · `Text/Muted`
+  - "T3" · `LabelLargeBold` · `Text/Muted`
+  - "T4" · `LabelLargeBold` · `Text/Muted`
+  - "T5" · `LabelLargeBold` · `Text/Muted`
+  - "T6" · `LabelLargeBold` · `Text/Muted`
+  - "T7" · `LabelLargeBold` · `Text/Muted`
+  - "CN" · `LabelLargeBold` · `Accent/Red`
   - "30" · `Number20` · `Text/Muted`
   - "22" · `LabelSmallMedium` · `Text/Muted`
   - "1" · `Number20` · `Text/Primary`
@@ -799,7 +799,7 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "26" · `LabelSmallMedium` · `Text/Muted`
   - icon `calendar-check` 22 dp
   - "Thứ Tư, 23/12/2026 · rằm tháng 11, Bính Ngọ" · `BodyMediumSemiBold` · `Text/Primary`
-  - **Button/Primary** `17,722 · 326×54` · bo 18, → 2.3 Hôm nay · ngày khác
+  - **Button/Primary** `17,723 · 326×54` · bo 16, → 2.3 Hôm nay · ngày khác
     - "Xem ngày này" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -833,17 +833,17 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 | Cài đặt | IconButton | 48×48 | → 10.1 Cài đặt |
 | Chọn ngày khác | Link | 150×132 | → 2.4 Chọn ngày |
 | Hôm qua | Button/Text | 86×48 | → 2.3 Hôm nay · ngày khác |
-| Chi tiết ngày | Button/Text | 88×48 | → 2.5 Chi tiết ngày |
+| Chi tiết ngày | Button/Text | 92×48 | → 2.5 Chi tiết ngày |
 | Ngày mai | Button/Text | 88×48 | → 2.3 Hôm nay · ngày khác |
-| Mai là mùng 1 tháng 11 | Stub | 328×88 | → 5.8 Văn khấn mùng 1 |
-| Giỗ bà nội · còn 8 ngày | Stub | 328×88 | → 4.7 Trang ngày giỗ |
-| Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
-| Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
-| Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Mai là mùng 1 tháng 11 | Stub | 328×90 | → 5.8 Văn khấn mùng 1 |
+| Giỗ bà nội · còn 8 ngày | Stub | 328×90 | → 4.7 Trang ngày giỗ |
+| Gõ mõ | TieTag | 104×89 | → 7.2 Gõ mõ |
+| Tụng kinh | TieTag | 104×89 | → 8.1 Tủ kinh |
+| Thiền | TieTag | 104×89 | → 9.1 Thiền · chuẩn bị |
+| Hôm nay | Link | 85×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 | Hôm nay | Button/Text | 63×48 | → 2.1 Hôm nay |
 | Theo âm lịch | Link | 156×40 (mở rộng vùng chạm lên 48) | → 4.5 Chọn ngày âm |
 | Tháng trước | Button | 40×44 (mở rộng vùng chạm lên 48) | trong màn |
@@ -948,35 +948,35 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "Chi tiết ngày" · `HeadlineSmall` · `Text/Primary`
   - **IconButton** `308,32 · 48×48` · nhãn "Chia sẻ", bo 24, → 2.6 Chia sẻ tờ lịch
     - icon `share-network` 24 dp
-- **Glass** `16,90 · 328×261` · bo 20
-  - "THỨ BA · HÔM NAY" · `LabelMediumSemiBold` · `Text/Muted`
+- **Glass** `16,90 · 328×267` · bo 20
+  - "THỨ BA · HÔM NAY" · `LabelMediumBold` · `Gold/Text`
   - "8 tháng 12, 2026" · `HeadlineLarge` · `Text/Primary`
   - "30 tháng 10 năm Bính Ngọ" · `TitleLarge` · `Accent/Red deep`
   - **Badge** "Ngày hoàng đạo · Tư Mệnh" `33,198 · 195×30` · bo 10
-  - **Badge** "Trực Định" `236,198 · 87×30` · bo 10
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
+  - **Badge** "Trực Định" `236,198 · 92×30` · bo 10
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
   - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
   - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "NĂM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "NĂM" · `LabelMediumBold` · `Gold/Text`
   - "Bính Ngọ" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
   - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-- **Glass** `16,365 · 328×264` · bo 20
+- **Glass** `16,371 · 328×282` · bo 20
   - "Giờ hoàng đạo" · `TitleLarge` · `Text/Primary`
-  - **LotusDial** `33,429 · 140×140` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number12` · `Text/Body`
-    - "Sửu" · `Number12` · `Text/Body`
-    - "Dần" · `Number12` · `Ink/On primary`
-    - "Mão" · `Number12` · `Text/Body`
-    - "Thìn" · `Number12` · `Ink/On primary`
-    - "Tỵ" · `Number12` · `Ink/On primary`
-    - "Ngọ" · `Number12` · `Text/Body`
-    - "Mùi" · `Number12` · `Text/Body`
-    - "Thân" · `Number12` · `Ink/On primary`
-    - "Dậu" · `Number12` · `Ink/On primary`
-    - "Tuất" · `Number12` · `Text/Body`
-    - "Hợi" · `Number12` · `Ink/On primary`
+  - **LotusDial** `33,444 · 140×140` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelSmallBold` · `Text/Body`
+    - "Sửu" · `LabelSmallBold` · `Text/Body`
+    - "Dần" · `LabelSmallBold` · `Ink/On primary`
+    - "Mão" · `LabelSmallBold` · `Text/Body`
+    - "Thìn" · `LabelSmallBold` · `Ink/On primary`
+    - "Tỵ" · `LabelSmallBold` · `Ink/On primary`
+    - "Ngọ" · `LabelSmallBold` · `Text/Body`
+    - "Mùi" · `LabelSmallBold` · `Text/Body`
+    - "Thân" · `LabelSmallBold` · `Ink/On primary`
+    - "Dậu" · `LabelSmallBold` · `Ink/On primary`
+    - "Tuất" · `LabelSmallBold` · `Text/Body`
+    - "Hợi" · `LabelSmallBold` · `Ink/On primary`
   - "Dần" · `BodyLargeBold` · `Primary/Deep`
   - "3–5 giờ" · `BodySmall` · `Text/Body`
   - "Thìn" · `BodyLargeBold` · `Primary/Deep`
@@ -990,7 +990,7 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "Hợi" · `BodyLargeBold` · `Primary/Deep`
   - "21–23 giờ" · `BodySmall` · `Text/Body`
   - "Viền đỏ là giờ đang tới: giờ Mão, 5–7 giờ sáng." · `BodySmall` · `Text/Muted`
-- **Glass** `16,643 · 328×274` · bo 20
+- **Glass** `16,667 · 328×274` · bo 20
   - "Nên làm" · `TitleLarge` · `Text/Primary`
   - icon `check` 18 dp
   - "Cầu an, lễ chùa" · `BodyLarge` · `Text/Primary`
@@ -1003,23 +1003,23 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "Kiện tụng" · `BodyLarge` · `Text/Primary`
   - icon `x` 18 dp
   - "Đi xa" · `BodyLarge` · `Text/Primary`
-- **Glass** `16,931 · 328×185` · bo 20
+- **Glass** `16,955 · 328×185` · bo 20
   - "Sao tốt, sao xấu" · `TitleLarge` · `Text/Primary`
-  - "SAO TỐT" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Badge** "Thiên hỷ" `33,1005 · 81×30` · bo 10
-  - **Badge** "Sinh khí" `122,1005 · 77×30` · bo 10
-  - **Badge** "Phúc sinh" `207,1005 · 89×30` · bo 10
-  - "SAO XẤU" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Badge** "Thiên cương" `33,1069 · 106×30` · bo 10
-  - **Badge** "Hoang vu" `147,1069 · 87×30` · bo 10
-- **Glass** `16,1130 · 328×89` · bo 20
+  - "SAO TỐT" · `LabelMediumBold` · `Gold/Text`
+  - **Badge** "Thiên hỷ" `33,1029 · 83×30` · bo 10
+  - **Badge** "Sinh khí" `124,1029 · 80×30` · bo 10
+  - **Badge** "Phúc sinh" `212,1029 · 90×30` · bo 10
+  - "SAO XẤU" · `LabelMediumBold` · `Gold/Text`
+  - **Badge** "Thiên cương" `33,1093 · 106×30` · bo 10
+  - **Badge** "Hoang vu" `147,1093 · 87×30` · bo 10
+- **Glass** `16,1154 · 328×89` · bo 20
   - "Tuổi xung với ngày" · `TitleLarge` · `Text/Primary`
   - "Nhâm Tuất, Canh Tuất" · `BodyLargeSemiBold` · `Text/Primary`
 - icon `info` 18 dp
 - "Nội dung mang tính tham khảo, theo sách lịch vạn sự cổ truyền." · `BodySmall` · `Text/Muted`
-- **Button/Secondary** `16,1291 · 328×54` · bo 18, → 4.8 Thêm sự kiện
+- **Button/Secondary** `16,1315 · 328×54` · bo 16, → 4.8 Thêm sự kiện
   - icon `calendar-plus` 22 dp
-  - "Tạo sự kiện ngày này" · `BodyLargeBold` · `Primary/Main`
+  - "Tạo sự kiện ngày này" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 **Ghi chú bố cục.** Màn cuộn (khung 360×1540 ở bản vẽ). Thẻ đầu: thứ · "HÔM NAY" (chỉ khi là hôm nay), ngày dương `HeadlineLarge`, ngày âm, nhãn "Ngày hoàng đạo · Tư Mệnh", "Trực Định"; lưới 2×2 NGÀY / THÁNG / NĂM / TIẾT KHÍ; thẻ "Giờ hoàng đạo" (vòng 150 + danh sách 6 giờ kèm khung giờ + câu giải thích viền đỏ); "Nên làm"; "Nên tránh"; "Sao tốt, sao xấu"; "Tuổi xung với ngày"; dòng tham khảo; nút "Tạo sự kiện ngày này". Hoa sen nền ở (292, 690) và (-140, 1010), không sau danh sách giờ.
@@ -1132,53 +1132,53 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
-- **DayLeaf** `16,86 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,138 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,86 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,140 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,146 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,274 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,276 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,461 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,466 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,461 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,466 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,461 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,466 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,556 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,556 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,640 · 328×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `16,640 · 328×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -1186,70 +1186,70 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - "Tu tập hôm nay" · `TitleLarge` · `Text/Primary`
-- **TieTag** `16,772 · 104×86` · bo 14, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **TieTag** `16,772 · 104×89` · bo 16, → 7.2 Gõ mõ
+  - icon `hd-mo` 40 dp
   - "Gõ mõ" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `128,772 · 104×86` · bo 14, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **TieTag** `128,772 · 104×89` · bo 16, → 8.1 Tủ kinh
+  - icon `hd-sutra` 40 dp
   - "Tụng kinh" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `240,772 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **TieTag** `240,772 · 104×89` · bo 16, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 40 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,280 · 360×520` · bo 28
   - "Chia sẻ tờ lịch" · `HeadlineSmall` · `Text/Primary`
   - **Button/Text** `305,308 · 38×48` · → 2.1 Hôm nay
     - "Đóng" · `BodyMediumBold` · `Primary/Main`
-  - **DayLeaf** `62,380 · 236×263` · bo 18
-    - "THỨ BA" · `Number16` · `Ink/On primary`
-    - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-    - **Link** "8" `70,417 · 108×95` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+  - **DayLeaf** `62,380 · 236×266` · bo 18
+    - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+    - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+    - **Link** "8" `70,419 · 108×95` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
       - "8" · `Number150` · `Primary/Deep`
     - **Seal** `217,423 · 69×69` · bo 12
       - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
       - "30" · `Number44` · `Accent/Red deep`
       - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
     - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-    - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-    - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-    - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-    - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-    - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-    - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-    - **LotusDial** `172,515 · 115×115` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-      - "Tý" · `Number14` · `Text/Body`
-      - "Sửu" · `Number14` · `Text/Body`
-      - "Dần" · `Number14` · `Ink/On primary`
-      - "Mão" · `Number14` · `Text/Body`
-      - "Thìn" · `Number14` · `Ink/On primary`
-      - "Tỵ" · `Number14` · `Ink/On primary`
-      - "Ngọ" · `Number14` · `Text/Body`
-      - "Mùi" · `Number14` · `Text/Body`
-      - "Thân" · `Number14` · `Ink/On primary`
-      - "Dậu" · `Number14` · `Ink/On primary`
-      - "Tuất" · `Number14` · `Text/Body`
-      - "Hợi" · `Number14` · `Ink/On primary`
+    - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+    - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+    - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+    - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+    - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+    - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+    - **LotusDial** `172,517 · 115×115` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+      - "Tý" · `LabelLargeBold` · `Text/Body`
+      - "Sửu" · `LabelLargeBold` · `Text/Body`
+      - "Dần" · `LabelLargeBold` · `Ink/On primary`
+      - "Mão" · `LabelLargeBold` · `Text/Body`
+      - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+      - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+      - "Ngọ" · `LabelLargeBold` · `Text/Body`
+      - "Mùi" · `LabelLargeBold` · `Text/Body`
+      - "Thân" · `LabelLargeBold` · `Ink/On primary`
+      - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+      - "Tuất" · `LabelLargeBold` · `Text/Body`
+      - "Hợi" · `LabelLargeBold` · `Ink/On primary`
     - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
   - **AppMark** `141,672 · 18×18` · bo 4
   - "Hoa Đăng" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Button/Primary** `17,718 · 158×54` · bo 18
+  - **Button/Primary** `17,718 · 158×54` · bo 16
     - icon `share-network` 22 dp
     - "Chia sẻ" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,718 · 158×54` · bo 18
+  - **Button/Secondary** `185,718 · 158×54` · bo 16
     - icon `download-simple` 22 dp
-    - "Lưu ảnh" · `BodyLargeBold` · `Primary/Main`
+    - "Lưu ảnh" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 **Ghi chú.** Ảnh xem trước 268×336 (tỉ lệ 4:5): `DayLeaf` thu 0,72, hai hoa sen, dấu app + "Hoa Đăng" ở đáy. Ảnh xuất 1080×1350 px (cùng tỉ lệ) vẽ bằng `GraphicsLayer` của Compose rồi mã hoá PNG ở nền tảng; ảnh theo giao diện đang dùng (sáng / tối).
@@ -1269,17 +1269,17 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 | Cài đặt | IconButton | 48×48 | → 10.1 Cài đặt |
 | Chọn ngày khác | Link | 150×132 | → 2.4 Chọn ngày |
 | Hôm qua | Button/Text | 86×48 | → 2.3 Hôm nay · ngày khác |
-| Chi tiết ngày | Button/Text | 88×48 | → 2.5 Chi tiết ngày |
+| Chi tiết ngày | Button/Text | 92×48 | → 2.5 Chi tiết ngày |
 | Ngày mai | Button/Text | 88×48 | → 2.3 Hôm nay · ngày khác |
-| Mai là mùng 1 tháng 11 | Stub | 328×88 | → 5.8 Văn khấn mùng 1 |
-| Giỗ bà nội · còn 8 ngày | Stub | 328×88 | → 4.7 Trang ngày giỗ |
-| Gõ mõ | TieTag | 104×86 | → 7.2 Gõ mõ |
-| Tụng kinh | TieTag | 104×86 | → 8.1 Tủ kinh |
-| Thiền | TieTag | 104×86 | → 9.1 Thiền · chuẩn bị |
-| Hôm nay | Link | 86×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Mai là mùng 1 tháng 11 | Stub | 328×90 | → 5.8 Văn khấn mùng 1 |
+| Giỗ bà nội · còn 8 ngày | Stub | 328×90 | → 4.7 Trang ngày giỗ |
+| Gõ mõ | TieTag | 104×89 | → 7.2 Gõ mõ |
+| Tụng kinh | TieTag | 104×89 | → 8.1 Tủ kinh |
+| Thiền | TieTag | 104×89 | → 9.1 Thiền · chuẩn bị |
+| Hôm nay | Link | 85×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 | Đóng | Button/Text | 38×48 (mở rộng vùng chạm lên 48) | → 2.1 Hôm nay |
 | Chọn ngày khác | Link | 108×95 | → 2.4 Chọn ngày |
 | Chia sẻ | Button/Primary | 158×54 | trong màn |
@@ -1354,42 +1354,42 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedium` 17, nguồn, dòng ngày "Thứ Ba, 8/12/2026 · 30 tháng 10 âm", dấu app. `text` chia sẻ kèm = lời + " — " + nguồn.
 
 <!-- auto:layout 2.7 -->
-- **DayLeaf** `16,-262 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,-210 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,-262 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,-208 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,-202 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,-74 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,-72 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,113 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,118 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,113 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,118 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,113 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,118 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
@@ -1400,14 +1400,14 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,222 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,222 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
   - "Mai là mùng 1 tháng 11" · `BodyLargeBold` · `Text/Primary`
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,306 · 328×88` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
+- **Stub** `16,306 · 328×90` · nhãn "Giỗ bà nội · còn 8 ngày", bo 16, → 4.7 Trang ngày giỗ
   - "THỨ TƯ" · `LabelMediumBold` · `Accent/Red deep`
   - "16" · `Number44` · `Accent/Red`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -1415,14 +1415,14 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
   - "8 tháng 11 âm · giỗ thường" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - "Tu tập hôm nay" · `TitleLarge` · `Text/Primary`
-- **TieTag** `16,438 · 104×86` · bo 14, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **TieTag** `16,438 · 104×89` · bo 16, → 7.2 Gõ mõ
+  - icon `hd-mo` 40 dp
   - "Gõ mõ" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `128,438 · 104×86` · bo 14, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **TieTag** `128,438 · 104×89` · bo 16, → 8.1 Tủ kinh
+  - icon `hd-sutra` 40 dp
   - "Tụng kinh" · `BodyMediumBold` · `Text/Primary`
-- **TieTag** `240,438 · 104×86` · bo 14, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **TieTag** `240,438 · 104×89` · bo 16, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 40 dp
   - "Thiền" · `BodyMediumBold` · `Text/Primary`
 - "Câu mỗi ngày" · `TitleLarge` · `Text/Primary`
 - **Glass** `16,582 · 328×212` · bo 20
@@ -1431,17 +1431,17 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
   - **IconButton** `277,727 · 48×48` · nhãn "Chia sẻ câu này", bo 24, → 2.7 Chia sẻ câu mỗi ngày
     - icon `share-network` 22 dp
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,296 · 360×504` · bo 28
   - "Chia sẻ câu mỗi ngày" · `HeadlineSmall` · `Text/Primary`
@@ -1452,12 +1452,12 @@ Như 2.6, nội dung ảnh là thẻ câu: dấu nháy đỏ, lời `ReadingMedi
   - "Thứ Ba, 8/12/2026 · 30 tháng 10 âm" · `LabelLargeSemiBold` · `Primary/Deep`
   - **AppMark** `141,672 · 18×18` · bo 4
   - "Hoa Đăng" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Button/Primary** `17,718 · 158×54` · bo 18
+  - **Button/Primary** `17,718 · 158×54` · bo 16
     - icon `share-network` 22 dp
     - "Chia sẻ" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,718 · 158×54` · bo 18
+  - **Button/Secondary** `185,718 · 158×54` · bo 16
     - icon `download-simple` 22 dp
-    - "Lưu ảnh" · `BodyLargeBold` · `Primary/Main`
+    - "Lưu ảnh" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 <!-- auto:strings 2.7 -->
@@ -1561,42 +1561,42 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
     - icon `share-network` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt", bo 24, → 10.1 Cài đặt
     - icon `gear-six` 24 dp
-- **DayLeaf** `16,86 · 328×424` · bo 18
-  - "THỨ BA" · `Number16` · `Ink/On primary`
-  - "THÁNG 12 · 2026" · `Number16` · `Ink/On primary`
-  - **Link** "8" `27,138 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
+- **DayLeaf** `16,86 · 328×429` · bo 18
+  - "THỨ BA" · `BodySmallBold` · `Ink/On primary`
+  - "THÁNG 12 · 2026" · `BodySmallBold` · `Ink/On primary`
+  - **Link** "8" `27,140 · 150×132` · nhãn "Chọn ngày khác", → 2.4 Chọn ngày
     - "8" · `Number150` · `Primary/Deep`
   - **Seal** `231,146 · 96×96` · bo 12
     - "ÂM LỊCH" · `LabelSmallBold` · `Accent/Red deep`
     - "30" · `Number44` · `Accent/Red deep`
     - "tháng 10" · `LabelLargeBold` · `Accent/Red deep`
   - "năm Bính Ngọ" · `BodySmallSemiBold` · `Text/Muted`
-  - "NGÀY" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Bính Thìn" · `BodyLargeBold` · `Text/Primary`
-  - "THÁNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Kỷ Hợi" · `BodyLargeBold` · `Text/Primary`
-  - "TIẾT KHÍ" · `LabelMediumSemiBold` · `Text/Muted`
-  - "Đại tuyết" · `BodyLargeBold` · `Text/Primary`
-  - **LotusDial** `169,274 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
-    - "Tý" · `Number14` · `Text/Body`
-    - "Sửu" · `Number14` · `Text/Body`
-    - "Dần" · `Number14` · `Ink/On primary`
-    - "Mão" · `Number14` · `Text/Body`
-    - "Thìn" · `Number14` · `Ink/On primary`
-    - "Tỵ" · `Number14` · `Ink/On primary`
-    - "Ngọ" · `Number14` · `Text/Body`
-    - "Mùi" · `Number14` · `Text/Body`
-    - "Thân" · `Number14` · `Ink/On primary`
-    - "Dậu" · `Number14` · `Ink/On primary`
-    - "Tuất" · `Number14` · `Text/Body`
-    - "Hợi" · `Number14` · `Ink/On primary`
+  - "NGÀY" · `LabelMediumBold` · `Gold/Text`
+  - "Bính Thìn" · `BodyLargeSemiBold` · `Text/Primary`
+  - "THÁNG" · `LabelMediumBold` · `Gold/Text`
+  - "Kỷ Hợi" · `BodyLargeSemiBold` · `Text/Primary`
+  - "TIẾT KHÍ" · `LabelMediumBold` · `Gold/Text`
+  - "Đại tuyết" · `BodyLargeSemiBold` · `Text/Primary`
+  - **LotusDial** `169,276 · 160×160` · nhãn "Giờ hoàng đạo: Dần, Thìn, Tỵ, Thân, Dậu, Hợi"
+    - "Tý" · `LabelLargeBold` · `Text/Body`
+    - "Sửu" · `LabelLargeBold` · `Text/Body`
+    - "Dần" · `LabelLargeBold` · `Ink/On primary`
+    - "Mão" · `LabelLargeBold` · `Text/Body`
+    - "Thìn" · `LabelLargeBold` · `Ink/On primary`
+    - "Tỵ" · `LabelLargeBold` · `Ink/On primary`
+    - "Ngọ" · `LabelLargeBold` · `Text/Body`
+    - "Mùi" · `LabelLargeBold` · `Text/Body`
+    - "Thân" · `LabelLargeBold` · `Ink/On primary`
+    - "Dậu" · `LabelLargeBold` · `Ink/On primary`
+    - "Tuất" · `LabelLargeBold` · `Text/Body`
+    - "Hợi" · `LabelLargeBold` · `Ink/On primary`
   - "Giờ hoàng đạo" · `LabelLargeBold` · `Primary/Main`
-  - **Button/Text** `27,461 · 86×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `27,466 · 86×48` · → 2.3 Hôm nay · ngày khác
     - icon `caret-left` 18 dp
     - "Hôm qua" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Text** `135,461 · 88×48` · → 2.5 Chi tiết ngày
+  - **Button/Text** `133,466 · 92×48` · → 2.5 Chi tiết ngày
     - "Chi tiết ngày" · `BodyMediumBold` · `Primary/Main`
-  - **Button/Text** `245,461 · 88×48` · → 2.3 Hôm nay · ngày khác
+  - **Button/Text** `245,466 · 88×48` · → 2.3 Hôm nay · ngày khác
     - "Ngày mai" · `BodyMediumBold` · `Text/Muted`
     - icon `caret-right` 18 dp
 - "Sắp tới" · `TitleLarge` · `Text/Primary`
@@ -1606,9 +1606,9 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
   - "Bật để được báo từ chiều hôm trước, kèm văn khấn của ngày đó." · `BodySmall` · `Text/Muted`
   - **Button/Text** `161,645 · 20×48` · → 2.1 Hôm nay
     - "Ẩn" · `BodyMediumBold` · `Text/Muted`
-  - **Button/Primary** `195,647 · 132×44` · bo 18
+  - **Button/Primary** `195,647 · 132×44` · bo 16
     - "Bật nhắc" · `BodyLargeBold` · `Ink/On primary`
-- **Stub** `16,700 · 328×88` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
+- **Stub** `16,700 · 328×90` · nhãn "Mai là mùng 1 tháng 11", bo 16, → 5.8 Văn khấn mùng 1
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "9" · `Number44` · `Primary/Main`
   - "tháng 12" · `LabelMediumSemiBold` · `Text/Body`
@@ -1616,17 +1616,17 @@ Quay lại app sau khi mở cài đặt của máy: kiểm lại quyền ở `Li
   - "Văn khấn mùng 1 · nhắc 18:00" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - **BottomNav/Hôm nay** `0,717 · 360×58`
-  - **Link** "Hôm nay" `12,717 · 86×58` · nhãn "Hôm nay", bo 19, → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `13,717 · 85×58` · nhãn "Hôm nay", bo 18, → 2.1 Hôm nay
+    - icon `hd-today` 32 dp
     - "Hôm nay" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lịch" `100,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `101,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 

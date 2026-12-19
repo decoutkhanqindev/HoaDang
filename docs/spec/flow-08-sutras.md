@@ -45,23 +45,24 @@
 - "Đang đọc dở" · `TitleLarge` · `Text/Primary`
 - **Group** `16,197 · 328×66` · bo 20
   - **Row** `33,200 · 294×60` · nhãn "Kinh A Di Đà", → 6.7 Màn đọc · tiếp tục
-    - icon `bookmark-simple` 24 dp
+    - **Medal** `33,214 · 32×32` · bo 50%
+      - icon `bookmark-simple` 17 dp
     - "Kinh A Di Đà" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đang đọc phần 5/7" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
 - "Yêu thích" · `TitleLarge` · `Text/Primary`
-- **Chip/Off** `16,316 · 148×40` · bo 14, → 8.3 Trang bài kinh
+- **Chip/Off** `16,316 · 155×40` · bo 14, → 8.3 Trang bài kinh
   - "Bát Nhã Tâm Kinh" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `172,316 · 101×40` · bo 14, → 8.3 Trang bài kinh
+- **Chip/Off** `179,316 · 103×40` · bo 14, → 8.3 Trang bài kinh
   - "Chú Đại Bi" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `16,364 · 114×40` · bo 14, → 8.3 Trang bài kinh
+- **Chip/Off** `16,364 · 118×40` · bo 14, → 8.3 Trang bài kinh
   - "Kinh A Di Đà" · `BodyMediumMedium` · `Text/Body`
 - "Danh mục" · `TitleLarge` · `Text/Primary`
-- **Link** "Kinh nhật tụng 9 bài · tụng hằng ngày" `16,457 · 159×124` · nhãn "Kinh nhật tụng", bo 18, → 8.2 Danh sách kinh
+- **Link** "Kinh nhật tụng 9 bài · tụng hằng ngày" `16,457 · 160×133` · nhãn "Kinh nhật tụng", bo 18, → 8.2 Danh sách kinh
   - icon `hd-sutra` 28 dp
   - "Kinh nhật tụng" · `TitleLarge` · `Text/Primary`
   - "9 bài · tụng hằng ngày" · `LabelLarge` · `Text/Muted`
-- **Link** "Chú 5 bài · Đại Bi, Dược Sư…" `185,457 · 159×124` · nhãn "Chú", bo 18, → 8.2 Danh sách kinh
+- **Link** "Chú 5 bài · Đại Bi, Dược Sư…" `186,457 · 158×133` · nhãn "Chú", bo 18, → 8.2 Danh sách kinh
   - icon `hd-scroll` 28 dp
   - "Chú" · `TitleLarge` · `Text/Primary`
   - "5 bài · Đại Bi, Dược Sư…" · `LabelLarge` · `Text/Muted`
@@ -90,11 +91,11 @@
 | Quay lại | IconButton | 48×48 | → 7.1 Tu tập |
 | Tìm kinh, chú | Search | 328×52 | → 8.4 Tìm kinh |
 | Kinh A Di Đà | Row | 294×60 | → 6.7 Màn đọc · tiếp tục |
-| Bát Nhã Tâm Kinh | Chip/Off | 148×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
-| Chú Đại Bi | Chip/Off | 101×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
-| Kinh A Di Đà | Chip/Off | 114×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
-| Kinh nhật tụng | Link | 159×124 | → 8.2 Danh sách kinh |
-| Chú | Link | 159×124 | → 8.2 Danh sách kinh |
+| Bát Nhã Tâm Kinh | Chip/Off | 155×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
+| Chú Đại Bi | Chip/Off | 103×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
+| Kinh A Di Đà | Chip/Off | 118×40 (mở rộng vùng chạm lên 48) | → 8.3 Trang bài kinh |
+| Kinh nhật tụng | Link | 160×133 | → 8.2 Danh sách kinh |
+| Chú | Link | 158×133 | → 8.2 Danh sách kinh |
 <!-- /auto -->
 
 <!-- auto:strings 8.1 -->
@@ -118,9 +119,9 @@
 
 <!-- auto:a11y 8.1 -->
 - Nhãn trình đọc màn hình: Quay lại (nút); Tìm kinh, chú (nút); Kinh A Di Đà (nút); Bát Nhã Tâm Kinh (nút); Chú Đại Bi (nút); Kinh A Di Đà (nút); Kinh nhật tụng (nút); Chú (nút).
-- "Bát Nhã Tâm Kinh" 148×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Chú Đại Bi" 101×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Kinh A Di Đà" 114×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Bát Nhã Tâm Kinh" 155×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Chú Đại Bi" 103×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Kinh A Di Đà" 118×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
 
@@ -244,22 +245,25 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
   - **IconButton** `308,32 · 48×48` · nhãn "Chia sẻ", bo 24
     - icon `share-network` 24 dp
 - **Glass** `16,84 · 328×208` · bo 20
-  - "KINH NHẬT TỤNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "KINH NHẬT TỤNG" · `LabelMediumBold` · `Gold/Text`
   - "Kinh A Di Đà" · `HeadlineLarge` · `Text/Primary`
   - "Nghi thức tụng đầy đủ · 7 phần · khoảng 25 phút" · `BodyMediumSemiBold` · `Text/Muted`
   - "Kinh kể về cõi Cực Lạc và hạnh nguyện của Đức Phật A Di Đà; thư…" · `BodyMedium` · `Text/Body` · nội dung từ gói (chữ mẫu)
-- "NGUỒN BẢN DỊCH" · `LabelMediumSemiBold` · `Text/Muted`
+- "NGUỒN BẢN DỊCH" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,330 · 328×174` · bo 20
   - **Row** `33,333 · 294×56`
-    - icon `user` 24 dp
+    - **Medal** `33,345 · 32×32` · bo 50%
+      - icon `user` 17 dp
     - "Người dịch" · `BodyLargeSemiBold` · `Text/Primary`
     - "[tên người dịch]" · `BodyMediumMedium` · `Text/Muted`
   - **Row** `33,389 · 294×56`
-    - icon `shield-check` 24 dp
+    - **Medal** `33,401 · 32×32` · bo 50%
+      - icon `shield-check` 17 dp
     - "Người duyệt" · `BodyLargeSemiBold` · `Text/Primary`
     - "[tên người duyệt]" · `BodyMediumMedium` · `Text/Muted`
   - **Row** `33,445 · 294×56`
-    - icon `info` 24 dp
+    - **Medal** `33,457 · 32×32` · bo 50%
+      - icon `info` 17 dp
     - "Bản nội dung" · `BodyLargeSemiBold` · `Text/Primary`
     - "1.0.3 · 01/12/2026" · `BodyMediumMedium` · `Text/Muted`
 - **Glass** `16,518 · 328×261` · bo 20
@@ -278,7 +282,7 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
   - "Vãng sanh thần chú" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
   - "7" · `Number16` · `Text/Muted`
   - "Hồi hướng" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
-- **Button/Primary** `16,795 · 328×54` · bo 18, → 6.1 Màn đọc
+- **Button/Primary** `16,795 · 328×54` · bo 16, → 6.1 Màn đọc
   - icon `book-open-text` 22 dp
   - "Đọc" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
@@ -343,21 +347,21 @@ Như 5.5 (luồng 5): ‹ + `AppSearchField` (bàn phím mở sẵn), dòng "2 b
 
 <!-- auto:layout 8.4 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **IconButton** `4,34 · 48×48` · nhãn "Quay lại", bo 24, → 8.1 Tủ kinh
+- **IconButton** `4,34 · 45×48` · nhãn "Quay lại", bo 24, → 8.1 Tủ kinh
   - icon `caret-left` 24 dp
-- **Search** `54,32 · 290×52` · bo 26
+- **Search** `51,32 · 293×52` · bo 26
   - icon `magnifying-glass` 22 dp
   - **Button** `297,38 · 40×40` · nhãn "Xoá chữ đã nhập"
     - icon `x` 18 dp
 - "2 bài · gõ không dấu cũng tìm được" · `BodySmall` · `Text/Muted`
 - **Group** `16,132 · 328×127` · bo 20
   - **Row** `33,135 · 294×61` · nhãn "Chú Đại Bi", → 8.3 Trang bài kinh
-    - icon `hd-scroll` 24 dp
+    - icon `hd-scroll` 32 dp
     - "Chú Đại Bi" · `BodyLargeBold` · `Primary/Deep`
     - "Chú · 84 câu · 6 phút" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,196 · 294×60` · nhãn "Nghi thức trì Chú Đại Bi", → 8.3 Trang bài kinh
-    - icon `hd-sutra` 24 dp
+    - icon `hd-sutra` 32 dp
     - "Nghi thức trì Chú Đại Bi" · `BodyLargeSemiBold` · `Text/Primary`
     - "Kinh nhật tụng · 15 phút" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
@@ -375,6 +379,7 @@ Như 5.5 (luồng 5): ‹ + `AppSearchField` (bàn phím mở sẵn), dòng "2 b
 
 <!-- auto:a11y 8.4 -->
 - Nhãn trình đọc màn hình: Quay lại (nút); Xoá chữ đã nhập (nút); Chú Đại Bi (nút); Nghi thức trì Chú Đại Bi (nút).
+- "Quay lại" 45×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Xoá chữ đã nhập" 40×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->

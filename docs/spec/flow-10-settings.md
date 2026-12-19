@@ -36,52 +36,57 @@
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 2.1 Hôm nay
     - icon `caret-left` 24 dp
   - "Cài đặt" · `HeadlineSmall` · `Text/Primary`
-- "ỨNG DỤNG" · `LabelMediumSemiBold` · `Text/Muted`
+- "ỨNG DỤNG" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,116 · 328×188` · bo 20
   - **Row** `33,119 · 294×61` · nhãn "Hiển thị", → 10.2 Hiển thị
-    - icon `text-aa` 24 dp
+    - **Medal** `33,133 · 32×32` · bo 50%
+      - icon `text-aa` 17 dp
     - "Hiển thị" · `BodyLargeSemiBold` · `Text/Primary`
-    - "Cỡ chữ Lớn · giao diện theo máy" · `BodySmall` · `Text/Muted`
+    - "Cỡ chữ Lớn" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,180 · 294×61` · nhãn "Thông báo", → 10.3 Cài đặt thông báo
-    - icon `bell-ringing` 24 dp
+    - icon `hd-bell` 32 dp
     - "Thông báo" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mùng 1, rằm, dịp lễ, giỗ, chuông" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,241 · 294×60` · nhãn "Widget", → 11.1 Cài đặt widget
-    - icon `calendar-blank` 24 dp
+    - icon `hd-today` 32 dp
     - "Widget" · `BodyLargeSemiBold` · `Text/Primary`
     - "Ngày ngang đang dùng" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- "ĐIỀN SẴN VÀO VĂN KHẤN" · `LabelMediumSemiBold` · `Text/Muted`
+- "ĐIỀN SẴN VÀO VĂN KHẤN" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,346 · 328×66` · bo 20
   - **Row** `33,349 · 294×60` · nhãn "Thông tin tín chủ", → 10.5 Thông tin tín chủ
-    - icon `user` 24 dp
+    - **Medal** `33,363 · 32×32` · bo 50%
+      - icon `user` 17 dp
     - "Thông tin tín chủ" · `BodyLargeSemiBold` · `Text/Primary`
     - "Nguyễn Văn An" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- "DỮ LIỆU" · `LabelMediumSemiBold` · `Text/Muted`
+- "DỮ LIỆU" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,454 · 328×127` · bo 20
   - **Row** `33,457 · 294×61` · nhãn "Sao lưu và khôi phục", → 10.6 Sao lưu và khôi phục
-    - icon `download-simple` 24 dp
+    - **Medal** `33,471 · 32×32` · bo 50%
+      - icon `download-simple` 17 dp
     - "Sao lưu và khôi phục" · `BodyLargeSemiBold` · `Text/Primary`
     - "Xuất file lần cuối 01/12/2026" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,518 · 294×60` · nhãn "Nội dung", → 10.8 Nội dung
-    - icon `book-open-text` 24 dp
+    - icon `hd-sutra` 32 dp
     - "Nội dung" · `BodyLargeSemiBold` · `Text/Primary`
     - "Bản 1.0.3 · 01/12/2026" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- "HỖ TRỢ" · `LabelMediumSemiBold` · `Text/Muted`
+- "HỖ TRỢ" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,623 · 328×62` · bo 20
   - **Row** `33,626 · 294×56` · nhãn "Giới thiệu, góp ý", → 10.9 Giới thiệu
-    - icon `info` 24 dp
+    - **Medal** `33,638 · 32×32` · bo 50%
+      - icon `info` 17 dp
     - "Giới thiệu, góp ý" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
-- "QUYỀN RIÊNG TƯ" · `LabelMediumSemiBold` · `Text/Muted`
+- "QUYỀN RIÊNG TƯ" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,727 · 328×107` · bo 20
   - **Row** `33,730 · 294×101`
-    - icon `shield-check` 24 dp
+    - **Medal** `33,765 · 32×32` · bo 50%
+      - icon `shield-check` 17 dp
     - "Gửi dữ liệu sử dụng ẩn danh" · `BodyLargeSemiBold` · `Text/Primary`
     - "Không có tên, số điện thoại hay vị trí" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,765 · 52×32` · nhãn "Gửi dữ liệu sử dụng ẩn danh", bật, bo 16
@@ -123,7 +128,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 | `settings_cai_dat` | Cài đặt |
 | `settings_ung_dung` | ỨNG DỤNG |
 | `settings_hien_thi` | Hiển thị |
-| `settings_co_chu_lon_giao_dien_theo_may` | Cỡ chữ Lớn · giao diện theo máy |
+| `settings_co_chu_lon` | Cỡ chữ Lớn |
 | `settings_thong_bao` | Thông báo |
 | `settings_mung_n_ram_dip_le_gio_chuong` | Mùng {n}, rằm, dịp lễ, giỗ, chuông (có dữ liệu) |
 | `settings_widget` | Widget |
@@ -169,7 +174,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
     - icon `caret-left` 24 dp
   - "Hiển thị" · `HeadlineSmall` · `Text/Primary`
-- "CỠ CHỮ" · `LabelMediumSemiBold` · `Text/Muted`
+- "CỠ CHỮ" · `LabelMediumBold` · `Gold/Text`
 - "THỨ BA" · `Number14` · `Ink/On primary`
 - "12 · 2026" · `Number14` · `Ink/On primary`
 - "8" · `Number100` · `Primary/Deep`
@@ -185,24 +190,19 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - "Aa" · `DisplayLarge` · `Text/Primary`
   - "Rất lớn" · `BodyMediumMedium` · `Text/Body`
 - "Theo cỡ chữ của máy, cộng thêm mức bạn chọn." · `BodySmall` · `Text/Muted`
-- "GIAO DIỆN" · `LabelMediumSemiBold` · `Text/Muted`
-- **GlassTabs** `16,520 · 328×50` · bo 20
-  - "Sáng" · `BodyLargeMedium` · `Text/Muted`
-  - "Tối" · `BodyLargeMedium` · `Text/Muted`
-  - "Theo máy" · `BodyLargeBold` · `Primary/Deep`
-- "NỀN MÀN ĐỌC" · `LabelMediumSemiBold` · `Text/Muted`
-- **Chip/On** `16,614 · 100×40` · đang chọn, bo 14
+- "NỀN MÀN ĐỌC" · `LabelMediumBold` · `Gold/Text`
+- **Chip/On** `16,520 · 100×40` · đang chọn, bo 14
   - "Sáng" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `124,614 · 100×40` · bo 14
+- **Chip/Off** `124,520 · 100×40` · bo 14
   - "Ngà" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `232,614 · 100×40` · bo 14
+- **Chip/Off** `232,520 · 100×40` · bo 14
   - "Tối" · `BodyMediumMedium` · `Text/Body`
-- "MÀN HÔM NAY ƯU TIÊN" · `LabelMediumSemiBold` · `Text/Muted`
-- **Chip/Off** `16,698 · 94×40` · bo 14
+- "MÀN HÔM NAY ƯU TIÊN" · `LabelMediumBold` · `Gold/Text`
+- **Chip/Off** `16,604 · 98×40` · bo 14
   - "Lịch và lễ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `118,698 · 73×40` · bo 14
+- **Chip/Off** `122,604 · 77×40` · bo 14
   - "Tu tập" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `200,698 · 76×40` · đang chọn, bo 14
+- **Chip/On** `207,604 · 76×40` · đang chọn, bo 14
   - "Cả hai" · `BodyMediumBold` · `Primary/Deep`
 - "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay." · `BodySmall` · `Text/Muted`
 <!-- /auto -->
@@ -222,12 +222,10 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 | `display_settings_lon` | Lớn |
 | `display_settings_rat_lon` | Rất lớn |
 | `display_settings_theo_co_chu_cua_may_cong_them_muc` | Theo cỡ chữ của máy, cộng thêm mức bạn chọn. |
-| `display_settings_giao_dien` | GIAO DIỆN |
-| `display_settings_sang` | Sáng |
-| `display_settings_toi` | Tối |
-| `display_settings_theo_may` | Theo máy |
 | `display_settings_nen_man_doc` | NỀN MÀN ĐỌC |
+| `display_settings_sang` | Sáng |
 | `display_settings_nga` | Ngà |
+| `display_settings_toi` | Tối |
 | `display_settings_man_hom_nay_uu_tien` | MÀN HÔM NAY ƯU TIÊN |
 | `display_settings_lich_va_le` | Lịch và lễ |
 | `display_settings_tu_tap` | Tu tập |
@@ -260,46 +258,49 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 - icon `bell-ringing` 24 dp
 - "Thông báo đang tắt trong cài đặt máy" · `BodyMediumBold` · `Text/Primary`
 - "Bật lại để nhận nhắc mùng 1, rằm, giỗ." · `BodySmall` · `Text/Body`
-- **Button/Text** `261,123 · 68×48`
+- **Button/Text** `259,123 · 70×48`
   - "Mở cài đặt" · `BodySmallBold` · `Primary/Main`
-- "MÙNG 1 VÀ RẰM" · `LabelMediumSemiBold` · `Text/Muted`
+- "MÙNG 1 VÀ RẰM" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,244 · 328×180` · bo 20
   - **Row** `33,247 · 294×56`
-    - icon `hd-moon-full` 24 dp
+    - icon `hd-moon-full` 32 dp
     - "Nhắc mùng 1 và rằm" · `BodyLargeSemiBold` · `Text/Primary`
     - **Switch/On** `275,259 · 52×32` · nhãn "Nhắc mùng 1 và rằm", bật, bo 16
   - **Row** `33,303 · 294×56` · nhãn "Giờ nhắc hôm trước"
-    - icon `clock` 24 dp
+    - **Medal** `33,315 · 32×32` · bo 50%
+      - icon `clock` 17 dp
     - "Giờ nhắc hôm trước" · `BodyLargeSemiBold` · `Text/Primary`
     - "18:00" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,359 · 294×62`
-    - icon `sun-horizon` 24 dp
+    - **Medal** `33,374 · 32×32` · bo 50%
+      - icon `sun-horizon` 17 dp
     - "Thêm 6:00 sáng của ngày đó" · `BodyLargeSemiBold` · `Text/Primary`
     - **Switch/Off** `275,374 · 52×32` · nhãn "Thêm 6:00 sáng của ngày đó", tắt, bo 16
-- "DỊP LỄ" · `LabelMediumSemiBold` · `Text/Muted`
+- "DỊP LỄ" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,466 · 328×85` · bo 20
   - **Row** `33,469 · 294×79` · nhãn "Dịp lễ trong năm", → 10.4 Nhắc dịp lễ
-    - icon `hd-festival` 24 dp
+    - icon `hd-festival` 32 dp
     - "Dịp lễ trong năm" · `BodyLargeSemiBold` · `Text/Primary`
     - "8 dịp đang bật · trước 7 ngày và 1 ngày" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- "GIỖ" · `LabelMediumSemiBold` · `Text/Muted`
+- "GIỖ" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,593 · 328×85` · bo 20
   - **Row** `33,596 · 294×79`
-    - icon `hd-portrait` 24 dp
+    - icon `hd-portrait` 32 dp
     - "Nhắc ngày giỗ" · `BodyLargeSemiBold` · `Text/Primary`
     - "Từng ngày giỗ có giờ nhắc riêng" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,620 · 52×32` · nhãn "Nhắc ngày giỗ", bật, bo 16
-- "CHUÔNG CHÁNH NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+- "CHUÔNG CHÁNH NIỆM" · `LabelMediumBold` · `Gold/Text`
 - **Group** `16,720 · 328×123` · bo 20
   - **Row** `33,723 · 294×61`
-    - icon `hd-bell` 24 dp
+    - icon `hd-bell` 32 dp
     - "Chuông chánh niệm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mỗi 30 phút" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,737 · 52×32` · nhãn "Chuông chánh niệm", bật, bo 16
   - **Row** `33,784 · 294×56` · nhãn "Khung giờ"
-    - icon `clock` 24 dp
+    - **Medal** `33,796 · 32×32` · bo 50%
+      - icon `clock` 17 dp
     - "Khung giờ" · `BodyLargeSemiBold` · `Text/Primary`
     - "7:00 – 21:00" · `BodyMediumMedium` · `Text/Muted`
     - icon `caret-right` 20 dp
@@ -361,7 +362,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - "Nhắc dịp lễ" · `HeadlineSmall` · `Text/Primary`
 - **Group** `16,92 · 328×66` · bo 20
   - **Row** `33,95 · 294×60`
-    - icon `hd-festival` 24 dp
+    - icon `hd-festival` 32 dp
     - "Nhắc tất cả dịp lễ" · `BodyLargeSemiBold` · `Text/Primary`
     - "8/11 dịp đang bật" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,109 · 52×32` · nhãn "Nhắc tất cả dịp lễ", bật, bo 16
@@ -460,7 +461,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
     - icon `caret-left` 24 dp
   - "Thông tin tín chủ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 10.1 Cài đặt
+  - **Button/Text** `316,32 · 28×48` · → 10.1 Cài đặt
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Field/Text** `16,96 · 328×76`
   - "Họ và tên tín chủ" · `LabelLargeSemiBold` · `Text/Muted`
@@ -469,12 +470,12 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - "Ghi như khi khấn: số nhà, đường, phường, tỉnh" · `LabelLarge` · `Text/Muted`
 - icon `shield-check` 20 dp
 - "Chỉ lưu trên máy, không gửi đi đâu." · `BodySmallSemiBold` · `Text/Body`
-- **Glass** `16,340 · 328×118` · bo 20
-  - "XEM TRƯỚC TRONG LỜI KHẤN" · `LabelMediumSemiBold` · `Text/Muted`
+- **Glass** `16,340 · 328×148` · bo 20
+  - "XEM TRƯỚC TRONG LỜI KHẤN" · `LabelMediumBold` · `Gold/Text`
   - "Tín chủ con là , ngụ tại ." · `ReadingMedium` · `Text/Primary`
     - "Nguyễn Văn An" · `TitleLarge` · `Primary/Deep`
     - "phường Hoàn Kiếm, Hà Nội" · `TitleLarge` · `Primary/Deep`
-- **Button/Primary** `16,482 · 328×54` · bo 18, → 10.1 Cài đặt
+- **Button/Primary** `16,512 · 328×54` · bo 16, → 10.1 Cài đặt
   - "Lưu" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -526,22 +527,23 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
   - icon `shield-check` 26 dp
   - "Sao lưu của máy" · `BodyLargeBold` · `Text/Primary`
   - "Theo Sao lưu của Google." · `BodySmall` · `Text/Muted`
-- **Glass** `16,176 · 328×225` · bo 20
+- **Glass** `16,176 · 328×231` · bo 20
   - "Xuất file sao lưu" · `TitleLarge` · `Text/Primary`
   - "5 ngày giỗ, 2 sự kiện và cài đặt, trong một file .zip. Mở được …" · `BodyMedium` · `Text/Body`
-  - **Row** `33,270 · 294×56`
-    - icon `image` 24 dp
+  - **Row** `33,270 · 294×62`
+    - **Medal** `33,285 · 32×32` · bo 50%
+      - icon `image` 17 dp
     - "Kèm ảnh người đã khuất" · `BodyLargeSemiBold` · `Text/Primary`
-    - **Switch/On** `275,282 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
-  - **Button/Primary** `33,334 · 294×50` · bo 18
+    - **Switch/On** `275,285 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
+  - **Button/Primary** `33,340 · 294×50` · bo 16
     - icon `export` 22 dp
     - "Xuất file" · `BodyLargeBold` · `Ink/On primary`
-- **Glass** `16,415 · 328×169` · bo 20
+- **Glass** `16,421 · 328×169` · bo 20
   - "Khôi phục từ file" · `TitleLarge` · `Text/Primary`
   - "Dữ liệu trong file thay toàn bộ dữ liệu đang có trên máy, không…" · `BodyMedium` · `Text/Body`
-  - **Button/Secondary** `33,517 · 294×50` · bo 18, → 10.7 Khôi phục từ file
+  - **Button/Secondary** `33,523 · 294×50` · bo 16, → 10.7 Khôi phục từ file
     - icon `download-simple` 22 dp
-    - "Chọn file" · `BodyLargeBold` · `Primary/Main`
+    - "Chọn file" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 **Ghi chú bố cục và hành vi**
@@ -593,28 +595,29 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
   - icon `shield-check` 26 dp
   - "Sao lưu của máy" · `BodyLargeBold` · `Text/Primary`
   - "Theo Sao lưu của Google." · `BodySmall` · `Text/Muted`
-- **Glass** `16,176 · 328×225` · bo 20
+- **Glass** `16,176 · 328×231` · bo 20
   - "Xuất file sao lưu" · `TitleLarge` · `Text/Primary`
   - "5 ngày giỗ, 2 sự kiện và cài đặt, trong một file .zip. Mở được …" · `BodyMedium` · `Text/Body`
-  - **Row** `33,270 · 294×56`
-    - icon `image` 24 dp
+  - **Row** `33,270 · 294×62`
+    - **Medal** `33,285 · 32×32` · bo 50%
+      - icon `image` 17 dp
     - "Kèm ảnh người đã khuất" · `BodyLargeSemiBold` · `Text/Primary`
-    - **Switch/On** `275,282 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
-  - **Button/Primary** `33,334 · 294×50` · bo 18
+    - **Switch/On** `275,285 · 52×32` · nhãn "Kèm ảnh người đã khuất", bật, bo 16
+  - **Button/Primary** `33,340 · 294×50` · bo 16
     - icon `export` 22 dp
     - "Xuất file" · `BodyLargeBold` · `Ink/On primary`
-- **Glass** `16,415 · 328×169` · bo 20
+- **Glass** `16,421 · 328×169` · bo 20
   - "Khôi phục từ file" · `TitleLarge` · `Text/Primary`
   - "Dữ liệu trong file thay toàn bộ dữ liệu đang có trên máy, không…" · `BodyMedium` · `Text/Body`
-  - **Button/Secondary** `33,517 · 294×50` · bo 18, → 10.7 Khôi phục từ file
+  - **Button/Secondary** `33,523 · 294×50` · bo 16, → 10.7 Khôi phục từ file
     - icon `download-simple` 22 dp
-    - "Chọn file" · `BodyLargeBold` · `Primary/Main`
+    - "Chọn file" · `BodyLargeBold` · `Primary/Deep`
 - **ConfirmSheet** `0,488 · 360×312` · bo 28
   - "Khôi phục từ file?" · `HeadlineSmall` · `Text/Primary`
   - "File ngày 01/12/2026 có 5 ngày giỗ, 2 sự kiện. Dữ liệu đang có …" · `BodyMedium` · `Text/Body`
-  - **Button/Danger** `17,635 · 326×54` · bo 18, → 10.1 Cài đặt
+  - **Button/Danger** `17,635 · 326×54` · bo 16, → 10.1 Cài đặt
     - "Khôi phục" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Text** `166,693 · 29×48` · → 10.6 Sao lưu và khôi phục
+  - **Button/Text** `165,693 · 29×48` · → 10.6 Sao lưu và khôi phục
     - "Huỷ" · `BodyMediumBold` · `Text/Muted`
 <!-- /auto -->
 
@@ -657,34 +660,35 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
     - icon `caret-left` 24 dp
   - "Nội dung" · `HeadlineSmall` · `Text/Primary`
 - **Glass** `16,92 · 328×168` · bo 20
-  - "BẢN NỘI DUNG" · `LabelMediumSemiBold` · `Text/Muted`
+  - "BẢN NỘI DUNG" · `LabelMediumBold` · `Gold/Text`
   - "1.0.3" · `DisplayMedium` · `Text/Primary`
   - "Cập nhật ngày 01/12/2026" · `BodySmall` · `Text/Muted`
   - **Seal** `271,118 · 56×56` · bo 12
     - icon `check` 24 dp
-  - **Button/Secondary** `33,195 · 294×48` · bo 18
+  - **Button/Secondary** `33,195 · 294×48` · bo 16
     - icon `arrow-counter-clockwise` 22 dp
-    - "Kiểm tra cập nhật" · `BodyLargeBold` · `Primary/Main`
-- "NGUỒN THEO LOẠI NỘI DUNG" · `LabelMediumSemiBold` · `Text/Muted`
-- **Group** `16,302 · 328×348` · bo 20
-  - **Row** `33,305 · 294×61`
-    - icon `hd-scroll` 24 dp
+    - "Kiểm tra cập nhật" · `BodyLargeBold` · `Primary/Deep`
+- "NGUỒN THEO LOẠI NỘI DUNG" · `LabelMediumBold` · `Gold/Text`
+- **Group** `16,302 · 328×386` · bo 20
+  - **Row** `33,305 · 294×80`
+    - icon `hd-scroll` 32 dp
     - "Văn khấn" · `BodyLargeSemiBold` · `Text/Primary`
     - "Nguồn: [đơn vị biên soạn] · duyệt: [tên]" · `BodySmall` · `Text/Muted`
-  - **Row** `33,366 · 294×61`
-    - icon `hd-sutra` 24 dp
+  - **Row** `33,385 · 294×61`
+    - icon `hd-sutra` 32 dp
     - "Kinh và chú" · `BodyLargeSemiBold` · `Text/Primary`
     - "Bản dịch ghi ở trang từng bài" · `BodySmall` · `Text/Muted`
-  - **Row** `33,427 · 294×80`
-    - icon `hd-festival` 24 dp
+  - **Row** `33,446 · 294×80`
+    - icon `hd-festival` 32 dp
     - "Dịp lễ, ngày nghỉ lễ" · `BodyLargeSemiBold` · `Text/Primary`
     - "Bộ luật Lao động; lịch nghỉ Tết theo thông báo hằng năm" · `BodySmall` · `Text/Muted`
-  - **Row** `33,507 · 294×80`
-    - icon `sparkle` 24 dp
+  - **Row** `33,526 · 294×80`
+    - **Medal** `33,550 · 32×32` · bo 50%
+      - icon `sparkle` 17 dp
     - "Câu mỗi ngày" · `BodyLargeSemiBold` · `Text/Primary`
     - "Ca dao, tục ngữ, lời Phật dạy, có ghi nguồn" · `BodySmall` · `Text/Muted`
-  - **Row** `33,587 · 294×60`
-    - icon `hd-calendar` 24 dp
+  - **Row** `33,606 · 294×79`
+    - icon `hd-calendar` 32 dp
     - "Âm lịch" · `BodyLargeSemiBold` · `Text/Primary`
     - "Thuật toán Hồ Ngọc Đức, múi giờ UTC+7" · `BodySmall` · `Text/Muted`
 - "Thấy chữ sai trong bài nào, chạm ba chấm ở màn đọc rồi chọn Báo…" · `BodySmall` · `Text/Muted`
@@ -746,20 +750,24 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 - "Lịch âm, Lễ Việt và tu tập cho người Việt. Dùng được khi không …" · `BodyMedium` · `Text/Body`
 - **Group** `16,380 · 328×235` · bo 20
   - **Row** `33,383 · 294×56` · nhãn "Chính sách quyền riêng tư"
-    - icon `shield-check` 24 dp
+    - **Medal** `33,395 · 32×32` · bo 50%
+      - icon `shield-check` 17 dp
     - "Chính sách quyền riêng tư" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
   - **Row** `33,439 · 294×61` · nhãn "Góp ý cho app"
-    - icon `envelope-simple` 24 dp
+    - **Medal** `33,453 · 32×32` · bo 50%
+      - icon `envelope-simple` 17 dp
     - "Góp ý cho app" · `BodyLargeSemiBold` · `Text/Primary`
     - "Gửi email cho nhóm làm app" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,500 · 294×56` · nhãn "Đánh giá app"
-    - icon `star` 24 dp
+    - **Medal** `33,512 · 32×32` · bo 50%
+      - icon `star` 17 dp
     - "Đánh giá app" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
   - **Row** `33,556 · 294×56` · nhãn "Giấy phép mã nguồn mở"
-    - icon `list-bullets` 24 dp
+    - **Medal** `33,568 · 32×32` · bo 50%
+      - icon `list-bullets` 17 dp
     - "Giấy phép mã nguồn mở" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
 <!-- /auto -->
