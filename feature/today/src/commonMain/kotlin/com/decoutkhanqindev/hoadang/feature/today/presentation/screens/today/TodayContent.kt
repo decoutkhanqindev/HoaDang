@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -87,8 +88,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
@@ -166,16 +165,7 @@ fun TodayContent(
     val day = state.day
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -770,12 +760,6 @@ private fun previewState(
 @Composable
 private fun TodayContentPreview() {
     Theme { TodayContent(state = previewState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1100)
-@Composable
-private fun TodayContentDarkPreview() {
-    Theme(isDark = true) { TodayContent(state = previewState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1600, fontScale = 2f)

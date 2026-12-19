@@ -20,7 +20,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.onboarding_nam_n
@@ -42,7 +41,6 @@ fun WelcomeStep(
     StepScaffold(
         stepNumber = null,
         onSkip = onSkip,
-        spot = LotusSpot(redX = 230.dp, redY = 90.dp, redSize = 200.dp, blueX = (-110).dp, blueY = 260.dp, blueSize = 200.dp),
         bottom = {
             AppPrimaryButton(
                 text = stringResource(Res.string.welcome_bat_dau),

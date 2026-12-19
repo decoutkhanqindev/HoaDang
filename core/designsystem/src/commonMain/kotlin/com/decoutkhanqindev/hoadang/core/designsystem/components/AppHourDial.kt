@@ -271,12 +271,6 @@ private fun AppHourDialPreview() {
     AppPreviewBox { AppHourDialSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppHourDialDarkPreview() {
-    AppPreviewBox(isDark = true) { AppHourDialSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppHourDialLargeFontPreview() {

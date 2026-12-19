@@ -122,12 +122,6 @@ private fun AppTieTagPreview() {
     AppPreviewBox { AppTieTagSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppTieTagDarkPreview() {
-    AppPreviewBox(isDark = true) { AppTieTagSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppTieTagLargeFontPreview() {

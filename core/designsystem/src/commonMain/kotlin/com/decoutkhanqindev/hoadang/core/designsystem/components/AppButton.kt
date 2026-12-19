@@ -38,10 +38,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha45
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha55
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFCF8EEAlpha78
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha60
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF0BEAlpha45
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -65,29 +67,30 @@ fun AppPrimaryButton(
         onClick = onClick,
         surface = Modifier
             .dropShadow(
-                shape = RoundedCornerShape18dp,
+                shape = RoundedCornerShape16dp,
                 shadow = Shadow(
-                    radius = 24.dp,
+                    radius = 18.dp,
                     color = c.primaryShadow,
-                    offset = DpOffset(0.dp, 10.dp),
+                    offset = DpOffset(0.dp, 8.dp),
                 ),
             )
-            .clip(RoundedCornerShape18dp)
+            .clip(RoundedCornerShape16dp)
             .background(
                 Brush.verticalGradient(
                     0f to c.primaryGradientTop,
+                    0.52f to c.primaryMain,
                     1f to c.primaryGradientBottom,
-                )
+                ),
             )
             .innerShadow(
-                shape = RoundedCornerShape18dp,
+                shape = RoundedCornerShape16dp,
                 shadow = Shadow(
                     radius = 1.dp,
-                    color = WhiteAlpha55,
+                    color = c.primaryInnerHighlight,
                     offset = DpOffset(0.dp, 1.dp),
                 ),
             )
-            .border(1.dp, WhiteAlpha45, RoundedCornerShape18dp),
+            .appGoldRim(RoundedCornerShape16dp, 1.5.dp),
         modifier = modifier,
         icon = icon,
         isEnabled = isEnabled,
@@ -106,7 +109,7 @@ fun AppSecondaryButton(
     isEnabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = 54.dp,
-    color: Color = LocalAppColors.current.primaryMain,
+    color: Color = LocalAppColors.current.primaryDeep,
 ) {
     val c = LocalAppColors.current
 
@@ -114,7 +117,8 @@ fun AppSecondaryButton(
         text = text,
         onClick = onClick,
         surface = Modifier
-            .appGlass(RoundedCornerShape18dp),
+            .appGlass(RoundedCornerShape16dp, fill = PaperFCF8EEAlpha78, blurRadius = 10.dp)
+            .border(1.5.dp, GoldC09423Alpha60, RoundedCornerShape16dp),
         modifier = modifier,
         icon = icon,
         isEnabled = isEnabled,
@@ -142,24 +146,24 @@ fun AppDangerButton(
         onClick = onClick,
         surface = Modifier
             .dropShadow(
-                shape = RoundedCornerShape18dp,
+                shape = RoundedCornerShape16dp,
                 shadow = Shadow(
                     radius = 24.dp,
                     color = c.dangerShadow,
                     offset = DpOffset(0.dp, 10.dp),
                 ),
             )
-            .clip(RoundedCornerShape18dp)
+            .clip(RoundedCornerShape16dp)
             .background(c.statusDanger)
             .innerShadow(
-                shape = RoundedCornerShape18dp,
+                shape = RoundedCornerShape16dp,
                 shadow = Shadow(
                     radius = 1.dp,
                     color = WhiteAlpha35,
                     offset = DpOffset(0.dp, 1.dp),
                 ),
             )
-            .border(1.dp, WhiteAlpha35, RoundedCornerShape18dp),
+            .border(1.dp, WhiteAlpha35, RoundedCornerShape16dp),
         modifier = modifier,
         icon = icon,
         isEnabled = isEnabled,
@@ -178,6 +182,7 @@ fun AppTextButton(
     leadingIcon: DrawableResource? = null,
     trailingIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
+    hasHalo: Boolean = false,
 ) {
     Row(
         modifier = modifier
@@ -206,7 +211,7 @@ fun AppTextButton(
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = BodyMediumBold,
+            style = if (hasHalo) BodyMediumBold.withHalo() else BodyMediumBold,
         )
 
         if (trailingIcon != null) {
@@ -294,30 +299,6 @@ private fun AppButtonPreview() {
             text = "Xoá ngày giỗ",
             onClick = {},
             modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppButtonDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        AppPrimaryButton(
-            text = "Lưu",
-            onClick = {},
-            modifier = Modifier.fillMaxWidth(),
-        )
-        AppPrimaryButton(
-            text = "Tiếp tục",
-            onClick = {},
-            modifier = Modifier.fillMaxWidth(),
-            isEnabled = false,
-        )
-        AppPrimaryButton(
-            text = "Lưu",
-            onClick = {},
-            modifier = Modifier.fillMaxWidth(),
-            isLoading = true,
         )
     }
 }

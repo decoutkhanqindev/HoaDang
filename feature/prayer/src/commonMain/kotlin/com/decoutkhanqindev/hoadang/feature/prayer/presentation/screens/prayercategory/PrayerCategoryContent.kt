@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFavoriteButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
@@ -47,8 +48,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerListItemUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.state.PrayerCategoryIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.state.PrayerCategoryState
@@ -75,16 +74,7 @@ fun PrayerCategoryContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -247,25 +237,19 @@ private fun previewCategoryState() = PrayerCategoryState(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PrayerCategoryContentPreview() {
-    Theme(isDark = false) { PrayerCategoryContent(state = previewCategoryState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun PrayerCategoryContentDarkPreview() {
-    Theme(isDark = true) { PrayerCategoryContent(state = previewCategoryState(), onIntent = {}) }
+    Theme { PrayerCategoryContent(state = previewCategoryState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun PrayerCategoryContentLargeFontPreview() {
-    Theme(isDark = false) { PrayerCategoryContent(state = previewCategoryState(), onIntent = {}) }
+    Theme { PrayerCategoryContent(state = previewCategoryState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 320, heightDp = 800)
 @Composable
 private fun PrayerCategoryContentLongTitlePreview() {
-    Theme(isDark = false) {
+    Theme {
         PrayerCategoryContent(
             state = previewCategoryState().copy(
                 items = listOf(
@@ -286,5 +270,5 @@ private fun PrayerCategoryContentLongTitlePreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PrayerCategoryContentLoadingPreview() {
-    Theme(isDark = false) { PrayerCategoryContent(state = PrayerCategoryState(), onIntent = {}) }
+    Theme { PrayerCategoryContent(state = PrayerCategoryState(), onIntent = {}) }
 }

@@ -9,7 +9,6 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
-import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationdone.state.MeditationDoneEffect
@@ -26,12 +25,6 @@ fun MeditationDoneScreen(
     val viewModel = koinViewModel<MeditationDoneViewModel> { parametersOf(actualMinutes) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val tag = LocalTag.current
-    val systemBarsManager = koinInject<SystemBarsManager>()
-
-    LifecycleResumeEffect(systemBarsManager) {
-        systemBarsManager.setDarkBackground(tag, isDark = true)
-        onPauseOrDispose { systemBarsManager.setDarkBackground(tag, isDark = false) }
-    }
 
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),

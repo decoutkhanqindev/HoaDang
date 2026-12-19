@@ -89,12 +89,6 @@ private fun AppSliderRowPreview() {
     AppPreviewBox { AppSliderRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSliderRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSliderRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSliderRowLargeFontPreview() {

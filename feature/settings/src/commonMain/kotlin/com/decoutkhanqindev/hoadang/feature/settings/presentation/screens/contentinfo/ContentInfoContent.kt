@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
@@ -47,8 +48,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.state.ContentInfoIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.state.ContentInfoState
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
@@ -84,16 +83,7 @@ fun ContentInfoContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 270.dp,
-                redY = 110.dp,
-                redSize = 140.dp,
-                blueX = (-120).dp,
-                blueY = 330.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -197,19 +187,13 @@ fun ContentInfoContent(
 @Preview(widthDp = 360, heightDp = 980)
 @Composable
 private fun ContentInfoContentPreview() {
-    Theme(isDark = false) { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 980)
-@Composable
-private fun ContentInfoContentDarkPreview() {
-    Theme(isDark = true) { ContentInfoContent(state = previewContentInfoState().copy(isChecking = true), onIntent = {}) }
+    Theme { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1800, fontScale = 2f)
 @Composable
 private fun ContentInfoContentLargeFontPreview() {
-    Theme(isDark = false) { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
+    Theme { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
 }
 
 private fun previewContentInfoState() = ContentInfoState(contentVersion = "1.0.3", updatedDate = "1/12/2026")

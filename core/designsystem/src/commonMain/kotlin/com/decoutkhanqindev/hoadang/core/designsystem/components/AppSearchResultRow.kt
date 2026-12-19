@@ -122,12 +122,6 @@ private fun AppSearchResultRowPreview() {
     AppPreviewBox { AppSearchResultRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSearchResultRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSearchResultRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSearchResultRowLargeFontPreview() {

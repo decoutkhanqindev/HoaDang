@@ -13,7 +13,6 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplayS
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ToggleAnalyticsUseCase
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.SettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsEffect
@@ -51,7 +50,7 @@ class SettingsViewModelTest {
             create = {
                 SettingsViewModel(
                     observeDisplaySettingsUseCase = ObserveDisplaySettingsUseCase(
-                        FakeDisplaySettingsRepository(DisplaySettings(fontLevel = "large", themeMode = "system", interest = "both")),
+                        FakeDisplaySettingsRepository(DisplaySettings(fontLevel = "large", interest = "both")),
                     ),
                     observeAppShellSettingsUseCase = ObserveAppShellSettingsUseCase(appShell),
                     observeReminderSettingsUseCase = ObserveReminderSettingsUseCase(FakeReminderSettingsRepository(reminders)),
@@ -73,7 +72,6 @@ class SettingsViewModelTest {
     @Test
     fun `every row summary comes from the saved settings`() = settingsTest { subject ->
         assertEquals(FontLevelValue.LARGE, subject.state.fontLevel)
-        assertEquals(ThemeModeValue.SYSTEM, subject.state.themeMode)
         assertFalse(subject.state.isNotificationBlocked)
         assertTrue(subject.state.isMoonDaysEnabled)
         assertTrue(subject.state.isOccasionsEnabled)

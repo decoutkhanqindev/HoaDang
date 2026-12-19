@@ -13,7 +13,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.InterestValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ReaderBackgroundValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.DisplaySettingsViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsIntent
@@ -37,7 +36,7 @@ class DisplaySettingsViewModelTest {
     )
 
     private fun displayTest(
-        settings: DisplaySettings = DisplaySettings(fontLevel = "large", themeMode = "dark", interest = "practice"),
+        settings: DisplaySettings = DisplaySettings(fontLevel = "large", interest = "practice"),
         reader: ReaderSettings = ReaderSettings(),
         block: suspend TestScope.(Subject) -> Unit,
     ) {
@@ -64,39 +63,35 @@ class DisplaySettingsViewModelTest {
     @Test
     fun `stored ids map to the selected options`() = displayTest { subject ->
         assertEquals(FontLevelValue.LARGE, subject.state.fontLevel)
-        assertEquals(ThemeModeValue.DARK, subject.state.themeMode)
         assertEquals(InterestValue.PRACTICE, subject.state.interest)
         assertEquals(ReaderBackgroundValue.LIGHT, subject.state.readerBackground)
     }
 
     @Test
     fun `unknown ids fall back to the defaults`() = displayTest(
-        settings = DisplaySettings(fontLevel = "huge", themeMode = "neon", interest = "all"),
+        settings = DisplaySettings(fontLevel = "huge", interest = "all"),
     ) { subject ->
         assertEquals(FontLevelValue.NORMAL, subject.state.fontLevel)
-        assertEquals(ThemeModeValue.SYSTEM, subject.state.themeMode)
         assertEquals(InterestValue.BOTH, subject.state.interest)
     }
 
     @Test
-    fun `F12-3 picking very large saves xlarge and keeps theme and interest`() = displayTest { subject ->
+    fun `F12-3 picking very large saves xlarge and keeps interest`() = displayTest { subject ->
         subject.viewModel.onIntent(DisplaySettingsIntent.SelectFontLevel(FontLevelValue.XLARGE))
         runCurrent()
 
-        assertEquals(DisplaySettings(fontLevel = "xlarge", themeMode = "dark", interest = "practice"), subject.display.state.value)
+        assertEquals(DisplaySettings(fontLevel = "xlarge", interest = "practice"), subject.display.state.value)
         assertEquals(FontLevelValue.XLARGE, subject.state.fontLevel)
     }
 
     @Test
-    fun `F12-3 picking dark then calendar first saves each choice`() = displayTest(
-        settings = DisplaySettings(fontLevel = "normal", themeMode = "system", interest = "both"),
+    fun `F12-3 picking calendar first saves each choice`() = displayTest(
+        settings = DisplaySettings(fontLevel = "normal", interest = "both"),
     ) { subject ->
-        subject.viewModel.onIntent(DisplaySettingsIntent.SelectThemeMode(ThemeModeValue.DARK))
-        runCurrent()
         subject.viewModel.onIntent(DisplaySettingsIntent.SelectInterest(InterestValue.CALENDAR))
         runCurrent()
 
-        assertEquals(DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "calendar"), subject.display.state.value)
+        assertEquals(DisplaySettings(fontLevel = "normal", interest = "calendar"), subject.display.state.value)
     }
 
     @Test
@@ -140,8 +135,8 @@ class DisplaySettingsViewModelTest {
     }
 
     @Test
-    fun `selecting font level before flow emits keeps saved theme and interest`() = displayTest(
-        settings = DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "practice"),
+    fun `selecting font level before flow emits keeps saved interest`() = displayTest(
+        settings = DisplaySettings(fontLevel = "normal", interest = "practice"),
     ) { subject ->
         subject.display.flowNeverEmits = true
         runCurrent()
@@ -151,16 +146,14 @@ class DisplaySettingsViewModelTest {
 
         val saved = subject.display.state.value
         assertEquals("xlarge", saved.fontLevel)
-        assertEquals("dark", saved.themeMode)
         assertEquals("practice", saved.interest)
         assertEquals(FontLevelValue.XLARGE, subject.state.fontLevel)
-        assertEquals(ThemeModeValue.DARK, subject.state.themeMode)
         assertEquals(InterestValue.PRACTICE, subject.state.interest)
     }
 
     @Test
     fun `save error reverts to previous value and shows message`() = displayTest(
-        settings = DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "practice"),
+        settings = DisplaySettings(fontLevel = "normal", interest = "practice"),
     ) { subject ->
         subject.display.saveShouldFail = true
         runCurrent()

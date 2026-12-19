@@ -49,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.common.timeShort
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChipFace
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSelectField
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSoundPickerSheet
@@ -87,8 +88,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.BellSoundValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.MindfulnessSheetValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.bellSoundOptions
@@ -142,16 +141,7 @@ fun MindfulnessBellContent(
     )
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 90.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 640.dp,
-                blueSize = 230.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -513,15 +503,7 @@ private fun DayOfWeek.shortName(): StringResource = when (this) {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MindfulnessBellContentPreview() {
-    Theme(isDark = false) {
-        MindfulnessBellContent(state = previewMindfulnessState(), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun MindfulnessBellContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         MindfulnessBellContent(state = previewMindfulnessState(), onIntent = {})
     }
 }
@@ -529,7 +511,7 @@ private fun MindfulnessBellContentDarkPreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MindfulnessBellContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         MindfulnessBellContent(state = previewMindfulnessState(), onIntent = {})
     }
 }
@@ -537,7 +519,7 @@ private fun MindfulnessBellContentLargeFontPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MindfulnessBellContentOffPreview() {
-    Theme(isDark = false) {
+    Theme {
         MindfulnessBellContent(state = previewMindfulnessState(isEnabled = false), onIntent = {})
     }
 }
@@ -545,7 +527,7 @@ private fun MindfulnessBellContentOffPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MindfulnessBellTimeSheetPreview() {
-    Theme(isDark = false) {
+    Theme {
         MindfulnessBellContent(state = previewMindfulnessState(sheet = MindfulnessSheetValue.WINDOW_START), onIntent = {})
     }
 }

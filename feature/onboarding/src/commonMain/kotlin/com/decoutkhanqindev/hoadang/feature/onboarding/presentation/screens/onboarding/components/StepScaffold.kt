@@ -20,14 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppStepIndicator
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.onboarding_bo_qua
 import org.jetbrains.compose.resources.stringResource
@@ -36,7 +35,6 @@ import org.jetbrains.compose.resources.stringResource
 fun StepScaffold(
     stepNumber: Int?,
     onSkip: () -> Unit,
-    spot: LotusSpot,
     bottom: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
@@ -46,7 +44,7 @@ fun StepScaffold(
     val c = LocalAppColors.current
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(spot = spot)
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()

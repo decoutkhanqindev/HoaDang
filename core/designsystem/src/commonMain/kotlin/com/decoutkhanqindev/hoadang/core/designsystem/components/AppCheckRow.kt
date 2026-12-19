@@ -120,12 +120,6 @@ private fun AppCheckRowPreview() {
     AppPreviewBox { AppCheckRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppCheckRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppCheckRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppCheckRowLargeFontPreview() {

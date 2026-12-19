@@ -201,12 +201,6 @@ private fun AppReminderSheetPreview() {
     AppSheetPreviewBox { AppReminderSheetSample(isTimeWheelOpen = false) }
 }
 
-@Preview(widthDp = 360, heightDp = 860)
-@Composable
-private fun AppReminderSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppReminderSheetSample(isTimeWheelOpen = true) }
-}
-
 @Preview(widthDp = 360, heightDp = 1200, fontScale = 2f)
 @Composable
 private fun AppReminderSheetLargeFontPreview() {

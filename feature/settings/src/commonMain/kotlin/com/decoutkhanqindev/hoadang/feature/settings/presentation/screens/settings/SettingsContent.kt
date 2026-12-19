@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
@@ -46,10 +47,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsState
@@ -65,9 +63,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_chua_xua
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_dien_san_vao_van_khan
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_du_lieu
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_gioi_thieu_gop_y
-import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_giao_dien_sang
-import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_giao_dien_theo_may
-import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_giao_dien_toi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_gui_du_lieu_su_dung_an_danh
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_hien_thi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_hien_thi_tom_tat
@@ -110,16 +105,7 @@ fun SettingsContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 120.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 790.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -132,7 +118,7 @@ fun SettingsContent(
             SettingsGroup(label = stringResource(Res.string.settings_ung_dung)) {
                 AppValueRow(
                     title = stringResource(Res.string.settings_hien_thi),
-                    subtitle = displaySummary(state.fontLevel, state.themeMode),
+                    subtitle = displaySummary(state.fontLevel),
                     icon = DesignRes.drawable.ic_text_aa,
                     onClick = { onIntent(SettingsIntent.NavigateToDisplaySettings) },
                 )
@@ -229,18 +215,13 @@ private fun SettingsGroup(
 }
 
 @Composable
-private fun displaySummary(fontLevel: FontLevelValue, themeMode: ThemeModeValue): String {
+private fun displaySummary(fontLevel: FontLevelValue): String {
     val font = when (fontLevel) {
         FontLevelValue.NORMAL -> Res.string.display_settings_vua
         FontLevelValue.LARGE -> Res.string.display_settings_lon
         FontLevelValue.XLARGE -> Res.string.display_settings_rat_lon
     }
-    val theme = when (themeMode) {
-        ThemeModeValue.LIGHT -> Res.string.settings_giao_dien_sang
-        ThemeModeValue.DARK -> Res.string.settings_giao_dien_toi
-        ThemeModeValue.SYSTEM -> Res.string.settings_giao_dien_theo_may
-    }
-    return stringResource(Res.string.settings_hien_thi_tom_tat, stringResource(font), stringResource(theme))
+    return stringResource(Res.string.settings_hien_thi_tom_tat, stringResource(font))
 }
 
 @Composable
@@ -279,24 +260,17 @@ private fun contentSummary(version: String?, date: LocalDate?): String? =
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun SettingsContentPreview() {
-    Theme(isDark = false) { SettingsContent(state = previewSettingsState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 900)
-@Composable
-private fun SettingsContentDarkPreview() {
-    Theme(isDark = true) { SettingsContent(state = previewSettingsState(), onIntent = {}) }
+    Theme { SettingsContent(state = previewSettingsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 900, fontScale = 2f)
 @Composable
 private fun SettingsContentLargeFontPreview() {
-    Theme(isDark = false) { SettingsContent(state = previewSettingsState(), onIntent = {}) }
+    Theme { SettingsContent(state = previewSettingsState(), onIntent = {}) }
 }
 
 private fun previewSettingsState() = SettingsState(
     fontLevel = FontLevelValue.LARGE,
-    themeMode = ThemeModeValue.SYSTEM,
     isMoonDaysEnabled = true,
     isOccasionsEnabled = true,
     isAnniversariesEnabled = true,

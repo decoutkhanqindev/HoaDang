@@ -92,12 +92,6 @@ private fun AppLogoPreview() {
     AppPreviewBox { AppLogoSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppLogoDarkPreview() {
-    AppPreviewBox(isDark = true) { AppLogoSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppLogoLargeFontPreview() {

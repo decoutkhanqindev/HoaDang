@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
@@ -66,8 +67,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCardUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.RecentPrayerUiModel
@@ -106,16 +105,7 @@ fun PrayersContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -413,29 +403,23 @@ private fun previewPrayersState() = PrayersState(
 @Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun PrayersContentPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1000)
-@Composable
-private fun PrayersContentDarkPreview() {
-    Theme(isDark = true) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun PrayersContentLargeFontPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360)
 @Composable
 private fun PrayersContentEmptyPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState().copy(favorites = emptyList(), recent = emptyList()), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState().copy(favorites = emptyList(), recent = emptyList()), onIntent = {}) }
 }
 
 @Preview(widthDp = 360)
 @Composable
 private fun PrayersContentLoadingPreview() {
-    Theme(isDark = false) { PrayersContent(state = PrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = PrayersState(), onIntent = {}) }
 }

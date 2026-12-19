@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFontLevelOption
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMiniLeaf
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -41,13 +41,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.InterestValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ReaderBackgroundValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsState
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
@@ -55,7 +52,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_ca_hai
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_co_chu
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_doi_thu_tu_the_sap_toi_va_loi_tat
-import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_giao_dien
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_hien_thi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_lich_va_le
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_lon
@@ -66,7 +62,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_rat_lon
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_sang
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_theo_co_chu_cua_may_cong_them_muc
-import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_theo_may
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_toi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_tu_tap
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_vua
@@ -84,16 +79,7 @@ fun DisplaySettingsContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 150.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 250.dp,
-                blueSize = 170.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -108,15 +94,6 @@ fun DisplaySettingsContent(
                 preview = state.preview,
                 onSelect = { onIntent(DisplaySettingsIntent.SelectFontLevel(it)) },
             )
-            Column {
-                AppSectionLabel(text = stringResource(Res.string.display_settings_giao_dien))
-                AppSegmentedTabs(
-                    options = ThemeModeValue.entries.map { stringResource(it.title) },
-                    selectedIndex = state.themeMode.ordinal,
-                    onSelect = { index -> onIntent(DisplaySettingsIntent.SelectThemeMode(ThemeModeValue.entries[index])) },
-                    modifier = Modifier.padding(top = 2.dp),
-                )
-            }
             Column {
                 AppSectionLabel(text = stringResource(Res.string.display_settings_nen_man_doc))
                 Row(
@@ -240,13 +217,6 @@ private val FontLevelValue.sampleStyle: TextStyle
         FontLevelValue.XLARGE -> DisplayLarge
     }
 
-private val ThemeModeValue.title: StringResource
-    get() = when (this) {
-        ThemeModeValue.LIGHT -> Res.string.display_settings_sang
-        ThemeModeValue.DARK -> Res.string.display_settings_toi
-        ThemeModeValue.SYSTEM -> Res.string.display_settings_theo_may
-    }
-
 private val ReaderBackgroundValue.title: StringResource
     get() = when (this) {
         ReaderBackgroundValue.LIGHT -> Res.string.display_settings_sang
@@ -267,12 +237,6 @@ private fun DisplaySettingsContentPreview() {
     Theme { DisplaySettingsContent(state = previewDisplaySettingsState(), onIntent = {}) }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun DisplaySettingsContentDarkPreview() {
-    Theme(isDark = true) { DisplaySettingsContent(state = previewDisplaySettingsState(), onIntent = {}) }
-}
-
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun DisplaySettingsContentLargeFontPreview() {
@@ -281,7 +245,6 @@ private fun DisplaySettingsContentLargeFontPreview() {
 
 private fun previewDisplaySettingsState() = DisplaySettingsState(
     fontLevel = FontLevelValue.LARGE,
-    themeMode = ThemeModeValue.SYSTEM,
     readerBackground = ReaderBackgroundValue.LIGHT,
     interest = InterestValue.BOTH,
     preview = MiniLeafUiModel(

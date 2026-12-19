@@ -15,10 +15,14 @@ Khang đã duyệt 12 luồng (94 màn) và icon app. Lệnh điều phối 19/1
 - Kiro: phiên READ-ONLY `glm-5` (S2) soát motion-spec với code, ra 6 PARTIAL / 13 MISSING; Claude kiểm lại trên code (`Pendulum`, `SpringChain`, `DampedOscillator` chưa màn nào dùng; vòng sóng 7.8 vẽ tĩnh; mala rung `TICK` cả khi vuốt), lọc còn N1–N8 thuộc màn bản 1 (`docs/design/revamp-v2/motion.md` mục 3); phần F24 (P2) để lại.
 - Hai việc gộp của việc A, kết quả soát ban đầu: bảng chọn ngày `feature:today` / `feature:prayer` chép nguyên (UiModel 139 dòng giống hệt, sheet 112 dòng chỉ khác Intent và chuỗi) → gom ở R5. `CompositionLocal` trong item lazy: không có chỗ đọc thẳng trong khối `LazyColumn` của Content; còn `LoadingSkeleton` (1 item, đọc `LocalAppColors`, `LocalMotionLevel` tĩnh) và component dùng chung đọc theme → đánh giá kỹ ở R5.
 
+- R1 (đang làm, 19/12/2026): Claude tự sửa `Colors.kt` (bảng `LightAppColors` v2, 5 field vàng kim, `ReaderDarkAppColors` cho thẻ tín chủ trên trang đọc Tối, bỏ `DarkAppColors`), `Theme.kt` (bỏ `isDark`), `Typography.kt` (Lora, số Lora 700, nhãn nhóm 700 giãn 0,08 em) + 4 TTF Lora thay 5 TTF Archivo, `AppPreviewBox` (bỏ `isDark`, bỏ hoa sen). R1-B giao Kiro S2 `glm-5` (bỏ preview tối, bỏ `themeMode` ở domain / presentation, `App()` luôn sáng): phần logic đúng, nhưng Kiro chạy script tự xoá preview tối làm hỏng ngoặc ở 96 tệp và tự dừng `blocked`; Claude trả 96 tệp về `HEAD`, xoá preview tối bằng script có đếm ngoặc (bỏ qua chuỗi, ghi chú), sửa thêm: trả lại 2 chuỗi `display_settings_sang` / `display_settings_toi` Kiro xoá nhầm (đang dùng cho nền màn đọc 10.2), trả lại `isDark = false` ở 6 lời `setDarkBackground` (regex của Claude bắt quá tay), một dấu `}` thừa ở `PrayerContent`. Đạt: compile Android, iOS; test `core:designsystem` 109, `core:data` 98, `feature:settings` 172, `feature:onboarding` 56, `feature:prayer` 100, `feature:meditation` 82, `shared` 75; check-rules 0. Bài học ghi vào brief sau: cấm Kiro xoá hàng loạt bằng script.
+- `local.properties` của worktree chép từ checkout chính (chỉ có `sdk.dir`, đã gitignore).
+- R1-C: Kiro lặp gỡ lỗi "không tìm thấy `Res.drawable.background`" (thật ra accessor cần import riêng, và tên `background` trùng `Modifier.background`), Claude dừng phiên, đổi tên tài nguyên thành `paper_backdrop.webp`, viết lại `AppPaperBackdrop` (node vẽ theo toạ độ cửa sổ), bỏ hàm giải mã tự viết của Kiro (Compose Multiplatform 1.12.2 có sẵn `decodeToImageBitmap`), làm nốt 38 màn. Quyết định thêm: Q14 thẻ tín chủ trên trang đọc Tối dùng `ReaderDarkAppColors` (chữ kem, nhấn `#A9C29A`); Q15 thanh trên / thanh tab dùng giấy `#F6EEDA` @0,92 + làm mờ 18 dp (bỏ lớp chuyển màu thừa Kiro thêm dưới lớp blur).
+
 | Mốc code | Trạng thái |
 |---|---|
 | R0 Bàn giao | Xong 19/12/2026 |
-| R1 Nền theme | Chưa |
+| R1 Nền theme | Xong 19/12/2026 (chi tiết `build-log.md` dòng "Revamp v2 R1") |
 | R2 Icon màu | Chưa |
 | R3 Component ghép, màn riêng | Chưa |
 | R4 Icon app, màn chờ, widget | Chưa |

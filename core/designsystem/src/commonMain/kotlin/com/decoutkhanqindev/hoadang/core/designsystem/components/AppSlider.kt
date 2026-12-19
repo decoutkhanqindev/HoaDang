@@ -37,12 +37,8 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.KnobEEF2F8
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha25
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha95
 import kotlin.math.roundToInt
 
 @Composable
@@ -147,14 +143,13 @@ fun AppSlider(
                 }
                 .dropShadow(
                     shape = CircleShape,
-                    shadow = Shadow(radius = 8.dp, color = Scrim0F141EAlpha25, offset = DpOffset(0.dp, 3.dp)),
+                    shadow = Shadow(radius = 8.dp, color = c.sliderThumbShadow, offset = DpOffset(0.dp, 3.dp)),
                 )
-                .dropShadow(
-                    shape = CircleShape,
-                    shadow = Shadow(radius = 0.dp, spread = 1.dp, color = c.sliderThumbRing),
+                .background(
+                    Brush.verticalGradient(0f to c.switchKnobTop, 1f to c.switchKnobBottom),
+                    CircleShape,
                 )
-                .background(Brush.verticalGradient(0f to White, 1f to KnobEEF2F8), CircleShape)
-                .border(1.dp, WhiteAlpha95, CircleShape),
+                .appGoldRim(CircleShape, 1.5.dp),
         )
     }
 }
@@ -169,12 +164,6 @@ private fun AppSliderSamples() {
 @Composable
 private fun AppSliderPreview() {
     AppPreviewBox { AppSliderSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSliderDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSliderSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

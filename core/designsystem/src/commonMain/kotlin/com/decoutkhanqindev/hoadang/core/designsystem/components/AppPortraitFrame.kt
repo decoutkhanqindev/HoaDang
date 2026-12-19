@@ -144,12 +144,6 @@ private fun AppPortraitFramePreview() {
     AppPreviewBox { AppPortraitFrameSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppPortraitFrameDarkPreview() {
-    AppPreviewBox(isDark = true) { AppPortraitFrameSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppPortraitFrameLargeFontPreview() {

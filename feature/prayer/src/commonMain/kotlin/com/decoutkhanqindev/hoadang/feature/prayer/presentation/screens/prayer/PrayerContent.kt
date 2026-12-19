@@ -53,6 +53,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFoldRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderError
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderLoading
@@ -75,24 +76,21 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_blan
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_dots_three_vertical
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_text_aa
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_user
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CB
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha68
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LightAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReaderDarkAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
-import com.decoutkhanqindev.hoadang.core.ui.ReaderBackdrop
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerBlockUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerParagraphUiModel
@@ -137,16 +135,11 @@ fun PrayerContent(
     listState: LazyListState = rememberLazyListState(),
 ) {
     val c = LocalAppColors.current
-    val background = state.reader.background
-    val contentColor = when (background) {
-        AppReaderBackground.LIGHT -> c.textPrimary
-        AppReaderBackground.IVORY -> c.readerText
-        AppReaderBackground.DARK -> c.nightText
-    }
+    val contentColor = c.textPrimary
     val header = state.header
 
     Box(modifier = modifier.fillMaxSize()) {
-        ReaderBackdrop(background = background)
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -216,23 +209,21 @@ private fun PrayerPage(
     val textColor = when (background) {
         AppReaderBackground.LIGHT -> c.textPrimary
         AppReaderBackground.IVORY -> c.readerText
-        AppReaderBackground.DARK -> c.nightText
+        AppReaderBackground.DARK -> CreamECE3CB
     }
     val bodyColor = if (background == AppReaderBackground.LIGHT) c.textBody else textColor
     val subColor = when (background) {
         AppReaderBackground.LIGHT -> c.textMuted
         AppReaderBackground.IVORY -> c.readerSub
-        AppReaderBackground.DARK -> NightDDE5F2Alpha78
+        AppReaderBackground.DARK -> CreamECE3CBAlpha68
     }
     val accentColor = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryMain
-        AppReaderBackground.IVORY -> Blue1F4E9E
-        AppReaderBackground.DARK -> Blue86AAEE
+        AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryMain
+        AppReaderBackground.DARK -> JadeA9C29A
     }
     val deepColor = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryDeep
-        AppReaderBackground.IVORY -> Blue163B78
-        AppReaderBackground.DARK -> NightDDE5F2
+        AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryDeep
+        AppReaderBackground.DARK -> CreamECE3CB
     }
     val relation = fill.relationLabel?.let { stringResource(it) }.orEmpty()
     val missingSpoken = stringResource(Res.string.prayer_missing_spoken)
@@ -376,7 +367,7 @@ private fun PrayerPage(
                     val devoteeCardColors = when (background) {
                         AppReaderBackground.LIGHT -> c
                         AppReaderBackground.IVORY -> LightAppColors
-                        AppReaderBackground.DARK -> DarkAppColors
+                        AppReaderBackground.DARK -> ReaderDarkAppColors
                     }
                     CompositionLocalProvider(LocalAppColors provides devoteeCardColors) {
                         AppGlass(
@@ -611,10 +602,4 @@ private fun PrayerContentResumePreview() {
 @Composable
 private fun PrayerContentLargeFontPreview() {
     Theme { PrayerContent(state = PrayerPreviewData.filled(fontStep = 4), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun PrayerContentDarkThemePreview() {
-    Theme(isDark = true) { PrayerContent(state = PrayerPreviewData.filled(), onIntent = {}) }
 }

@@ -103,12 +103,6 @@ private fun AppSelectFieldPreview() {
     AppPreviewBox { AppSelectFieldSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSelectFieldDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSelectFieldSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSelectFieldLargeFontPreview() {

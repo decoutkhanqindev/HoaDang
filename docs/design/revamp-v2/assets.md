@@ -8,11 +8,11 @@ Nguồn: folder Drive `hoa_dang` của Khang (`background.webp` + `icon in app/`
 |---|---|
 | Tệp | `x-spiritual-v2/img/background.webp` (giống bản Drive), WebP RGB 853 × 1844 px, không trong suốt, khoảng 1,7 MB |
 | Hình | Tranh màu nước: giấy dó kem, mây núi mờ, lá sen xanh viền vàng kim; búp sen hồng trên trái, sen hồng dưới trái, sen trắng dưới phải |
-| Đặt trong code | `core:designsystem/src/commonMain/composeResources/drawable/background.webp` (dùng chung Android và iOS) |
+| Đặt trong code | `core:designsystem/src/commonMain/composeResources/drawable/paper_backdrop.webp` (dùng chung Android và iOS). Không đặt tên `background`: accessor sinh ra `Res.drawable.background` trùng tên với `Modifier.background` khi import, file Compose nào cũng vướng |
 | Cách phủ | Cover theo kích thước cửa sổ, căn giữa trên (CSS `center top / cover`). Khung 360 × 800 dp cắt khoảng 5 dp mỗi bên |
-| Đứng yên | Không cuộn theo nội dung; khi chuyển màn, mỗi màn vẽ tranh ở toạ độ cửa sổ nên tranh không trượt theo màn (components mục 1, `PaperBackdrop`) |
+| Đứng yên | Không cuộn theo nội dung; khi chuyển màn, mỗi màn vẽ tranh ở toạ độ cửa sổ nên tranh không trượt theo màn (components mục 1, `AppPaperBackdrop`) |
 | Màn dài | Màn cao hơn một cửa sổ (3.7, 2.5…): nội dung cuộn trên tranh đứng yên. Ảnh bản vẽ màn dài đặt tranh 370 × 800 ở đầu, phần dưới là giấy: đó chỉ là cách dựng ảnh tĩnh |
-| Giải mã | Một lần mỗi lần mở app, ngoài luồng chính (rule `compose-ui.md`: ảnh lớn không dùng `painterResource` trên luồng chính). Đọc byte bằng `getDrawableResourceBytes`, giải mã `decodeToImageBitmap()` trong `Dispatchers.Default`, giữ `ImageBitmap` dùng chung (cấp qua `CompositionLocal` ở `core:ui`, nạp ở `App()`). Bộ nhớ khoảng 6,3 MB (853 × 1844 × 4) |
+| Giải mã | Một lần mỗi lần mở app, ngoài luồng chính (rule `compose-ui.md`: ảnh lớn không dùng `painterResource` trên luồng chính). Đọc byte bằng `getDrawableResourceBytes`, giải mã `decodeToImageBitmap()` trong `Dispatchers.Default`, giữ `ImageBitmap` dùng chung (`AppPaperBackdropState`, cấp qua `LocalPaperBackdrop` ở `core:designsystem`, nạp ở `App()`). Bộ nhớ khoảng 6,3 MB (853 × 1844 × 4) |
 | Trước khi giải mã xong | Vẽ `ground` `#F3E8D2`; tranh hiện dần 200 ms khi có (mức Giảm / Tối thiểu: hiện ngay) |
 | Làm mờ | Tranh là nguồn làm mờ của thẻ giấy (`appBlurSource()` như `LotusBackdrop` cũ) |
 | Phủ thêm | Thiền 9.4–9.8: giấy `#F3E8D2` @0,42. Canh ảnh 4.11: mực `#1C1E16` @0,84. Ảnh chia sẻ 2.6, 2.7: tranh làm nền khung |

@@ -293,12 +293,6 @@ private fun AppDatePickerSheetPreview() {
     AppSheetPreviewBox { AppDatePickerSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 720)
-@Composable
-private fun AppDatePickerSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppDatePickerSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun AppDatePickerSheetLargeFontPreview() {

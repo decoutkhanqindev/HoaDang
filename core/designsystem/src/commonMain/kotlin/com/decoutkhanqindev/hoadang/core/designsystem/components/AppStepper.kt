@@ -172,12 +172,6 @@ private fun AppStepperPreview() {
     AppPreviewBox { AppStepperSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppStepperDarkPreview() {
-    AppPreviewBox(isDark = true) { AppStepperSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppStepperLargeFontPreview() {

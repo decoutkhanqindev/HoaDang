@@ -400,12 +400,6 @@ private fun AppMonthGridPreview() {
     AppPreviewBox { AppMonthGridSamples() }
 }
 
-@Preview(widthDp = 360, heightDp = 900)
-@Composable
-private fun AppMonthGridDarkPreview() {
-    AppPreviewBox(isDark = true) { AppMonthGridSamples() }
-}
-
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun AppMonthGridLargeFontPreview() {

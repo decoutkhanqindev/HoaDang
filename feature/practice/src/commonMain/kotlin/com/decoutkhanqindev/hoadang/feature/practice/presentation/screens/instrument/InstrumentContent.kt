@@ -44,6 +44,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
@@ -63,8 +64,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number26
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number72
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.instrument.InstrumentValue
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentGoalSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentSoundSheet
@@ -125,9 +124,7 @@ fun InstrumentContent(
     val c = LocalAppColors.current
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 238.dp, redY = 612.dp, redSize = 190.dp, blueX = (-130).dp, blueY = 300.dp, blueSize = 240.dp),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -368,27 +365,15 @@ private fun instrumentIcon(instrument: InstrumentValue) = when (instrument) {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun InstrumentContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         InstrumentContent(state = InstrumentState(todayCount = 54, allTimeCount = 12480), onIntent = {}, onStrike = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun InstrumentContentAutoPreview() {
-    Theme(isDark = true) {
-        InstrumentContent(
-            state = InstrumentState(todayCount = 72, allTimeCount = 12498, auto = InstrumentState().auto.copy(isRunning = true)),
-            onIntent = {},
-            onStrike = {},
-        )
     }
 }
 
 @Preview(widthDp = 360, heightDp = 1300, fontScale = 2f)
 @Composable
 private fun InstrumentContentGoalPreview() {
-    Theme(isDark = false) {
+    Theme {
         InstrumentContent(state = InstrumentState(todayCount = 108, allTimeCount = 12534, isGoalReached = true), onIntent = {}, onStrike = {})
     }
 }

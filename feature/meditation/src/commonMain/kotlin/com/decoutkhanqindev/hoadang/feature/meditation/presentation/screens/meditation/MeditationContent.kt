@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.timerText
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIncense
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
@@ -54,14 +54,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC9D8F0Alpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number72
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8D2Alpha42
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
-import com.decoutkhanqindev.hoadang.core.ui.NightBackdrop
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.components.EndMeditationSheet
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.state.MeditationIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.state.MeditationState
@@ -87,63 +85,47 @@ fun MeditationContent(
     onIntent: (MeditationIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    CompositionLocalProvider(LocalAppColors provides DarkAppColors) {
-        val c = LocalAppColors.current
-        val motionLevel = LocalMotionLevel.current
-        val dim = remember { Animatable(0f) }
-
-        LaunchedEffect(Unit) {
-            dim.animateTo(
-                targetValue = 0.3f,
-                animationSpec = motionSpec(
-                    level = motionLevel,
-                    full = tween(AppMotion.DurationMillis.Calm, easing = AppMotion.Easing.Calm),
-                    reduced = tween(AppMotion.DurationMillis.Quick),
-                ),
-            )
-        }
-
-        Box(modifier = modifier.fillMaxSize()) {
-            NightBackdrop(dim = { dim.value })
-            Column(
+    val c = LocalAppColors.current
+    Box(modifier = modifier.fillMaxSize()) {
+        AppPaperBackdrop(veil = PaperF3E8D2Alpha42)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .appBlurSource(zIndex = 1f)
+                .windowInsetsPadding(WindowInsets.systemBars),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .appBlurSource(zIndex = 1f)
-                    .windowInsetsPadding(WindowInsets.systemBars),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    .fillMaxWidth()
+                    .padding(start = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    AppIconButton(
-                        icon = DesignRes.drawable.ic_x,
-                        contentDescription = stringResource(Res.string.meditation_end_session),
-                        onClick = { onIntent(MeditationIntent.ShowEndConfirm) },
-                        tint = c.nightText,
-                    )
-                    if (!state.isLoading) {
-                        BasicText(
-                            text = stringResource(Res.string.meditation_session_title, state.plannedMinutes),
-                            color = { c.nightText },
-                            style = BodyLargeSemiBold,
-                            modifier = Modifier.padding(start = 2.dp),
-                        )
-                    }
-                }
+                AppIconButton(
+                    icon = DesignRes.drawable.ic_x,
+                    contentDescription = stringResource(Res.string.meditation_end_session),
+                    onClick = { onIntent(MeditationIntent.ShowEndConfirm) },
+                    tint = c.nightText,
+                )
                 if (!state.isLoading) {
-                    SessionBody(state = state, onIntent = onIntent)
+                    BasicText(
+                        text = stringResource(Res.string.meditation_session_title, state.plannedMinutes),
+                        color = { c.nightText },
+                        style = BodyLargeSemiBold,
+                        modifier = Modifier.padding(start = 2.dp),
+                    )
                 }
             }
-            EndMeditationSheet(
-                isVisible = state.showEndConfirm,
-                elapsedSeconds = state.elapsedSeconds,
-                onResume = { onIntent(MeditationIntent.DismissEndConfirm) },
-                onEnd = { onIntent(MeditationIntent.ConfirmEndMeditation) },
-            )
+            if (!state.isLoading) {
+                SessionBody(state = state, onIntent = onIntent)
+            }
         }
+        EndMeditationSheet(
+            isVisible = state.showEndConfirm,
+            elapsedSeconds = state.elapsedSeconds,
+            onResume = { onIntent(MeditationIntent.DismissEndConfirm) },
+            onEnd = { onIntent(MeditationIntent.ConfirmEndMeditation) },
+        )
     }
 }
 
@@ -179,7 +161,7 @@ private fun ColumnScope.SessionBody(
             } else {
                 stringResource(Res.string.meditation_remaining_burned, elapsedMinutes, elapsedSeconds)
             },
-            color = { NightDDE5F2Alpha78 },
+            color = { c.textMuted },
             style = BodySmall.copy(textAlign = TextAlign.Center),
             modifier = Modifier.padding(horizontal = 24.dp),
         )
@@ -210,7 +192,7 @@ private fun ColumnScope.SessionBody(
         BasicText(
             text = state.intervalMinutes?.let { stringResource(Res.string.meditation_interval_status, it) }
                 ?: stringResource(Res.string.meditation_end_only_status),
-            color = { NightDDE5F2Alpha78 },
+            color = { c.textMuted },
             style = BodySmall.copy(textAlign = TextAlign.Center),
             modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
         )
@@ -260,7 +242,7 @@ private fun PauseButton(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationContent(state = previewMeditationState(), onIntent = {})
     }
 }
@@ -268,7 +250,7 @@ private fun MeditationContentPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationContentPausedPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationContent(state = previewMeditationState(isPaused = true), onIntent = {})
     }
 }
@@ -276,7 +258,7 @@ private fun MeditationContentPausedPreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MeditationContentLargeFontPreview() {
-    Theme(isDark = true) {
+    Theme {
         MeditationContent(state = previewMeditationState(), onIntent = {})
     }
 }
@@ -284,7 +266,7 @@ private fun MeditationContentLargeFontPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationContentEndConfirmPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationContent(state = previewMeditationState().copy(showEndConfirm = true), onIntent = {})
     }
 }

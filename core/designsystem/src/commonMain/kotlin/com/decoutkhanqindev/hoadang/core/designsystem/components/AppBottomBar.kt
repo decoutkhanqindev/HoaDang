@@ -50,7 +50,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape19dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF6EEDAAlpha92
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.painterResource
 
@@ -79,15 +80,15 @@ fun AppBottomBar(
         modifier = modifier
             .appGlass(
                 shape = RectangleShape,
-                fill = c.glass40,
+                fill = PaperF6EEDAAlpha92,
                 isBlurred = true,
-                blurRadius = 20.dp,
+                blurRadius = 18.dp,
                 hasShadow = false,
                 borderColor = Color.Transparent,
             )
             .drawBehind {
                 val y = 0.5.dp.toPx()
-                drawLine(c.glassBorder, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+                drawLine(c.navBorder, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
             }
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(horizontal = 10.dp, vertical = 5.dp),
@@ -109,8 +110,8 @@ fun AppBottomBar(
                             placeable.placeRelative(offsetX, 0)
                         }
                     }
-                    .padding(horizontal = 2.dp)
-                    .appGlassPick(RoundedCornerShape19dp),
+                    .padding(horizontal = 3.dp)
+                    .appGlassPick(RoundedCornerShape18dp),
             )
             Row(modifier = Modifier.fillMaxSize()) {
                 items.forEachIndexed { index, item ->
@@ -118,7 +119,7 @@ fun AppBottomBar(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
-                            .onClick(shape = RoundedCornerShape19dp) { onSelect(index) }
+                            .onClick(shape = RoundedCornerShape18dp) { onSelect(index) }
                             .semantics(mergeDescendants = true) {
                                 role = Role.Tab
                                 selected = index == selectedIndex
@@ -166,7 +167,7 @@ private fun AppBottomBarItemContent(
     Column(
         modifier = Modifier.padding(horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Spacer(
             modifier = Modifier
@@ -187,35 +188,6 @@ private fun AppBottomBarItemContent(
 @Composable
 private fun AppBottomBarPreview() {
     AppPreviewBox {
-        AppBottomBar(
-            items = listOf(
-                AppBottomBarItem(
-                    label = "Hôm nay",
-                    icon = Res.drawable.ic_hd_today,
-                ),
-                AppBottomBarItem(
-                    label = "Lịch",
-                    icon = Res.drawable.ic_hd_calendar,
-                ),
-                AppBottomBarItem(
-                    label = "Lễ Việt",
-                    icon = Res.drawable.ic_hd_rites,
-                ),
-                AppBottomBarItem(
-                    label = "Tu tập",
-                    icon = Res.drawable.ic_hd_practice,
-                ),
-            ),
-            selectedIndex = 2,
-            onSelect = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppBottomBarDarkPreview() {
-    AppPreviewBox(isDark = true) {
         AppBottomBar(
             items = listOf(
                 AppBottomBarItem(

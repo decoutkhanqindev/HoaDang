@@ -116,12 +116,6 @@ private fun AppSealPreview() {
     AppPreviewBox { AppSealSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSealDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSealSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSealLargeFontPreview() {

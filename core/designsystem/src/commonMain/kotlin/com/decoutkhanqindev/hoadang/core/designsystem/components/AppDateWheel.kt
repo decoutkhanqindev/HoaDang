@@ -238,12 +238,6 @@ private fun AppDateWheelPreview() {
     AppPreviewBox { AppDateWheelSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppDateWheelDarkPreview() {
-    AppPreviewBox(isDark = true) { AppDateWheelSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppDateWheelLargeFontPreview() {

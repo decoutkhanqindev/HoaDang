@@ -42,12 +42,6 @@ private fun AppTextAreaPreview() {
     AppPreviewBox { AppTextAreaSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppTextAreaDarkPreview() {
-    AppPreviewBox(isDark = true) { AppTextAreaSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppTextAreaLargeFontPreview() {

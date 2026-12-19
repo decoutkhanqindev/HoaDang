@@ -154,12 +154,6 @@ private fun AppFontLevelOptionPreview() {
     AppPreviewBox { AppFontLevelOptionSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppFontLevelOptionDarkPreview() {
-    AppPreviewBox(isDark = true) { AppFontLevelOptionSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppFontLevelOptionLargeFontPreview() {

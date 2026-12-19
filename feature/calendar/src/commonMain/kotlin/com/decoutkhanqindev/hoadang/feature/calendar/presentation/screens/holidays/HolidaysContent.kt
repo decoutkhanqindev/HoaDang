@@ -39,6 +39,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBadge
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFoldRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -54,8 +55,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number23
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.holidays.HolidayRowUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.holidays.HolidaySubtitleValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.state.HolidaysIntent
@@ -97,9 +96,7 @@ fun HolidaysContent(
     val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 238.dp, redY = 612.dp, redSize = 190.dp, blueX = (-130).dp, blueY = 300.dp, blueSize = 240.dp),
-        )
+        AppPaperBackdrop()
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -302,23 +299,15 @@ private fun rowSubtitle(row: HolidayRowUiModel): String {
 @Preview(widthDp = 360, heightDp = 1200)
 @Composable
 private fun HolidaysContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         HolidaysContent(state = HolidaysPreviewData.state(), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 1200)
-@Composable
-private fun HolidaysContentExpandedPreview() {
-    Theme(isDark = true) {
-        HolidaysContent(state = HolidaysPreviewData.state().copy(isPastExpanded = true), onIntent = {})
     }
 }
 
 @Preview(widthDp = 360, heightDp = 2000, fontScale = 2f)
 @Composable
 private fun HolidaysContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         HolidaysContent(state = HolidaysPreviewData.state(), onIntent = {})
     }
 }

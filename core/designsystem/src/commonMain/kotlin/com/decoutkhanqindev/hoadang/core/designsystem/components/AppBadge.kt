@@ -55,12 +55,6 @@ private fun AppBadgePreview() {
     AppPreviewBox { AppBadgeSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppBadgeDarkPreview() {
-    AppPreviewBox(isDark = true) { AppBadgeSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppBadgeLargeFontPreview() {

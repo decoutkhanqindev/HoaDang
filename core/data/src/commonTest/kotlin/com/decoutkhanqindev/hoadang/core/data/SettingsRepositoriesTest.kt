@@ -214,7 +214,7 @@ class SettingsRepositoriesTest {
     }
 
     @Test
-    fun `display settings reads three values from two prefs and saves correctly`() = runTest {
+    fun `display settings reads two values from two prefs and saves correctly`() = runTest {
         val manager = DataStoreManager(
             FakePreferencesDataStore(
                 mutablePreferencesOf(
@@ -227,15 +227,14 @@ class SettingsRepositoriesTest {
         val repository = DisplaySettingsRepositoryImpl(manager)
 
         assertEquals(
-            DisplaySettings(fontLevel = "normal", themeMode = "system", interest = "both"),
+            DisplaySettings(fontLevel = "normal", interest = "both"),
             repository.observeDisplaySettings().first(),
         )
 
-        repository.saveDisplaySettings(DisplaySettings(fontLevel = "large", themeMode = "dark", interest = "practice"))
+        repository.saveDisplaySettings(DisplaySettings(fontLevel = "large", interest = "practice"))
 
         val updated = repository.observeDisplaySettings().first()
         assertEquals("large", updated.fontLevel)
-        assertEquals("dark", updated.themeMode)
         assertEquals("practice", updated.interest)
     }
 
@@ -254,7 +253,7 @@ class SettingsRepositoriesTest {
         )
         val repository = DisplaySettingsRepositoryImpl(manager)
 
-        repository.saveDisplaySettings(DisplaySettings(fontLevel = "xlarge", themeMode = "light", interest = "calendar"))
+        repository.saveDisplaySettings(DisplaySettings(fontLevel = "xlarge", interest = "calendar"))
 
         val appShell = AppShellSettingsRepositoryImpl(manager).observeAppShellSettings().first()
         assertTrue(appShell.isAnalyticsEnabled)
@@ -263,6 +262,9 @@ class SettingsRepositoriesTest {
         val readerSettings = ReaderSettingsRepositoryImpl(manager).observeReaderSettings().first()
         assertEquals(3, readerSettings.fontStep)
         assertEquals(ReaderBackground.LIGHT, readerSettings.background)
+
+        val displayPrefs = manager.display.first()
+        assertEquals("system", displayPrefs?.themeMode)
     }
 
     @Test

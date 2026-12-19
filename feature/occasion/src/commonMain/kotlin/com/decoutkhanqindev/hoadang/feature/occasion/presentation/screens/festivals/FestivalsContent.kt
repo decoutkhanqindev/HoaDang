@@ -45,6 +45,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
@@ -77,8 +78,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalHighlightUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalRowUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsIntent
@@ -116,16 +115,7 @@ fun FestivalsContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -454,18 +444,7 @@ private fun ErrorCard(onRetry: () -> Unit) {
 @Preview(widthDp = 360)
 @Composable
 private fun FestivalsContentPreview() {
-    Theme(isDark = false) {
-        FestivalsContent(
-            state = previewFestivalsState(),
-            onIntent = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun FestivalsContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         FestivalsContent(
             state = previewFestivalsState(),
             onIntent = {},
@@ -476,7 +455,7 @@ private fun FestivalsContentDarkPreview() {
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun FestivalsContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         FestivalsContent(
             state = previewFestivalsState(),
             onIntent = {},
@@ -487,7 +466,7 @@ private fun FestivalsContentLargeFontPreview() {
 @Preview(widthDp = 320)
 @Composable
 private fun FestivalsContentNarrowPreview() {
-    Theme(isDark = false) {
+    Theme {
         FestivalsContent(
             state = previewFestivalsState(name = "Tết Nguyên Đán Việt Nam rất dài"),
             onIntent = {},
@@ -498,7 +477,7 @@ private fun FestivalsContentNarrowPreview() {
 @Preview(widthDp = 360)
 @Composable
 private fun FestivalsContentLoadingPreview() {
-    Theme(isDark = false) {
+    Theme {
         FestivalsContent(state = FestivalsState(isLoading = true), onIntent = {})
     }
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.timeShort
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
@@ -29,8 +30,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.reminder.OccasionToggleUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.state.FestivalRemindersIntent
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.state.FestivalRemindersState
@@ -59,16 +58,7 @@ fun FestivalRemindersContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 120.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 790.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -145,21 +135,13 @@ private fun scheduleSummary(daysBefore: List<Int>, time: LocalTime): String {
 @Preview(widthDp = 360, heightDp = 920)
 @Composable
 private fun FestivalRemindersContentPreview() {
-    Theme(isDark = false) { FestivalRemindersContent(state = previewFestivalRemindersState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 920)
-@Composable
-private fun FestivalRemindersContentDarkPreview() {
-    Theme(isDark = true) {
-        FestivalRemindersContent(state = previewFestivalRemindersState().copy(isAllEnabled = false), onIntent = {})
-    }
+    Theme { FestivalRemindersContent(state = previewFestivalRemindersState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1600, fontScale = 2f)
 @Composable
 private fun FestivalRemindersContentLargeFontPreview() {
-    Theme(isDark = false) { FestivalRemindersContent(state = previewFestivalRemindersState(), onIntent = {}) }
+    Theme { FestivalRemindersContent(state = previewFestivalRemindersState(), onIntent = {}) }
 }
 
 private fun previewFestivalRemindersState() = FestivalRemindersState(

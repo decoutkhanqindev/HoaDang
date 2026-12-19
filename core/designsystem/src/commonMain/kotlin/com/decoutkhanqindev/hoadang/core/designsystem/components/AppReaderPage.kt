@@ -40,27 +40,27 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha35
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9EAlpha12
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEEAlpha14
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C280AAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha30
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C280AAlpha14
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown5C4A1EAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CB
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha10
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha16
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha68
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha34
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha40
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink1E2018Alpha98
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink2A2C22Alpha97
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF1E2C0Alpha97
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF7Alpha97
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown7A6A52Alpha20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night0D1524Alpha90
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night1A2740Alpha85
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha14
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha16
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape22dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha70
 
 @Composable
 fun AppReaderPage(
@@ -79,44 +79,45 @@ fun AppReaderPage(
     val textColor = when (background) {
         AppReaderBackground.LIGHT -> c.textPrimary
         AppReaderBackground.IVORY -> c.readerText
-        AppReaderBackground.DARK -> c.nightText
+        AppReaderBackground.DARK -> CreamECE3CB
     }
     val subColor = when (background) {
         AppReaderBackground.LIGHT -> c.textMuted
         AppReaderBackground.IVORY -> c.readerSub
-        AppReaderBackground.DARK -> NightDDE5F2Alpha78
+        AppReaderBackground.DARK -> CreamECE3CBAlpha68
     }
     val trackColor = when (background) {
         AppReaderBackground.LIGHT -> c.readerTrack
         AppReaderBackground.IVORY -> Brown7A6A52Alpha20
-        AppReaderBackground.DARK -> NightDDE5F2Alpha16
+        AppReaderBackground.DARK -> CreamECE3CBAlpha16
     }
     val fillColor = if (background == AppReaderBackground.LIGHT) c.primaryMain else subColor
     val markText = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryDeep
-        AppReaderBackground.IVORY -> Blue163B78
-        AppReaderBackground.DARK -> NightDDE5F2
+        AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryDeep
+        AppReaderBackground.DARK -> CreamECE3CB
     }
     val markFill = when (background) {
         AppReaderBackground.LIGHT -> c.surfaceTint
-        AppReaderBackground.IVORY -> Blue1F4E9EAlpha12
-        AppReaderBackground.DARK -> Blue86AAEEAlpha14
+        AppReaderBackground.IVORY -> c.glassTintPrimaryTop
+        AppReaderBackground.DARK -> CreamECE3CBAlpha10
     }
     val markLine = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryMain
-        AppReaderBackground.IVORY -> Blue1F4E9E
-        AppReaderBackground.DARK -> Blue86AAEE
+        AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryMain
+        AppReaderBackground.DARK -> JadeA9C29A
     }
     val surface = when (background) {
-        AppReaderBackground.LIGHT -> Modifier.appGlass(shape = shape, fill = c.glass80)
+        AppReaderBackground.LIGHT -> Modifier
+            .dropShadow(shape, Shadow(radius = 28.dp, color = Brown5C4A1EAlpha12, offset = DpOffset(0.dp, 10.dp)))
+            .background(PaperFFFDF7Alpha97, shape)
+            .border(1.dp, GoldC09423Alpha34, shape)
         AppReaderBackground.IVORY -> Modifier
-            .dropShadow(shape, Shadow(radius = 28.dp, color = Brown3C280AAlpha12, offset = DpOffset(0.dp, 10.dp)))
-            .background(c.readerPaper, shape)
-            .border(1.dp, WhiteAlpha70, shape)
+            .dropShadow(shape, Shadow(radius = 28.dp, color = Brown3C280AAlpha14, offset = DpOffset(0.dp, 10.dp)))
+            .background(PaperF1E2C0Alpha97, shape)
+            .border(1.dp, GoldC09423Alpha40, shape)
         AppReaderBackground.DARK -> Modifier
-            .dropShadow(shape, Shadow(radius = 28.dp, color = BlackAlpha35, offset = DpOffset(0.dp, 10.dp)))
-            .background(Brush.verticalGradient(0f to Night1A2740Alpha85, 1f to Night0D1524Alpha90), shape)
-            .border(1.dp, NightDDE5F2Alpha14, shape)
+            .dropShadow(shape, Shadow(radius = 28.dp, color = BlackAlpha30, offset = DpOffset(0.dp, 10.dp)))
+            .background(Brush.verticalGradient(0f to Ink2A2C22Alpha97, 1f to Ink1E2018Alpha98), shape)
+            .border(1.dp, GoldC09423Alpha40, shape)
     }
     val fontSize = when (fontStep.coerceIn(0, 4)) {
         0 -> 16
@@ -281,12 +282,6 @@ private fun AppReaderPagePreview() {
 @Composable
 private fun AppReaderPageIvoryPreview() {
     AppPreviewBox { AppReaderPageSample(AppReaderBackground.IVORY) }
-}
-
-@Preview(widthDp = 360, heightDp = 640)
-@Composable
-private fun AppReaderPageDarkPreview() {
-    AppPreviewBox(isDark = true) { AppReaderPageSample(AppReaderBackground.DARK) }
 }
 
 @Preview(widthDp = 360, heightDp = 640, fontScale = 2f)

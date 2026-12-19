@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMarkedText
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderPart
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextArea
@@ -49,8 +50,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.state.DevoteeInfoIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.state.DevoteeInfoState
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
@@ -84,16 +83,7 @@ fun DevoteeInfoContent(
     val empty = stringResource(Res.string.devotee_info_o_trong)
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 360.dp,
-                redSize = 160.dp,
-                blueX = (-110).dp,
-                blueY = 560.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -221,19 +211,13 @@ private fun previewText(before: String, name: String, between: String, address: 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun DevoteeInfoContentPreview() {
-    Theme(isDark = false) { DevoteeInfoContent(state = previewDevoteeInfoState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun DevoteeInfoContentDarkPreview() {
-    Theme(isDark = true) { DevoteeInfoContent(state = previewDevoteeInfoState().copy(fullName = "", address = ""), onIntent = {}) }
+    Theme { DevoteeInfoContent(state = previewDevoteeInfoState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1200, fontScale = 2f)
 @Composable
 private fun DevoteeInfoContentLargeFontPreview() {
-    Theme(isDark = false) { DevoteeInfoContent(state = previewDevoteeInfoState(), onIntent = {}) }
+    Theme { DevoteeInfoContent(state = previewDevoteeInfoState(), onIntent = {}) }
 }
 
 private fun previewDevoteeInfoState() = DevoteeInfoState(

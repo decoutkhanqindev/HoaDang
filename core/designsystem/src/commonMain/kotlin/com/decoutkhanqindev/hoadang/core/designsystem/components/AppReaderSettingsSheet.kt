@@ -43,7 +43,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3B2F1E
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink161B26
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CB
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink26281E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink2A2A1E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF7
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape10dp
@@ -53,7 +56,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha12
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -147,8 +149,8 @@ private fun AppReaderSettingsSheetContent(
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         AppReaderBackgroundOption(
             label = stringResource(Res.string.reader_background_light),
-            fill = White,
-            ink = Ink161B26,
+            fill = PaperFFFDF7,
+            ink = Ink2A2A1E,
             isSelected = background == AppReaderBackground.LIGHT,
             onClick = { onBackgroundSelect(AppReaderBackground.LIGHT) },
             modifier = Modifier.weight(1f),
@@ -163,8 +165,8 @@ private fun AppReaderSettingsSheetContent(
         )
         AppReaderBackgroundOption(
             label = stringResource(Res.string.reader_background_dark),
-            fill = c.nightGround,
-            ink = c.nightText,
+            fill = Ink26281E,
+            ink = CreamECE3CB,
             isSelected = background == AppReaderBackground.DARK,
             onClick = { onBackgroundSelect(AppReaderBackground.DARK) },
             modifier = Modifier.weight(1f),
@@ -284,12 +286,6 @@ private fun AppReaderSettingsSheetSample() {
 @Composable
 private fun AppReaderSettingsSheetPreview() {
     AppSheetPreviewBox { AppReaderSettingsSheetSample() }
-}
-
-@Preview(widthDp = 360, heightDp = 560)
-@Composable
-private fun AppReaderSettingsSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppReaderSettingsSheetSample() }
 }
 
 @Preview(widthDp = 360, heightDp = 1000, fontScale = 2f)

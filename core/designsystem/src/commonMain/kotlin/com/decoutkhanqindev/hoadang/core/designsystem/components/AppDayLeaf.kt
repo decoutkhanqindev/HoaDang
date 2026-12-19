@@ -407,12 +407,6 @@ private fun AppDayLeafPreview() {
     AppPreviewBox { AppDayLeafSample(hasActions = true) }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppDayLeafDarkPreview() {
-    AppPreviewBox(isDark = true) { AppDayLeafSample(hasActions = false) }
-}
-
 @Preview(widthDp = 360, heightDp = 1100, fontScale = 2f)
 @Composable
 private fun AppDayLeafLargeFontPreview() {

@@ -20,7 +20,7 @@ Ngày 19/12/2026. Khang đã duyệt toàn bộ 12 luồng (94 màn) của bản
 |---|---|
 | [`tokens.md`](tokens.md) | Màu theo vai trò, vàng kim, chất liệu (giấy, khung vàng, chọn, thanh, lớp tối), màu riêng từng component, quầng chữ trên tranh, font Lora, ánh xạ field `AppColors` |
 | [`assets.md`](assets.md) | Tranh nền chung, 21 icon màu (tệp, luật cỡ, chỗ dùng), icon app Android / iOS, màn chờ, icon thông báo, widget, giấy phép |
-| [`components.md`](components.md) | Component cũ → mới (giữ tên), API đổi, component mới (`PaperBackdrop`, `appGoldRim`, `AppMedal`), thứ bỏ |
+| [`components.md`](components.md) | Component cũ → mới (giữ tên), API đổi, component mới (`AppPaperBackdrop`, `appGoldRim`, `AppMedal`), thứ bỏ |
 | [`flows.md`](flows.md) | Thay đổi theo luồng và từng màn ngoài phần chung |
 | [`motion.md`](motion.md) | Chuyển động bỏ / đổi theo theme; nợ chuyển động đưa vào đợt revamp (N1–N8) |
 
@@ -37,7 +37,7 @@ Mỗi mốc: giao Kiro theo skill `kiro-hands`, Claude review diff, chạy lại
 
 | Mốc | Nội dung | Xong khi |
 |---|---|---|
-| R1 Nền theme | `Colors.kt` v2 (bỏ `DarkAppColors`), `Typography.kt` Lora (4 TTF), `Theme` bỏ `isDark`, `App()` luôn sáng, bỏ `themeMode` ở domain và presentation (10.1 phụ đề, 10.2 nhóm "Giao diện"), xoá preview tối; `PaperBackdrop` (tranh, giải mã ngoài luồng chính) thay `LotusBackdrop` / `NightBackdrop` ở mọi màn; chất liệu giấy, khung vàng, chọn; nút, công tắc, radio, ô đánh dấu, thanh trượt, bước, nhãn nhóm, sheet, toast, thanh trên, thanh tab (chất liệu) | Mọi màn chạy được với theme mới; preview các component khớp style guide v2 |
+| R1 Nền theme | `Colors.kt` v2 (bỏ `DarkAppColors`), `Typography.kt` Lora (4 TTF), `Theme` bỏ `isDark`, `App()` luôn sáng, bỏ `themeMode` ở domain và presentation (10.1 phụ đề, 10.2 nhóm "Giao diện"), xoá preview tối; `AppPaperBackdrop` (tranh, giải mã ngoài luồng chính) thay `LotusBackdrop` / `NightBackdrop` ở mọi màn; chất liệu giấy, khung vàng, chọn; nút, công tắc, radio, ô đánh dấu, thanh trượt, bước, nhãn nhóm, sheet, toast, thanh trên, thanh tab (chất liệu) | Mọi màn chạy được với theme mới; preview các component khớp style guide v2 |
 | R2 Icon màu | 21 `hd_*.webp`, `AppMedal`, icon đầu hàng (`colorIcon` / huy hiệu), thanh tab icon màu 32 / 26, thẻ "Tu tập hôm nay" (2.1) và thẻ tu tập 7.1, icon từng hàng theo bản vẽ (5.4, 10.1, 10.3, 10.8…) | Icon từng màn khớp ảnh v2 |
 | R3 Component ghép, màn riêng | `AppDayLeaf`, `AppMiniLeaf`, `AppMonthGrid`, `AppHourDial`, `AppPortraitFrame`, `AppLogo`, `AppShareCard`, vòng 108 chấm, hạt chuỗi, trang đọc 3 nền, thiền bản sáng, canh ảnh 4.11, nhang, trạng thái trống, mặt widget trong app | 94 màn khớp ảnh v2 (preview + AVD) |
 | R4 Icon app, màn chờ, widget | Icon adaptive + monochrome Android, AppIcon iOS (3 kiểu), màn chờ `#F3E8D2`, icon thông báo, widget Glance / WidgetKit, font Lora cho widget iOS | Icon, màn chờ, widget đúng trên AVD và simulator |
@@ -49,7 +49,7 @@ Mỗi mốc: giao Kiro theo skill `kiro-hands`, Claude review diff, chạy lại
 | # | Chỗ phải chọn | Chọn | Lý do |
 |---|---|---|---|
 | Q1 | Đổi tên component theo chất liệu mới (`AppGlass` → giấy)? | Giữ tên, chỉ đổi cách vẽ | Diff nhỏ nhất; bản vẽ v2 vẫn gọi `Glass` (`data-c`), spec tự trích dùng tên cũ |
-| Q2 | Tranh nền vẽ một lần ở `App()` hay mỗi màn? | Mỗi màn vẽ `PaperBackdrop` ở toạ độ cửa sổ | Màn vẫn đục khi trượt (không lộ màn dưới), tranh vẫn đứng yên; cùng cách `LotusBackdrop` đang lấy toạ độ gốc |
+| Q2 | Tranh nền vẽ một lần ở `App()` hay mỗi màn? | Mỗi màn vẽ `AppPaperBackdrop` ở toạ độ cửa sổ | Màn vẫn đục khi trượt (không lộ màn dưới), tranh vẫn đứng yên; cùng cách `LotusBackdrop` đang lấy toạ độ gốc |
 | Q3 | Giải mã tranh 853 × 1844 | Một lần, ngoài luồng chính, giữ `ImageBitmap` dùng chung; nền `#F3E8D2` tới khi xong, hiện dần 200 ms | Rule `compose-ui.md` (ảnh lớn không giải mã trên luồng chính); `painterResource` của Compose Multiplatform giải mã chặn trên Android / iOS |
 | Q4 | Trường `themeMode` khi bỏ giao diện tối | Bỏ ở domain `DisplaySettings` và presentation; giữ `DisplayPrefs.themeMode` của DataStore, repository không đọc nữa | Không đổi định dạng JSON đã lưu và bản sao lưu; domain không còn khái niệm giao diện |
 | Q5 | Làm mờ sau thẻ giấy | Giữ Haze, 14 dp; máy không làm mờ (Android 11) dùng giấy 0,94 | Bản vẽ có làm mờ; thẻ 0,82 đục nên bản không mờ gần như giống |
@@ -61,13 +61,15 @@ Mỗi mốc: giao Kiro theo skill `kiro-hands`, Claude review diff, chạy lại
 | Q11 | Canvas bản v2 | Không publish; `CANVAS_LINK.txt` giữ bản 14 | Khang chọn dùng ảnh PNG (đợt 2 câu 4) |
 | Q12 | Nợ chuyển động | Làm N1–N8 (màn bản 1); để lại phần của F24 (P2) | Phạm vi revamp theo lệnh Khang 19/12/2026 |
 | Q13 | Tên Effect `ShareImage` / `SaveImage` | Giữ nguyên | Lệnh của điều phối |
+| Q14 | Thẻ tín chủ đặt trên trang đọc nền Tối (5.8) | `ReaderDarkAppColors` (bản sao `LightAppColors` đổi chữ sang kem `#ECE3CB`, nhấn `#A9C29A`, kính kem mờ) | Bản vẽ không vẽ thẻ này trên nền Tối; lấy màu chữ của trang Tối (tokens 4.6) và màu cánh giờ tốt cho nhấn |
+| Q15 | Thanh trên khi cuộn, thanh tab | Giấy `#F6EEDA` @0,92 + làm mờ 18 dp + lớp sáng của thẻ giấy, kẻ `#C09423` @0,45 | `appGlass` chỉ nhận một màu nền; một lớp chuyển màu đặt dưới lớp làm mờ bị che hết (lãng phí), chọn màu đáy của dải bản vẽ cho giống nhất |
 
 ## Ghi chú cho người code
 
 - Màu, độ đục: chỉ `val` trong `Colors.kt` (biến thể `<Màu>Alpha<NN>`), không hex ngoài `theme/`, không `.copy(alpha)` (rule `compose-ui.md`). Các số trong `tokens.md` là số đo bản vẽ: viết thẳng tại chỗ dùng (dp, bo, độ dày).
 - Chuyển màu viền kim loại và nền giấy: `drawWithCache` (tạo `Brush` một lần theo kích thước), không cấp phát mỗi khung hình.
 - Icon màu là ảnh: `Image` không tô màu. Đừng truyền vào `Icon(tint = …)` hay `drawIcon { color }` (sẽ thành khối một màu).
-- Tranh nền: đừng dùng `painterResource(Res.drawable.background)` (giải mã chặn luồng chính); dùng ảnh đã giải mã sẵn (Q3).
+- Tranh nền: đừng dùng `painterResource(Res.drawable.paper_backdrop)` ngoài preview (giải mã chặn luồng chính); dùng ảnh đã giải mã sẵn của `LocalPaperBackdrop` (Q3).
 - Số Lora rộng hơn Archivo ExtraCondensed: kiểm số lớn trong khung cố định (tờ lịch, triện, đếm ngược thiền, bộ đếm pháp khí) ở cỡ chữ mặc định và 200 %.
 - Bỏ giao diện tối: xoá preview tối, chuỗi `settings_giao_dien_*`, `display_theme_*` hết dùng; test có `themeMode` sửa theo Q4.
 - Màn đọc và màn thiền không còn gọi đổi màu thanh trạng thái sang nền tối; màn canh ảnh 4.11 vẫn nền tối.

@@ -35,6 +35,7 @@ import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIncense
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSoundOption
@@ -60,8 +61,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number92
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape22dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.BellSoundValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.SetupSheetValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.bellSoundOptions
@@ -103,16 +102,7 @@ fun MeditationSetupContent(
     val bellOptions = bellSoundOptions()
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 120.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 380.dp,
-                blueSize = 230.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -360,15 +350,7 @@ private fun BellSheet(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationSetupContentPreview() {
-    Theme(isDark = false) {
-        MeditationSetupContent(state = previewSetupState(), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun MeditationSetupContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         MeditationSetupContent(state = previewSetupState(), onIntent = {})
     }
 }
@@ -376,7 +358,7 @@ private fun MeditationSetupContentDarkPreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MeditationSetupContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationSetupContent(state = previewSetupState(), onIntent = {})
     }
 }
@@ -384,7 +366,7 @@ private fun MeditationSetupContentLargeFontPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationSetupDurationSheetPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationSetupContent(state = previewSetupState(sheet = SetupSheetValue.DURATION), onIntent = {})
     }
 }

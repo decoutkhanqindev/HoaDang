@@ -44,6 +44,7 @@ fun AppChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    isRose: Boolean = false,
 ) {
     val haptic = LocalHaptic.current
 
@@ -66,6 +67,7 @@ fun AppChip(
             text = text,
             isSelected = isSelected,
             modifier = Modifier.requiredHeightIn(min = 40.dp),
+            isRose = isRose,
         )
     }
 }
@@ -76,6 +78,7 @@ fun AppChipFace(
     isSelected: Boolean,
     modifier: Modifier = Modifier,
     isCompact: Boolean = false,
+    isRose: Boolean = false,
 ) {
     val c = LocalAppColors.current
     val level = LocalMotionLevel.current
@@ -112,7 +115,7 @@ fun AppChipFace(
             modifier = Modifier
                 .matchParentSize()
                 .graphicsLayer { alpha = pick.value }
-                .appGlassPick(RoundedCornerShape14dp, isTinted = true),
+                .appGlassPick(RoundedCornerShape14dp, isTinted = !isRose, isRose = isRose),
         )
         BasicText(
             text = text,
@@ -174,12 +177,6 @@ private fun AppChipSamples() {
 @Composable
 private fun AppChipPreview() {
     AppPreviewBox { AppChipSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppChipDarkPreview() {
-    AppPreviewBox(isDark = true) { AppChipSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

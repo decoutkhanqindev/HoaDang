@@ -113,7 +113,7 @@ class OnboardingViewModelTest {
 
     @Test
     fun `default fontLevel is NORMAL and interest is BOTH from saved settings`() = onboardingTest(
-        displaySettings = DisplaySettings(fontLevel = "normal", themeMode = "system", interest = "both"),
+        displaySettings = DisplaySettings(fontLevel = "normal", interest = "both"),
     ) { subject ->
         assertEquals(FontLevelValue.NORMAL, subject.state.fontLevel)
         assertEquals(InterestValue.BOTH, subject.state.interest)
@@ -136,15 +136,14 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun `SelectFontLevel LARGE saves fontLevel large keeping themeMode`() = onboardingTest(
-        displaySettings = DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "both"),
+    fun `SelectFontLevel LARGE saves fontLevel large`() = onboardingTest(
+        displaySettings = DisplaySettings(fontLevel = "normal", interest = "both"),
     ) { subject ->
         subject.viewModel.onIntent(OnboardingIntent.TextSize.SelectFontLevel(FontLevelValue.LARGE))
         runCurrent()
 
         assertEquals(FontLevelValue.LARGE, subject.state.fontLevel)
         assertEquals("large", subject.displaySettings.state.value.fontLevel)
-        assertEquals("dark", subject.displaySettings.state.value.themeMode)
     }
 
     @Test

@@ -67,6 +67,7 @@ import com.decoutkhanqindev.hoadang.core.common.count
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
@@ -85,8 +86,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number80
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaPhraseSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaSettingsSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaIntent
@@ -140,9 +139,7 @@ fun MalaContent(
     val c = LocalAppColors.current
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 238.dp, redY = 612.dp, redSize = 190.dp, blueX = (-110).dp, blueY = 650.dp, blueSize = 190.dp),
-        )
+        AppPaperBackdrop()
         if (!state.isLoading) {
             Column(
                 modifier = Modifier
@@ -477,7 +474,7 @@ private fun progressLine(state: MalaState): String = when {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MalaContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         MalaContent(
             state = MalaState(
                 isLoading = false,
@@ -494,19 +491,8 @@ private fun MalaContentPreview() {
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
-private fun MalaContentDarkPreview() {
-    Theme(isDark = true) {
-        MalaContent(
-            state = MalaState(isLoading = false, bead = 5, todayBeads = 5, phrase = MalaState().phrase.copy(phraseText = "Câu niệm mẫu 1")),
-            onIntent = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
 private fun MalaContentRoundDonePreview() {
-    Theme(isDark = false) {
+    Theme {
         MalaContent(
             state = MalaState(isLoading = false, bead = 108, round = 2, isRoundComplete = true, todayBeads = 216),
             onIntent = {},
@@ -517,7 +503,7 @@ private fun MalaContentRoundDonePreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MalaContentPausedPreview() {
-    Theme(isDark = false) {
+    Theme {
         MalaContent(state = MalaState(isLoading = false, bead = 42, round = 2, isPaused = true, sessionMinutes = 14), onIntent = {})
     }
 }
@@ -525,7 +511,7 @@ private fun MalaContentPausedPreview() {
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun MalaContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         MalaContent(
             state = MalaState(
                 isLoading = false,

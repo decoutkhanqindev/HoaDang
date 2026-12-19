@@ -197,12 +197,6 @@ private fun AppLunarDateSheetPreview() {
     AppSheetPreviewBox { AppLunarDateSheetSample(isInvalid = false) }
 }
 
-@Preview(widthDp = 360, heightDp = 560)
-@Composable
-private fun AppLunarDateSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppLunarDateSheetSample(isInvalid = true) }
-}
-
 @Preview(widthDp = 360, heightDp = 900, fontScale = 2f)
 @Composable
 private fun AppLunarDateSheetLargeFontPreview() {

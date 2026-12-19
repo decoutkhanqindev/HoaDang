@@ -141,9 +141,3 @@ private fun AppMarkedTextSample() {
 private fun AppMarkedTextPreview() {
     AppPreviewBox { AppMarkedTextSample() }
 }
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppMarkedTextDarkPreview() {
-    AppPreviewBox(isDark = true) { AppMarkedTextSample() }
-}

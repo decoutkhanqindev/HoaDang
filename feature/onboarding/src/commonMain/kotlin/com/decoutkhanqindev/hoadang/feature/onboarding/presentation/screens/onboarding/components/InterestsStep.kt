@@ -12,7 +12,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButto
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_practice
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.InterestValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.interests_ban_mo_app_de_lam_gi
@@ -38,7 +37,6 @@ fun InterestsStep(
     StepScaffold(
         stepNumber = 2,
         onSkip = onSkip,
-        spot = LotusSpot(redX = 270.dp, redY = 150.dp, redSize = 150.dp, blueX = (-120).dp, blueY = 150.dp, blueSize = 180.dp),
         bottom = {
             AppPrimaryButton(
                 text = stringResource(Res.string.onboarding_tiep_tuc),

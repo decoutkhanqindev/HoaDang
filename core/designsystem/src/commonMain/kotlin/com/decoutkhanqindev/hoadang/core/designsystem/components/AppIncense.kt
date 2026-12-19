@@ -176,22 +176,10 @@ fun AppIncense(
     )
 }
 
-@Preview(widthDp = 360, heightDp = 420)
-@Composable
-private fun AppIncensePreview() {
-    Theme(isDark = true) {
-        AppNightBackdrop()
-        Row {
-            AppIncense(burnedFraction = { 0.27f }, modifier = Modifier.size(180.dp, 252.dp))
-            AppIncense(burnedFraction = { 0.97f }, modifier = Modifier.size(180.dp, 252.dp), isBurning = false, isLit = false)
-        }
-    }
-}
-
 @Preview(widthDp = 120, heightDp = 140)
 @Composable
 private fun AppIncenseSmallPreview() {
-    Theme(isDark = false) {
+    Theme {
         AppIncense(burnedFraction = { 0f }, modifier = Modifier.size(96.dp, 134.dp), isBurning = false, hasSmoke = false)
     }
 }

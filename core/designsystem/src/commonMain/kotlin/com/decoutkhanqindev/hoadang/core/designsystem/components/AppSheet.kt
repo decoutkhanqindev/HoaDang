@@ -76,7 +76,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHazeState
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape28dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim2A2618Alpha35
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeSourceSelection
 import dev.chrisbanes.haze.blur.HazeBlurDefaults
@@ -90,7 +90,7 @@ fun <T : Any> AppSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     isDragEnabled: Boolean = true,
-    scrimColor: Color = Scrim0F141EAlpha35,
+    scrimColor: Color = Scrim2A2618Alpha35,
     content: @Composable ColumnScope.(T) -> Unit,
 ) {
     val lastValue = remember { AppSheetLastValue<T>() }
@@ -137,7 +137,7 @@ fun AppSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     isDragEnabled: Boolean = true,
-    scrimColor: Color = Scrim0F141EAlpha35,
+    scrimColor: Color = Scrim2A2618Alpha35,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     AppSheet(
@@ -455,28 +455,6 @@ private fun AppSheetHeaderPreview() {
                     subtitle = "Chọn ngày âm lịch",
                     actionLabel = "Xong",
                     onAction = {},
-                )
-            }
-        }
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSheetHeaderDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        AppGlass(
-            shape = RoundedCornerTopShape28dp,
-            fill = LocalAppColors.current.glass78,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp),
-            ) {
-                AppSheetHandle()
-                AppSheetHeader(
-                    title = "Chọn ngày",
-                    subtitle = "Chọn ngày âm lịch",
                 )
             }
         }

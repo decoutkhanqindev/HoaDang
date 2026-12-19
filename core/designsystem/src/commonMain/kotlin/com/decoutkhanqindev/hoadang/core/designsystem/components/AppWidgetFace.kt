@@ -457,7 +457,7 @@ private fun TextStyle.scaled(scale: Float): TextStyle =
 @Preview(widthDp = 360, heightDp = 600)
 @Composable
 private fun AppWidgetFacePreview() {
-    Theme(isDark = false) {
+    Theme {
         Column(
             modifier = Modifier
                 .fillMaxSize()

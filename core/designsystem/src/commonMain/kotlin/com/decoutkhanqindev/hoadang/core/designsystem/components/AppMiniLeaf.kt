@@ -110,12 +110,6 @@ private fun AppMiniLeafPreview() {
     AppPreviewBox { AppMiniLeafSample() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppMiniLeafDarkPreview() {
-    AppPreviewBox(isDark = true) { AppMiniLeafSample() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppMiniLeafLargeFontPreview() {

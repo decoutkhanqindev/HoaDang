@@ -191,6 +191,110 @@ val Wall7A5A55 = Color(0xFF7A5A55)
 val PeachFFD6BAAlpha16 = Color(0x29FFD6BA)
 val PeachFFD6BAAlpha00 = Color(0x00FFD6BA)
 
+val PaperF3E8D2 = Color(0xFFF3E8D2)
+val PaperFCF8EE = Color(0xFFFCF8EE)
+val PaperF1E2C0 = Color(0xFFF1E2C0)
+val PaperFFFDF6 = Color(0xFFFFFDF6)
+val PaperF6EDD8 = Color(0xFFF6EDD8)
+val PaperEADFC2 = Color(0xFFEADFC2)
+val PaperF3E6C4 = Color(0xFFF3E6C4)
+val PaperF1E6CC = Color(0xFFF1E6CC)
+val LineE3D3A6 = Color(0xFFE3D3A6)
+val JadeE3EAD6 = Color(0xFFE3EAD6)
+val Jade4A7550 = Color(0xFF4A7550)
+val Jade6E9468 = Color(0xFF6E9468)
+val Jade2F5537 = Color(0xFF2F5537)
+val Jade5C8A5E = Color(0xFF5C8A5E)
+val Jade3B6142 = Color(0xFF3B6142)
+val Jade79A070 = Color(0xFF79A070)
+val JadeA9C29A = Color(0xFFA9C29A)
+val Jade5E8A60 = Color(0xFF5E8A60)
+val LotusB4574A = Color(0xFFB4574A)
+val Lotus9A4236 = Color(0xFF9A4236)
+val LotusF4DED3 = Color(0xFFF4DED3)
+val CreamFBF3DC = Color(0xFFFBF3DC)
+val CreamECE3CB = Color(0xFFECE3CB)
+val CreamF3EBD8 = Color(0xFFF3EBD8)
+val CreamF3EBD8Alpha75 = Color(0xBFF3EBD8)
+val Ink2A2A1E = Color(0xFF2A2A1E)
+val Ink4A4735 = Color(0xFF4A4735)
+val Ink6B6650 = Color(0xFF6B6650)
+val Ink9C967B = Color(0xFF9C967B)
+val Ink2A2C22 = Color(0xFF2A2C22)
+val Ink1E2018 = Color(0xFF1E2018)
+val Ink26281E = Color(0xFF26281E)
+val GoldF6DD79 = Color(0xFFF6DD79)
+val GoldD9B24A = Color(0xFFD9B24A)
+val GoldC09423 = Color(0xFFC09423)
+val Gold906D16 = Color(0xFF906D16)
+val Gold7A5C12 = Color(0xFF7A5C12)
+val GoldEFD06E = Color(0xFFEFD06E)
+val GoldE6BF49 = Color(0xFFE6BF49)
+val GoldE9C25A = Color(0xFFE9C25A)
+val GoldFFF1B0 = Color(0xFFFFF1B0)
+
+val PaperF9F3E4Alpha82 = Color(0xD1F9F3E4)
+val PaperF9F3E4Alpha94 = Color(0xF0F9F3E4)
+val PaperFCF8EEAlpha78 = Color(0xC7FCF8EE)
+val PaperFCF8EEAlpha85 = Color(0xD9FCF8EE)
+val PaperFFFCF0Alpha97 = Color(0xF7FFFCF0)
+val PaperFBF4E1Alpha96 = Color(0xF5FBF4E1)
+val PaperF6ECD2Alpha95 = Color(0xF2F6ECD2)
+val PaperF3E8D2Alpha42 = Color(0x6BF3E8D2)
+val PaperF3E8D2Alpha45 = Color(0x73F3E8D2)
+val PaperFAF4E6Alpha80 = Color(0xCCFAF4E6)
+val PaperFAF4E6Alpha95 = Color(0xF2FAF4E6)
+val PaperF6EEDAAlpha92 = Color(0xEBF6EEDA)
+val JadeECF2E2Alpha97 = Color(0xF7ECF2E2)
+val JadeE5EDD9Alpha96 = Color(0xF5E5EDD9)
+val JadeDEE7D0Alpha95 = Color(0xF2DEE7D0)
+val Jade4A7550Alpha06 = Color(0x0F4A7550)
+val Jade4A7550Alpha14 = Color(0x244A7550)
+val Jade4A7550Alpha15 = Color(0x264A7550)
+val Jade4A7550Alpha55 = Color(0x8C4A7550)
+val Jade4A7550Alpha85 = Color(0xD94A7550)
+val Jade2F5537Alpha28 = Color(0x472F5537)
+val LotusB4574AAlpha06 = Color(0x0FB4574A)
+val LotusB4574AAlpha14 = Color(0x24B4574A)
+val LotusB4574AAlpha55 = Color(0x8CB4574A)
+val LotusB4574AAlpha85 = Color(0xD9B4574A)
+val LotusB4574AAlpha90 = Color(0xE6B4574A)
+val LotusFBECE4Alpha97 = Color(0xF7FBECE4)
+val LotusF8E5DCAlpha96 = Color(0xF5F8E5DC)
+val LotusF4DED3Alpha95 = Color(0xF2F4DED3)
+val GoldC09423Alpha22 = Color(0x38C09423)
+val GoldC09423Alpha34 = Color(0x57C09423)
+val GoldC09423Alpha35 = Color(0x59C09423)
+val GoldC09423Alpha40 = Color(0x66C09423)
+val GoldC09423Alpha45 = Color(0x73C09423)
+val GoldC09423Alpha50 = Color(0x80C09423)
+val GoldC09423Alpha55 = Color(0x8CC09423)
+val GoldC09423Alpha60 = Color(0x99C09423)
+val Brown5C4A1EAlpha08 = Color(0x145C4A1E)
+val Brown5C4A1EAlpha10 = Color(0x1A5C4A1E)
+val Brown5C4A1EAlpha12 = Color(0x1F5C4A1E)
+val Brown5C4A1EAlpha14 = Color(0x245C4A1E)
+val Brown5C4A1EAlpha15 = Color(0x265C4A1E)
+val Brown5C4A1EAlpha16 = Color(0x295C4A1E)
+val Brown3C3014Alpha25 = Color(0x403C3014)
+val Brown3C3014Alpha28 = Color(0x473C3014)
+val GoldFFF0BEAlpha45 = Color(0x73FFF0BE)
+val PaperFDFAF2Alpha82 = Color(0xD1FDFAF2)
+val Jade2F5537Alpha30 = Color(0x4D2F5537)
+val Scrim2A2618Alpha12 = Color(0x1F2A2618)
+val Scrim2A2618Alpha35 = Color(0x592A2618)
+val CreamECE3CBAlpha10 = Color(0x1AECE3CB)
+val CreamECE3CBAlpha16 = Color(0x29ECE3CB)
+val CreamECE3CBAlpha45 = Color(0x73ECE3CB)
+val CreamECE3CBAlpha68 = Color(0xADECE3CB)
+val PaperFFFDF7 = Color(0xFFFFFDF7)
+val PaperFFFDF7Alpha97 = Color(0xF7FFFDF7)
+val PaperF1E2C0Alpha97 = Color(0xF7F1E2C0)
+val Ink2A2C22Alpha97 = Color(0xF72A2C22)
+val Ink1E2018Alpha98 = Color(0xFA1E2018)
+val Brown3C280AAlpha14 = Color(0x243C280A)
+val Ink1C1E16Alpha84 = Color(0xD61C1E16)
+
 data class AppColors(
     val ground: Color,
     val surfaceGlass: Color,
@@ -210,7 +314,6 @@ data class AppColors(
     val statusDanger: Color,
     val glassFill: Color,
     val glassBorder: Color,
-    val lotusAlpha: Float,
     val readerPaper: Color,
     val readerText: Color,
     val readerSub: Color,
@@ -242,23 +345,29 @@ data class AppColors(
     val pickPrimaryTop: Color,
     val pickPrimaryMid: Color,
     val pickPrimaryBottom: Color,
-    val pickBorder: Color,
     val pickShadow: Color,
     val primaryGradientTop: Color,
     val primaryGradientBottom: Color,
     val primaryShadow: Color,
+    val primaryInnerHighlight: Color,
     val dangerShadow: Color,
     val divider: Color,
     val handle: Color,
     val tearLine: Color,
     val switchOffTrack: Color,
     val switchOffBorder: Color,
+    val switchOffShadow: Color,
+    val switchKnobTop: Color,
+    val switchKnobBottom: Color,
+    val switchKnobBorder: Color,
+    val switchKnobShadow: Color,
     val radioOffFill: Color,
     val radioOffBorder: Color,
-    val fieldErrorBorder: Color,
+    val radioShadow: Color,
     val sliderTrack: Color,
     val sliderTrackBorder: Color,
-    val sliderThumbRing: Color,
+    val sliderThumbShadow: Color,
+    val fieldErrorBorder: Color,
     val sealRedBorder: Color,
     val sealRedInner: Color,
     val sealPrimaryBorder: Color,
@@ -281,188 +390,129 @@ data class AppColors(
     val perforationBorder: Color,
     val quoteMark: Color,
     val readerTrack: Color,
+    val goldLight: Color,
+    val goldMain: Color,
+    val goldMid: Color,
+    val goldDeep: Color,
+    val goldText: Color,
 )
 
 val LightAppColors = AppColors(
-    ground = GroundE8ECF2,
-    surfaceGlass = White,
-    surfaceLine = LineCFD7E3,
-    surfaceTint = TintDDE6F4,
-    primaryMain = Blue1F4E9E,
-    primaryLight = Blue4A74BD,
-    primaryDeep = Blue163B78,
-    accentRed = RedC62828,
-    accentRedDeep = RedA6211E,
-    accentRedTint = RedFBE2DF,
-    inkOnPrimary = White,
-    textPrimary = Ink161B26,
-    textBody = Slate2D3546,
-    textMuted = Slate4E5768,
-    textFaint = Grey8A92A2,
+    ground = PaperF3E8D2,
+    surfaceGlass = PaperFCF8EE,
+    surfaceLine = LineE3D3A6,
+    surfaceTint = JadeE3EAD6,
+    primaryMain = Jade4A7550,
+    primaryLight = Jade6E9468,
+    primaryDeep = Jade2F5537,
+    accentRed = LotusB4574A,
+    accentRedDeep = Lotus9A4236,
+    accentRedTint = LotusF4DED3,
+    inkOnPrimary = CreamFBF3DC,
+    textPrimary = Ink2A2A1E,
+    textBody = Ink4A4735,
+    textMuted = Ink6B6650,
+    textFaint = Ink9C967B,
     statusDanger = RedA63A2C,
-    glassFill = White,
-    glassBorder = WhiteAlpha85,
-    lotusAlpha = 0.92f,
-    readerPaper = PaperF7F1E2,
+    glassFill = PaperF9F3E4Alpha82,
+    glassBorder = GoldC09423Alpha34,
+    readerPaper = PaperF1E2C0,
     readerText = Brown2E2414,
     readerSub = Brown6E5E46,
-    nightGround = Night0D1524,
-    nightGlow = Night1A2740,
-    nightText = NightDDE5F2,
+    nightGround = Ink1E2018,
+    nightGlow = Ink2A2C22,
+    nightText = Ink2A2A1E,
     nightEmber = NightEmberE89A55,
     flame = FlameF5B041,
     flameCore = FlameFFF3D1,
     flameGlow = GlowFFC45C,
-    glass40 = WhiteAlpha40,
-    glass72 = WhiteAlpha72,
-    glass78 = WhiteAlpha78,
-    glass80 = WhiteAlpha80,
-    glass82 = WhiteAlpha82,
-    glass86 = WhiteAlpha86,
-    glassOpaque = WhiteAlpha92,
-    glassSolid = White,
-    glassSheen = WhiteAlpha32,
-    glassHighlight = WhiteAlpha95,
-    glassShadow = Scrim0F141EAlpha10,
-    glassTintPrimaryTop = Blue1F4E9EAlpha20,
-    glassTintPrimaryBottom = Blue1F4E9EAlpha10,
-    glassTintRedTop = RedC62828Alpha20,
-    glassTintRedBottom = RedC62828Alpha10,
-    pickTop = WhiteAlpha78,
-    pickMid = WhiteAlpha34,
-    pickBottom = WhiteAlpha50,
-    pickPrimaryTop = Blue1F4E9EAlpha34,
-    pickPrimaryMid = Blue1F4E9EAlpha16,
-    pickPrimaryBottom = Blue1F4E9EAlpha24,
-    pickBorder = WhiteAlpha95,
-    pickShadow = Scrim0F141EAlpha16,
-    primaryGradientTop = Blue4A74BDAlpha94,
-    primaryGradientBottom = Blue1F4E9EAlpha94,
-    primaryShadow = Blue1F4E9EAlpha30,
+    glass40 = PaperF9F3E4Alpha82,
+    glass72 = PaperF9F3E4Alpha82,
+    glass78 = PaperF9F3E4Alpha94,
+    glass80 = PaperF9F3E4Alpha94,
+    glass82 = PaperF9F3E4Alpha94,
+    glass86 = PaperF9F3E4Alpha94,
+    glassOpaque = PaperF9F3E4Alpha94,
+    glassSolid = PaperFCF8EE,
+    glassSheen = WhiteAlpha55,
+    glassHighlight = WhiteAlpha70,
+    glassShadow = Brown5C4A1EAlpha10,
+    glassTintPrimaryTop = Jade4A7550Alpha14,
+    glassTintPrimaryBottom = Jade4A7550Alpha06,
+    glassTintRedTop = LotusB4574AAlpha14,
+    glassTintRedBottom = LotusB4574AAlpha06,
+    pickTop = PaperFFFCF0Alpha97,
+    pickMid = PaperFBF4E1Alpha96,
+    pickBottom = PaperF6ECD2Alpha95,
+    pickPrimaryTop = JadeECF2E2Alpha97,
+    pickPrimaryMid = JadeE5EDD9Alpha96,
+    pickPrimaryBottom = JadeDEE7D0Alpha95,
+    pickShadow = Brown5C4A1EAlpha16,
+    primaryGradientTop = Jade5C8A5E,
+    primaryGradientBottom = Jade3B6142,
+    primaryShadow = Jade2F5537Alpha28,
+    primaryInnerHighlight = GoldFFF0BEAlpha45,
     dangerShadow = RedA63A2CAlpha25,
-    divider = Blue1F4E9EAlpha14,
-    handle = Blue1F4E9EAlpha25,
-    tearLine = Blue1F4E9EAlpha30,
-    switchOffTrack = WhiteAlpha50,
-    switchOffBorder = Blue1F4E9EAlpha24,
-    radioOffFill = WhiteAlpha55,
-    radioOffBorder = Blue1F4E9EAlpha35,
+    divider = GoldC09423Alpha22,
+    handle = GoldC09423Alpha45,
+    tearLine = GoldC09423Alpha50,
+    switchOffTrack = PaperFCF8EEAlpha85,
+    switchOffBorder = GoldC09423Alpha50,
+    switchOffShadow = Brown5C4A1EAlpha15,
+    switchKnobTop = PaperFFFDF6,
+    switchKnobBottom = PaperF1E6CC,
+    switchKnobBorder = GoldC09423Alpha45,
+    switchKnobShadow = Brown3C3014Alpha28,
+    radioOffFill = PaperFCF8EEAlpha85,
+    radioOffBorder = GoldC09423Alpha55,
+    radioShadow = Jade2F5537Alpha30,
+    sliderTrack = PaperFCF8EEAlpha85,
+    sliderTrackBorder = GoldC09423Alpha40,
+    sliderThumbShadow = Brown3C3014Alpha25,
     fieldErrorBorder = RedA63A2CAlpha90,
-    sliderTrack = WhiteAlpha60,
-    sliderTrackBorder = Blue1F4E9EAlpha18,
-    sliderThumbRing = Blue1F4E9EAlpha22,
-    sealRedBorder = RedC62828Alpha85,
-    sealRedInner = RedC62828Alpha55,
-    sealPrimaryBorder = Blue1F4E9EAlpha85,
-    sealPrimaryInner = Blue1F4E9EAlpha55,
-    dialOffFillStart = White,
-    dialOffFillMid = BlueF1F5FC,
-    dialOffFillEnd = BlueD8E3F5,
-    dialOffEdge = Blue1F4E9EAlpha30,
-    dialOffVein = Blue1F4E9EAlpha18,
+    sealRedBorder = LotusB4574AAlpha85,
+    sealRedInner = LotusB4574AAlpha55,
+    sealPrimaryBorder = Jade4A7550Alpha85,
+    sealPrimaryInner = Jade4A7550Alpha55,
+    dialOffFillStart = PaperFFFDF6,
+    dialOffFillMid = PaperF6EDD8,
+    dialOffFillEnd = PaperEADFC2,
+    dialOffEdge = GoldC09423Alpha50,
+    dialOffVein = GoldC09423Alpha22,
     dialInnerFillStart = White,
-    dialInnerFillEnd = BlueC9D8F2,
-    dialOffLabel = Slate2D3546,
+    dialInnerFillEnd = PaperF3E6C4,
+    dialOffLabel = Ink4A4735,
     portraitRing = WhiteAlpha85,
-    navBorder = WhiteAlpha85,
-    navRing = Blue1F4E9EAlpha10,
-    groundFade = GroundE8ECF2Alpha45,
-    tieTop = RedC62828Alpha90,
-    leafStripTop = Blue4A74BDAlpha90,
-    leafStripBottom = Blue1F4E9EAlpha94,
-    perforationBorder = Blue1F4E9EAlpha25,
-    quoteMark = RedC62828Alpha80,
-    readerTrack = Blue1F4E9EAlpha15,
+    navBorder = GoldC09423Alpha45,
+    navRing = GoldC09423Alpha22,
+    groundFade = PaperF3E8D2Alpha45,
+    tieTop = LotusB4574AAlpha90,
+    leafStripTop = Jade5C8A5E,
+    leafStripBottom = Jade3B6142,
+    perforationBorder = GoldC09423Alpha35,
+    quoteMark = LotusB4574AAlpha85,
+    readerTrack = Jade4A7550Alpha15,
+    goldLight = GoldF6DD79,
+    goldMain = GoldD9B24A,
+    goldMid = GoldC09423,
+    goldDeep = Gold906D16,
+    goldText = Gold7A5C12,
 )
 
-val DarkAppColors = AppColors(
-    ground = Ground0E1522,
-    surfaceGlass = Glass1A2436,
-    surfaceLine = Line2E3B52,
-    surfaceTint = Tint24314A,
-    primaryMain = Blue86AAEE,
-    primaryLight = BlueA9C3F4,
-    primaryDeep = BlueC3D5F7,
-    accentRed = RedF2867E,
-    accentRedDeep = RedF7A49D,
-    accentRedTint = Red3A2428,
-    inkOnPrimary = Ink0E1522,
-    textPrimary = GreyEAF0F8,
-    textBody = GreyCDD6E4,
-    textMuted = Grey9CA8BB,
-    textFaint = Grey6E7A8D,
-    statusDanger = RedF29384,
-    glassFill = Glass1A2436,
-    glassBorder = BlueC8DCFFAlpha20,
-    lotusAlpha = 0.55f,
-    readerPaper = PaperF7F1E2,
-    readerText = Brown2E2414,
-    readerSub = Brown6E5E46,
-    nightGround = Night0D1524,
-    nightGlow = Night1A2740,
-    nightText = NightDDE5F2,
-    nightEmber = NightEmberE89A55,
-    flame = FlameF5B041,
-    flameCore = FlameFFF3D1,
-    flameGlow = GlowFFC45C,
-    glass40 = Glass1A2436Alpha40,
-    glass72 = Glass1A2436Alpha72,
-    glass78 = Glass1A2436Alpha78,
-    glass80 = Glass1A2436Alpha80,
-    glass82 = Glass1A2436Alpha82,
-    glass86 = Glass1A2436Alpha86,
-    glassOpaque = Glass1A2436Alpha92,
-    glassSolid = Glass1A2436,
-    glassSheen = WhiteAlpha06,
-    glassHighlight = BlueDCE8FFAlpha24,
-    glassShadow = Scrim0F141EAlpha35,
-    glassTintPrimaryTop = Blue86AAEEAlpha16,
-    glassTintPrimaryBottom = Blue86AAEEAlpha07,
-    glassTintRedTop = RedF2867EAlpha16,
-    glassTintRedBottom = RedF2867EAlpha07,
-    pickTop = WhiteAlpha16,
-    pickMid = WhiteAlpha06,
-    pickBottom = WhiteAlpha10,
-    pickPrimaryTop = Blue86AAEEAlpha30,
-    pickPrimaryMid = Blue86AAEEAlpha14,
-    pickPrimaryBottom = Blue86AAEEAlpha22,
-    pickBorder = WhiteAlpha28,
-    pickShadow = BlackAlpha35,
-    primaryGradientTop = BlueA9C3F4Alpha94,
-    primaryGradientBottom = Blue86AAEEAlpha94,
-    primaryShadow = Blue86AAEEAlpha30,
-    dangerShadow = RedF29384Alpha25,
-    divider = WhiteAlpha10,
-    handle = Blue86AAEEAlpha25,
-    tearLine = Blue86AAEEAlpha30,
-    switchOffTrack = WhiteAlpha10,
-    switchOffBorder = WhiteAlpha18,
-    radioOffFill = WhiteAlpha08,
-    radioOffBorder = Blue86AAEEAlpha45,
-    fieldErrorBorder = RedF29384Alpha90,
-    sliderTrack = WhiteAlpha14,
-    sliderTrackBorder = Blue86AAEEAlpha18,
-    sliderThumbRing = Blue86AAEEAlpha22,
-    sealRedBorder = RedF2867EAlpha85,
-    sealRedInner = RedF2867EAlpha55,
-    sealPrimaryBorder = Blue86AAEEAlpha85,
-    sealPrimaryInner = Blue86AAEEAlpha55,
-    dialOffFillStart = WhiteAlpha16,
-    dialOffFillMid = WhiteAlpha09,
-    dialOffFillEnd = WhiteAlpha05,
-    dialOffEdge = WhiteAlpha28,
-    dialOffVein = Blue86AAEEAlpha18,
-    dialInnerFillStart = WhiteAlpha30,
-    dialInnerFillEnd = Blue9DB9ECAlpha55,
-    dialOffLabel = GreyCDD6E4,
-    portraitRing = WhiteAlpha22,
-    navBorder = Glass1A2436Alpha85,
-    navRing = Blue86AAEEAlpha14,
-    groundFade = Ground0E1522Alpha45,
-    tieTop = RedF2867EAlpha90,
-    leafStripTop = BlueA9C3F4Alpha90,
-    leafStripBottom = Blue86AAEEAlpha94,
-    perforationBorder = Blue86AAEEAlpha25,
-    quoteMark = RedF2867EAlpha80,
-    readerTrack = Blue86AAEEAlpha15,
+val ReaderDarkAppColors = LightAppColors.copy(
+    primaryMain = JadeA9C29A,
+    primaryLight = JadeA9C29A,
+    primaryDeep = JadeA9C29A,
+    textPrimary = CreamECE3CB,
+    textBody = CreamECE3CB,
+    textMuted = CreamECE3CBAlpha68,
+    textFaint = CreamECE3CBAlpha45,
+    glassFill = CreamECE3CBAlpha10,
+    glassBorder = GoldC09423Alpha40,
+    glass40 = CreamECE3CBAlpha10,
+    glass72 = CreamECE3CBAlpha10,
+    glassSheen = CreamECE3CBAlpha16,
+    glassTintPrimaryTop = CreamECE3CBAlpha16,
+    glassTintPrimaryBottom = CreamECE3CBAlpha10,
+    divider = CreamECE3CBAlpha16,
 )

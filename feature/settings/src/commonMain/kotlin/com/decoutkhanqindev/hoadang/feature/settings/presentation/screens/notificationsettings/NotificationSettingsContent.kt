@@ -39,6 +39,7 @@ import com.decoutkhanqindev.hoadang.core.common.time24
 import com.decoutkhanqindev.hoadang.core.common.timeShort
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
@@ -66,8 +67,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.notification.NotificationSheetValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel.Companion.TIME_STEP_MINUTES
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.components.WindowRangeSheet
@@ -125,16 +124,7 @@ fun NotificationSettingsContent(
     )
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 120.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 790.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -338,21 +328,13 @@ private fun occasionSummary(state: NotificationSettingsState): String {
 @Preview(widthDp = 360, heightDp = 960)
 @Composable
 private fun NotificationSettingsContentPreview() {
-    Theme(isDark = false) { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 960)
-@Composable
-private fun NotificationSettingsContentDarkPreview() {
-    Theme(isDark = true) {
-        NotificationSettingsContent(state = previewNotificationState().copy(isNotificationOff = false), onIntent = {})
-    }
+    Theme { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun NotificationSettingsContentLargeFontPreview() {
-    Theme(isDark = false) { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
+    Theme { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
 }
 
 private fun previewNotificationState() = NotificationSettingsState(

@@ -15,7 +15,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_done
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_giay_phep_ma_nguon_mo
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_androidx
-import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_archivo
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_compose
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_compottie
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_haze
@@ -23,6 +22,7 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_kermit
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_koin
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_kotlin
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_ktor
+import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_lora
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_okio
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_lib_phosphor
 import com.decoutkhanqindev.hoadang.feature.settings.resources.about_license_apache
@@ -60,7 +60,7 @@ fun LicensesSheet(
             LicenseRow(Res.string.about_lib_haze, Res.string.about_license_apache)
             LicenseRow(Res.string.about_lib_compottie, Res.string.about_license_mit)
             LicenseRow(Res.string.about_lib_phosphor, Res.string.about_license_mit)
-            LicenseRow(Res.string.about_lib_archivo, Res.string.about_license_ofl, hasDivider = false)
+            LicenseRow(Res.string.about_lib_lora, Res.string.about_license_ofl, hasDivider = false)
         }
     }
 }

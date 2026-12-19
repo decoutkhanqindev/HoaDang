@@ -87,12 +87,6 @@ private fun AppValueRowPreview() {
     AppPreviewBox { AppValueRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppValueRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppValueRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppValueRowLargeFontPreview() {

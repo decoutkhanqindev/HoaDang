@@ -33,6 +33,7 @@ import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFavoriteButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
@@ -59,8 +60,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number16
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraDetailUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.state.SutraIntent
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.state.SutraState
@@ -98,16 +97,7 @@ fun SutraContent(
     val detail = state.detail
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -363,25 +353,19 @@ private fun previewSutraState() = SutraState(
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun SutraContentPreview() {
-    Theme(isDark = false) { SutraContent(state = previewSutraState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 900)
-@Composable
-private fun SutraContentDarkPreview() {
-    Theme(isDark = true) { SutraContent(state = previewSutraState(), onIntent = {}) }
+    Theme { SutraContent(state = previewSutraState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun SutraContentLargeFontPreview() {
-    Theme(isDark = false) { SutraContent(state = previewSutraState().copy(hasProgress = true), onIntent = {}) }
+    Theme { SutraContent(state = previewSutraState().copy(hasProgress = true), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun SutraContentSinglePartPreview() {
-    Theme(isDark = false) {
+    Theme {
         val state = previewSutraState()
         SutraContent(state = state.copy(detail = state.detail?.copy(parts = listOf("Phần mẫu 1"))), onIntent = {})
     }
@@ -390,5 +374,5 @@ private fun SutraContentSinglePartPreview() {
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun SutraContentLoadingPreview() {
-    Theme(isDark = false) { SutraContent(state = SutraState(), onIntent = {}) }
+    Theme { SutraContent(state = SutraState(), onIntent = {}) }
 }

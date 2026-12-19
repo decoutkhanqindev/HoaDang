@@ -54,12 +54,6 @@ private fun AppTimeWheelPreview() {
     AppPreviewBox { AppTimeWheel(minuteOfDay = 18 * 60, onMinuteOfDayChange = {}) }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppTimeWheelDarkPreview() {
-    AppPreviewBox(isDark = true) { AppTimeWheel(minuteOfDay = 18 * 60, onMinuteOfDayChange = {}) }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppTimeWheelLargeFontPreview() {

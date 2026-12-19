@@ -18,7 +18,7 @@ import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim2A2618Alpha12
 import com.decoutkhanqindev.hoadang.core.ui.LocalScreenAnimatedScope
 import com.decoutkhanqindev.hoadang.core.ui.LocalScreenVisibility
 
@@ -72,5 +72,5 @@ private fun Modifier.screenDim(
     drawContent()
     if (!motion.isDimmedScreen(isEntering = transition.targetState == EnterExitState.Visible)) return@drawWithContent
     val amount = 1f - visibility()
-    if (amount > 0f) drawRect(Scrim0F141EAlpha12, alpha = amount)
+    if (amount > 0f) drawRect(Scrim2A2618Alpha12, alpha = amount)
 }

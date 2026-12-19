@@ -5,11 +5,9 @@ import androidx.compose.animation.core.SnapSpec
 import androidx.compose.animation.core.tween
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GroundE8ECF2
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LightAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8D2
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -20,23 +18,12 @@ class DesignSystemTest {
 
     @Test
     fun `LightAppColors ground equals README value`() {
-        assertEquals(GroundE8ECF2, LightAppColors.ground)
-    }
-
-    @Test
-    fun `DarkAppColors ground equals README value`() {
-        assertEquals(Ground0E1522, DarkAppColors.ground)
+        assertEquals(PaperF3E8D2, LightAppColors.ground)
     }
 
     @Test
     fun `LightAppColors primaryMain equals spec value`() {
-        assertEquals(Blue1F4E9E, LightAppColors.primaryMain)
-    }
-
-    @Test
-    fun `lotus alpha is 92 percent in light and 55 percent in dark`() {
-        assertEquals(0.92f, LightAppColors.lotusAlpha)
-        assertEquals(0.55f, DarkAppColors.lotusAlpha)
+        assertEquals(Jade4A7550, LightAppColors.primaryMain)
     }
 
     @Test

@@ -99,12 +99,6 @@ private fun AppEmptyStatePreview() {
     AppPreviewBox { AppEmptyStateSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppEmptyStateDarkPreview() {
-    AppPreviewBox(isDark = true) { AppEmptyStateSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppEmptyStateLargeFontPreview() {

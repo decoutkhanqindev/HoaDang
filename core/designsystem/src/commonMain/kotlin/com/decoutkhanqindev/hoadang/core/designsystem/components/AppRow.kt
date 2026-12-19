@@ -88,12 +88,6 @@ private fun AppRowPreview() {
     AppPreviewBox { AppRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppRowLargeFontPreview() {

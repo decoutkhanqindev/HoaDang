@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -45,8 +46,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape4dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.practice.MalaProgressUiModel
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.practice.MindfulnessSummaryUiModel
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.practice.ReadingProgressUiModel
@@ -91,9 +90,7 @@ fun PracticeContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 214.dp, redY = 96.dp, redSize = 200.dp, blueX = (-120).dp, blueY = 566.dp, blueSize = 250.dp),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -247,7 +244,7 @@ private fun mindfulnessStatus(summary: MindfulnessSummaryUiModel): String = if (
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PracticeContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         PracticeContent(
             state = PracticeState(
                 isLoading = false,
@@ -263,18 +260,10 @@ private fun PracticeContentPreview() {
     }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun PracticeContentEmptyDarkPreview() {
-    Theme(isDark = true) {
-        PracticeContent(state = PracticeState(isLoading = false, sutraCount = 14), onIntent = {})
-    }
-}
-
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun PracticeContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         PracticeContent(state = PracticeState(isLoading = false, todayStrikes = 54, sutraCount = 14), onIntent = {})
     }
 }

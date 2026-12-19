@@ -256,7 +256,6 @@ class FakeAnalytics : Analytics {
 
 fun defaultDisplaySettings() = DisplaySettings(
     fontLevel = "normal",
-    themeMode = "system",
     interest = "both",
 )
 

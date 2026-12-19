@@ -146,12 +146,6 @@ private fun AppDateStubPreview() {
     AppPreviewBox { AppDateStubSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppDateStubDarkPreview() {
-    AppPreviewBox(isDark = true) { AppDateStubSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppDateStubLargeFontPreview() {

@@ -82,12 +82,6 @@ private fun AppSwitchRowPreview() {
     AppPreviewBox { AppSwitchRowSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSwitchRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSwitchRowSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSwitchRowLargeFontPreview() {

@@ -4,16 +4,16 @@ Mọi component giữ tên, tham số và vị trí cũ (diff nhỏ, khớp `dat
 
 Ký hiệu: **API** = đổi chữ ký hàm; **Mới** = component / modifier mới; **Bỏ** = xoá khi không còn nơi dùng.
 
-## 1. Nền, theme (`core:designsystem/theme`, `core:ui`)
+## 1. Nền, theme (`core:designsystem`, `core:ui`)
 
 | Bản 14 | Bản v2 | Ghi chú cho người code |
 |---|---|---|
 | `Theme(isDark, …)` + `LightAppColors` / `DarkAppColors` | **API**: bỏ `isDark`; chỉ `LightAppColors` theo [`tokens.md`](tokens.md) mục 7 | `colorScheme` Material dựng từ `lightColorScheme()`. Mọi preview `Theme(isDark = true)` / `AppPreviewBox(isDark = true)` / `AppSheetPreviewBox(isDark = true)` xoá; giữ preview sáng và preview cỡ chữ lớn |
 | `AppFonts(archivo, archivoExtraCondensed)` | `AppFonts(lora)`; `Number*` dùng Lora 700 | Mục 6 của `tokens.md` |
-| `LotusBackdrop(spot, scrollY, bloom)` + `LotusSpot`, `LotusBackdropState`, `LotusLayer` (hai hoa sen trôi giữa màn) | **Mới** `PaperBackdrop(modifier)` ở `core:ui`: vẽ tranh `background.webp` phủ theo cửa sổ (cover, căn giữa trên), luôn đứng yên theo cửa sổ kể cả khi màn đang trượt vào / ra (vẽ ở toạ độ gốc cửa sổ: trừ `positionInRoot()` như `LotusBackdropNode` đang làm), không cuộn theo nội dung. Vẫn là nguồn làm mờ (`appBlurSource()`), vẫn vẽ `ground` trước | **Bỏ** `LotusBackdrop`, `LotusSpot`, `LotusBackdropState`, `LocalLotusBackdropState`, `ill_lotus_red`, `ill_lotus_blue`. 36 màn đổi lời gọi sang `PaperBackdrop()`. Tranh giải mã một lần ngoài luồng chính (assets.md mục 1) |
-| `NightBackdrop` / `AppNightBackdrop` (thiền 9.4–9.8) | `PaperBackdrop()` + lớp giấy `#F3E8D2` @0,42 phủ toàn màn | **Bỏ** `AppNightBackdrop`, `NightBackdrop` khi hết nơi dùng. `SystemBarsManager.setDarkBackground("meditation", …)` của 4 màn thiền đổi thành nền sáng (bỏ lời gọi) |
-| `ReaderBackdrop(background)` (5.8, 6.x) | `PaperBackdrop()` ở cả ba nền; trang đọc tự mang màu nền (tokens 4.6) | Thanh trạng thái luôn chữ tối (tranh sáng): màn đọc không gọi `setDarkBackground("reader", true)` nữa |
-| Màn canh ảnh 4.11 nền đêm | `PaperBackdrop()` + lớp mực `#1C1E16` @0,84 | Giữ thanh trạng thái chữ sáng (`setDarkBackground("portraitCrop", true)` như cũ) |
+| `LotusBackdrop(spot, scrollY, bloom)` + `LotusSpot`, `LotusBackdropState`, `LotusLayer` (hai hoa sen trôi giữa màn) | **Mới** `AppPaperBackdrop(modifier, veil)` ở `core:designsystem` (cùng `AppPaperBackdropState` giữ ảnh đã giải mã, cấp qua `LocalPaperBackdrop` khai ở `Theme.kt`, nạp ở `App()`; để `AppShareCard` dùng chung ảnh): vẽ tranh `background.webp` phủ theo cửa sổ (cover, căn giữa trên), luôn đứng yên theo cửa sổ kể cả khi màn đang trượt vào / ra (vẽ ở toạ độ gốc cửa sổ: trừ `positionInRoot()` như `LotusBackdropNode` đang làm), không cuộn theo nội dung. Vẫn là nguồn làm mờ (`appBlurSource()`), vẫn vẽ `ground` trước | **Bỏ** `LotusBackdrop`, `LotusSpot`, `LotusBackdropState`, `LocalLotusBackdropState`, `ill_lotus_red`, `ill_lotus_blue`. 36 màn đổi lời gọi sang `AppPaperBackdrop()`. Tranh giải mã một lần ngoài luồng chính (assets.md mục 1) |
+| `NightBackdrop` / `AppNightBackdrop` (thiền 9.4–9.8) | `AppPaperBackdrop(veil = …)`: lớp giấy `#F3E8D2` @0,42 phủ toàn màn | **Bỏ** `AppNightBackdrop`, `NightBackdrop` khi hết nơi dùng. `SystemBarsManager.setDarkBackground("meditation", …)` của 4 màn thiền đổi thành nền sáng (bỏ lời gọi) |
+| `ReaderBackdrop(background)` (5.8, 6.x) | `AppPaperBackdrop()` ở cả ba nền; trang đọc tự mang màu nền (tokens 4.6) | Thanh trạng thái luôn chữ tối (tranh sáng): màn đọc không gọi `setDarkBackground("reader", true)` nữa |
+| Màn canh ảnh 4.11 nền đêm | `AppPaperBackdrop(veil = …)`: lớp mực `#1C1E16` @0,84 | Giữ thanh trạng thái chữ sáng (`setDarkBackground("portraitCrop", true)` như cũ) |
 | `App()`: `isDark` theo `display.themeMode`, `setDarkBackground("theme", isDark)` | Luôn sáng; bỏ `setDarkBackground("theme", …)` | Trường `themeMode` bỏ khỏi domain `DisplaySettings` và presentation; `DisplayPrefs.themeMode` (DataStore) giữ để không đổi định dạng JSON đã lưu / bản sao lưu (README "Quyết định" Q4) |
 
 ## 2. Chất liệu và component đơn
