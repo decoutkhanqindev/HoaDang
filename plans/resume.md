@@ -1,5 +1,19 @@
 # Điểm dừng (resume)
 
+Cập nhật 19/12/2026, **gói handoff 012** (máy văn phòng → máy nhà). Phiên máy văn phòng 19/12 (điều phối qua bridge Lark, chế độ TỰ CHỦ — Khang tạm không duyệt):
+
+**1. Việc A — dọn code (chỉ phần test được trên AVD/simulator): XONG.** 10 commit đã gộp lên `main` (HEAD `ab601a4`), CHƯA push. Sửa: chuông thiền mất sau reboot (kiểm `adb reboot` AVD: kêu), receiver có hạn giờ, tim yêu thích kẹt, onboarding Back, "gần đây" thiếu bài, tiếng chuông iOS không chép lại, cài đặt lưu lỗi → hoàn lại + báo, sao lưu báo lỗi ghi, bộ chọn ngày nhầm tháng, `app_open` iOS gửi 2 lần (chi tiết `build-log.md`). Việc chỉ-máy-thật + nội dung/config phát hành: BỎ QUA đợt này (Khang chốt). 2 món treo (gom DatePicker today+prayer về `core:ui`; CompositionLocal trong item lazy) đã GỘP sang phần code revamp, CHƯA làm.
+
+**2. Revamp UI v2 — nhánh `revamp-v2` (tách từ `ab601a4`, CHƯA push).** Khang đã duyệt toàn bộ 12 luồng design + icon launcher. Commit trên nhánh:
+- `3da0349` R0: dev handoff ở `docs/design/revamp-v2/` (README/tokens/components/assets/flows/motion) + regen màn/spec.
+- `5419e47` R1: theme `sen-giay` (men ngọc/vàng kim/giấy dó) + font Lora + nền chung + chỉ sáng (bỏ dark + themeMode).
+- `0f219b1` R2: icon màu + huy hiệu + thanh tab mới.
+- `9858070` WIP: áp icon launcher + font Lora + app res (androidApp/iosApp) + design assets + spec — **CHƯA build/test** (chụp lúc đóng gói; dừng sau R2 theo lệnh Khang).
+
+**Việc kế tiếp (máy nhà):** tiếp revamp từ `revamp-v2` — build/kiểm lại cụm WIP icon launcher `9858070` trước, rồi R3+ (các màn còn lại theo `docs/design/revamp-v2/`), kèm 2 món gộp (gom DatePicker; CompositionLocal lazy-item). Mở session mới đọc `plans/ui-revamp.md` + `docs/design/revamp-v2/`. Việc A đã trên main. KHÔNG push tới khi Khang bảo. Vận hành bg session (tránh ghost): xem `~/Desktop/lark-claude-bridge/SHARED.md`.
+
+---
+
 Cập nhật 18/12/2026, gói handoff 011 (thay gói 007 – 010 chưa gửi) (máy văn phòng → máy nhà). Gói trước: 006 (08/12/2026, máy nhà → máy văn phòng), 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Đang ở đâu

@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 19/12/2026
+
+### Chuyển máy 012 (máy văn phòng → máy nhà)
+
+- Việc A (dọn code test-được-máy-ảo) XONG: 10 commit gộp lên `main` `ab601a4`, chưa push. Revamp UI v2 trên nhánh `revamp-v2` (chưa push): R0 dev handoff (`docs/design/revamp-v2/`), R1 theme sen-giấy + Lora + chỉ sáng, R2 icon màu + huy hiệu + tab (`0f219b1`), + WIP áp icon launcher/font/app-res/assets (`9858070`, chưa build/test). Chế độ tự chủ (Khang tạm không duyệt), dừng sau R2 theo lệnh. Chi tiết: `plans/resume.md` mục gói 012, `plans/ui-revamp.md`.
+
 ## 18/12/2026
 
 ### Chuyển máy 011 (máy văn phòng → máy nhà, thay gói 007 – 010)
