@@ -1,7 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.horizontalDrag
@@ -37,8 +36,10 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha30
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import kotlin.math.roundToInt
 
 @Composable
@@ -49,6 +50,7 @@ fun AppSlider(
     contentDescription: String,
     modifier: Modifier = Modifier,
     step: Int = 1,
+    ticks: Int = 0,
     stateDescription: String? = null,
     isEnabled: Boolean = true,
 ) {
@@ -130,6 +132,11 @@ fun AppSlider(
                     drawRoundRect(c.sliderTrack, top, track, radius)
                     drawRoundRect(color = c.sliderTrackBorder, topLeft = top, size = track, cornerRadius = radius, style = stroke)
                     drawRoundRect(brush = fill, topLeft = top, size = filled, cornerRadius = radius)
+                    for (index in 0 until ticks) {
+                        val x = thumb + (size.width - thumb * 2) * index / (ticks - 1).coerceAtLeast(1)
+                        val color = if (x <= filled.width) White else Jade4A7550Alpha30
+                        drawCircle(color, trackHeight / 2, Offset(x, size.height / 2))
+                    }
                 }
             },
     ) {

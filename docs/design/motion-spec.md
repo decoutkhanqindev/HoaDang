@@ -205,7 +205,7 @@ Khung hình: [`motion/storyboard-mala.png`](motion/storyboard-mala.png).
 | Bánh xe chọn | Cuộn theo tay, có quán tính, khựng vào nấc | Theo tay | `haptic.tick` mỗi nấc |
 | Thanh trượt | Hạt theo tay | Theo tay | `haptic.tick` khi qua mức |
 | Ô đánh dấu sắm lễ | Triện đỏ đóng xuống (phóng 1,3 → 1, mờ dần vào); gạch ngang chạy từ trái sang phải. Bỏ đánh dấu thì triện mờ đi | 200 ms; 150 ms | `haptic.toggle` |
-| Gõ mõ (7.2) | Mõ lún còn 95% rồi bật về; một vòng sóng nhỏ quanh mõ; hạt kế tiếp trên tràng hạt sáng lên; số đếm đổi ngay; tiếng mõ phát ngay khi chạm | 60 ms lún, `spring.press`, vòng sóng 300 ms | `haptic.tick` |
+| Gõ mõ (7.2) | Mõ nén, giãn rồi nảy về (số đo ở 13.3); một vòng sóng nhỏ quanh mõ; hạt kế tiếp trên tràng hạt sáng lên; số đếm đổi ngay; tiếng mõ phát ngay khi chạm | `spring.strike`, vòng sóng 300 ms | `haptic.tick` |
 | Đủ mục tiêu gõ mõ (7.6) | Thẻ "Đã đủ 108 lần" trôi lên, mờ dần vào | 300 ms | `haptic.confirm` |
 | Thẻ treo (Hôm nay, Tu tập) | Khi nhấn, thẻ đung đưa ±2° như thẻ treo trên dây | Spring khoảng 400 ms | Không |
 | Khối thu gọn (Dùng khi nào, Sắm lễ, Đã qua) | Mở ra hoặc thu lại theo chiều cao; mũi tên xoay 180° | `motion.base` | Không |

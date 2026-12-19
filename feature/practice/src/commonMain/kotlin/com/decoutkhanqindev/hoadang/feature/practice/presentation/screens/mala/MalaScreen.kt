@@ -47,7 +47,13 @@ fun MalaScreen(
                     is MalaEffect.PlayBeadFeedback -> {
                         val settings = latestState.settings
                         if (settings.isBeadHapticEnabled) {
-                            hapticManager.perform(if (effect.isRoundEnd) HapticToken.CONFIRM else HapticToken.TICK)
+                            hapticManager.perform(
+                                when {
+                                    effect.isRoundEnd -> HapticToken.CONFIRM
+                                    effect.isSwipe -> HapticToken.THRESHOLD
+                                    else -> HapticToken.TICK
+                                },
+                            )
                         }
                         if (settings.isBeadSoundEnabled) soundManager.play(MalaViewModel.BEAD_SOUND, settings.volume)
                         if (effect.isRoundEnd && settings.isRoundBellEnabled) {

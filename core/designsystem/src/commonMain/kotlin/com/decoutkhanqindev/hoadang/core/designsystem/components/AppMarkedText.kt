@@ -1,7 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,14 +33,14 @@ fun AppMarkedText(
     text: AnnotatedString,
     style: TextStyle,
     modifier: Modifier = Modifier,
-    color: Color = LocalAppColors.current.textPrimary,
+    color: () -> Color = LocalAppColors.current.let { colors -> { colors.textPrimary } },
     markText: Color = LocalAppColors.current.primaryDeep,
-    markFill: Color = LocalAppColors.current.surfaceTint,
-    markLine: Color = LocalAppColors.current.primaryMain,
+    markFill: () -> Color = LocalAppColors.current.let { colors -> { colors.surfaceTint } },
+    markLine: () -> Color = LocalAppColors.current.let { colors -> { colors.primaryMain } },
 ) {
     val marks = remember(text) { text.getStringAnnotations(AppReaderPart.MARK, 0, text.length) }
     if (marks.isEmpty()) {
-        Text(text = text, modifier = modifier, color = color, style = style)
+        BasicText(text = text, modifier = modifier, color = { color() }, style = style)
         return
     }
     val styled = remember(text, markText) {
@@ -51,7 +51,7 @@ fun AppMarkedText(
     val spoken = remember(text) { spokenText(text, marks) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
 
-    Text(
+    BasicText(
         text = styled,
         modifier = modifier
             .drawWithCache {
@@ -60,10 +60,12 @@ fun AppMarkedText(
                 val stroke = 1.5.dp.toPx()
                 val dash = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 2.dp.toPx()))
                 onDrawBehind {
+                    val fill = markFill()
+                    val line = markLine()
                     rects.forEach { rect ->
-                        drawRoundRect(color = markFill, topLeft = rect.topLeft, size = rect.size, cornerRadius = radius)
+                        drawRoundRect(color = fill, topLeft = rect.topLeft, size = rect.size, cornerRadius = radius)
                         drawLine(
-                            color = markLine,
+                            color = line,
                             start = Offset(rect.left, rect.bottom),
                             end = Offset(rect.right, rect.bottom),
                             strokeWidth = stroke,
@@ -73,7 +75,7 @@ fun AppMarkedText(
                 }
             }
             .then(if (spoken != null) Modifier.clearAndSetSemantics { this.text = AnnotatedString(spoken) } else Modifier),
-        color = color,
+        color = { color() },
         style = style,
         onTextLayout = { layout = it },
     )

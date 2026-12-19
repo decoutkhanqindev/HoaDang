@@ -67,6 +67,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
+import com.decoutkhanqindev.hoadang.core.designsystem.components.animateReaderColor
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
@@ -206,21 +207,24 @@ private fun PrayerPage(
     val c = LocalAppColors.current
     val background = state.reader.background
     val fill = state.fill
-    val textColor = when (background) {
+    val textTarget = when (background) {
         AppReaderBackground.LIGHT -> c.textPrimary
         AppReaderBackground.IVORY -> c.readerText
         AppReaderBackground.DARK -> CreamECE3CB
     }
-    val bodyColor = if (background == AppReaderBackground.LIGHT) c.textBody else textColor
-    val subColor = when (background) {
+    val subTarget = when (background) {
         AppReaderBackground.LIGHT -> c.textMuted
         AppReaderBackground.IVORY -> c.readerSub
         AppReaderBackground.DARK -> CreamECE3CBAlpha68
     }
-    val accentColor = when (background) {
+    val accentTarget = when (background) {
         AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryMain
         AppReaderBackground.DARK -> JadeA9C29A
     }
+    val textColor by animateReaderColor(textTarget)
+    val bodyColor by animateReaderColor(if (background == AppReaderBackground.LIGHT) c.textBody else textTarget)
+    val subColor by animateReaderColor(subTarget)
+    val accentColor by animateReaderColor(accentTarget)
     val deepColor = when (background) {
         AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryDeep
         AppReaderBackground.DARK -> CreamECE3CB
@@ -240,12 +244,12 @@ private fun PrayerPage(
     val dateText = fill.dateText
     val solar = dateText?.solar.orEmpty()
     val dateLine = stringResource(Res.string.prayer_fill_date, solar)
-    val dateLineStyled = remember(dateLine, solar, textColor) {
+    val dateLineStyled = remember(dateLine, solar, textTarget) {
         buildAnnotatedString {
             append(dateLine)
             val start = dateLine.lastIndexOf(solar)
             if (solar.isNotEmpty() && start >= 0) {
-                addStyle(SpanStyle(color = textColor, fontWeight = FontWeight.Bold), start, start + solar.length)
+                addStyle(SpanStyle(color = textTarget, fontWeight = FontWeight.Bold), start, start + solar.length)
             }
         }
     }
@@ -360,7 +364,7 @@ private fun PrayerPage(
                     AppTextButton(
                         text = changeDateLabel,
                         onClick = { onIntent(PrayerIntent.Fill.ShowDatePicker) },
-                        color = accentColor,
+                        color = accentTarget,
                     )
                 }
                 if (fill.showDevoteeCard) {
@@ -396,7 +400,7 @@ private fun PrayerPage(
                                 AppTextButton(
                                     text = devoteeAddLabel,
                                     onClick = { onIntent(PrayerIntent.Fill.NavigateToDevoteeInfo) },
-                                    color = accentColor,
+                                    color = accentTarget,
                                 )
                             }
                         }
@@ -407,8 +411,8 @@ private fun PrayerPage(
                     isExpanded = isWhenExpanded,
                     onToggle = { isWhenExpanded = !isWhenExpanded },
                     isAnimated = motionLevel != MotionLevel.MINIMAL,
-                    textColor = textColor,
-                    subColor = subColor,
+                    textColor = textTarget,
+                    subColor = subTarget,
                 ) {
                     BasicText(
                         text = header.whenToUse,
@@ -422,8 +426,8 @@ private fun PrayerPage(
                     isExpanded = isOfferingsExpanded,
                     onToggle = { isOfferingsExpanded = !isOfferingsExpanded },
                     isAnimated = motionLevel != MotionLevel.MINIMAL,
-                    textColor = textColor,
-                    subColor = subColor,
+                    textColor = textTarget,
+                    subColor = subTarget,
                 ) {
                     Column(
                         modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),

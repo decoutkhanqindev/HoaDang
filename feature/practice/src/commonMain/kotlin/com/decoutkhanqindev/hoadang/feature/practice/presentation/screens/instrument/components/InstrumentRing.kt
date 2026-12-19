@@ -1,32 +1,36 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components
 
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.changedToDown
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.MotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha45
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79Alpha90
@@ -37,7 +41,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFCF8EEAlpha80
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.instrument.InstrumentValue
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.InstrumentViewModel
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentState
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.PI
 import kotlin.math.cos
@@ -51,26 +54,31 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_khanh
 fun InstrumentRing(
     state: InstrumentState,
     label: String,
+    motion: InstrumentMotion,
     onStrike: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
-    val scale = remember { Animatable(1f) }
-    val scope = rememberCoroutineScope()
-    val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
+    val frame = rememberFrameClock(isRunning = motion.isMoving, onFrame = motion::step)
+    val latestOnStrike by rememberUpdatedState(onStrike)
     val announced = state.todayCount - state.todayCount % InstrumentViewModel.ANNOUNCE_EVERY
     val dots = min(state.goal, InstrumentViewModel.MAX_DOTS)
-    val filled by rememberUpdatedState(
-        if (state.goal <= 0) 0 else (min(state.todayCount.toFloat() / state.goal, 1f) * dots).toInt(),
+    val lit = animateFloatAsState(
+        targetValue = if (state.goal <= 0) 0f else (min(state.todayCount.toFloat() / state.goal, 1f) * dots).toInt().toFloat(),
+        animationSpec = motionSpec(
+            level = LocalMotionLevel.current,
+            full = tween(if (state.todayCount == 0) AppMotion.DurationMillis.Base else AppMotion.DurationMillis.Quick),
+            reduced = tween(AppMotion.DurationMillis.Quick),
+        ),
+        label = "InstrumentLitBeads",
     )
-    val pressScale = Modifier.graphicsLayer {
-        scaleX = scale.value
-        scaleY = scale.value
-    }
+
+    SideEffect(state.instrument) { motion.reset() }
 
     Box(
         modifier = modifier
             .size(300.dp)
+            .graphicsLayer()
             .drawWithCache {
                 val radius = size.minDimension / 2f - 6.4.dp.toPx()
                 val dotRadius = 3.2.dp.toPx()
@@ -83,11 +91,17 @@ fun InstrumentRing(
                 }
                 val guru = Offset(size.width / 2f, size.height / 2f - radius)
                 onDrawBehind {
-                    val struck = filled
+                    val struck = lit.value
                     for (index in 1 until centers.size) {
-                        val isFilled = index < struck
-                        drawCircle(if (isFilled) Jade4A7550Alpha92 else PaperFCF8EEAlpha80, dotRadius, centers[index])
-                        drawCircle(if (isFilled) GoldF6DD79Alpha90 else GoldC09423Alpha45, dotRadius, centers[index], style = stroke)
+                        val glow = (struck - index).coerceIn(0f, 1f)
+                        if (glow < 1f) {
+                            drawCircle(PaperFCF8EEAlpha80, dotRadius, centers[index])
+                            drawCircle(GoldC09423Alpha45, dotRadius, centers[index], style = stroke)
+                        }
+                        if (glow > 0f) {
+                            drawCircle(Jade4A7550Alpha92, dotRadius, centers[index], alpha = glow)
+                            drawCircle(GoldF6DD79Alpha90, dotRadius, centers[index], alpha = glow, style = stroke)
+                        }
                     }
                     drawCircle(c.accentRed, guruRadius, guru)
                     drawCircle(GoldF6DD79, guruRadius, guru, style = guruStroke)
@@ -98,29 +112,72 @@ fun InstrumentRing(
                 role = Role.Button
                 stateDescription = announced.toString()
                 liveRegion = LiveRegionMode.Polite
+                onClick {
+                    latestOnStrike()
+                    true
+                }
             }
-            .onClick {
-                onStrike()
-                if (isAnimated) {
-                    scope.launch {
-                        scale.snapTo(0.95f)
-                        scale.animateTo(1f, tween(AppMotion.DurationMillis.Quick, easing = AppMotion.Easing.Enter))
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    var lastStrikeMillis = -InstrumentMotion.CHORD_MILLIS
+                    while (true) {
+                        awaitPointerEvent().changes.forEach { change ->
+                            if (change.changedToDown() && change.uptimeMillis - lastStrikeMillis >= InstrumentMotion.CHORD_MILLIS) {
+                                lastStrikeMillis = change.uptimeMillis
+                                latestOnStrike()
+                            }
+                        }
                     }
                 }
             },
         contentAlignment = Alignment.Center,
     ) {
+        Spacer(
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer()
+                .drawWithCache {
+                    val start = 80.dp.toPx()
+                    val spread = 52.dp.toPx()
+                    val stroke = Stroke(1.5.dp.toPx())
+                    onDrawBehind {
+                        frame.value
+                        if (motion.isMoving) {
+                            val progress = motion.rippleProgress
+                            if (progress < 1f) {
+                                drawCircle(c.primaryMain, start + spread * progress, alpha = 0.5f * (1f - progress), style = stroke)
+                            }
+                        }
+                    }
+                },
+        )
         when (state.instrument) {
-            InstrumentValue.MO -> WoodenFish(modifier = pressScale)
+            InstrumentValue.MO -> WoodenFish(
+                modifier = Modifier.graphicsLayer {
+                    frame.value
+                    val squash = motion.squashPercent / 100f
+                    transformOrigin = TransformOrigin(0.5f, 0.85f)
+                    scaleX = 1f + squash / 2f
+                    scaleY = 1f - squash
+                },
+            )
             InstrumentValue.BELL -> Image(
                 painter = painterResource(DesignRes.drawable.hd_bell),
                 contentDescription = null,
-                modifier = Modifier.size(160.dp).then(pressScale),
+                modifier = Modifier.size(160.dp).graphicsLayer {
+                    frame.value
+                    transformOrigin = TransformOrigin(0.5f, 0.12f)
+                    rotationZ = motion.angleDegrees
+                },
             )
             InstrumentValue.KHANH -> Image(
                 painter = painterResource(DesignRes.drawable.hd_khanh),
                 contentDescription = null,
-                modifier = Modifier.size(160.dp).then(pressScale),
+                modifier = Modifier.size(160.dp).graphicsLayer {
+                    frame.value
+                    transformOrigin = TransformOrigin(0.5f, 0.08f)
+                    rotationZ = motion.angleDegrees
+                },
             )
         }
     }

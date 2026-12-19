@@ -133,6 +133,7 @@ private fun AppReaderSettingsSheetContent(
             onValueChange = onFontStepChange,
             contentDescription = stringResource(Res.string.reader_settings_font_size_description),
             modifier = Modifier.weight(1f),
+            ticks = 5,
         )
         Text(
             text = stringResource(Res.string.reader_font_sample),

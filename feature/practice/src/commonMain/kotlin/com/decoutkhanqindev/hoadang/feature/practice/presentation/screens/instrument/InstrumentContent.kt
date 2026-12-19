@@ -51,6 +51,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.instrument.InstrumentValue
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentGoalSheet
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentMotion
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentRing
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components.InstrumentSoundSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentIntent
@@ -97,6 +98,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_target
 fun InstrumentContent(
     state: InstrumentState,
     onIntent: (InstrumentIntent) -> Unit,
+    motion: InstrumentMotion,
     onStrike: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -136,6 +138,7 @@ fun InstrumentContent(
             InstrumentRing(
                 state = state,
                 label = stringResource(titleOf(state.instrument)),
+                motion = motion,
                 onStrike = onStrike,
                 modifier = Modifier.padding(top = 10.dp),
             )
@@ -233,6 +236,7 @@ private fun AutoCard(
                     contentDescription = stringResource(Res.string.instrument_auto_tempo_label),
                     modifier = Modifier.padding(vertical = 10.dp),
                     step = InstrumentViewModel.TEMPO_STEP,
+                    ticks = 5,
                 )
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     BasicText(text = stringResource(Res.string.instrument_auto_slow), color = { c.textMuted }, style = LabelMedium)
@@ -315,7 +319,7 @@ private fun tabName(instrument: InstrumentValue): StringResource = when (instrum
 @Composable
 private fun InstrumentContentPreview() {
     Theme {
-        InstrumentContent(state = InstrumentState(todayCount = 54, allTimeCount = 12480), onIntent = {}, onStrike = {})
+        InstrumentContent(state = InstrumentState(todayCount = 54, allTimeCount = 12480), onIntent = {}, motion = InstrumentMotion(), onStrike = {})
     }
 }
 
@@ -323,6 +327,6 @@ private fun InstrumentContentPreview() {
 @Composable
 private fun InstrumentContentGoalPreview() {
     Theme {
-        InstrumentContent(state = InstrumentState(todayCount = 108, allTimeCount = 12534, isGoalReached = true), onIntent = {}, onStrike = {})
+        InstrumentContent(state = InstrumentState(todayCount = 108, allTimeCount = 12534, isGoalReached = true), onIntent = {}, motion = InstrumentMotion(), onStrike = {})
     }
 }

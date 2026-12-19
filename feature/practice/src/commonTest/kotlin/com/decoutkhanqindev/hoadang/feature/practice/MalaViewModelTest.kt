@@ -90,7 +90,7 @@ class MalaViewModelTest {
     private fun TestScope.count(subject: Subject, times: Int, gapMillis: Long = 400) {
         repeat(times) {
             subject.time += gapMillis.milliseconds
-            subject.viewModel.onIntent(MalaIntent.Bead.Count)
+            subject.viewModel.onIntent(MalaIntent.Bead.Count(isSwipe = false))
         }
         runCurrent()
     }
@@ -104,13 +104,24 @@ class MalaViewModelTest {
         assertTrue(subject.state.isRoundComplete)
         assertEquals(108, subject.state.bead)
         assertEquals(1, subject.state.round)
-        assertEquals(MalaEffect.PlayBeadFeedback(isRoundEnd = true), subject.effects.last())
+        assertEquals(MalaEffect.PlayBeadFeedback(isRoundEnd = true, isSwipe = false), subject.effects.last())
 
         count(subject, 1)
 
         assertFalse(subject.state.isRoundComplete)
         assertEquals(1, subject.state.bead)
         assertEquals(2, subject.state.round)
+    }
+
+    @Test
+    fun `N8 the bead feedback tells a swipe from a tap`() = malaTest { subject ->
+        count(subject, 1)
+        assertEquals(MalaEffect.PlayBeadFeedback(isRoundEnd = false, isSwipe = false), subject.effects.last())
+
+        subject.time += 400.milliseconds
+        subject.viewModel.onIntent(MalaIntent.Bead.Count(isSwipe = true))
+        runCurrent()
+        assertEquals(MalaEffect.PlayBeadFeedback(isRoundEnd = false, isSwipe = true), subject.effects.last())
     }
 
     @Test

@@ -30,10 +30,10 @@ Khang đã duyệt 12 luồng (94 màn) và icon app. Lệnh điều phối 19/1
 | R0 Bàn giao | Xong 19/12/2026 |
 | R1 Nền theme | Xong 19/12/2026 (chi tiết `build-log.md` dòng "Revamp v2 R1") |
 | R2 Icon màu | Xong 19/12/2026 (chi tiết `build-log.md` dòng "Revamp v2 R2") |
-| R3 Component ghép, màn riêng | Chưa |
+| R3 Component ghép, màn riêng | Xong 20/12/2026 (R3a `2247499`, R3b `23dc419`); còn nợ `/code-review`, `/simplify`, ANR |
 | R4 Icon app, màn chờ, widget | Xong 19/12/2026 (phần đầu ở máy văn phòng, hai lỗi `/code-review` sửa ở máy nhà: flow-11 quyết định 19). Widget iOS chưa biên dịch lại, cần máy Mac |
-| R5 Việc gộp | Chưa |
-| R6 Chuyển động | Chưa |
+| R5 Việc gộp | Xong 20/12/2026 (`3fac343`); còn nợ `/code-review`, `/simplify` |
+| R6 Chuyển động | Xong 20/12/2026 (chi tiết `docs/design/revamp-v2/motion.md` mục 3); còn nợ `/code-review`, `/simplify`, ANR |
 
 Làm tiếp ở máy nhà từ 19/12/2026 tối (Khang: "commit và push lên những gì còn lại, sau đó tiếp tục làm phần còn lại"). Máy nhà không có `kiro-cli`, `x-spiritual-v2`, Xcode: Claude tự viết code theo brief, đối chiếu ảnh `docs/design/screens/`, không chạy lại pipeline bản vẽ.
 

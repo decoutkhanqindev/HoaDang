@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -8,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -29,7 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -47,6 +50,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -78,6 +82,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.goldRimBrush
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
@@ -92,7 +97,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha85
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusF4ABA6
@@ -103,6 +107,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF6
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaMotion
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaPhraseSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaSettingsSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaIntent
@@ -132,13 +137,13 @@ import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_resume
 import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_round_done
 import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_settings_title
 import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_title
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.min
 import kotlin.math.sin
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
@@ -170,7 +175,7 @@ fun MalaContent(
             ) {
                 PhraseBlock(state = state, onIntent = onIntent)
                 Row(modifier = Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
-                    BasicText(text = state.bead.toString(), color = { c.primaryDeep }, style = Number80.withHalo())
+                    BeadCounter(bead = state.bead, color = c.primaryDeep)
                     BasicText(
                         text = stringResource(Res.string.mala_beads_suffix, state.beadsPerRound),
                         color = { c.textMuted },
@@ -185,7 +190,7 @@ fun MalaContent(
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 Box(modifier = Modifier.fillMaxWidth().padding(top = 46.dp), contentAlignment = Alignment.Center) {
-                    MalaString(state = state, colors = c, onCount = { onIntent(MalaIntent.Bead.Count) })
+                    MalaString(state = state, colors = c, onCount = { onIntent(MalaIntent.Bead.Count(isSwipe = it)) })
                     PausedCard(state = state, onIntent = onIntent)
                 }
                 if (!state.isPaused) {
@@ -286,17 +291,49 @@ private fun PhraseBlock(
 }
 
 @Composable
+private fun BeadCounter(
+    bead: Int,
+    color: Color,
+) {
+    val rise = with(LocalDensity.current) { 8.dp.roundToPx() }
+
+    if (LocalMotionLevel.current == MotionLevel.FULL) {
+        AnimatedContent(
+            targetState = bead,
+            transitionSpec = {
+                (slideInVertically(tween(120)) { rise } + fadeIn(tween(120)))
+                    .togetherWith(slideOutVertically(tween(120)) { -rise } + fadeOut(tween(120)))
+                    .using(SizeTransform(clip = false) { _, _ -> tween(120) })
+            },
+            label = "MalaBeadCounter",
+        ) { shown -> BeadCount(bead = shown, color = color) }
+    } else {
+        BeadCount(bead = bead, color = color)
+    }
+}
+
+@Composable
+private fun BeadCount(
+    bead: Int,
+    color: Color,
+) {
+    BasicText(text = bead.toString(), color = { color }, style = Number80.withHalo())
+}
+
+@Composable
 private fun MalaString(
     state: MalaState,
     colors: AppColors,
-    onCount: () -> Unit,
+    onCount: (isSwipe: Boolean) -> Unit,
 ) {
-    val shift = remember { Animatable(0f) }
     val press = remember { Animatable(1f) }
     var drag by remember { mutableFloatStateOf(0f) }
-    val position = remember { intArrayOf(state.round * state.beadsPerRound + state.bead) }
     val scope = rememberCoroutineScope()
-    val isAnimated = LocalMotionLevel.current != MotionLevel.MINIMAL
+    val motionLevel = LocalMotionLevel.current
+    val isAnimated = motionLevel != MotionLevel.MINIMAL
+    val current = state.round * state.beadsPerRound + state.bead
+    val motion = remember(motionLevel) { MalaMotion(motionLevel, current) }
+    val frame = rememberFrameClock(isRunning = motion.isMoving, onFrame = motion::step)
     val latestOnCount by rememberUpdatedState(onCount)
     val beadAlpha by animateFloatAsState(
         targetValue = if (state.isPaused) 0.38f else 1f,
@@ -305,17 +342,13 @@ private fun MalaString(
     val label = stringResource(Res.string.mala_count_one)
     val announced = if (state.isRoundComplete) state.bead else state.bead - state.bead % MalaViewModel.ANNOUNCE_EVERY
     val latestState by rememberUpdatedState(state)
-    val current = state.round * state.beadsPerRound + state.bead
 
-    LaunchedEffect(current) {
-        val delta = current - position[0]
-        position[0] = current
-        if (delta == 1 && isAnimated) {
-            shift.snapTo(shift.value + 1f)
-            shift.animateTo(0f, AppMotion.Spring.bead())
-        } else {
-            shift.snapTo(0f)
-        }
+    SideEffect(current) {
+        motion.moveTo(
+            position = current,
+            guruDistance = min(state.bead, state.beadsPerRound - state.bead),
+            isRoundComplete = state.isRoundComplete,
+        )
     }
 
     Box(
@@ -353,8 +386,8 @@ private fun MalaString(
                 val strandGap = 3.dp.toPx()
                 val strandLength = 34.dp.toPx()
                 val strandWidth = 2.dp.toPx()
-                val innerRipple = 52.dp.toPx()
-                val outerRipple = 72.dp.toPx()
+                val rippleStart = 40.dp.toPx()
+                val rippleSpread = 30.dp.toPx()
                 val ripple = Stroke(1.5.dp.toPx())
                 fun point(distance: Float): Offset {
                     val angle = (90f - distance * 7f) * PI / 180
@@ -371,29 +404,34 @@ private fun MalaString(
                 }
                 fun DrawScope.drawTassel(at: Offset, factor: Float, alpha: Float) {
                     val top = at.y + beadRadius * factor - 1.dp.toPx()
-                    for (strand in -4..4) {
-                        val angle = strand * 5f * PI.toFloat() / 180f
-                        val length = strandLength - abs(strand) * strandGap
-                        val start = Offset(at.x + strand * strandGap, top)
-                        drawLine(
-                            color = LotusB4574AAlpha85,
-                            start = start,
-                            end = start + Offset(-sin(angle) * length, cos(angle) * length),
-                            strokeWidth = strandWidth,
-                            cap = StrokeCap.Round,
-                            alpha = alpha,
-                        )
+                    rotate(degrees = -motion.tasselDegrees, pivot = Offset(at.x, top)) {
+                        for (strand in -4..4) {
+                            val angle = strand * 5f * PI.toFloat() / 180f
+                            val length = strandLength - abs(strand) * strandGap
+                            val start = Offset(at.x + strand * strandGap, top)
+                            drawLine(
+                                color = LotusB4574AAlpha85,
+                                start = start,
+                                end = start + Offset(-sin(angle) * length, cos(angle) * length),
+                                strokeWidth = strandWidth,
+                                cap = StrokeCap.Round,
+                                alpha = alpha,
+                            )
+                        }
                     }
                 }
                 onDrawBehind {
+                    frame.value
                     val bead = latestState.bead
                     val remaining = latestState.beadsPerRound - bead
                     val isRoundComplete = latestState.isRoundComplete
-                    val offset = shift.value + drag
+                    val offset = drag
                     val pressed = press.value
+                    fun positionOf(distance: Int): Float = distance + motion.lagNotches(distance) + offset
+                    fun nearness(distance: Int): Float = 1f - abs(positionOf(distance)).coerceAtMost(1f)
                     fun drawBeadAt(distance: Int, alpha: Float) {
-                        val at = point(distance + offset)
-                        val near = 1f - abs(distance + offset).coerceAtMost(1f)
+                        val at = point(positionOf(distance))
+                        val near = nearness(distance)
                         val pressFactor = 1f - near * (1f - pressed)
                         when {
                             distance == remaining || distance == -bead -> {
@@ -416,11 +454,13 @@ private fun MalaString(
                         style = string,
                     )
                     val slot = point(0f)
-                    if (isRoundComplete) {
-                        drawCircle(LotusB4574AAlpha35, innerRipple, slot, style = ripple)
-                        drawCircle(LotusB4574AAlpha18, outerRipple, slot, style = ripple)
+                    for (index in 0 until MalaMotion.RIPPLE_RINGS) {
+                        val progress = AppMotion.Easing.Calm.transform(motion.rippleProgress(index))
+                        if (progress > 0f && progress < 1f) {
+                            drawCircle(LotusB4574AAlpha35, rippleStart + rippleSpread * progress, slot, alpha = 1f - progress, style = ripple)
+                        }
                     }
-                    for (distance in -9..9) drawBeadAt(distance, alpha = 1f)
+                    for (distance in -MalaMotion.SIDE_BEADS..MalaMotion.SIDE_BEADS) drawBeadAt(distance, alpha = 1f)
                     if (!isRoundComplete) {
                         translate(slot.x - haloRadius, slot.y - haloRadius) {
                             drawCircle(haloShadow, haloShadowRadius, haloCenter + shadowOffset)
@@ -428,7 +468,7 @@ private fun MalaString(
                             drawCircle(haloRim, haloRadius, haloCenter, style = haloStroke)
                         }
                         for (distance in -1..1) {
-                            val near = 1f - abs(distance + offset).coerceAtMost(1f)
+                            val near = nearness(distance)
                             if (near > 0f) drawBeadAt(distance, alpha = near)
                         }
                     }
@@ -440,14 +480,14 @@ private fun MalaString(
                 stateDescription = announced.toString()
                 liveRegion = LiveRegionMode.Polite
                 onClick {
-                    latestOnCount()
+                    latestOnCount(false)
                     true
                 }
             }
-            .pointerInput(isAnimated, state.isPaused) {
+            .pointerInput(motion, state.isPaused) {
                 if (state.isPaused) return@pointerInput
                 val threshold = 24.dp.toPx()
-                val notch = 300.dp.toPx() * 7f * PI.toFloat() / 180f
+                val notch = MalaMotion.NOTCH_DP.dp.toPx()
                 val slop = viewConfiguration.touchSlop
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -467,13 +507,10 @@ private fun MalaString(
                     }
                     val isSwipe = -dx > minOf(threshold, notch * 0.4f) && abs(dy) < abs(dx)
                     val isTap = abs(dx) < slop && abs(dy) < slop
-                    if (!isMulti && (isSwipe || isTap)) latestOnCount()
+                    if (!isMulti && (isSwipe || isTap)) latestOnCount(isSwipe)
                     scope.launch { press.animateTo(1f, AppMotion.Spring.press()) }
-                    scope.launch(start = CoroutineStart.UNDISPATCHED) {
-                        shift.snapTo(shift.value + drag)
-                        drag = 0f
-                        if (isAnimated) shift.animateTo(0f, AppMotion.Spring.bead()) else shift.snapTo(0f)
-                    }
+                    motion.release(drag)
+                    drag = 0f
                 }
             },
     )

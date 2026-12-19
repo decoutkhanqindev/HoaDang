@@ -2,6 +2,15 @@
 
 Cập nhật 18/12/2026, gói handoff 011 (thay gói 007 – 010 chưa gửi) (máy văn phòng → máy nhà). Gói trước: 006 (08/12/2026, máy nhà → máy văn phòng), 005 (01/12/2026, máy văn phòng → máy nhà), 004 (01/12/2026, máy nhà → máy văn phòng), 003 (30/11/2026, máy văn phòng → máy nhà), 002 (30/11/2026, máy nhà → máy văn phòng), 001 (28/11/2026, máy văn phòng → máy nhà). Quy tắc chuyển máy: [`HANDOFF.md`](../HANDOFF.md). Bản vẽ và canvas ở tài khoản mới: `HANDOFF.md` mục 6. Đổi gì theo từng đợt: [`CHANGELOG.md`](../CHANGELOG.md).
 
+## Điểm dừng mới nhất (20/12/2026, máy nhà)
+
+Nhánh `revamp-v2`: R0–R6 đã commit, từ R4 trở đi chưa push (`origin/revamp-v2` = `7d3e40f`). Việc kế tiếp:
+
+1. `/code-review` medium và `/simplify` cho R3a, R3b, R5, R6; skill `anr-audit-and-fix` cho R3a, R3b, R6.
+2. Mờ chéo khi đổi pháp khí (flow-07), chạy lại cả app trên AVD đối chiếu bản vẽ (kể cả 1.6, 9.10), cập nhật `CHANGELOG.md`.
+3. Cần từ máy văn phòng: thư mục bản vẽ `x-spiritual-v2` (gói 012 không có); biên dịch widget Swift.
+4. Lịch sử git đã đổi tác giả và hash (`6e2c0d5`, `1922644`, `0bb71dc` thay `ab601a4`, `9858070`, `0f219b1`): máy văn phòng lấy lại repo, không merge với bản cũ.
+
 ## Đang ở đâu
 
 | Mốc ([`build-plan.md`](build-plan.md)) | Trạng thái |

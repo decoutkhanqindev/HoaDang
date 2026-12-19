@@ -226,7 +226,7 @@
 
 | Phần tử | Việc làm | Phản hồi |
 |---|---|---|
-| Chạm pháp khí | `todayCount + 1`, `allTimeCount + 1` | Tiếng, rung `haptic.tick`, hoạt ảnh gõ (motion-spec mục 8 và 13: mõ lún 95% rồi bật, vòng sóng; chuông lắc theo con lắc) trong cùng một khung hình; chấm kế tiếp sáng lên |
+| Chạm pháp khí | `todayCount + 1`, `allTimeCount + 1` | Tiếng, rung `haptic.tick`, hoạt ảnh gõ (motion-spec mục 8 và 13: mõ nén 4% rồi nảy, vòng sóng; chuông lắc theo con lắc) trong cùng một khung hình; chấm kế tiếp sáng lên |
 | Chạm hai ngón cùng lúc | Tính 1 lần | |
 | Gõ dồn nhanh hơn 120 ms một lần | Vẫn đếm đủ; mỗi tiếng sau nhỏ hơn tiếng trước 6%, không dưới 70% (motion-spec mục 13) | |
 | Tab pháp khí | Đổi pháp khí, tiếng theo `soundIdByInstrument` | Pháp khí mờ chéo, `haptic.toggle` |
