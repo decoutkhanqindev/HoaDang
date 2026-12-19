@@ -30,9 +30,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -116,12 +116,12 @@ fun RemindersStep(
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_mung_1_va_ram),
                     subtitle = stringResource(Res.string.reminders_intro_chieu_hom_truoc_luc, time24(reminder.moonDayTime)),
-                    icon = DesignRes.drawable.ic_hd_moon_full,
+                    colorIcon = DesignRes.drawable.hd_moon_full,
                 )
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_dip_le_trong_nam),
                     subtitle = daysBeforeText(reminder.occasionDaysBefore),
-                    icon = DesignRes.drawable.ic_hd_festival,
+                    colorIcon = DesignRes.drawable.hd_festival,
                 )
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_ngay_gio_ban_them),
@@ -130,7 +130,7 @@ fun RemindersStep(
                         reminder.anniversaryDaysBefore,
                         timeShort(reminder.anniversaryTime),
                     ),
-                    icon = DesignRes.drawable.ic_hd_portrait,
+                    colorIcon = DesignRes.drawable.hd_portrait,
                     hasDivider = false,
                 )
             }

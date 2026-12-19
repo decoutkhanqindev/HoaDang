@@ -15,8 +15,9 @@ paths:
   import từng tên rồi đọc thẳng (như Aodamn).
 - Không `MaterialTheme.*`, mã hex, `Color.White` / `Color.Black`, `RoundedCornerShape(…)` ngoài `theme/`; không
   `.copy(alpha = …)` trên màu theme (thêm biến thể `<Màu>Alpha<NN>`). Màu / chữ / bo góc mới → thêm `val` vào đúng file.
-- `Theme { }` là cầu nối cho component Material 3. Giao diện sáng / tối (đã chốt): màu theo vai trò ở `AppColors`, bản
-  `LightAppColors` / `DarkAppColors` trong `Colors.kt`, cấp qua `LocalAppColors` trong `Theme.kt` (`docs/tech-design.md` mục 13, 18).
+- `Theme { }` là cầu nối cho component Material 3. Chỉ giao diện sáng (bản v2 "sen giấy dó", Khang chốt 19/12/2026): màu
+  theo vai trò ở `AppColors`, một bản `LightAppColors` trong `Colors.kt`, cấp qua `LocalAppColors` trong `Theme.kt`; riêng
+  trang đọc nền Tối dùng `ReaderDarkAppColors` (`docs/design/revamp-v2/tokens.md`, `docs/tech-design.md` mục 13, 18).
 - `Typography` dùng `sp` theo cỡ chữ hệ thống. Không khoá cỡ chữ, không chia `fontScale`. Bố cục phải chịu được cỡ chữ
   200% (PRD NFR-04).
 
@@ -69,8 +70,8 @@ là mục của `SKILL.md`; lý do, ví dụ: `plans/compose-ui-rules-sync.md`.
   `onVisibilityChanged`, hoặc `Layout` tự viết (mục 2).
 - Không `Box` bọc thừa, không `Canvas` chỉ để trang trí (dùng `drawBehind`); vẽ có `Path` / `Brush` dùng `drawWithCache`;
   hạn chế `IntrinsicSize` (mục 2, 6).
-- `painterResource` chỉ cho vector, icon nhỏ; ảnh chụp giải mã ngoài luồng chính và thu nhỏ đúng khung
-  (`PortraitManager`) (mục 6).
+- `painterResource` chỉ cho vector, icon nhỏ (gồm icon màu `hd_*`); ảnh chụp, tranh nền giải mã ngoài luồng chính và
+  thu nhỏ đúng khung (`PortraitManager`, `AppPaperBackdropState`) (mục 6).
 - Modifier tự viết: `Modifier.Node` + `ModifierNodeElement`, không `Modifier.composed`; `Animatable` giữ trong node, chạy
   trong `onAttach()` (mục 7, 4).
 - Effect: không làm việc phụ trực tiếp trong body; gộp các `LaunchedEffect(Unit)`; không đổi key của effect liên tục khi
@@ -85,6 +86,8 @@ là mục của `SKILL.md`; lý do, ví dụ: `plans/compose-ui-rules-sync.md`.
   theo kiểu Việt viết hàm ở `core:common`, không dùng API định dạng của nền tảng trong `commonMain`.
 - Icon: vector XML Phosphor trong `composeResources/drawable/ic_*.xml`, sinh bằng script trong `tools/icons/`, không sửa
   tay; đọc bằng `painterResource(Res.drawable.x)`. Không dùng `Icons.*` / `ImageVector` của Material.
+- Icon màu (bản v2, từ 20 dp): ảnh `drawable/hd_*.webp` 241 px, vẽ bằng `Image(painterResource(…))` không tô màu (không
+  `Icon(tint)` / `drawIcon`); dưới 20 dp dùng bản nét `ic_hd_*.xml` (`docs/design/revamp-v2/README.md` Q8, `assets.md` mục 1).
 - Font: TTF tĩnh từng độ đậm, đủ dấu tiếng Việt, trong `composeResources/font/`. Không dùng font variable +
   `FontVariation`.
 

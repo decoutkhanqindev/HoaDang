@@ -294,6 +294,8 @@ val Ink2A2C22Alpha97 = Color(0xF72A2C22)
 val Ink1E2018Alpha98 = Color(0xFA1E2018)
 val Brown3C280AAlpha14 = Color(0x243C280A)
 val Ink1C1E16Alpha84 = Color(0xD61C1E16)
+val Brown5C4A1EAlpha22 = Color(0x385C4A1E)
+val GoldFFF0BEAlpha35 = Color(0x59FFF0BE)
 
 data class AppColors(
     val ground: Color,

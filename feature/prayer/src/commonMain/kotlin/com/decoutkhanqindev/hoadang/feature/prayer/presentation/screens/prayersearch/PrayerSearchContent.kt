@@ -55,7 +55,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_back
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
@@ -161,7 +161,7 @@ private fun Results(
 ) {
     val c = LocalAppColors.current
     val match = searchMatchStyle(c)
-    val scroll = painterResource(DesignRes.drawable.ic_hd_scroll)
+    val scroll = painterResource(DesignRes.drawable.hd_scroll)
     val caret = painterResource(DesignRes.drawable.ic_caret_right)
 
     Column(modifier = modifier) {

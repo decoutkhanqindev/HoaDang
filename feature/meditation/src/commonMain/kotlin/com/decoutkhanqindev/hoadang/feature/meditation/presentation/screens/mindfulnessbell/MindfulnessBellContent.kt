@@ -9,6 +9,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,8 +67,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_moon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
@@ -197,7 +198,7 @@ fun MindfulnessBellContent(
                         title = stringResource(Res.string.meditation_bell_sound),
                         onClick = { onIntent(MindfulnessBellIntent.ShowSheet(MindfulnessSheetValue.BELL)) },
                         modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
-                        icon = DesignRes.drawable.ic_hd_bell,
+                        colorIcon = DesignRes.drawable.hd_bell,
                         value = stringResource(state.bell.title),
                         hasDivider = false,
                     )
@@ -250,10 +251,10 @@ private fun EnableCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Spacer(
-                modifier = Modifier
-                    .size(26.dp)
-                    .drawIcon(painterResource(DesignRes.drawable.ic_hd_bell)) { c.primaryMain },
+            Image(
+                painter = painterResource(DesignRes.drawable.hd_bell),
+                contentDescription = null,
+                modifier = Modifier.size(26.dp),
             )
             Column(modifier = Modifier.weight(1f)) {
                 BasicText(

@@ -33,6 +33,7 @@ fun AppValueRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     value: String? = null,
     hasDivider: Boolean = true,
 ) {
@@ -45,6 +46,7 @@ fun AppValueRow(
             .semantics { role = Role.Button },
         subtitle = subtitle,
         icon = icon,
+        colorIcon = colorIcon,
         hasDivider = hasDivider,
     ) {
         if (value != null) {

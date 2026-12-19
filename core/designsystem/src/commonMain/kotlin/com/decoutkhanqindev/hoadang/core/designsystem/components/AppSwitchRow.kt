@@ -26,6 +26,7 @@ fun AppSwitchRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     hasDivider: Boolean = true,
 ) {
@@ -47,6 +48,7 @@ fun AppSwitchRow(
             .dimmed(!isEnabled),
         subtitle = subtitle,
         icon = icon,
+        colorIcon = colorIcon,
         hasDivider = hasDivider,
     ) {
         AppSwitch(isChecked = isChecked)

@@ -41,7 +41,7 @@ import com.decoutkhanqindev.hoadang.feature.practice.resources.mala_volume
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_high
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_low
@@ -104,7 +104,7 @@ fun MalaSettingsSheet(
                         subtitle = stringResource(Res.string.mala_round_bell_note),
                         isChecked = settings.isRoundBellEnabled,
                         onCheckedChange = { onIntent(MalaIntent.Settings.ToggleRoundBell(it)) },
-                        icon = DesignRes.drawable.ic_hd_bell,
+                        colorIcon = DesignRes.drawable.hd_bell,
                     )
                     AppSliderRow(
                         title = stringResource(Res.string.mala_volume),

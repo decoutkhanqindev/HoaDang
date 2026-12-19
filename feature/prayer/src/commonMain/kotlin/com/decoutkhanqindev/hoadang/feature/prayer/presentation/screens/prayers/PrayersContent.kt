@@ -46,16 +46,16 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_clock
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_incense
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_incense
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_tray
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_heart
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
@@ -271,7 +271,8 @@ private fun CategoryRows(
         categories.forEachIndexed { index, category ->
             AppRow(
                 title = category.name,
-                icon = categoryIcon(category.iconKey),
+                icon = categoryMedalIcon(category.iconKey),
+                colorIcon = categoryColorIcon(category.iconKey),
                 hasDivider = index < categories.lastIndex,
                 modifier = Modifier
                     .onClick(action = { onClick(category) })
@@ -318,16 +319,21 @@ private fun readLabel(daysAgo: Int, date: LocalDate): String = when {
     else -> stringResource(Res.string.prayers_read_on, date.day, date.month.ordinal + 1)
 }
 
-private fun categoryIcon(iconKey: String): DrawableResource = when (iconKey) {
-    "moon" -> DesignRes.drawable.ic_hd_moon_full
-    "lantern", "tet", "sparkle" -> DesignRes.drawable.ic_sparkle
-    "festival" -> DesignRes.drawable.ic_hd_festival
-    "portrait" -> DesignRes.drawable.ic_hd_portrait
+private fun categoryColorIcon(iconKey: String): DrawableResource? = when (iconKey) {
+    "moon" -> DesignRes.drawable.hd_moon_full
+    "lantern", "tet", "sparkle" -> DesignRes.drawable.hd_tray
+    "festival" -> DesignRes.drawable.hd_festival
+    "portrait" -> DesignRes.drawable.hd_portrait
+    "house", "shield", "family", "heart" -> null
+    "incense" -> DesignRes.drawable.hd_incense
+    "bell", "pagoda" -> DesignRes.drawable.hd_bell
+    else -> DesignRes.drawable.hd_scroll
+}
+
+private fun categoryMedalIcon(iconKey: String): DrawableResource? = when (iconKey) {
     "house", "shield" -> DesignRes.drawable.ic_shield_check
     "family", "heart" -> DesignRes.drawable.ic_heart
-    "incense" -> DesignRes.drawable.ic_hd_incense
-    "bell", "pagoda" -> DesignRes.drawable.ic_hd_bell
-    else -> DesignRes.drawable.ic_hd_scroll
+    else -> null
 }
 
 @Composable

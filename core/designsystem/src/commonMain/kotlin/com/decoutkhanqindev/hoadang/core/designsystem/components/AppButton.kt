@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -56,6 +57,7 @@ fun AppPrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = 54.dp,
@@ -93,6 +95,7 @@ fun AppPrimaryButton(
             .appGoldRim(RoundedCornerShape16dp, 1.5.dp),
         modifier = modifier,
         icon = icon,
+        colorIcon = colorIcon,
         isEnabled = isEnabled,
         isLoading = isLoading,
         height = height,
@@ -106,6 +109,7 @@ fun AppSecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = 54.dp,
@@ -121,6 +125,7 @@ fun AppSecondaryButton(
             .border(1.5.dp, GoldC09423Alpha60, RoundedCornerShape16dp),
         modifier = modifier,
         icon = icon,
+        colorIcon = colorIcon,
         isEnabled = isEnabled,
         isLoading = isLoading,
         height = height,
@@ -232,6 +237,7 @@ private fun AppButtonBox(
     surface: Modifier,
     modifier: Modifier = Modifier,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     isLoading: Boolean = false,
     height: Dp = 54.dp,
@@ -262,7 +268,13 @@ private fun AppButtonBox(
                 strokeWidth = 2.dp,
             )
         } else {
-            if (icon != null) {
+            if (colorIcon != null) {
+                Image(
+                    painter = painterResource(colorIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(22.dp),
+                )
+            } else if (icon != null) {
                 Icon(
                     painter = painterResource(icon),
                     contentDescription = null,

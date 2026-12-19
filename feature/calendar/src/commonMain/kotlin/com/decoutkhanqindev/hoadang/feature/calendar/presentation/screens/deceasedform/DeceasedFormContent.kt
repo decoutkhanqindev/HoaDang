@@ -371,6 +371,7 @@ private fun PortraitSheet(
                     title = stringResource(Res.string.deceased_form_photo_remove),
                     subtitle = stringResource(Res.string.deceased_form_photo_remove_note),
                     icon = DesignRes.drawable.ic_trash,
+                    iconTint = c.accentRedDeep,
                     titleColor = c.accentRedDeep,
                     hasDivider = false,
                     onClick = { onIntent(DeceasedFormIntent.Photo.RemovePhoto) },
@@ -388,6 +389,7 @@ private fun PortraitSheetRow(
     titleColor: Color,
     onClick: () -> Unit,
     hasDivider: Boolean = true,
+    iconTint: Color? = null,
 ) {
     val c = LocalAppColors.current
 
@@ -395,6 +397,7 @@ private fun PortraitSheetRow(
         title = title,
         subtitle = subtitle,
         icon = icon,
+        iconTint = iconTint,
         titleColor = titleColor,
         hasDivider = hasDivider,
         modifier = Modifier

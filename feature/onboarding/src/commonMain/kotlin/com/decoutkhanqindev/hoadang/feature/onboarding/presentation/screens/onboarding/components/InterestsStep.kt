@@ -9,8 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppOptionRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_practice
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_calendar
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_practice
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.InterestValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
@@ -57,14 +57,14 @@ fun InterestsStep(
                 isSelected = interest == InterestValue.CALENDAR,
                 onClick = { onSelect(InterestValue.CALENDAR) },
                 subtitle = stringResource(Res.string.interests_ngay_am_ngay_gio),
-                leadingIcon = DesignRes.drawable.ic_hd_calendar,
+                colorIcon = DesignRes.drawable.hd_calendar,
             )
             AppOptionRow(
                 label = stringResource(Res.string.interests_tu_tap),
                 isSelected = interest == InterestValue.PRACTICE,
                 onClick = { onSelect(InterestValue.PRACTICE) },
                 subtitle = stringResource(Res.string.interests_go_mo_tung_kinh_thien),
-                leadingIcon = DesignRes.drawable.ic_hd_practice,
+                colorIcon = DesignRes.drawable.hd_practice,
             )
             AppOptionRow(
                 label = stringResource(Res.string.interests_ca_hai),

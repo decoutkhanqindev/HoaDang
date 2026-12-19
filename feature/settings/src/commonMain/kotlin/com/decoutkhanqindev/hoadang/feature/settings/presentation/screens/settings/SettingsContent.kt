@@ -35,9 +35,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppValueRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_book_open_text
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_blank
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_today
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_download_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
@@ -125,13 +125,13 @@ fun SettingsContent(
                 AppValueRow(
                     title = stringResource(Res.string.settings_thong_bao),
                     subtitle = notificationSummary(state),
-                    icon = DesignRes.drawable.ic_bell_ringing,
+                    colorIcon = DesignRes.drawable.hd_bell,
                     onClick = { onIntent(SettingsIntent.NavigateToNotificationSettings) },
                 )
                 AppValueRow(
                     title = stringResource(Res.string.settings_widget),
                     subtitle = widgetSummary(state.widgetTypes),
-                    icon = DesignRes.drawable.ic_calendar_blank,
+                    colorIcon = DesignRes.drawable.hd_today,
                     onClick = { onIntent(SettingsIntent.NavigateToWidgetSettings) },
                     hasDivider = false,
                 )
@@ -156,7 +156,7 @@ fun SettingsContent(
                 AppValueRow(
                     title = stringResource(Res.string.settings_noi_dung),
                     subtitle = contentSummary(state.contentVersion, state.contentDate),
-                    icon = DesignRes.drawable.ic_book_open_text,
+                    colorIcon = DesignRes.drawable.hd_sutra,
                     onClick = { onIntent(SettingsIntent.NavigateToContentInfo) },
                     hasDivider = false,
                 )

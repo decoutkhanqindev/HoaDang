@@ -91,7 +91,7 @@
 
 - Như 2.1: cuộn dọc, thanh trên "Tu tập" ghim, thanh tab nổi ghim đáy, đệm đáy 104 dp.
 - "Đang làm dở": nhóm hàng (chuỗi hạt đang tạm dừng: icon tràng hạt, "Chuỗi hạt", "Hạt 42/108 · vòng 2 · đang tạm dừng"; bài đang đọc dở: icon `hd-sutra`, tên bài, "Đang đọc phần 5/7"). Không có việc dở thì ẩn cả mục.
-- Lưới 2 cột cách 10: `PracticeCard` (kính bo 16, viền trên 5 `Accent/Red` 0,9, lỗ treo trắng 8 ở giữa mép trên; icon 28, tên `BodyLargeBold`, trạng thái `LabelLarge` `Text/Muted`): Gõ mõ ("Hôm nay 54 lần"), Chuỗi hạt ("Hôm nay 258 hạt"), Tủ kinh ("14 bài, chạy offline"), Thiền ("Hẹn giờ có chuông"); Chuông chánh niệm chiếm cả hàng ("Đang bật · mỗi 30 phút, 7:00–21:00" / "Đang tắt").
+- Lưới 2 cột cách 10: `PracticeCard` (bản v2: thẻ giấy bo 18, icon màu 52, tên `BodyLargeBold`, trạng thái `LabelLarge` `Text/Muted`; bỏ viền đỏ trên và lỗ treo của bản 14): Gõ mõ ("Hôm nay 54 lần"), Chuỗi hạt ("Hôm nay 258 hạt"), Tủ kinh ("14 bài, chạy offline"), Thiền ("Hẹn giờ có chuông"); Chuông chánh niệm chiếm cả hàng, xếp ngang cao 82 (icon trái, chữ phải; "Đang bật · mỗi 30 phút, 7:00–21:00" / "Đang tắt").
 
 **Trạng thái và dữ liệu**
 

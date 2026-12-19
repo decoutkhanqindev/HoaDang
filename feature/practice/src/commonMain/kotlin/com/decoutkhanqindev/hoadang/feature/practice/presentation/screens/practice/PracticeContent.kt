@@ -2,16 +2,13 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.pract
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -25,7 +22,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -41,9 +37,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape4dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.practice.MalaProgressUiModel
@@ -73,11 +68,11 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_incense
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mala
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bodhi
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_mala
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_mo
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 
 @Composable
 fun PracticeContent(
@@ -103,7 +98,7 @@ fun PracticeContent(
             InProgressSection(mala = state.malaInProgress, reading = state.readingInProgress, onIntent = onIntent)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PracticeCard(
-                    icon = DesignRes.drawable.ic_hd_mo,
+                    icon = DesignRes.drawable.hd_mo,
                     title = stringResource(Res.string.practice_instrument),
                     status = if (state.todayStrikes > 0) {
                         stringResource(Res.string.practice_today_strikes, state.todayStrikes)
@@ -114,7 +109,7 @@ fun PracticeContent(
                     modifier = Modifier.weight(1f),
                 )
                 PracticeCard(
-                    icon = DesignRes.drawable.ic_hd_mala,
+                    icon = DesignRes.drawable.hd_mala,
                     title = stringResource(Res.string.practice_mala),
                     status = if (state.todayBeads > 0) {
                         stringResource(Res.string.practice_today_beads, state.todayBeads)
@@ -127,14 +122,14 @@ fun PracticeContent(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 PracticeCard(
-                    icon = DesignRes.drawable.ic_hd_sutra,
+                    icon = DesignRes.drawable.hd_sutra,
                     title = stringResource(Res.string.practice_sutras),
                     status = stringResource(Res.string.practice_sutra_count, state.sutraCount),
                     onClick = { onIntent(PracticeIntent.NavigateToSutras) },
                     modifier = Modifier.weight(1f),
                 )
                 PracticeCard(
-                    icon = DesignRes.drawable.ic_hd_incense,
+                    icon = DesignRes.drawable.hd_bodhi,
                     title = stringResource(Res.string.practice_meditation),
                     status = stringResource(Res.string.practice_meditation_status),
                     onClick = { onIntent(PracticeIntent.NavigateToMeditation) },
@@ -142,11 +137,12 @@ fun PracticeContent(
                 )
             }
             PracticeCard(
-                icon = DesignRes.drawable.ic_hd_bell,
+                icon = DesignRes.drawable.hd_bell,
                 title = stringResource(Res.string.practice_mindfulness),
                 status = mindfulnessStatus(state.mindfulness),
                 onClick = { onIntent(PracticeIntent.NavigateToMindfulnessBell) },
                 modifier = Modifier.fillMaxWidth(),
+                isWide = true,
             )
         }
         AppTopBar(
@@ -171,7 +167,7 @@ private fun InProgressSection(
                 AppRow(
                     title = stringResource(Res.string.practice_mala),
                     subtitle = stringResource(Res.string.practice_mala_paused, mala.bead, mala.beadsPerRound, mala.round),
-                    icon = DesignRes.drawable.ic_hd_mala,
+                    colorIcon = DesignRes.drawable.hd_mala,
                     hasDivider = reading != null,
                     modifier = Modifier.onClick { onIntent(PracticeIntent.NavigateToMala) },
                 )
@@ -180,7 +176,7 @@ private fun InProgressSection(
                 AppRow(
                     title = reading.title,
                     subtitle = stringResource(Res.string.practice_reading_part, reading.partIndex, reading.partCount),
-                    icon = DesignRes.drawable.ic_hd_sutra,
+                    colorIcon = DesignRes.drawable.hd_sutra,
                     hasDivider = false,
                     modifier = Modifier.onClick { onIntent(PracticeIntent.NavigateToReader(reading.contentId)) },
                 )
@@ -196,40 +192,37 @@ private fun PracticeCard(
     status: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isWide: Boolean = false,
 ) {
     val c = LocalAppColors.current
 
     AppGlass(
         modifier = modifier
-            .onClick(shape = RoundedCornerShape16dp, action = onClick)
+            .onClick(shape = RoundedCornerShape18dp, action = onClick)
             .semantics(mergeDescendants = true) { role = Role.Button },
-        shape = RoundedCornerShape16dp,
+        shape = RoundedCornerShape18dp,
     ) {
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(5.dp)
-                .background(c.accentRed),
-        )
-        Spacer(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 1.dp)
-                .size(8.dp)
-                .background(c.glassOpaque, RoundedCornerShape4dp),
-        )
-        Column(
-            modifier = Modifier.padding(start = 14.dp, top = 18.dp, end = 14.dp, bottom = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Image(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = Modifier.size(28.dp),
-                colorFilter = ColorFilter.tint(c.primaryMain),
-            )
-            BasicText(text = title, color = { c.textPrimary }, style = BodyLargeBold, modifier = Modifier.padding(top = 4.dp))
-            BasicText(text = status, color = { c.textMuted }, style = LabelLarge)
+        if (isWide) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 15.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Image(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(52.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    BasicText(text = title, color = { c.textPrimary }, style = BodyLargeBold)
+                    BasicText(text = status, color = { c.textMuted }, style = LabelLarge)
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Image(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(52.dp))
+                BasicText(text = title, color = { c.textPrimary }, style = BodyLargeBold)
+                BasicText(text = status, color = { c.textMuted }, style = LabelLarge)
+            }
         }
     }
 }

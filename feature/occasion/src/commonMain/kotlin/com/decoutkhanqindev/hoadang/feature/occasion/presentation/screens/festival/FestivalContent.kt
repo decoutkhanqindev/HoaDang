@@ -54,7 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
@@ -439,7 +439,7 @@ private fun PrayerRow(
     AppRow(
         title = prayer.title,
         subtitle = subtitle,
-        icon = DesignRes.drawable.ic_hd_scroll,
+        colorIcon = DesignRes.drawable.hd_scroll,
         hasDivider = hasDivider,
         modifier = Modifier.onClick(shape = RoundedCornerShape20dp, action = onClick),
     ) {

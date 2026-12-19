@@ -25,7 +25,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdro
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -71,7 +71,7 @@ fun FestivalRemindersContent(
                 AppSwitchRow(
                     title = stringResource(Res.string.festival_reminders_nhac_tat_ca_dip_le),
                     subtitle = stringResource(Res.string.festival_reminders_n_n_dip_dang_bat, state.enabledCount, state.totalCount),
-                    icon = DesignRes.drawable.ic_hd_festival,
+                    colorIcon = DesignRes.drawable.hd_festival,
                     isChecked = state.isAllEnabled,
                     onCheckedChange = { onIntent(FestivalRemindersIntent.ToggleAll(it)) },
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),

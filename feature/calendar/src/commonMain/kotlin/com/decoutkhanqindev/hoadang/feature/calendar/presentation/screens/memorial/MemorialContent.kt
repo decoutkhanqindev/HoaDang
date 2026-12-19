@@ -54,7 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_pencil_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_trash
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
@@ -159,7 +159,7 @@ fun MemorialContent(
                         modifier = Modifier
                             .padding(top = 12.dp)
                             .fillMaxWidth(),
-                        icon = DesignRes.drawable.ic_hd_scroll,
+                        colorIcon = DesignRes.drawable.hd_scroll,
                     )
                 }
                 OfferingsBlock(

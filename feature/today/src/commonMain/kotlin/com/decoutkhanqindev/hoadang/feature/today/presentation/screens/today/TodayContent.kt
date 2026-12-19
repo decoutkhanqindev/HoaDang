@@ -70,9 +70,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bodhi
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_mo
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
@@ -607,19 +607,19 @@ private fun PracticeSection(onIntent: (TodayIntent) -> Unit) {
     SectionTitle(text = stringResource(Res.string.today_practice))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_mo,
+            icon = DesignRes.drawable.hd_mo,
             text = stringResource(Res.string.today_practice_instrument),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToInstrument) },
             modifier = Modifier.weight(1f),
         )
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_sutra,
+            icon = DesignRes.drawable.hd_sutra,
             text = stringResource(Res.string.today_practice_sutras),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToSutras) },
             modifier = Modifier.weight(1f),
         )
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_bodhi,
+            icon = DesignRes.drawable.hd_bodhi,
             text = stringResource(Res.string.today_practice_meditation),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToMeditationSetup) },
             modifier = Modifier.weight(1f),

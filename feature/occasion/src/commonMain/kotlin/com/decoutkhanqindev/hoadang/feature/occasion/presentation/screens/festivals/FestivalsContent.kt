@@ -59,8 +59,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_tray
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_tray
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -281,7 +281,7 @@ private fun UpcomingHighlightCard(
                         onClick = onPrayerClick,
                         modifier = Modifier.weight(1f),
                         height = 46.dp,
-                        icon = DesignRes.drawable.ic_hd_scroll,
+                        colorIcon = DesignRes.drawable.hd_scroll,
                     )
                 }
                 AppSecondaryButton(
@@ -289,7 +289,7 @@ private fun UpcomingHighlightCard(
                     onClick = onFestivalClick,
                     modifier = Modifier.weight(1f),
                     height = 46.dp,
-                    icon = DesignRes.drawable.ic_hd_tray,
+                    colorIcon = DesignRes.drawable.hd_tray,
                 )
             }
         }

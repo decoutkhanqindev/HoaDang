@@ -37,10 +37,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToas
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_calendar
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
@@ -137,17 +137,17 @@ fun ContentInfoContent(
                     AppRow(
                         title = stringResource(Res.string.content_info_van_khan),
                         subtitle = stringResource(Res.string.content_info_nguon_ghi_o_trang_tung_bai),
-                        icon = DesignRes.drawable.ic_hd_scroll,
+                        colorIcon = DesignRes.drawable.hd_scroll,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_kinh_va_chu),
                         subtitle = stringResource(Res.string.content_info_ban_dich_ghi_o_trang_tung_bai),
-                        icon = DesignRes.drawable.ic_hd_sutra,
+                        colorIcon = DesignRes.drawable.hd_sutra,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_dip_le_ngay_nghi_le),
                         subtitle = stringResource(Res.string.content_info_bo_luat_lao_dong),
-                        icon = DesignRes.drawable.ic_hd_festival,
+                        colorIcon = DesignRes.drawable.hd_festival,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_cau_moi_ngay),
@@ -157,7 +157,7 @@ fun ContentInfoContent(
                     AppRow(
                         title = stringResource(Res.string.content_info_am_lich),
                         subtitle = stringResource(Res.string.content_info_thuat_toan_ho_ngoc_duc),
-                        icon = DesignRes.drawable.ic_hd_calendar,
+                        colorIcon = DesignRes.drawable.hd_calendar,
                         hasDivider = false,
                     )
                 }

@@ -55,10 +55,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_clock
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -140,7 +140,7 @@ fun NotificationSettingsContent(
             NotificationGroup(label = stringResource(Res.string.notification_settings_mung_1_va_ram)) {
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_nhac_mung_1_va_ram),
-                    icon = DesignRes.drawable.ic_hd_moon_full,
+                    colorIcon = DesignRes.drawable.hd_moon_full,
                     isChecked = state.isMoonDaysEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleMoonDays(it)) },
                 )
@@ -166,7 +166,7 @@ fun NotificationSettingsContent(
                 AppValueRow(
                     title = stringResource(Res.string.notification_settings_dip_le_trong_nam),
                     subtitle = occasionSummary(state),
-                    icon = DesignRes.drawable.ic_hd_festival,
+                    colorIcon = DesignRes.drawable.hd_festival,
                     onClick = { onIntent(NotificationSettingsIntent.NavigateToFestivalReminders) },
                     hasDivider = false,
                 )
@@ -175,7 +175,7 @@ fun NotificationSettingsContent(
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_nhac_ngay_gio),
                     subtitle = stringResource(Res.string.notification_settings_tung_ngay_gio_co_gio_nhac_rieng),
-                    icon = DesignRes.drawable.ic_hd_portrait,
+                    colorIcon = DesignRes.drawable.hd_portrait,
                     isChecked = state.isAnniversariesEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleAnniversaries(it)) },
                     hasDivider = false,
@@ -185,7 +185,7 @@ fun NotificationSettingsContent(
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_chuong_chanh_niem),
                     subtitle = stringResource(Res.string.notification_settings_moi_n_phut, state.bellIntervalMinutes),
-                    icon = DesignRes.drawable.ic_hd_bell,
+                    colorIcon = DesignRes.drawable.hd_bell,
                     isChecked = state.isBellEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleMindfulness(it)) },
                 )

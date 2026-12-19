@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -246,11 +247,12 @@ private fun CategoryCard(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Spacer(
+        Image(
+            painter = painterResource(sutraCategoryIcon(category.iconKey)),
+            contentDescription = null,
             modifier = Modifier
                 .padding(bottom = 14.dp)
-                .size(28.dp)
-                .drawIcon(painterResource(sutraCategoryIcon(category.iconKey))) { c.primaryMain },
+                .size(28.dp),
         )
         BasicText(
             text = category.name,
