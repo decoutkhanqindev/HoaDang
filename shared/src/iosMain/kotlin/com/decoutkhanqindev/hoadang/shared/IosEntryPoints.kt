@@ -20,6 +20,7 @@ import com.decoutkhanqindev.hoadang.shared.navigation.toLaunchTarget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -50,6 +51,7 @@ internal object IosEntryPoints : Tag {
     private val notificationDelegate = NotificationDelegate()
     private var observers: List<Any> = emptyList()
     private var isLaunchTracked = false
+    private const val ICON_LAUNCH_GRACE_MILLIS = 1_500L
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
 
@@ -136,8 +138,16 @@ internal object IosEntryPoints : Tag {
     }
 
     private fun trackLaunch(link: NotificationLink?, widgetType: String?, target: LaunchTarget?) {
-        val isIconLaunch = link == null && widgetType == null
-        if (isIconLaunch && isLaunchTracked) return
+        if (link == null && widgetType == null) {
+            if (isLaunchTracked) return
+            scope.launch(Dispatchers.Main) {
+                delay(ICON_LAUNCH_GRACE_MILLIS)
+                if (isLaunchTracked) return@launch
+                isLaunchTracked = true
+                trackAfterSettingsRead(launchEventsOf(null, null, target), get(), get())
+            }
+            return
+        }
         isLaunchTracked = true
         val events = launchEventsOf(link, widgetType, target)
         scope.launch { trackAfterSettingsRead(events, get(), get()) }
