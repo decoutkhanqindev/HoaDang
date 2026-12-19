@@ -158,7 +158,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ### M7 bước 7-10a (máy văn phòng): cài đặt, hiển thị
 
-- `feature:settings`: 10.1 Cài đặt, 10.2 Hiển thị; công tắc ẩn danh analytics; `AppInfoManager` cho số phiên bản. Commit `cbcb907`. Chi tiết: `plans/build-log.md` dòng "M7-10a".
+- `feature:settings`: 10.1 Cài đặt, 10.2 Hiển thị; công tắc ẩn danh analytics; `AppInfoManager` cho số phiên bản. Commit `1084de0`. Chi tiết: `plans/build-log.md` dòng "M7-10a".
 
 ### Gói handoff 006: máy nhà → máy văn phòng
 

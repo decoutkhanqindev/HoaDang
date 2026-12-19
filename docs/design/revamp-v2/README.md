@@ -31,7 +31,7 @@ Ngày 19/12/2026. Khang đã duyệt toàn bộ 12 luồng (94 màn) của bản
 - Bỏ: giao diện tối (cả lựa chọn ở 10.2), hai hoa sen sau kính, nền đêm.
 - Luồng 12 (bản 2) không code trong đợt này.
 
-## Kế hoạch code (nhánh `revamp-v2`, tách từ `main` `ab601a4`)
+## Kế hoạch code (nhánh `revamp-v2`, tách từ `main` `6e2c0d5`)
 
 Mỗi mốc: giao Kiro theo skill `kiro-hands`, Claude review diff, chạy lại `./gradlew :androidApp:compileDebugKotlin`, `./gradlew :shared:compileKotlinIosSimulatorArm64`, test các module đã sửa, `bash tools/check-rules.sh` (0 vi phạm), render preview so với ảnh `docs/design/screens/`, chạy AVD `hoadang` cho phần cần máy; review theo bảng trong `CLAUDE.md` (`/code-review` medium, `/simplify`, skill perf khi đụng Compose, skill ANR khi đụng I/O / coroutine / khởi động); commit một dòng theo Conventional Commits, không push.
 
