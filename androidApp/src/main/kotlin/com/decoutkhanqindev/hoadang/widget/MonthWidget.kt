@@ -99,11 +99,12 @@ class MonthWidget : GlanceAppWidget() {
 @Composable
 private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale: Float, palette: WidgetPalette) {
     val base = GlanceModifier.defaultWeight().fillMaxHeight()
+    val colors = if (cell.isToday) WidgetPalette.PAPER else palette
     val numberColor = when {
-        cell.isToday -> palette.primary
-        !cell.isInMonth -> palette.muted
-        isSunday -> palette.accent
-        else -> palette.text
+        cell.isToday -> colors.primary
+        !cell.isInMonth -> colors.muted
+        isSunday -> colors.accent
+        else -> colors.text
     }
     Box(
         modifier = if (cell.isToday) base.background(ImageProvider(R.drawable.widget_today)) else base,
@@ -119,17 +120,17 @@ private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale:
                         ),
                         contentDescription = null,
                         modifier = GlanceModifier.size(5.dp),
-                        colorFilter = ColorFilter.tint(palette.primaryMain),
+                        colorFilter = ColorFilter.tint(colors.primaryMain),
                     )
                     Text(
                         text = cell.lunarDay,
                         modifier = GlanceModifier.padding(start = 2.dp),
-                        style = textStyle(palette.primaryMain, 10f, scale),
+                        style = textStyle(colors.primaryMain, 10f, scale),
                         maxLines = 1,
                     )
                 }
             } else {
-                Text(text = cell.lunarDay, style = textStyle(palette.muted, 10f, scale), maxLines = 1)
+                Text(text = cell.lunarDay, style = textStyle(colors.muted, 10f, scale), maxLines = 1)
             }
         }
         if (cell.isInMonth && cell.hasAnniversary) {
@@ -139,7 +140,7 @@ private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale:
                     contentDescription = null,
                     modifier = GlanceModifier.size(28.dp, 13.dp).padding(start = 22.dp, top = 5.dp),
                     contentScale = ContentScale.Fit,
-                    colorFilter = ColorFilter.tint(palette.accent),
+                    colorFilter = ColorFilter.tint(colors.accent),
                 )
             }
         }

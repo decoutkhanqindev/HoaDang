@@ -51,44 +51,36 @@ data class WidgetPalette(
         const val BACKGROUND_TRANSPARENT = "transparent"
         const val BACKGROUND_GLASS = "glass"
         const val BACKGROUND_DARK = "dark"
+
+        val PAPER = WidgetPalette(
+            text = ColorProvider(R.color.widget_text_primary),
+            muted = ColorProvider(R.color.widget_text_muted),
+            primary = ColorProvider(R.color.widget_primary_deep),
+            primaryMain = ColorProvider(R.color.widget_primary_main),
+            accent = ColorProvider(R.color.widget_accent_red_deep),
+            line = ColorProvider(R.color.widget_divider),
+            tear = ColorProvider(R.color.widget_tear),
+        )
+
+        val LIGHT = WidgetPalette(
+            text = ColorProvider(R.color.widget_light_text),
+            muted = ColorProvider(R.color.widget_light_muted),
+            primary = ColorProvider(R.color.widget_light_primary),
+            primaryMain = ColorProvider(R.color.widget_light_primary_main),
+            accent = ColorProvider(R.color.widget_light_accent),
+            line = ColorProvider(R.color.widget_light_line),
+            tear = ColorProvider(R.color.widget_light_tear),
+        )
     }
 }
 
-fun WidgetRenderStyle.palette(): WidgetPalette = when (resolvedTextColor()) {
-    WidgetPalette.TEXT_LIGHT -> WidgetPalette(
-        text = ColorProvider(R.color.widget_light_text),
-        muted = ColorProvider(R.color.widget_light_muted),
-        primary = ColorProvider(R.color.widget_light_primary),
-        primaryMain = ColorProvider(R.color.widget_light_primary_main),
-        accent = ColorProvider(R.color.widget_light_accent),
-        line = ColorProvider(R.color.widget_light_line),
-        tear = ColorProvider(R.color.widget_light_tear),
-    )
-    WidgetPalette.TEXT_DARK -> WidgetPalette(
-        text = ColorProvider(R.color.widget_dark_text),
-        muted = ColorProvider(R.color.widget_dark_muted),
-        primary = ColorProvider(R.color.widget_dark_primary),
-        primaryMain = ColorProvider(R.color.widget_dark_primary_main),
-        accent = ColorProvider(R.color.widget_dark_accent),
-        line = ColorProvider(R.color.widget_dark_line),
-        tear = ColorProvider(R.color.widget_dark_tear),
-    )
-    else -> WidgetPalette(
-        text = ColorProvider(R.color.widget_text_primary),
-        muted = ColorProvider(R.color.widget_text_muted),
-        primary = ColorProvider(R.color.widget_primary_deep),
-        primaryMain = ColorProvider(R.color.widget_primary_main),
-        accent = ColorProvider(R.color.widget_accent_red_deep),
-        line = ColorProvider(R.color.widget_divider),
-        tear = ColorProvider(R.color.widget_tear),
-    )
-}
-
-private fun WidgetRenderStyle.resolvedTextColor(): String? = when {
-    textColor == WidgetPalette.TEXT_LIGHT || textColor == WidgetPalette.TEXT_DARK -> textColor
-    background == WidgetPalette.BACKGROUND_GLASS -> null
-    background == WidgetPalette.BACKGROUND_DARK || background == WidgetPalette.BACKGROUND_TRANSPARENT -> WidgetPalette.TEXT_LIGHT
-    else -> WidgetPalette.TEXT_DARK
+fun WidgetRenderStyle.palette(): WidgetPalette = when (textColor) {
+    WidgetPalette.TEXT_LIGHT -> WidgetPalette.LIGHT
+    WidgetPalette.TEXT_DARK -> WidgetPalette.PAPER
+    else -> when (background) {
+        WidgetPalette.BACKGROUND_DARK, WidgetPalette.BACKGROUND_TRANSPARENT -> WidgetPalette.LIGHT
+        else -> WidgetPalette.PAPER
+    }
 }
 
 fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {

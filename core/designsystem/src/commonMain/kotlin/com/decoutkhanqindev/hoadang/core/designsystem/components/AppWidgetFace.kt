@@ -353,7 +353,7 @@ fun AppWidgetMonth(
                     MonthFaceCell(
                         cell = cell,
                         isToday = row * 7 + column == todayIndex,
-                        colors = colors,
+                        faceColors = colors,
                         textScale = textScale,
                         modifier = Modifier
                             .weight(1f)
@@ -369,10 +369,11 @@ fun AppWidgetMonth(
 private fun MonthFaceCell(
     cell: AppMonthGridCell,
     isToday: Boolean,
-    colors: AppWidgetFaceColors,
+    faceColors: AppWidgetFaceColors,
     textScale: Float,
     modifier: Modifier = Modifier,
 ) {
+    val colors = if (isToday) appWidgetFaceColors() else faceColors
     val numberColor = when {
         isToday -> colors.primaryDeep
         !cell.isInMonth -> colors.muted

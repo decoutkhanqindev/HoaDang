@@ -48,7 +48,7 @@ struct DaySmallView: View {
                 .frame(height: height * 0.2)
                 .background(
                     LinearGradient(
-                        colors: [palette.primaryLight.opacity(0.92), palette.primary.opacity(0.95)],
+                        colors: palette.strip,
                         startPoint: .top,
                         endPoint: .bottom
                     )
@@ -231,8 +231,8 @@ struct MonthGridView: View {
         .background {
             if cell.isToday {
                 RoundedRectangle(cornerRadius: 14)
-                    .fill(LinearGradient(colors: [Color(hex: 0xECF2E2), Color(hex: 0xDEE7D0)], startPoint: .top, endPoint: .bottom))
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color(hex: 0xC09423).opacity(0.8), lineWidth: 1.2))
+                    .fill(LinearGradient(colors: palette.today, startPoint: .top, endPoint: .bottom))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(palette.todayBorder, lineWidth: 1.2))
             }
         }
         .overlay(alignment: .topTrailing) {
