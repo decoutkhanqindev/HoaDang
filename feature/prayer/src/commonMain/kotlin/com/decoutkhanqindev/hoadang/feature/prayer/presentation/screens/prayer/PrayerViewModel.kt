@@ -97,6 +97,7 @@ class PrayerViewModel(
     private var saveJob: Job? = null
     private var pickerJob: Job? = null
     private var pickerLunarMonth: LunarMonth? = null
+    private var isPickerGridReady = false
     private var devotee: DevoteeInfo? = null
     private var savedPosition: ReadingPositionUiModel? = null
     private var pendingPosition: ReadingPositionUiModel? = null
@@ -132,7 +133,7 @@ class PrayerViewModel(
             PrayerIntent.Fill.DismissDatePicker -> updateFill { copy(showDatePicker = false) }
             is PrayerIntent.Fill.ChangePickerMode -> changePickerMode(intent.isLunar)
             is PrayerIntent.Fill.ChangePickerMonth -> changePickerMonth(intent.offset)
-            is PrayerIntent.Fill.SelectPickerDate -> selectPickerDate(intent.date)
+            is PrayerIntent.Fill.SelectPickerDate -> if (isPickerGridReady) selectPickerDate(intent.date)
             PrayerIntent.Fill.SelectPickerToday -> selectPickerDate(today())
             PrayerIntent.Fill.ConfirmPickerDate -> confirmPickerDate()
             PrayerIntent.Fill.NavigateToDevoteeInfo -> sendEffect(PrayerEffect.Fill.NavigateToDevoteeInfo)
@@ -351,6 +352,7 @@ class PrayerViewModel(
 
     private fun displaySolarMonth(year: Int, month: Int) {
         pickerJob?.cancel()
+        isPickerGridReady = false
         val first = LocalDate(year, month, 1)
         updateFill {
             copy(
@@ -367,6 +369,7 @@ class PrayerViewModel(
         pickerJob = viewModelScope.launch {
             observeMonthGridUseCase(year, month, today()).collectCatching(
                 block = { grid ->
+                    isPickerGridReady = true
                     updateFill { copy(picker = picker.copy(cells = grid.toPickerCells(), lunarMonths = grid.toPickerLunarMonths())) }
                 },
                 catch = { e -> log(tag).w(e) { "Observe month $year-$month failed" } },
@@ -376,11 +379,13 @@ class PrayerViewModel(
 
     private fun displayLunarMonth(date: LocalDate) {
         pickerJob?.cancel()
+        isPickerGridReady = false
         pickerLunarMonth = null
         updateFill { copy(picker = picker.copy(mode = DatePickerModeValue.LUNAR)) }
         pickerJob = viewModelScope.launch {
             getLunarMonthGridUseCase(date)
                 .onSuccess { grid ->
+                    isPickerGridReady = true
                     val month = grid.month
                     pickerLunarMonth = month
                     updateFill {

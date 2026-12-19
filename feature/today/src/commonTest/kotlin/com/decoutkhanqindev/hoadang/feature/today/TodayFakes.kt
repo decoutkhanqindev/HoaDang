@@ -31,6 +31,7 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.PersonalEventReposito
 import com.decoutkhanqindev.hoadang.core.domain.repository.ReminderSettingsRepository
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -45,6 +46,8 @@ import kotlinx.datetime.plus
 
 class FakeCalendarRepository : CalendarRepository {
     var isFailing = false
+    var lunarMonthGridDelay: Long = 0
+    private var lunarMonthGridDeferred: kotlinx.coroutines.CompletableDeferred<LunarMonthGrid>? = null
 
     override suspend fun day(date: LocalDate): CalendarDay {
         check(!isFailing) { "Calendar is failing" }
@@ -56,6 +59,9 @@ class FakeCalendarRepository : CalendarRepository {
     override suspend fun almanac(date: LocalDate): AlmanacDay = Almanac.evaluate(day(date), ALMANAC_RULES)
 
     override suspend fun lunarMonthGrid(date: LocalDate): LunarMonthGrid {
+        if (lunarMonthGridDelay > 0) {
+            delay(lunarMonthGridDelay)
+        }
         val month = LunarCalendar.lunarMonthContaining(date)
         val lastDay = month.firstDay.plus(month.lengthDays - 1, DateTimeUnit.DAY)
         val gridStart = month.firstDay.minus(month.firstDay.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)

@@ -8,6 +8,8 @@ import com.decoutkhanqindev.hoadang.core.domain.model.ContentInfo
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.DailyQuote
 import com.decoutkhanqindev.hoadang.core.domain.model.Holiday
+import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
+import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReadingState
 import com.decoutkhanqindev.hoadang.core.domain.model.Sutra
@@ -24,7 +26,6 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPosit
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.ReaderViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
@@ -74,7 +75,7 @@ internal class FakeSutraRepository(private val sutras: List<Sutra>) : SutraRepos
 }
 
 internal class FixedContentRepository : ContentRepository {
-    override suspend fun info(): ContentInfo = ContentInfo(
+    private val info = ContentInfo(
         packVersion = 1,
         contentVersion = CONTENT_VERSION,
         updatedAt = LocalDate(2026, 12, 1),
@@ -82,7 +83,9 @@ internal class FixedContentRepository : ContentRepository {
         holidayYears = emptyList(),
     )
 
-    override fun observeInfo(): Flow<ContentInfo> = emptyFlow()
+    override suspend fun info(): ContentInfo = info
+
+    override fun observeInfo(): Flow<ContentInfo> = flowOf(info)
 
     override suspend fun checkForUpdate(): Boolean = false
 
@@ -90,7 +93,13 @@ internal class FixedContentRepository : ContentRepository {
 
     override suspend fun quote(date: LocalDate): DailyQuote? = null
 
-    override suspend fun anniversaryRules(): AnniversaryRules = error("Not used")
+    override suspend fun anniversaryRules(): AnniversaryRules = AnniversaryRules(
+        firstYear = 2026,
+        finalYear = 2026,
+        leapMonthRule = LeapMonthRule.SAME_MONTH_REGULAR,
+        missingDay30Rule = MissingDay30Rule.USE_DAY_29,
+        prayerIds = emptyMap(),
+    )
 
     override suspend fun almanacRules(): AlmanacRules = error("Not used")
 

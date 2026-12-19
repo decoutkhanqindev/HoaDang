@@ -573,4 +573,35 @@ class TodayViewModelTest {
             assertTrue(subject.viewModel.state.value.reminder.showReminderCard)
             assertTrue(effects.isEmpty())
         }
+
+    @Test
+    fun `selecting date while grid is pending does not change selected`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        subject.calendar.lunarMonthGridDelay = 1000
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+        val beforeSelected = subject.viewModel.state.value.picker.picker.selected
+        send(subject, TodayIntent.Picker.SelectPickerDate(LocalDate(2026, 11, 15)))
+        assertEquals(beforeSelected, subject.viewModel.state.value.picker.picker.selected)
+    }
+
+    @Test
+    fun `selecting date after grid is ready changes selected`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        send(subject, TodayIntent.Picker.ChangePickerMonth(1))
+        advanceTimeBy(100)
+        runCurrent()
+        send(subject, TodayIntent.Picker.SelectPickerDate(LocalDate(2026, 12, 23)))
+        assertEquals(LocalDate(2026, 12, 23), subject.viewModel.state.value.picker.picker.selected)
+    }
+
+    @Test
+    fun `SelectPickerToday works even when grid is not ready`() = todayTest(start = "2026-12-08T08:00") { subject ->
+        subject.calendar.lunarMonthGridDelay = 1000
+        send(subject, TodayIntent.Picker.ShowDatePicker)
+        send(subject, TodayIntent.Picker.ChangePickerMode(isLunar = true))
+        send(subject, TodayIntent.Picker.SelectPickerToday)
+        assertEquals(LocalDate(2026, 12, 8), subject.viewModel.state.value.picker.picker.selected)
+    }
 }

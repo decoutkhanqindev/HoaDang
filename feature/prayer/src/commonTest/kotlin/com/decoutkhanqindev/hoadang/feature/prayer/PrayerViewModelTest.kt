@@ -68,6 +68,8 @@ class PrayerViewModelTest {
             viewModel.onIntent(PrayerIntent.Fill.ShowDatePicker)
             runCurrent()
             assertTrue(viewModel.state.value.fill.showDatePicker)
+            advanceTimeBy(100)
+            runCurrent()
             viewModel.onIntent(PrayerIntent.Fill.SelectPickerDate(LocalDate(2026, 12, 23)))
             viewModel.onIntent(PrayerIntent.Fill.ConfirmPickerDate)
             runCurrent()
@@ -194,6 +196,48 @@ class PrayerViewModelTest {
             advanceTimeBy(PrayerViewModel.POSITION_SAVE_DELAY)
             runCurrent()
             assertEquals(0 to ReadingPositionUiModel.FRACTION_SCALE, readingStates.saved.last())
+        }
+    }
+
+    @Test
+    fun `selecting date while grid is pending does not change selected`() {
+        val (viewModel, calendar) = prayerViewModelWithCalendar()
+        calendar.lunarMonthGridDelay = 1000
+        viewModelTest({ viewModel }) { viewModel, _ ->
+            viewModel.onIntent(PrayerIntent.Fill.ShowDatePicker)
+            runCurrent()
+            viewModel.onIntent(PrayerIntent.Fill.ChangePickerMode(isLunar = true))
+            viewModel.onIntent(PrayerIntent.Fill.ChangePickerMonth(1))
+            val beforeSelected = viewModel.state.value.fill.picker.selected
+            viewModel.onIntent(PrayerIntent.Fill.SelectPickerDate(LocalDate(2026, 11, 15)))
+            assertEquals(beforeSelected, viewModel.state.value.fill.picker.selected)
+        }
+    }
+
+    @Test
+    fun `selecting date after grid is ready changes selected`() {
+        viewModelTest({ prayerViewModel() }) { viewModel, _ ->
+            viewModel.onIntent(PrayerIntent.Fill.ShowDatePicker)
+            runCurrent()
+            viewModel.onIntent(PrayerIntent.Fill.ChangePickerMode(isLunar = true))
+            viewModel.onIntent(PrayerIntent.Fill.ChangePickerMonth(1))
+            advanceTimeBy(100)
+            runCurrent()
+            viewModel.onIntent(PrayerIntent.Fill.SelectPickerDate(LocalDate(2026, 12, 23)))
+            assertEquals(LocalDate(2026, 12, 23), viewModel.state.value.fill.picker.selected)
+        }
+    }
+
+    @Test
+    fun `SelectPickerToday works even when grid is not ready`() {
+        val (viewModel, calendar) = prayerViewModelWithCalendar()
+        calendar.lunarMonthGridDelay = 1000
+        viewModelTest({ viewModel }) { viewModel, _ ->
+            viewModel.onIntent(PrayerIntent.Fill.ShowDatePicker)
+            runCurrent()
+            viewModel.onIntent(PrayerIntent.Fill.ChangePickerMode(isLunar = true))
+            viewModel.onIntent(PrayerIntent.Fill.SelectPickerToday)
+            assertEquals(LocalDate(2026, 12, 8), viewModel.state.value.fill.picker.selected)
         }
     }
 }

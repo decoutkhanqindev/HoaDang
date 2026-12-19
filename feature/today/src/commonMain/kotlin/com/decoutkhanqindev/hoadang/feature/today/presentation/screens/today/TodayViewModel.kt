@@ -85,6 +85,7 @@ class TodayViewModel(
     private var upcomingJob: Job? = null
     private var pickerJob: Job? = null
     private var pickerLunarMonth: LunarMonth? = null
+    private var isPickerGridReady = false
     private var reminderCardJob: Job? = null
 
     init {
@@ -122,7 +123,7 @@ class TodayViewModel(
             TodayIntent.Picker.DismissDatePicker -> updateState { copy(picker = picker.copy(showDatePicker = false)) }
             is TodayIntent.Picker.ChangePickerMode -> changePickerMode(intent.isLunar)
             is TodayIntent.Picker.ChangePickerMonth -> changePickerMonth(intent.offset)
-            is TodayIntent.Picker.SelectPickerDate -> selectPickerDate(intent.date)
+            is TodayIntent.Picker.SelectPickerDate -> if (isPickerGridReady) selectPickerDate(intent.date)
             TodayIntent.Picker.SelectPickerToday -> state.value.day.today?.let(::selectPickerDate)
             TodayIntent.Picker.ConfirmPickerDate -> confirmPickerDate()
         }
@@ -284,6 +285,7 @@ class TodayViewModel(
 
     private fun displaySolarMonth(year: Int, month: Int) {
         pickerJob?.cancel()
+        isPickerGridReady = false
         val today = state.value.day.today ?: return
         val first = LocalDate(year, month, 1)
         updateState {
@@ -303,6 +305,7 @@ class TodayViewModel(
         pickerJob = viewModelScope.launch {
             observeMonthGridUseCase(year, month, today).collectCatching(
                 block = { grid ->
+                    isPickerGridReady = true
                     updateState {
                         copy(
                             picker = picker.copy(
@@ -321,11 +324,13 @@ class TodayViewModel(
 
     private fun displayLunarMonth(date: LocalDate) {
         pickerJob?.cancel()
+        isPickerGridReady = false
         pickerLunarMonth = null
         updateState { copy(picker = picker.copy(picker = picker.picker.copy(mode = DatePickerModeValue.LUNAR))) }
         pickerJob = viewModelScope.launch {
             getLunarMonthGridUseCase(date)
                 .onSuccess { grid ->
+                    isPickerGridReady = true
                     val month = grid.month
                     pickerLunarMonth = month
                     updateState {

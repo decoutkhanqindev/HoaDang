@@ -29,11 +29,14 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ToggleFavoriteUs
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.PrayerViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
 
 internal class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo("", "")) : DevoteeSettingsRepository {
     val info = MutableStateFlow(info)
@@ -46,13 +49,24 @@ internal class FakeDevoteeSettingsRepository(info: DevoteeInfo = DevoteeInfo("",
 }
 
 internal class FakeCalendarRepository : CalendarRepository {
+    var lunarMonthGridDelay: Long = 0
+
     override suspend fun day(date: LocalDate): CalendarDay = LunarCalendar.dayOf(date)
 
     override suspend fun month(year: Int, month: Int): List<CalendarDay> = LunarCalendar.monthDays(year, month)
 
     override suspend fun almanac(date: LocalDate): AlmanacDay = error("Not used")
 
-    override suspend fun lunarMonthGrid(date: LocalDate): LunarMonthGrid = error("Not used")
+    override suspend fun lunarMonthGrid(date: LocalDate): LunarMonthGrid {
+        if (lunarMonthGridDelay > 0) {
+            delay(lunarMonthGridDelay)
+        }
+        val month = LunarCalendar.lunarMonthContaining(date)
+        val days = (0 until month.lengthDays).map { offset ->
+            LunarCalendar.dayOf(month.firstDay.plus(offset, DateTimeUnit.DAY))
+        }
+        return LunarMonthGrid(month, days)
+    }
 }
 
 internal class FakeDeceasedRepository : DeceasedRepository {
@@ -121,7 +135,19 @@ internal fun prayerViewModel(
     prayerId: String = FILL_PRAYER_ID,
     dateIso: String? = null,
     source: String = "category",
-): PrayerViewModel {
+): PrayerViewModel = prayerViewModelWithCalendar(
+    repository, readingStates, devotee, analytics, prayerId, dateIso, source
+).first
+
+internal fun prayerViewModelWithCalendar(
+    repository: FakePrayerRepository = prayerRepository(prayers = listOf(fillPrayer) + samplePrayers.drop(1)),
+    readingStates: FakeReadingStateRepository = FakeReadingStateRepository(repository.favoriteIds),
+    devotee: FakeDevoteeSettingsRepository = FakeDevoteeSettingsRepository(),
+    analytics: FakeAnalytics = FakeAnalytics(),
+    prayerId: String = FILL_PRAYER_ID,
+    dateIso: String? = null,
+    source: String = "category",
+): Pair<PrayerViewModel, FakeCalendarRepository> {
     val calendar = FakeCalendarRepository()
     val deceased = FakeDeceasedRepository()
     val settings = FakeReaderSettingsRepository()
@@ -142,5 +168,5 @@ internal fun prayerViewModel(
         analytics = analytics,
         clock = FixedClock(TEST_NOW),
         timeZone = { PRAYER_TIME_ZONE },
-    )
+    ) to calendar
 }
