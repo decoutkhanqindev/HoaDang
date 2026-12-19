@@ -9,7 +9,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ### Chuyển máy 012 (máy văn phòng → máy nhà)
 
-- Việc A (dọn code test-được-máy-ảo) XONG: 10 commit gộp lên `main` `ab601a4`, chưa push. Revamp UI v2 trên nhánh `revamp-v2` (chưa push): R0 dev handoff (`docs/design/revamp-v2/`), R1 theme sen-giấy + Lora + chỉ sáng, R2 icon màu + huy hiệu + tab (`0f219b1`), + WIP áp icon launcher/font/app-res/assets (`9858070`, chưa build/test). Chế độ tự chủ (Khang tạm không duyệt), dừng sau R2 theo lệnh. Chi tiết: `plans/resume.md` mục gói 012, `plans/ui-revamp.md`.
+- Việc A (dọn code test-được-máy-ảo) XONG: 10 commit gộp lên `main` `6e2c0d5`, chưa push. Revamp UI v2 trên nhánh `revamp-v2` (chưa push): R0 dev handoff (`docs/design/revamp-v2/`), R1 theme sen-giấy + Lora + chỉ sáng, R2 icon màu + huy hiệu + tab (`0bb71dc`), + WIP áp icon launcher/font/app-res/assets (`1922644`, chưa build/test). Chế độ tự chủ (Khang tạm không duyệt), dừng sau R2 theo lệnh. Chi tiết: `plans/resume.md` mục gói 012, `plans/ui-revamp.md`.
 
 ## 18/12/2026
 
@@ -164,7 +164,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ### M7 bước 7-10a (máy văn phòng): cài đặt, hiển thị
 
-- `feature:settings`: 10.1 Cài đặt, 10.2 Hiển thị; công tắc ẩn danh analytics; `AppInfoManager` cho số phiên bản. Commit `cbcb907`. Chi tiết: `plans/build-log.md` dòng "M7-10a".
+- `feature:settings`: 10.1 Cài đặt, 10.2 Hiển thị; công tắc ẩn danh analytics; `AppInfoManager` cho số phiên bản. Commit `1084de0`. Chi tiết: `plans/build-log.md` dòng "M7-10a".
 
 ### Gói handoff 006: máy nhà → máy văn phòng
 
