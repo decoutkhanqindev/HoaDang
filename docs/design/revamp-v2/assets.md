@@ -15,7 +15,7 @@ Nguồn: folder Drive `hoa_dang` của Khang (`background.webp` + `icon in app/`
 | Giải mã | Một lần mỗi lần mở app, ngoài luồng chính (rule `compose-ui.md`: ảnh lớn không dùng `painterResource` trên luồng chính). Đọc byte bằng `getDrawableResourceBytes`, giải mã `decodeToImageBitmap()` trong `Dispatchers.Default`, giữ `ImageBitmap` dùng chung (`AppPaperBackdropState`, cấp qua `LocalPaperBackdrop` ở `core:designsystem`, nạp ở `App()`). Bộ nhớ khoảng 6,3 MB (853 × 1844 × 4) |
 | Trước khi giải mã xong | Vẽ `ground` `#F3E8D2`; tranh hiện dần 200 ms khi có (mức Giảm / Tối thiểu: hiện ngay) |
 | Làm mờ | Tranh là nguồn làm mờ của thẻ giấy (`appBlurSource()` như `LotusBackdrop` cũ) |
-| Phủ thêm | Thiền 9.4–9.8: giấy `#F3E8D2` @0,42. Canh ảnh 4.11: mực `#1C1E16` @0,84. Ảnh chia sẻ 2.6, 2.7: tranh làm nền khung |
+| Phủ thêm | Thiền 9.4–9.8: giấy `#F3E8D2` @0,42. Canh ảnh 4.11: mực `#0E1217` @0,95. Ảnh chia sẻ 2.6, 2.7: tranh làm nền khung |
 
 Màn chờ của hệ thống (trước 1.1) không dùng tranh: nền đặc `#F3E8D2` (mục 3).
 

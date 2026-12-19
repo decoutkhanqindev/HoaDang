@@ -53,7 +53,7 @@ Giữ nguyên 12 luồng, 94 màn, điều hướng, nội dung và logic (Khang
 | 4.8 Thêm sự kiện | Như 4.4 |
 | 4.9 Xoá (sheet) | Nút xoá bo 16 |
 | 4.10 Có ảnh | Ảnh mẫu trong khung vòm |
-| 4.11 Canh khung ảnh | Nền tranh phủ mực 0,84 (thay nền đêm); chữ kem `#F3EBD8`, nút "Xong" `#F6DD79`; không quầng chữ |
+| 4.11 Canh khung ảnh | Nền tranh phủ mực 0,95 (thay nền đêm); chữ kem `#F3EBD8`, nút "Xong" `#F6DD79`; không quầng chữ |
 | 4.12 Ảnh người đã khuất (sheet) | Hàng "Gỡ ảnh": icon nét 24 `accentRedDeep`, chữ `accentRedDeep` |
 
 ## Luồng 5. Lễ Việt, văn khấn (9 màn)

@@ -36,7 +36,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC9D8F0Alpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
@@ -45,7 +44,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number100
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8D2Alpha42
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha28
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationprepare.state.MeditationPrepareIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationprepare.state.MeditationPrepareState
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.Res
@@ -85,12 +84,12 @@ fun MeditationPrepareContent(
                     icon = DesignRes.drawable.ic_x,
                     contentDescription = stringResource(Res.string.meditation_cancel),
                     onClick = { onIntent(MeditationPrepareIntent.NavigateBack) },
-                    tint = c.nightText,
+                    tint = c.textPrimary,
                 )
                 BasicText(
                     text = stringResource(Res.string.meditation_prepare_title),
-                    color = { c.nightText },
-                    style = BodyLargeSemiBold,
+                    color = { c.textPrimary },
+                    style = BodyLargeSemiBold.withHalo(),
                     modifier = Modifier.padding(start = 2.dp),
                 )
             }
@@ -98,14 +97,14 @@ fun MeditationPrepareContent(
             Countdown(secondsLeft = state.secondsLeft)
             BasicText(
                 text = stringResource(Res.string.meditation_prepare_posture),
-                color = { c.nightText },
-                style = HeadlineMedium.copy(textAlign = TextAlign.Center),
-                modifier = Modifier.padding(start = 30.dp, top = 50.dp, end = 30.dp),
+                color = { c.textPrimary },
+                style = HeadlineMedium.withHalo().copy(textAlign = TextAlign.Center),
+                modifier = Modifier.padding(start = 16.dp, top = 50.dp, end = 16.dp),
             )
             BasicText(
                 text = stringResource(Res.string.meditation_prepare_bell_note),
                 color = { c.textMuted },
-                style = BodySmall.copy(textAlign = TextAlign.Center),
+                style = BodySmall.withHalo().copy(textAlign = TextAlign.Center),
                 modifier = Modifier.padding(start = 30.dp, top = 10.dp, end = 30.dp),
             )
             Spacer(modifier = Modifier.weight(1f).height(32.dp))
@@ -113,7 +112,8 @@ fun MeditationPrepareContent(
                 text = stringResource(Res.string.meditation_skip),
                 onClick = { onIntent(MeditationPrepareIntent.NavigateToMeditation) },
                 modifier = Modifier.padding(bottom = 32.dp),
-                color = c.nightText,
+                color = c.textPrimary,
+                hasHalo = true,
             )
         }
     }
@@ -129,9 +129,9 @@ private fun Countdown(secondsLeft: Int) {
             .size(200.dp)
             .appGlass(
                 shape = CircleShape,
-                fill = BlueC9D8F0Alpha14,
+                fill = c.glass86,
                 isBlurred = false,
-                borderColor = WhiteAlpha28,
+                isFramed = true,
             )
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -142,7 +142,7 @@ private fun Countdown(secondsLeft: Int) {
             animationSpec = if (LocalMotionLevel.current == MotionLevel.FULL) tween(300, easing = AppMotion.Easing.Calm) else snap(),
             label = "PrepareCountdown",
         ) { seconds ->
-            BasicText(text = seconds.toString(), color = { c.nightText }, style = Number100)
+            BasicText(text = seconds.toString(), color = { c.primaryDeep }, style = Number100)
         }
         BasicText(text = unit, color = { c.textMuted }, style = BodySmall)
     }

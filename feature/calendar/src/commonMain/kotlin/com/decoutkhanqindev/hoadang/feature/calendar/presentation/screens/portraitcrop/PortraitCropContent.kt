@@ -1,7 +1,5 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.portraitcrop
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +29,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
@@ -49,21 +46,19 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRoundButtonFace
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink0E1217Alpha95
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamF3EBD8
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamF3EBD8Alpha75
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink1C1E16Alpha84
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim080C16Alpha66
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
@@ -88,7 +83,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_use
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_zoom_in
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_zoom_out
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
@@ -98,7 +92,6 @@ fun PortraitCropContent(
     onIntent: (PortraitCropIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val c = LocalAppColors.current
     val image = state.image
     var turns by rememberSaveable { mutableIntStateOf(0) }
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
@@ -121,7 +114,7 @@ fun PortraitCropContent(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        AppPaperBackdrop(veil = Ink1C1E16Alpha84)
+        AppPaperBackdrop(veil = Ink0E1217Alpha95)
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -307,25 +300,11 @@ private fun RoundButton(
     label: String,
     onClick: () -> Unit,
 ) {
-    val c = LocalAppColors.current
-
     Column(
         modifier = Modifier.onClick(action = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .appGlass(RoundedCornerShape26dp, fill = c.nightGlow, isBlurred = false),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                colorFilter = ColorFilter.tint(CreamF3EBD8),
-            )
-        }
+        AppRoundButtonFace(icon = icon, size = 52.dp)
         BasicText(
             text = label,
             modifier = Modifier.padding(top = 6.dp),

@@ -13,7 +13,7 @@ Ký hiệu: **API** = đổi chữ ký hàm; **Mới** = component / modifier m�
 | `LotusBackdrop(spot, scrollY, bloom)` + `LotusSpot`, `LotusBackdropState`, `LotusLayer` (hai hoa sen trôi giữa màn) | **Mới** `AppPaperBackdrop(modifier, veil)` ở `core:designsystem` (cùng `AppPaperBackdropState` giữ ảnh đã giải mã, cấp qua `LocalPaperBackdrop` khai ở `Theme.kt`, nạp ở `App()`; để `AppShareCard` dùng chung ảnh): vẽ tranh `background.webp` phủ theo cửa sổ (cover, căn giữa trên), luôn đứng yên theo cửa sổ kể cả khi màn đang trượt vào / ra (vẽ ở toạ độ gốc cửa sổ: trừ `positionInRoot()` như `LotusBackdropNode` đang làm), không cuộn theo nội dung. Vẫn là nguồn làm mờ (`appBlurSource()`), vẫn vẽ `ground` trước | **Bỏ** `LotusBackdrop`, `LotusSpot`, `LotusBackdropState`, `LocalLotusBackdropState`, `ill_lotus_red`, `ill_lotus_blue`. 36 màn đổi lời gọi sang `AppPaperBackdrop()`. Tranh giải mã một lần ngoài luồng chính (assets.md mục 1) |
 | `NightBackdrop` / `AppNightBackdrop` (thiền 9.4–9.8) | `AppPaperBackdrop(veil = …)`: lớp giấy `#F3E8D2` @0,42 phủ toàn màn | **Bỏ** `AppNightBackdrop`, `NightBackdrop` khi hết nơi dùng. `SystemBarsManager.setDarkBackground("meditation", …)` của 4 màn thiền đổi thành nền sáng (bỏ lời gọi) |
 | `ReaderBackdrop(background)` (5.8, 6.x) | `AppPaperBackdrop()` ở cả ba nền; trang đọc tự mang màu nền (tokens 4.6) | Thanh trạng thái luôn chữ tối (tranh sáng): màn đọc không gọi `setDarkBackground("reader", true)` nữa |
-| Màn canh ảnh 4.11 nền đêm | `AppPaperBackdrop(veil = …)`: lớp mực `#1C1E16` @0,84 | Giữ thanh trạng thái chữ sáng (`setDarkBackground("portraitCrop", true)` như cũ) |
+| Màn canh ảnh 4.11 nền đêm | `AppPaperBackdrop(veil = Ink0E1217Alpha95)`: lớp mực `#0E1217` @0,95 (tokens 4.7) | Giữ thanh trạng thái chữ sáng (`setDarkBackground("portraitCrop", true)` như cũ) |
 | `App()`: `isDark` theo `display.themeMode`, `setDarkBackground("theme", isDark)` | Luôn sáng; bỏ `setDarkBackground("theme", …)` | Trường `themeMode` bỏ khỏi domain `DisplaySettings` và presentation; `DisplayPrefs.themeMode` (DataStore) giữ để không đổi định dạng JSON đã lưu / bản sao lưu (README "Quyết định" Q4) |
 
 ## 2. Chất liệu và component đơn
@@ -82,7 +82,7 @@ Chi tiết theo luồng ở [`flows.md`](flows.md). Tóm tắt:
 
 - 1.1 Màn chờ, 10.9 Giới thiệu, khung chia sẻ, thông báo mẫu: dấu app mới.
 - 2.1 thẻ "Tu tập hôm nay": icon màu 40, bỏ dải đỏ.
-- 4.11 Canh ảnh: nền tranh phủ mực 0,84.
+- 4.11 Canh ảnh: nền tranh phủ mực 0,95 (tokens 4.7).
 - 5.4 nhóm "Tết": icon `hd_tray` (bản 14: `sparkle`).
 - 5.8, 6.x: trang đọc trên tranh, ba nền mới.
 - 7.1: thẻ tu tập mới, icon chuỗi hạt `hd_mala`.

@@ -60,6 +60,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraSearchResultUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.sutraCategoryIcon
@@ -247,7 +248,7 @@ private fun CategoryChips(
                 text = stringResource(Res.string.sutras_categories),
                 modifier = Modifier.semantics { heading() },
                 color = { c.textPrimary },
-                style = TitleLarge,
+                style = TitleLarge.withHalo(),
             )
         }
         ChipFlow(categories = categories, onClick = onClick, isCentered = false)

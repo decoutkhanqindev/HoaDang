@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -438,7 +439,7 @@ private fun SectionTitle(text: String) {
             .padding(top = 20.dp, bottom = 10.dp)
             .semantics { heading() },
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 

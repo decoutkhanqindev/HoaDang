@@ -65,6 +65,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerSearchResultUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.state.PrayerSearchIntent
@@ -238,7 +239,7 @@ private fun CategoryChips(
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (categories.isNotEmpty()) {
-            BasicText(text = stringResource(Res.string.prayers_by_category), color = { c.textPrimary }, style = TitleLarge)
+            BasicText(text = stringResource(Res.string.prayers_by_category), color = { c.textPrimary }, style = TitleLarge.withHalo())
         }
         ChipFlow(categories = categories, onClick = onClick, isCentered = false)
     }

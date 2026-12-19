@@ -58,6 +58,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.ReadingProgressUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraChipUiModel
@@ -154,7 +155,7 @@ private fun SectionTitle(text: String) {
             .padding(start = 4.dp, top = 22.dp, end = 4.dp, bottom = 10.dp)
             .semantics { heading() },
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 

@@ -539,7 +539,7 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - tap "Đặt lại" → 7.2 Gõ mõ
 <!-- /auto -->
 
-Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính (thay chỗ nút chuyển và hai nút): triện đỏ 44 có dấu tích, "Đã đủ 108 lần", "Hôm nay · tổng cộng 12.534 lần"; `AppPrimaryButton` "Gõ tiếp" và nút kính "Đặt lại". Thẻ trôi lên, mờ dần vào 300 ms; `haptic.confirm` (rung một hồi dài, motion-spec mục 8). Vẫn chạm pháp khí để gõ tiếp được; "Gõ tiếp" ẩn thẻ. Dòng nhắc "Mỗi hạt là một lần · đã tròn vòng".
+Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính nằm dưới nút chuyển pháp khí (nút chuyển vẫn hiện), thay chỗ hai nút; đang tự gõ thì thẻ nhịp và nút dừng nằm dưới thẻ này: triện đỏ 44 có dấu tích, "Đã đủ 108 lần", "Hôm nay · tổng cộng 12.534 lần"; `AppPrimaryButton` "Gõ tiếp" và nút kính "Đặt lại". Thẻ trôi lên, mờ dần vào 300 ms; `haptic.confirm` (rung một hồi dài, motion-spec mục 8). Vẫn chạm pháp khí để gõ tiếp được; "Gõ tiếp" ẩn thẻ. Dòng nhắc "Mỗi hạt là một lần · đã tròn vòng".
 
 <!-- auto:layout 7.6 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`

@@ -44,7 +44,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFCF8EEAlpha78
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha60
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF0BEAlpha45
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -257,7 +256,7 @@ private fun AppButtonBox(
                 if (isLoading) contentDescription = loadingText
             }
             .then(surface)
-            .padding(horizontal = 20.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(iconSpacing, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {

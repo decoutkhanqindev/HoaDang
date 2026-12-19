@@ -42,7 +42,9 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
@@ -73,19 +75,34 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryBut
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.components.goldRimBrush
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C3014Alpha00
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C3014Alpha22
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha45
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79Alpha90
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha18
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusB4574AAlpha85
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LotusF4ABA6
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number80
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperDCCB9F
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8CF
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF6
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaPhraseSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaSettingsSheet
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaIntent
@@ -153,18 +170,18 @@ fun MalaContent(
             ) {
                 PhraseBlock(state = state, onIntent = onIntent)
                 Row(modifier = Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
-                    BasicText(text = state.bead.toString(), color = { c.primaryDeep }, style = Number80)
+                    BasicText(text = state.bead.toString(), color = { c.primaryDeep }, style = Number80.withHalo())
                     BasicText(
                         text = stringResource(Res.string.mala_beads_suffix, state.beadsPerRound),
                         color = { c.textMuted },
-                        style = BodyXLargeBold,
+                        style = BodyXLargeBold.withHalo(),
                         modifier = Modifier.padding(start = 6.dp, bottom = 14.dp),
                     )
                 }
                 BasicText(
                     text = progressLine(state),
                     color = { c.textMuted },
-                    style = BodySmallMedium.copy(textAlign = TextAlign.Center),
+                    style = BodySmallMedium.withHalo().copy(textAlign = TextAlign.Center),
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
                 Box(modifier = Modifier.fillMaxWidth().padding(top = 46.dp), contentAlignment = Alignment.Center) {
@@ -178,13 +195,13 @@ fun MalaContent(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         if (state.isRoundComplete) {
-                            BasicText(text = stringResource(Res.string.mala_round_done), color = { c.accentRedDeep }, style = HeadlineMedium)
-                            BasicText(text = stringResource(Res.string.mala_next_round, state.round + 1), color = { c.textMuted }, style = BodySmall)
+                            BasicText(text = stringResource(Res.string.mala_round_done), color = { c.accentRedDeep }, style = HeadlineMedium.withHalo())
+                            BasicText(text = stringResource(Res.string.mala_next_round, state.round + 1), color = { c.textMuted }, style = BodySmall.withHalo())
                         } else {
                             BasicText(
                                 text = stringResource(Res.string.mala_hint),
                                 color = { c.textMuted },
-                                style = BodySmallMedium.copy(textAlign = TextAlign.Center),
+                                style = BodySmallMedium.withHalo().copy(textAlign = TextAlign.Center),
                             )
                         }
                     }
@@ -263,8 +280,8 @@ private fun PhraseBlock(
             .onClick { onIntent(MalaIntent.Phrase.ShowPhraseSheet) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        BasicText(text = stringResource(Res.string.mala_phrase_label), color = { c.textMuted }, style = Eyebrow)
-        BasicText(text = phrase, color = { c.textPrimary }, style = HeadlineMedium.copy(textAlign = TextAlign.Center))
+        BasicText(text = stringResource(Res.string.mala_phrase_label), color = { c.textMuted }, style = Eyebrow.withHalo())
+        BasicText(text = phrase, color = { c.textPrimary }, style = HeadlineMedium.withHalo().copy(textAlign = TextAlign.Center))
     }
 }
 
@@ -287,9 +304,7 @@ private fun MalaString(
     )
     val label = stringResource(Res.string.mala_count_one)
     val announced = if (state.isRoundComplete) state.bead else state.bead - state.bead % MalaViewModel.ANNOUNCE_EVERY
-    val bead = state.bead
-    val remaining = state.beadsPerRound - state.bead
-    val isRoundComplete = state.isRoundComplete
+    val latestState by rememberUpdatedState(state)
     val current = state.round * state.beadsPerRound + state.bead
 
     LaunchedEffect(current) {
@@ -311,35 +326,88 @@ private fun MalaString(
             .drawWithCache {
                 val radius = 300.dp.toPx()
                 val center = Offset(size.width / 2f, size.height * 0.74f - radius)
-                val beadRadius = 14.dp.toPx()
-                val highlight = Offset(-beadRadius * 0.35f, -beadRadius * 0.35f)
-                val passed = Brush.radialGradient(listOf(colors.primaryLight, colors.primaryDeep), highlight, beadRadius * 1.4f)
-                val upcoming = Brush.radialGradient(listOf(colors.glassHighlight, colors.glassOpaque), highlight, beadRadius * 1.4f)
-                val guru = Brush.radialGradient(listOf(colors.accentRed, colors.accentRedDeep), highlight, beadRadius * 1.4f)
-                val string = Stroke(1.5.dp.toPx())
+                val beadRadius = 15.dp.toPx()
+                val highlight = Offset(-beadRadius * 0.32f, -beadRadius * 0.4f)
+                val light = beadRadius * 1.924f
+                val passed = Brush.radialGradient(0f to JadeA9C29A, 0.56f to colors.primaryMain, 1f to colors.primaryDeep, center = highlight, radius = light)
+                val upcoming = Brush.radialGradient(0f to PaperFFFDF6, 0.56f to PaperF3E8CF, 1f to PaperDCCB9F, center = highlight, radius = light)
+                val guru = Brush.radialGradient(0f to LotusF4ABA6, 0.56f to colors.accentRed, 1f to colors.accentRedDeep, center = highlight, radius = light)
+                val shadowOffset = Offset(0f, 4.dp.toPx())
+                val shadowRadius = beadRadius + 5.dp.toPx()
+                val shadow = Brush.radialGradient(0.55f to Brown3C3014Alpha22, 1f to Brown3C3014Alpha00, center = shadowOffset, radius = shadowRadius)
+                val string = Stroke(2.dp.toPx())
                 val ring = Stroke(1.dp.toPx())
                 val haloRadius = 33.dp.toPx()
-                val tassel = beadRadius + AppMotion.Physics.TasselLengthDp.dp.toPx()
-                val tasselWidth = 4.dp.toPx()
-                val innerRipple = 35.dp.toPx()
-                val outerRipple = 70.dp.toPx()
+                val haloSize = Size(haloRadius * 2f, haloRadius * 2f)
+                val haloCenter = Offset(haloRadius, haloRadius)
+                val haloFill = Brush.verticalGradient(0f to colors.pickTop, 0.5f to colors.pickMid, 1f to colors.pickBottom, endY = haloSize.height)
+                val haloRim = colors.goldRimBrush(haloSize)
+                val haloStroke = Stroke(1.2.dp.toPx())
+                val haloShadowRadius = haloRadius + 8.dp.toPx()
+                val haloShadow = Brush.radialGradient(
+                    0.7f to colors.pickShadow,
+                    1f to Color.Transparent,
+                    center = haloCenter + shadowOffset,
+                    radius = haloShadowRadius,
+                )
+                val strandGap = 3.dp.toPx()
+                val strandLength = 34.dp.toPx()
+                val strandWidth = 2.dp.toPx()
+                val innerRipple = 52.dp.toPx()
+                val outerRipple = 72.dp.toPx()
+                val ripple = Stroke(1.5.dp.toPx())
                 fun point(distance: Float): Offset {
                     val angle = (90f - distance * 7f) * PI / 180
                     return Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
                 }
-                fun DrawScope.drawBead(brush: Brush, at: Offset, factor: Float) {
+                fun DrawScope.drawBead(brush: Brush, border: Color, at: Offset, factor: Float, alpha: Float) {
                     translate(at.x, at.y) {
                         scale(factor, pivot = Offset.Zero) {
-                            drawCircle(brush, beadRadius, Offset.Zero)
-                            drawCircle(colors.glassBorder, beadRadius, Offset.Zero, style = ring)
+                            drawCircle(shadow, shadowRadius, shadowOffset, alpha = alpha)
+                            drawCircle(brush, beadRadius, Offset.Zero, alpha = alpha)
+                            drawCircle(border, beadRadius, Offset.Zero, alpha = alpha, style = ring)
                         }
                     }
                 }
+                fun DrawScope.drawTassel(at: Offset, factor: Float, alpha: Float) {
+                    val top = at.y + beadRadius * factor - 1.dp.toPx()
+                    for (strand in -4..4) {
+                        val angle = strand * 5f * PI.toFloat() / 180f
+                        val length = strandLength - abs(strand) * strandGap
+                        val start = Offset(at.x + strand * strandGap, top)
+                        drawLine(
+                            color = LotusB4574AAlpha85,
+                            start = start,
+                            end = start + Offset(-sin(angle) * length, cos(angle) * length),
+                            strokeWidth = strandWidth,
+                            cap = StrokeCap.Round,
+                            alpha = alpha,
+                        )
+                    }
+                }
                 onDrawBehind {
+                    val bead = latestState.bead
+                    val remaining = latestState.beadsPerRound - bead
+                    val isRoundComplete = latestState.isRoundComplete
                     val offset = shift.value + drag
                     val pressed = press.value
+                    fun drawBeadAt(distance: Int, alpha: Float) {
+                        val at = point(distance + offset)
+                        val near = 1f - abs(distance + offset).coerceAtMost(1f)
+                        val pressFactor = 1f - near * (1f - pressed)
+                        when {
+                            distance == remaining || distance == -bead -> {
+                                val factor = (1.267f + 0.266f * near) * pressFactor
+                                drawBead(guru, GoldF6DD79Alpha90, at, factor, alpha)
+                                drawTassel(at, factor, alpha)
+                            }
+                            distance == 0 || (distance < 0 && -distance < bead) ->
+                                drawBead(passed, GoldF6DD79Alpha90, at, (1f + 0.333f * near) * pressFactor, alpha)
+                            else -> drawBead(upcoming, GoldC09423Alpha45, at, 1f + 0.333f * near, alpha)
+                        }
+                    }
                     drawArc(
-                        color = colors.divider,
+                        color = Jade4A7550Alpha35,
                         startAngle = 20f,
                         sweepAngle = 140f,
                         useCenter = false,
@@ -349,22 +417,19 @@ private fun MalaString(
                     )
                     val slot = point(0f)
                     if (isRoundComplete) {
-                        drawCircle(colors.sealRedInner, innerRipple, slot, style = ring)
-                        drawCircle(colors.dangerShadow, outerRipple, slot, style = ring)
-                    } else {
-                        drawCircle(colors.glass72, haloRadius, slot)
-                        drawCircle(colors.glassBorder, haloRadius, slot, style = ring)
+                        drawCircle(LotusB4574AAlpha35, innerRipple, slot, style = ripple)
+                        drawCircle(LotusB4574AAlpha18, outerRipple, slot, style = ripple)
                     }
-                    for (distance in -9..9) {
-                        val at = point(distance + offset)
-                        val near = 1f - abs(distance + offset).coerceAtMost(1f)
-                        when {
-                            distance == remaining || distance == -bead -> {
-                                drawLine(colors.accentRedDeep, at, at + Offset(0f, tassel), tasselWidth)
-                                drawBead(guru, at, 1.36f * (1f - near * (1f - pressed)))
-                            }
-                            distance == 0 || (distance < 0 && -distance < bead) -> drawBead(passed, at, (1f + 0.43f * near) * (1f - near * (1f - pressed)))
-                            else -> drawBead(upcoming, at, 1f + 0.43f * near)
+                    for (distance in -9..9) drawBeadAt(distance, alpha = 1f)
+                    if (!isRoundComplete) {
+                        translate(slot.x - haloRadius, slot.y - haloRadius) {
+                            drawCircle(haloShadow, haloShadowRadius, haloCenter + shadowOffset)
+                            drawCircle(haloFill, haloRadius, haloCenter)
+                            drawCircle(haloRim, haloRadius, haloCenter, style = haloStroke)
+                        }
+                        for (distance in -1..1) {
+                            val near = 1f - abs(distance + offset).coerceAtMost(1f)
+                            if (near > 0f) drawBeadAt(distance, alpha = near)
                         }
                     }
                 }

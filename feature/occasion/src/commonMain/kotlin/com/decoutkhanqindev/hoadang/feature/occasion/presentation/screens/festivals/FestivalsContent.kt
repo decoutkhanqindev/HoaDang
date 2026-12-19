@@ -1,11 +1,5 @@
 package com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,7 +35,6 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.daysLeft
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
@@ -53,11 +46,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_tray
@@ -65,18 +57,16 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_gl
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number26
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number30
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape12dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalHighlightUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalRowUiModel
@@ -94,7 +84,7 @@ import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_search
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_shopping
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_tabs_festivals
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_tabs_prayers
-import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_title
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.festivals_title
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_upcoming_title
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_year_title
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_row_past
@@ -175,7 +165,7 @@ private fun FestivalsTopBar(
     onIntent: (FestivalsIntent) -> Unit,
 ) {
     AppTopBar(
-        title = stringResource(OccasionRes.string.occasion_title),
+        title = stringResource(OccasionRes.string.festivals_title),
         isLarge = true,
         isScrolled = isScrolled,
     ) {
@@ -194,7 +184,7 @@ private fun SectionTitle(text: String) {
         text = text,
         modifier = Modifier.padding(top = 20.dp, bottom = 10.dp),
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 
@@ -335,6 +325,7 @@ private fun YearRowItem(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 66.dp)
+            .bottomDivider(hasDivider)
             .onClick(shape = RoundedCornerShape20dp, action = onClick)
             .semantics {
                 role = Role.Button
@@ -385,14 +376,6 @@ private fun YearRowItem(
                 .padding(end = 10.dp)
                 .size(18.dp)
                 .drawIcon(painterResource(DesignRes.drawable.ic_caret_right)) { c.textFaint },
-        )
-    }
-    if (hasDivider) {
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .padding(start = 58.dp),
         )
     }
 }

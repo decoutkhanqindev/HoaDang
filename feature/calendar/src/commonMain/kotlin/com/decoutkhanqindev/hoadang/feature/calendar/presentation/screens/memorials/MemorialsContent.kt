@@ -57,11 +57,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MemorialCardUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.anniversaryKindLine
@@ -244,7 +244,7 @@ private fun SectionTitle(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    BasicText(text = text, modifier = modifier, color = { color }, style = TitleLarge)
+    BasicText(text = text, modifier = modifier, color = { color }, style = TitleLarge.withHalo())
 }
 
 @Composable

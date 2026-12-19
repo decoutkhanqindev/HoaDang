@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="festivals_title">Lễ Việt</string>
     <string name="occasion_title">Dịp lễ</string>
     <string name="occasion_search">Tìm văn khấn</string>
     <string name="occasion_tabs_festivals">Dịp lễ</string>

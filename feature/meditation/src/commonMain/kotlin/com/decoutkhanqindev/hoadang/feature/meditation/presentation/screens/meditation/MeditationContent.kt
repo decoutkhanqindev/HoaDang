@@ -1,28 +1,21 @@
 package com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -40,17 +33,14 @@ import com.decoutkhanqindev.hoadang.core.common.timerText
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIncense
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRoundButtonFace
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
-import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
-import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_pause
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_play
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC9D8F0Alpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
@@ -59,7 +49,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number72
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8D2Alpha42
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.components.EndMeditationSheet
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.state.MeditationIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation.state.MeditationState
@@ -75,7 +65,6 @@ import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_rema
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_remaining_paused
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_resume
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.meditation_session_title
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
@@ -105,13 +94,13 @@ fun MeditationContent(
                     icon = DesignRes.drawable.ic_x,
                     contentDescription = stringResource(Res.string.meditation_end_session),
                     onClick = { onIntent(MeditationIntent.ShowEndConfirm) },
-                    tint = c.nightText,
+                    tint = c.textPrimary,
                 )
                 if (!state.isLoading) {
                     BasicText(
                         text = stringResource(Res.string.meditation_session_title, state.plannedMinutes),
-                        color = { c.nightText },
-                        style = BodyLargeSemiBold,
+                        color = { c.textPrimary },
+                        style = BodyLargeSemiBold.withHalo(),
                         modifier = Modifier.padding(start = 2.dp),
                     )
                 }
@@ -154,7 +143,7 @@ private fun ColumnScope.SessionBody(
             },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        BasicText(text = timerText(state.remainingSeconds), color = { c.nightText }, style = Number72)
+        BasicText(text = timerText(state.remainingSeconds), color = { c.primaryDeep }, style = Number72)
         BasicText(
             text = if (state.isPaused) {
                 stringResource(Res.string.meditation_remaining_paused, elapsedMinutes, elapsedSeconds)
@@ -162,7 +151,7 @@ private fun ColumnScope.SessionBody(
                 stringResource(Res.string.meditation_remaining_burned, elapsedMinutes, elapsedSeconds)
             },
             color = { c.textMuted },
-            style = BodySmall.copy(textAlign = TextAlign.Center),
+            style = BodySmall.withHalo().copy(textAlign = TextAlign.Center),
             modifier = Modifier.padding(horizontal = 24.dp),
         )
     }
@@ -184,8 +173,8 @@ private fun ColumnScope.SessionBody(
     if (state.isPaused) {
         BasicText(
             text = stringResource(Res.string.meditation_paused),
-            color = { c.nightText },
-            style = BodySmallSemiBold.copy(textAlign = TextAlign.Center),
+            color = { c.textPrimary },
+            style = BodySmallSemiBold.withHalo().copy(textAlign = TextAlign.Center),
             modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
         )
     } else {
@@ -193,7 +182,7 @@ private fun ColumnScope.SessionBody(
             text = state.intervalMinutes?.let { stringResource(Res.string.meditation_interval_status, it) }
                 ?: stringResource(Res.string.meditation_end_only_status),
             color = { c.textMuted },
-            style = BodySmall.copy(textAlign = TextAlign.Center),
+            style = BodySmall.withHalo().copy(textAlign = TextAlign.Center),
             modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
         )
     }
@@ -206,7 +195,7 @@ private fun ColumnScope.SessionBody(
         text = stringResource(Res.string.meditation_end),
         onClick = { onIntent(MeditationIntent.ShowEndConfirm) },
         modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
-        color = c.nightText,
+        hasHalo = true,
     )
 }
 
@@ -216,26 +205,16 @@ private fun PauseButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val c = LocalAppColors.current
     val label = stringResource(if (isPaused) Res.string.meditation_resume else Res.string.meditation_pause)
-    val icon = painterResource(if (isPaused) DesignRes.drawable.ic_play else DesignRes.drawable.ic_pause)
 
-    Spacer(
+    AppRoundButtonFace(
+        icon = if (isPaused) DesignRes.drawable.ic_play else DesignRes.drawable.ic_pause,
         modifier = modifier
-            .size(76.dp)
-            .appGlass(
-                shape = CircleShape,
-                fill = BlueC9D8F0Alpha14,
-                isBlurred = false,
-                borderColor = WhiteAlpha35,
-            )
-            .onClick(shape = CircleShape, action = onClick)
+            .onClick(action = onClick)
             .semantics {
                 role = Role.Button
                 contentDescription = label
-            }
-            .padding(22.dp)
-            .drawIcon(icon) { c.nightText },
+            },
     )
 }
 

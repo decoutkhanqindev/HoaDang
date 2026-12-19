@@ -390,6 +390,7 @@ private fun IntervalChips(
                         onSelect(minutes)
                     }
                     .padding(vertical = 4.dp),
+                horizontalPadding = 4.dp,
             )
         }
     }

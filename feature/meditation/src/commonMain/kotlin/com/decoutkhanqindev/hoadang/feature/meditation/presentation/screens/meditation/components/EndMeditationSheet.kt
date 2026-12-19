@@ -42,7 +42,7 @@ fun EndMeditationSheet(
     ) {
         BasicText(
             text = stringResource(Res.string.meditation_end_confirm_title),
-            color = { c.nightText },
+            color = { c.textPrimary },
             style = HeadlineSmall,
             modifier = Modifier.semantics { heading() },
         )
@@ -61,12 +61,12 @@ fun EndMeditationSheet(
             AppTextButton(
                 text = stringResource(Res.string.meditation_resume),
                 onClick = onResume,
-                color = c.nightText,
+                color = c.textPrimary,
             )
             AppTextButton(
                 text = stringResource(Res.string.meditation_end),
                 onClick = onEnd,
-                color = c.nightEmber,
+                color = c.accentRedDeep,
             )
         }
     }

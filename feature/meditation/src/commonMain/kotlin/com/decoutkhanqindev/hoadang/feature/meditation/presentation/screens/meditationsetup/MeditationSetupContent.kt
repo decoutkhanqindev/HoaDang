@@ -54,7 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hourglass_med
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_play
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_repeat
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number92
@@ -166,8 +166,8 @@ private fun DurationCard(
         Column(modifier = Modifier.padding(start = 17.dp, top = 22.dp, end = 17.dp, bottom = 17.dp)) {
             BasicText(
                 text = stringResource(Res.string.meditation_duration_label),
-                color = { c.textMuted },
-                style = LabelMediumSemiBold,
+                color = { c.goldText },
+                style = LabelMediumBold,
             )
             Row(
                 modifier = Modifier

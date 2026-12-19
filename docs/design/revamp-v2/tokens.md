@@ -139,7 +139,7 @@ Thanh trên của màn đọc dùng màu chữ `Text/Primary` ở cả ba nền 
 - 9.4 vòng đếm ngược: thẻ có khung vàng tròn 200 dp, số `Primary/Deep` 700 96.
 - 9.7 sheet kết thúc: lớp phủ giấy 0,94 (thay nền xanh đêm), nút "Kết thúc" `Accent/Red deep`.
 - 9.8 Xong: nút "Xong" là `AppPrimaryButton`.
-- 4.11 canh ảnh: tranh nền phủ lớp mực `#1C1E16` @0,84; chữ `#F3EBD8`, phụ `#F3EBD8` @0,75; nút "Xong" `#F6DD79`; không quầng chữ.
+- 4.11 canh ảnh: tranh nền phủ lớp mực `#0E1217` @0,95 (bản vẽ: mực `#1C1E16` @0,84 rồi lớp tối quanh vòm `#080C16` @0,66 phủ cả màn, đo ngược từ ảnh 04.11); vùng ảnh ngoài vòm phủ `#080C16` @0,66; chữ `#F3EBD8`, phụ `#F3EBD8` @0,75; nút "Xong" `#F6DD79`; không quầng chữ.
 
 ## 5. Chữ đặt thẳng trên tranh (quầng chữ)
 

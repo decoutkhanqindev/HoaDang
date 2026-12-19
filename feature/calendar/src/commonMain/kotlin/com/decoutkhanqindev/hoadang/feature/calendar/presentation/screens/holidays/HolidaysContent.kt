@@ -55,6 +55,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number23
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.holidays.HolidayRowUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.holidays.HolidaySubtitleValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.state.HolidaysIntent
@@ -123,7 +124,7 @@ fun HolidaysContent(
                         BasicText(
                             text = stringResource(Res.string.calendar_holidays_upcoming),
                             color = { c.textPrimary },
-                            style = TitleLarge,
+                            style = TitleLarge.withHalo(),
                             modifier = Modifier.padding(top = 8.dp),
                         )
                     }
