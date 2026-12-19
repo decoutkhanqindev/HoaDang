@@ -91,6 +91,7 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_sett
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_mo_cai_dat
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_moi_n_phut
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_mung_1_va_ram
+import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_n_dip_dang_bat
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_n_ngay
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_nhac_mung_1_va_ram
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_nhac_ngay_gio
@@ -329,7 +330,8 @@ private fun BellFooter(onOpen: () -> Unit) {
 private fun occasionSummary(state: NotificationSettingsState): String {
     if (!state.isOccasionsEnabled) return stringResource(Res.string.notification_settings_dang_tat)
     val days = state.occasionDaysBefore.map { stringResource(Res.string.notification_settings_n_ngay, it) }
-    val joined = days.reduceOrNull { acc, day -> stringResource(Res.string.notification_settings_ghep_va, acc, day) }.orEmpty()
+    val joined = days.reduceOrNull { acc, day -> stringResource(Res.string.notification_settings_ghep_va, acc, day) }
+        ?: return stringResource(Res.string.notification_settings_n_dip_dang_bat, state.enabledOccasionCount)
     return stringResource(Res.string.notification_settings_dip_dang_bat, state.enabledOccasionCount, joined)
 }
 

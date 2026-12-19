@@ -21,6 +21,8 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsState
+import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
+import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_chua_luu_duoc
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -102,9 +104,14 @@ class SettingsViewModel(
     }
 
     private fun toggleAnalytics(isEnabled: Boolean) {
+        val previous = state.value.isAnalyticsEnabled
         updateState { copy(isAnalyticsEnabled = isEnabled) }
         viewModelScope.launch {
-            toggleAnalyticsUseCase(isEnabled).onFailure { e -> log(tag).e(e) { "Toggle analytics failed" } }
+            toggleAnalyticsUseCase(isEnabled).onFailure { e ->
+                log(tag).e(e) { "Toggle analytics failed" }
+                updateState { copy(isAnalyticsEnabled = previous) }
+                sendEffect(SettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
         }
     }
 }

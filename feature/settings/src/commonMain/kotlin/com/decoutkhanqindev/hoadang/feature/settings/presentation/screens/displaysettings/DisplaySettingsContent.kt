@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
@@ -29,8 +30,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFontLevelOpt
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMiniLeaf
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
@@ -74,6 +78,7 @@ fun DisplaySettingsContent(
     state: DisplaySettingsState,
     onIntent: (DisplaySettingsIntent) -> Unit,
     modifier: Modifier = Modifier,
+    toastState: AppToastState = rememberAppToastState(),
     scrollState: ScrollState = rememberScrollState(),
 ) {
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
@@ -137,6 +142,13 @@ fun DisplaySettingsContent(
             title = stringResource(Res.string.display_settings_hien_thi),
             onNavigateBack = { onIntent(DisplaySettingsIntent.NavigateBack) },
             isScrolled = isScrolled,
+        )
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(16.dp),
         )
     }
 }

@@ -10,6 +10,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCoun
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileSaveResult
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.backup.toUiModel
@@ -41,6 +42,7 @@ class BackupViewModel(
 ) : BaseViewModel<BackupState, BackupIntent, BackupEffect>(BackupState(isIos = appInfoManager.isIos)) {
 
     private var pendingBytes: ByteArray? = null
+    private var isPicking = false
 
     init {
         viewModelScope.launch {
@@ -70,35 +72,43 @@ class BackupViewModel(
                 sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_xuat_duoc))
                 return@launch
             }
-            val isSaved = fileTransferManager.saveBackup(file.bytes, file.fileName)
-            if (isSaved) {
-                recordBackupExportUseCase(clock.now().toLocalDateTime(timeZone()).date)
-                    .onFailure { e -> log(tag).w(e) { "Record backup export failed" } }
-                sendEffect(BackupEffect.ShowMessage(Res.string.backup_da_luu_file))
+            when (fileTransferManager.saveBackup(file.bytes, file.fileName)) {
+                FileSaveResult.SAVED -> {
+                    recordBackupExportUseCase(clock.now().toLocalDateTime(timeZone()).date)
+                        .onFailure { e -> log(tag).w(e) { "Record backup export failed" } }
+                    sendEffect(BackupEffect.ShowMessage(Res.string.backup_da_luu_file))
+                }
+                FileSaveResult.FAILED -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_xuat_duoc))
+                FileSaveResult.CANCELLED -> Unit
             }
             updateState { copy(isExporting = false) }
         }
     }
 
     private fun pickBackupFile() {
-        if (state.value.isBusy) return
+        if (state.value.isBusy || isPicking) return
+        isPicking = true
         viewModelScope.launch {
-            val bytes = fileTransferManager.pickBackup() ?: return@launch
-            readBackupSummaryUseCase(bytes)
-                .onSuccess { result ->
-                    when (result) {
-                        is BackupReadResult.Valid -> {
-                            pendingBytes = bytes
-                            updateState { copy(restoreSummary = result.summary.toUiModel()) }
+            try {
+                val bytes = fileTransferManager.pickBackup() ?: return@launch
+                readBackupSummaryUseCase(bytes)
+                    .onSuccess { result ->
+                        when (result) {
+                            is BackupReadResult.Valid -> {
+                                pendingBytes = bytes
+                                updateState { copy(restoreSummary = result.summary.toUiModel()) }
+                            }
+                            is BackupReadResult.NewerThanApp -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_file_tu_ban_moi_hon))
+                            BackupReadResult.NotBackup -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
                         }
-                        is BackupReadResult.NewerThanApp -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_file_tu_ban_moi_hon))
-                        BackupReadResult.NotBackup -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
                     }
-                }
-                .onFailure { e ->
-                    log(tag).w(e) { "Read backup summary failed" }
-                    sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
-                }
+                    .onFailure { e ->
+                        log(tag).w(e) { "Read backup summary failed" }
+                        sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
+                    }
+            } finally {
+                isPicking = false
+            }
         }
     }
 

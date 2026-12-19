@@ -21,6 +21,7 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notifi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_can_quyen_cho_chuong
 import com.decoutkhanqindev.hoadang.feature.settings.resources.notification_settings_mo_cai_dat
+import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_chua_luu_duoc
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalTime
@@ -187,22 +188,40 @@ class NotificationSettingsViewModel(
     }
 
     private fun saveReminder(change: ReminderSettings.() -> ReminderSettings) {
-        val updated = reminder?.change() ?: return
+        val previous = reminder ?: return
+        val updated = previous.change()
         reminder = updated
         showReminder(updated)
         viewModelScope.launch {
-            saveReminderSettingsUseCase(updated).onFailure { e -> log(tag).e(e) { "Save reminder settings failed" } }
+            saveReminderSettingsUseCase(updated).onFailure { e ->
+                log(tag).e(e) { "Save reminder settings failed" }
+                reminder = previous
+                showReminder(previous)
+                sendEffect(NotificationSettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
         }
     }
 
     private fun saveMindfulness(change: MindfulnessSettings.() -> MindfulnessSettings) {
-        val updated = mindfulness?.change() ?: return
+        val previous = mindfulness ?: return
+        val updated = previous.change()
         mindfulness = updated
         updateState {
             copy(isBellEnabled = updated.isEnabled, windowStart = updated.windowStart, windowEnd = updated.windowEnd)
         }
         viewModelScope.launch {
-            saveMindfulnessSettingsUseCase(updated).onFailure { e -> log(tag).e(e) { "Save mindfulness settings failed" } }
+            saveMindfulnessSettingsUseCase(updated).onFailure { e ->
+                log(tag).e(e) { "Save mindfulness settings failed" }
+                mindfulness = previous
+                updateState {
+                    copy(
+                        isBellEnabled = previous.isEnabled,
+                        windowStart = previous.windowStart,
+                        windowEnd = previous.windowEnd,
+                    )
+                }
+                sendEffect(NotificationSettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
         }
     }
 

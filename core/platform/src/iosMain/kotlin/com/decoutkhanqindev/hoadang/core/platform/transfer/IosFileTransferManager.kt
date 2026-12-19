@@ -32,8 +32,8 @@ class IosFileTransferManager(
 ) : FileTransferManager, Tag {
     private var activeDelegate: PickerDelegate? = null
 
-    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): Boolean {
-        val tempUrl = NSURL.fileURLWithPath(NSTemporaryDirectory()).URLByAppendingPathComponent(suggestedName) ?: return false
+    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): FileSaveResult {
+        val tempUrl = NSURL.fileURLWithPath(NSTemporaryDirectory()).URLByAppendingPathComponent(suggestedName) ?: return FileSaveResult.FAILED
         val isWritten = withContextCatching(
             context = Dispatchers.IO,
             block = { bytes.toNSData().writeToURL(tempUrl, atomically = true) },
@@ -42,10 +42,10 @@ class IosFileTransferManager(
                 false
             },
         )
-        if (!isWritten) return false
+        if (!isWritten) return FileSaveResult.FAILED
         val urls = pick { UIDocumentPickerViewController(forExportingURLs = listOf(tempUrl), asCopy = true) }
         remove(tempUrl)
-        return urls != null
+        return if (urls != null) FileSaveResult.SAVED else FileSaveResult.CANCELLED
     }
 
     override suspend fun pickBackup(): ByteArray? {

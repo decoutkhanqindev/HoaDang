@@ -24,6 +24,7 @@ import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -143,5 +144,18 @@ class SettingsViewModelTest {
         }
 
         assertEquals(expected.map { it.second }, subject.effects)
+    }
+
+    @Test
+    fun `toggle analytics error reverts to previous value and shows message`() = settingsTest { subject ->
+        subject.appShell.changeAnalyticsShouldFail = true
+        runCurrent()
+
+        subject.viewModel.onIntent(SettingsIntent.ToggleAnalytics(false))
+        runCurrent()
+
+        assertTrue(subject.appShell.state.value.isAnalyticsEnabled)
+        assertTrue(subject.state.isAnalyticsEnabled)
+        assertIs<SettingsEffect.ShowMessage>(subject.effects.last())
     }
 }

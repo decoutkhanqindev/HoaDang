@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -33,9 +34,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSliderRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetHowTo
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
@@ -106,6 +110,7 @@ fun WidgetSettingsContent(
     state: WidgetSettingsState,
     onIntent: (WidgetSettingsIntent) -> Unit,
     modifier: Modifier = Modifier,
+    toastState: AppToastState = rememberAppToastState(),
     scrollState: ScrollState = rememberScrollState(),
 ) {
     val c = LocalAppColors.current
@@ -252,6 +257,13 @@ fun WidgetSettingsContent(
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
+        AppToastHost(
+            state = toastState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(16.dp),
+        )
     }
 }
 

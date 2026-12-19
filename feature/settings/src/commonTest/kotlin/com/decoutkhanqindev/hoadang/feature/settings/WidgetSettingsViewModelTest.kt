@@ -49,6 +49,7 @@ import kotlinx.datetime.TimeZone
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 
@@ -255,5 +256,16 @@ class WidgetSettingsViewModelTest {
         runCurrent()
 
         assertEquals(listOf(WidgetSettingsEffect.NavigateBack), subject.effects)
+    }
+
+    @Test
+    fun `save error reverts to previous value and shows message`() = widgetTest { subject ->
+        subject.widgetSettings.saveShouldFail = true
+
+        subject.viewModel.onIntent(WidgetSettingsIntent.SelectBackground(WidgetBackgroundValue.DARK))
+        runCurrent()
+
+        assertEquals(WidgetBackgroundValue.GLASS, subject.state.background)
+        assertIs<WidgetSettingsEffect.ShowMessage>(subject.effects.last())
     }
 }

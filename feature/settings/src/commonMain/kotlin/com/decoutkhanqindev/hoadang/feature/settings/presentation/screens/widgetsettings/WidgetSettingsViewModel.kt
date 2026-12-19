@@ -24,9 +24,12 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.t
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.state.WidgetSettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.state.WidgetSettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.widgetsettings.state.WidgetSettingsState
+import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
+import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_chua_luu_duoc
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -123,13 +126,20 @@ class WidgetSettingsViewModel(
         isSnapshotRebuilt: Boolean = false,
         change: WidgetSettings.() -> WidgetSettings,
     ) {
-        val updated = settings?.change() ?: return
+        val previous = settings ?: return
+        val updated = previous.change()
         settings = updated
         showSettings()
         saveJob?.cancel()
         saveJob = viewModelScope.launch {
             if (isDebounced) delay(SAVE_DELAY_MILLIS)
-            saveWidgetSettingsUseCase(updated).onFailure { e -> log(tag).e(e) { "Save widget settings failed" } }
+            saveWidgetSettingsUseCase(updated).onFailure { e ->
+                log(tag).e(e) { "Save widget settings failed" }
+                if (!isActive) return@launch
+                settings = previous
+                showSettings()
+                sendEffect(WidgetSettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
             if (isSnapshotRebuilt) rebuildSnapshot()
         }
     }

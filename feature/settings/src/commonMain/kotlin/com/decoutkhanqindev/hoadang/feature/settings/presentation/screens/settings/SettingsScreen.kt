@@ -8,12 +8,15 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsIntent
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -23,11 +26,15 @@ fun SettingsScreen(
     val viewModel = koinViewModel<SettingsViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val tag = LocalTag.current
+    val toastState = rememberAppToastState()
 
     LaunchedWithLifecycleEffect {
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
+                    is SettingsEffect.ShowMessage -> launch {
+                        toastState.show(getString(effect.message))
+                    }
                     SettingsEffect.NavigateToDisplaySettings -> backStack.add(AppDestination.DisplaySettingsDestination)
                     SettingsEffect.NavigateToNotificationSettings ->
                         backStack.add(AppDestination.NotificationSettingsDestination)
@@ -48,5 +55,5 @@ fun SettingsScreen(
         onPauseOrDispose {}
     }
 
-    SettingsContent(state = state, onIntent = viewModel::onIntent)
+    SettingsContent(state = state, onIntent = viewModel::onIntent, toastState = toastState)
 }

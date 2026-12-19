@@ -15,6 +15,7 @@ import com.decoutkhanqindev.hoadang.core.platform.R
 import com.decoutkhanqindev.hoadang.core.platform.screen.AndroidScreenAwakeManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.AndroidSoundManager
 import com.decoutkhanqindev.hoadang.core.platform.transfer.AndroidFileTransferManager
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileSaveResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -93,9 +94,9 @@ class PlatformManagersHostTest {
         val files = FakeBackupFiles(created = Uri.fromFile(file), opened = null)
         bridge.attach(view, noPermission, files, noImage)
 
-        val isSaved = AndroidFileTransferManager(context, bridge).saveBackup(byteArrayOf(1, 2, 3), "hoadang-20261202.zip")
+        val result = AndroidFileTransferManager(context, bridge).saveBackup(byteArrayOf(1, 2, 3), "hoadang-20261202.zip")
 
-        assertTrue(isSaved)
+        assertEquals(FileSaveResult.SAVED, result)
         assertEquals("hoadang-20261202.zip", files.createdName)
         assertContentEquals(byteArrayOf(1, 2, 3), file.readBytes())
     }
@@ -112,11 +113,11 @@ class PlatformManagersHostTest {
     @Test
     fun `a cancelled picker or a missing activity changes nothing`() = runTest {
         val manager = AndroidFileTransferManager(context, bridge)
-        assertFalse(manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
+        assertEquals(FileSaveResult.CANCELLED, manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
         assertNull(manager.pickBackup())
 
         bridge.attach(view, noPermission, FakeBackupFiles(created = null, opened = null), noImage)
-        assertFalse(manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
+        assertEquals(FileSaveResult.CANCELLED, manager.saveBackup(byteArrayOf(1), "hoadang-20261202.zip"))
         assertNull(manager.pickBackup())
     }
 

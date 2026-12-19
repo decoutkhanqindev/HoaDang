@@ -58,7 +58,13 @@ class DevoteeInfoViewModel(
             suspendRunCatching { observeDevoteeInfoUseCase().first() }
                 .onSuccess { info ->
                     saved = info
-                    if (!state.value.hasChanges) updateState { copy(fullName = info.fullName, address = info.address) }
+                    updateState {
+                        if (hasChanges) {
+                            copy(hasChanges = fullName != info.fullName || address != info.address)
+                        } else {
+                            copy(fullName = info.fullName, address = info.address)
+                        }
+                    }
                 }
                 .onFailure { e -> log(tag).w(e) { "Load devotee info failed" } }
         }

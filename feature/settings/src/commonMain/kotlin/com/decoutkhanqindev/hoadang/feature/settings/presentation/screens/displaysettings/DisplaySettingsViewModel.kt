@@ -3,6 +3,7 @@ package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displ
 import androidx.lifecycle.viewModelScope
 import com.decoutkhanqindev.hoadang.core.common.collectLatestCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.common.lunarDateText
 import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.domain.calendar.canChiName
@@ -23,6 +24,9 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsState
+import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
+import com.decoutkhanqindev.hoadang.feature.settings.resources.settings_chua_luu_duoc
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.number
@@ -39,6 +43,7 @@ class DisplaySettingsViewModel(
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<DisplaySettingsState, DisplaySettingsIntent, DisplaySettingsEffect>(DisplaySettingsState()) {
 
+    private var displaySettings: DisplaySettings? = null
     private var readerSettings: ReaderSettings? = null
 
     init {
@@ -58,14 +63,15 @@ class DisplaySettingsViewModel(
     }
 
     override fun onIntent(intent: DisplaySettingsIntent) = when (intent) {
-        is DisplaySettingsIntent.SelectFontLevel -> saveSettings { copy(fontLevel = intent.level) }
-        is DisplaySettingsIntent.SelectThemeMode -> saveSettings { copy(themeMode = intent.mode) }
-        is DisplaySettingsIntent.SelectInterest -> saveSettings { copy(interest = intent.interest) }
+        is DisplaySettingsIntent.SelectFontLevel -> saveSettings { copy(fontLevel = intent.level.key) }
+        is DisplaySettingsIntent.SelectThemeMode -> saveSettings { copy(themeMode = intent.mode.key) }
+        is DisplaySettingsIntent.SelectInterest -> saveSettings { copy(interest = intent.interest.key) }
         is DisplaySettingsIntent.SelectReaderBackground -> selectReaderBackground(intent.background)
         DisplaySettingsIntent.NavigateBack -> sendEffect(DisplaySettingsEffect.NavigateBack)
     }
 
     private fun showSettings(settings: DisplaySettings) {
+        displaySettings = settings
         updateState {
             copy(
                 fontLevel = FontLevelValue.of(settings.fontLevel),
@@ -88,25 +94,32 @@ class DisplaySettingsViewModel(
         }
     }
 
-    private fun saveSettings(change: DisplaySettingsState.() -> DisplaySettingsState) {
-        updateState(change)
-        val current = state.value
-        val settings = DisplaySettings(
-            fontLevel = current.fontLevel.key,
-            themeMode = current.themeMode.key,
-            interest = current.interest.key,
-        )
+    private fun saveSettings(change: DisplaySettings.() -> DisplaySettings) {
         viewModelScope.launch {
-            saveDisplaySettingsUseCase(settings).onFailure { e -> log(tag).e(e) { "Save display settings failed" } }
+            val previous = displaySettings ?: suspendRunCatching { observeDisplaySettingsUseCase().first() }
+                .onFailure { e -> log(tag).e(e) { "Read display settings before saving failed" } }
+                .getOrNull() ?: return@launch
+            val updated = previous.change()
+            showSettings(updated)
+            saveDisplaySettingsUseCase(updated).onFailure { e ->
+                log(tag).e(e) { "Save display settings failed" }
+                showSettings(previous)
+                sendEffect(DisplaySettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
         }
     }
 
     private fun selectReaderBackground(background: ReaderBackgroundValue) {
-        val current = readerSettings ?: return
-        updateState { copy(readerBackground = background) }
         viewModelScope.launch {
-            saveReaderSettingsUseCase(current.copy(background = background.toDomain()))
-                .onFailure { e -> log(tag).e(e) { "Save reader background failed" } }
+            val previous = readerSettings ?: suspendRunCatching { observeReaderSettingsUseCase().first() }
+                .onFailure { e -> log(tag).e(e) { "Read reader settings before saving failed" } }
+                .getOrNull() ?: return@launch
+            updateState { copy(readerBackground = background) }
+            saveReaderSettingsUseCase(previous.copy(background = background.toDomain())).onFailure { e ->
+                log(tag).e(e) { "Save reader background failed" }
+                showReaderSettings(previous)
+                sendEffect(DisplaySettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+            }
         }
     }
 }

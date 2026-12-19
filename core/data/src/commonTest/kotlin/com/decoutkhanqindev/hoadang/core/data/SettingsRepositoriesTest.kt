@@ -259,6 +259,10 @@ class SettingsRepositoriesTest {
         val appShell = AppShellSettingsRepositoryImpl(manager).observeAppShellSettings().first()
         assertTrue(appShell.isAnalyticsEnabled)
         assertEquals(LocalDate(2026, 12, 1), appShell.reminderCardHiddenUntil)
+
+        val readerSettings = ReaderSettingsRepositoryImpl(manager).observeReaderSettings().first()
+        assertEquals(3, readerSettings.fontStep)
+        assertEquals(ReaderBackground.LIGHT, readerSettings.background)
     }
 
     @Test

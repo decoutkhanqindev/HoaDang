@@ -17,19 +17,19 @@ class AndroidFileTransferManager(
     private val bridge: AndroidActivityBridge,
     private val maxBackupBytes: Int = MAX_BACKUP_BYTES,
 ) : FileTransferManager, Tag {
-    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): Boolean {
-        val uri = chooseFile { it.create(suggestedName) } ?: return false
+    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): FileSaveResult {
+        val uri = chooseFile { it.create(suggestedName) } ?: return FileSaveResult.CANCELLED
         return withContextCatching(
             Dispatchers.IO,
             block = {
-                val stream = context.contentResolver.openOutputStream(uri, "wt") ?: return@withContextCatching false
+                val stream = context.contentResolver.openOutputStream(uri, "wt") ?: return@withContextCatching FileSaveResult.FAILED
                 stream.use { it.write(bytes) }
-                true
+                FileSaveResult.SAVED
             },
             catch = { throwable ->
                 log(tag).w(throwable) { "Write backup $suggestedName failed" }
                 runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
-                false
+                FileSaveResult.FAILED
             },
         )
     }

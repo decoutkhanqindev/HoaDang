@@ -14,10 +14,12 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ImportBackupUseCa
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ObserveBackupCountsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.ReadBackupSummaryUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.backup.RecordBackupExportUseCase
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileSaveResult
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.BackupViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupIntent
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -47,7 +49,7 @@ class BackupViewModelTest {
         exportResult: Result<BackupFile> = Result.success(BackupFile("backup.json", byteArrayOf())),
         readResult: BackupReadResult = BackupReadResult.NotBackup,
         importResult: Result<BackupSummary> = Result.success(BackupSummary(LocalDate(2026, 1, 1), 0, 0, 1)),
-        saveResult: Boolean = true,
+        saveResult: FileSaveResult = FileSaveResult.SAVED,
         pickedBytes: ByteArray? = null,
         isIos: Boolean = false,
         block: suspend TestScope.(Subject) -> Unit,
@@ -95,7 +97,7 @@ class BackupViewModelTest {
     @Test
     fun `ExportBackup saves with correct file name and records export date`() = backupTest(
         exportResult = Result.success(BackupFile("hoadang_backup_2026-01-15.json", byteArrayOf(1, 2, 3))),
-        saveResult = true,
+        saveResult = FileSaveResult.SAVED,
     ) { subject ->
         subject.viewModel.onIntent(BackupIntent.ExportBackup)
         runCurrent()
@@ -108,13 +110,26 @@ class BackupViewModelTest {
     @Test
     fun `ExportBackup cancelled does not record date and does not emit effect`() = backupTest(
         exportResult = Result.success(BackupFile("backup.json", byteArrayOf())),
-        saveResult = false,
+        saveResult = FileSaveResult.CANCELLED,
     ) { subject ->
         subject.viewModel.onIntent(BackupIntent.ExportBackup)
         runCurrent()
 
         assertNull(subject.appShell.state.value.lastExportedAt)
         assertTrue(subject.effects.isEmpty())
+        assertFalse(subject.state.isExporting)
+    }
+
+    @Test
+    fun `ExportBackup failed shows error message`() = backupTest(
+        exportResult = Result.success(BackupFile("backup.json", byteArrayOf())),
+        saveResult = FileSaveResult.FAILED,
+    ) { subject ->
+        subject.viewModel.onIntent(BackupIntent.ExportBackup)
+        runCurrent()
+
+        assertNull(subject.appShell.state.value.lastExportedAt)
+        assertIs<BackupEffect.ShowMessage>(subject.effects.single())
         assertFalse(subject.state.isExporting)
     }
 
@@ -207,6 +222,28 @@ class BackupViewModelTest {
 
         assertNull(subject.state.restoreSummary)
         assertEquals(0, subject.effects.size)
+    }
+
+    @Test
+    fun `PickBackupFile twice while first is pending only calls once`() = backupTest(
+        readResult = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+        pickedBytes = byteArrayOf(1),
+    ) { subject ->
+        subject.fileTransfer.pickBackupDelay = 1000
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+        assertEquals(1, subject.fileTransfer.pickBackupCalls)
+
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+        assertEquals(1, subject.fileTransfer.pickBackupCalls)
+
+        advanceTimeBy(1500)
+        runCurrent()
+        subject.viewModel.onIntent(BackupIntent.DismissRestore)
+        subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+        runCurrent()
+        assertEquals(2, subject.fileTransfer.pickBackupCalls)
     }
 
     private fun deceased(id: Long) = Deceased(

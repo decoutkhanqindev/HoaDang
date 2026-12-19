@@ -19,6 +19,7 @@ import kotlinx.datetime.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -229,4 +230,30 @@ class NotificationSettingsViewModelTest {
         isDayOff = false,
         isReminderDefault = isReminderDefault,
     )
+
+    @Test
+    fun `save reminder error reverts to previous value and shows message`() = notificationTest { subject ->
+        subject.reminders.saveShouldFail = true
+        runCurrent()
+
+        subject.viewModel.onIntent(NotificationSettingsIntent.ToggleMoonDays(false))
+        runCurrent()
+
+        assertTrue(subject.reminders.state.value.isMoonDaysEnabled)
+        assertTrue(subject.state.isMoonDaysEnabled)
+        assertIs<NotificationSettingsEffect.ShowMessage>(subject.effects.last())
+    }
+
+    @Test
+    fun `save mindfulness error reverts to previous value and shows message`() = notificationTest(isBellEnabled = true) { subject ->
+        subject.mindfulness.saveShouldFail = true
+        runCurrent()
+
+        subject.viewModel.onIntent(NotificationSettingsIntent.ToggleMindfulness(false))
+        runCurrent()
+
+        assertTrue(subject.mindfulness.state.value.isEnabled)
+        assertTrue(subject.state.isBellEnabled)
+        assertIs<NotificationSettingsEffect.ShowMessage>(subject.effects.last())
+    }
 }

@@ -68,6 +68,7 @@
     <string name="notification_settings_dip_le">DỊP LỄ</string>
     <string name="notification_settings_dip_le_trong_nam">Dịp lễ trong năm</string>
     <string name="notification_settings_dip_dang_bat">%1$d dịp đang bật · trước %2$s</string>
+    <string name="notification_settings_n_dip_dang_bat">%1$d dịp đang bật</string>
     <string name="notification_settings_n_ngay">%1$d ngày</string>
     <string name="notification_settings_ghep_va">%1$s và %2$s</string>
     <string name="notification_settings_dang_tat">Đang tắt</string>
@@ -209,4 +210,5 @@
     <string name="widget_settings_lunar_short">%1$s âm</string>
     <string name="widget_settings_countdown_date">%1$s âm · %2$s</string>
     <string name="widget_settings_chua_co_viec">Chưa có việc sắp tới</string>
+    <string name="settings_chua_luu_duoc">Chưa lưu được, thử lại</string>
 </resources>

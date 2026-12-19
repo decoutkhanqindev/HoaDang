@@ -54,12 +54,15 @@ import com.decoutkhanqindev.hoadang.core.domain.repository.WidgetSettingsReposit
 import com.decoutkhanqindev.hoadang.core.platform.appinfo.AppInfoManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
+import com.decoutkhanqindev.hoadang.core.platform.transfer.FileSaveResult
 import com.decoutkhanqindev.hoadang.core.platform.transfer.FileTransferManager
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
@@ -75,26 +78,39 @@ import kotlinx.datetime.LocalTime
 
 class FakeDisplaySettingsRepository(settings: DisplaySettings) : DisplaySettingsRepository {
     val state = MutableStateFlow(settings)
+    var saveShouldFail = false
+    var flowNeverEmits = false
+    private val neverFlow = MutableSharedFlow<DisplaySettings>(replay = 1)
 
-    override fun observeDisplaySettings(): Flow<DisplaySettings> = state
+    override fun observeDisplaySettings(): Flow<DisplaySettings> =
+        if (flowNeverEmits) neverFlow
+        else state
 
     override suspend fun saveDisplaySettings(settings: DisplaySettings) {
+        if (saveShouldFail) error("Save display settings failed")
         state.value = settings
     }
 }
 
 class FakeReaderSettingsRepository(settings: ReaderSettings = ReaderSettings()) : ReaderSettingsRepository {
     val state = MutableStateFlow(settings)
+    var saveShouldFail = false
+    var flowNeverEmits = false
+    private val neverFlow = MutableSharedFlow<ReaderSettings>(replay = 1)
 
-    override fun observeReaderSettings(): Flow<ReaderSettings> = state
+    override fun observeReaderSettings(): Flow<ReaderSettings> =
+        if (flowNeverEmits) neverFlow
+        else state
 
     override suspend fun saveReaderSettings(settings: ReaderSettings) {
+        if (saveShouldFail) error("Save reader settings failed")
         state.value = settings
     }
 }
 
 class FakeAppShellSettingsRepository(settings: AppShellSettings = defaultAppShellSettings()) : AppShellSettingsRepository {
     val state = MutableStateFlow(settings)
+    var changeAnalyticsShouldFail = false
 
     override fun observeAppShellSettings(): Flow<AppShellSettings> = state
 
@@ -107,6 +123,7 @@ class FakeAppShellSettingsRepository(settings: AppShellSettings = defaultAppShel
     }
 
     override suspend fun changeAnalyticsEnabled(isEnabled: Boolean) {
+        if (changeAnalyticsShouldFail) error("Change analytics failed")
         state.value = state.value.copy(isAnalyticsEnabled = isEnabled)
     }
 
@@ -117,6 +134,7 @@ class FakeAppShellSettingsRepository(settings: AppShellSettings = defaultAppShel
 
 class FakeReminderSettingsRepository(settings: ReminderSettings = defaultReminderSettings()) : ReminderSettingsRepository {
     val state = MutableStateFlow(settings)
+    var saveShouldFail = false
 
     override suspend fun reminderSettings(): ReminderSettings = state.value
 
@@ -125,6 +143,7 @@ class FakeReminderSettingsRepository(settings: ReminderSettings = defaultReminde
     override suspend fun setOccasionReminderEnabled(occasionId: String, isEnabled: Boolean) = error("unused")
 
     override suspend fun saveReminderSettings(settings: ReminderSettings) {
+        if (saveShouldFail) error("Save reminder settings failed")
         state.value = settings
     }
 }
@@ -141,12 +160,14 @@ class FakeMindfulnessSettingsRepository(isEnabled: Boolean = false) : Mindfulnes
             skipUntil = null,
         ),
     )
+    var saveShouldFail = false
 
     override suspend fun mindfulnessSettings(): MindfulnessSettings = state.value
 
     override fun observeMindfulnessSettings(): Flow<MindfulnessSettings> = state
 
     override suspend fun saveMindfulnessSettings(settings: MindfulnessSettings) {
+        if (saveShouldFail) error("Save mindfulness settings failed")
         state.value = settings
     }
 
@@ -387,28 +408,37 @@ class FakeWidgetUpdater : WidgetUpdater {
 }
 
 class FakeFileTransferManager(
-    private val saveResult: Boolean = true,
+    private val saveResult: FileSaveResult = FileSaveResult.SAVED,
     private val pickedBytes: ByteArray? = null,
 ) : FileTransferManager {
     var lastSavedFileName: String? = null
         private set
+    var pickBackupCalls = 0
+        private set
+    var pickBackupDelay: Long = 0
 
-    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): Boolean {
+    override suspend fun saveBackup(bytes: ByteArray, suggestedName: String): FileSaveResult {
         lastSavedFileName = suggestedName
         return saveResult
     }
 
-    override suspend fun pickBackup(): ByteArray? = pickedBytes
+    override suspend fun pickBackup(): ByteArray? {
+        pickBackupCalls++
+        if (pickBackupDelay > 0) delay(pickBackupDelay)
+        return pickedBytes
+    }
 }
 
 class FakeWidgetSettingsRepository(settings: WidgetSettings = WidgetSettings(emptyMap(), "hours", "auto")) : WidgetSettingsRepository {
     val state = MutableStateFlow(settings)
+    var saveShouldFail = false
 
     override suspend fun widgetSettings(): WidgetSettings = state.value
 
     override fun observeWidgetSettings(): Flow<WidgetSettings> = state
 
     override suspend fun saveWidgetSettings(settings: WidgetSettings) {
+        if (saveShouldFail) error("Save widget settings failed")
         state.value = settings
     }
 }

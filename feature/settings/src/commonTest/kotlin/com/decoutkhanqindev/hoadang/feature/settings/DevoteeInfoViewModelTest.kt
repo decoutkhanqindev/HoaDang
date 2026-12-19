@@ -5,12 +5,16 @@ import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeLine
 import com.decoutkhanqindev.hoadang.core.domain.model.Prayer
 import com.decoutkhanqindev.hoadang.core.domain.model.PrayerBlock
 import com.decoutkhanqindev.hoadang.core.domain.model.PrayerField
+import com.decoutkhanqindev.hoadang.core.domain.repository.DevoteeSettingsRepository
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.GetDevoteeLineUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDevoteeInfoUseCase
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.DevoteeInfoViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.state.DevoteeInfoEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.devoteeinfo.state.DevoteeInfoIntent
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlin.test.Test
@@ -133,6 +137,49 @@ class DevoteeInfoViewModelTest {
         runCurrent()
 
         assertEquals(80, subject.state.fullName.length)
+    }
+
+    @Test
+    fun `typing the saved name before the saved info arrives has no changes after load`() =
+        slowLoadTest(typedName = "Nguyễn Văn An") { viewModel ->
+            assertFalse(viewModel.state.value.hasChanges)
+        }
+
+    @Test
+    fun `typing a different name before the saved info arrives has changes after load`() =
+        slowLoadTest(typedName = "Nguyễn Văn B") { viewModel ->
+            assertTrue(viewModel.state.value.hasChanges)
+            assertEquals("Nguyễn Văn B", viewModel.state.value.fullName)
+        }
+
+    private fun slowLoadTest(typedName: String, block: (DevoteeInfoViewModel) -> Unit) {
+        val saved = DevoteeInfo(fullName = "Nguyễn Văn An", address = "Hà Nội")
+        val gate = CompletableDeferred<Unit>()
+        val devoteeSettings = object : DevoteeSettingsRepository {
+            override fun observeDevoteeInfo(): Flow<DevoteeInfo> = flow {
+                gate.await()
+                emit(saved)
+            }
+
+            override suspend fun saveDevoteeInfo(info: DevoteeInfo) = Unit
+        }
+        viewModelTest(
+            create = {
+                DevoteeInfoViewModel(
+                    observeDevoteeInfoUseCase = ObserveDevoteeInfoUseCase(devoteeSettings),
+                    getDevoteeLineUseCase = GetDevoteeLineUseCase(FakePrayerRepository(vanKhanMung1())),
+                    saveDevoteeInfoUseCase = SaveDevoteeInfoUseCase(devoteeSettings),
+                )
+            },
+            effects = { it.effect },
+        ) { viewModel, _ ->
+            viewModel.onIntent(DevoteeInfoIntent.ChangeFullName(typedName))
+            viewModel.onIntent(DevoteeInfoIntent.ChangeAddress("Hà Nội"))
+            assertTrue(viewModel.state.value.hasChanges)
+            gate.complete(Unit)
+            runCurrent()
+            block(viewModel)
+        }
     }
 
     private fun vanKhanMung1(): Prayer = Prayer(

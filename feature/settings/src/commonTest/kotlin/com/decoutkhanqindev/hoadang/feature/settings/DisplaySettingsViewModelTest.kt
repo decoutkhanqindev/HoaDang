@@ -24,6 +24,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.time.Clock
 import kotlin.time.Instant
 
@@ -136,5 +137,68 @@ class DisplaySettingsViewModelTest {
 
     private class FixedClock(private val instant: Instant) : Clock {
         override fun now(): Instant = instant
+    }
+
+    @Test
+    fun `selecting font level before flow emits keeps saved theme and interest`() = displayTest(
+        settings = DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "practice"),
+    ) { subject ->
+        subject.display.flowNeverEmits = true
+        runCurrent()
+
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectFontLevel(FontLevelValue.XLARGE))
+        runCurrent()
+
+        val saved = subject.display.state.value
+        assertEquals("xlarge", saved.fontLevel)
+        assertEquals("dark", saved.themeMode)
+        assertEquals("practice", saved.interest)
+        assertEquals(FontLevelValue.XLARGE, subject.state.fontLevel)
+        assertEquals(ThemeModeValue.DARK, subject.state.themeMode)
+        assertEquals(InterestValue.PRACTICE, subject.state.interest)
+    }
+
+    @Test
+    fun `save error reverts to previous value and shows message`() = displayTest(
+        settings = DisplaySettings(fontLevel = "normal", themeMode = "dark", interest = "practice"),
+    ) { subject ->
+        subject.display.saveShouldFail = true
+        runCurrent()
+
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectFontLevel(FontLevelValue.XLARGE))
+        runCurrent()
+
+        assertEquals(FontLevelValue.NORMAL, subject.state.fontLevel)
+        assertIs<DisplaySettingsEffect.ShowMessage>(subject.effects.last())
+    }
+
+    @Test
+    fun `selecting reader background before flow emits saves correctly`() = displayTest(
+        reader = ReaderSettings(fontStep = 3, background = ReaderBackground.LIGHT),
+    ) { subject ->
+        subject.reader.flowNeverEmits = true
+        runCurrent()
+
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectReaderBackground(ReaderBackgroundValue.IVORY))
+        runCurrent()
+
+        assertEquals(ReaderBackground.IVORY, subject.reader.state.value.background)
+        assertEquals(3, subject.reader.state.value.fontStep)
+        assertEquals(ReaderBackgroundValue.IVORY, subject.state.readerBackground)
+    }
+
+    @Test
+    fun `save reader background error reverts to previous value and shows message`() = displayTest(
+        reader = ReaderSettings(fontStep = 3, background = ReaderBackground.LIGHT),
+    ) { subject ->
+        subject.reader.saveShouldFail = true
+        runCurrent()
+
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectReaderBackground(ReaderBackgroundValue.IVORY))
+        runCurrent()
+
+        assertEquals(ReaderBackground.LIGHT, subject.reader.state.value.background)
+        assertEquals(ReaderBackgroundValue.LIGHT, subject.state.readerBackground)
+        assertIs<DisplaySettingsEffect.ShowMessage>(subject.effects.last())
     }
 }
