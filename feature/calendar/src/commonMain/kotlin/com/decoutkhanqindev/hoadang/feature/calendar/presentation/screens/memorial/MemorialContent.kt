@@ -40,6 +40,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppInputSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReminderSheet
@@ -53,7 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_pencil_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_trash
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
@@ -74,8 +75,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.AnniversaryKindValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.anniversaryKindLine
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.relationLabel
@@ -136,16 +135,7 @@ fun MemorialContent(
     val relation = header?.let { relationLabel(it.relation, it.customRelation, it.fullName) }.orEmpty()
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 470.dp,
-                redSize = 200.dp,
-                blueX = (-110).dp,
-                blueY = 150.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         if (header != null) {
             Column(
                 modifier = Modifier
@@ -169,7 +159,7 @@ fun MemorialContent(
                         modifier = Modifier
                             .padding(top = 12.dp)
                             .fillMaxWidth(),
-                        icon = DesignRes.drawable.ic_hd_scroll,
+                        colorIcon = DesignRes.drawable.hd_scroll,
                     )
                 }
                 OfferingsBlock(
@@ -502,25 +492,19 @@ private fun prayerLabel(kind: AnniversaryKindValue) = when (kind) {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialContentPreview() {
-    Theme(isDark = false) { MemorialContent(state = MemorialPreviewData.pageState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun MemorialContentDarkPreview() {
-    Theme(isDark = true) { MemorialContent(state = MemorialPreviewData.pageState(), onIntent = {}) }
+    Theme { MemorialContent(state = MemorialPreviewData.pageState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialTodayPreview() {
-    Theme(isDark = false) { MemorialContent(state = MemorialPreviewData.pageState(daysLeft = 0), onIntent = {}) }
+    Theme { MemorialContent(state = MemorialPreviewData.pageState(daysLeft = 0), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialNoOfferingsPreview() {
-    Theme(isDark = false) {
+    Theme {
         val state = MemorialPreviewData.pageState(daysLeft = 71)
         MemorialContent(
             state = state.copy(page = state.page.copy(prayerId = null, offerings = emptyList(), note = "Ông thích hoa cúc vàng.")),
@@ -532,7 +516,7 @@ private fun MemorialNoOfferingsPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialDeleteConfirmPreview() {
-    Theme(isDark = false) {
+    Theme {
         MemorialContent(
             state = MemorialPreviewData.pageState().copy(delete = MemorialPreviewData.pageState().delete.copy(showDeleteConfirm = true)),
             onIntent = {},
@@ -543,11 +527,11 @@ private fun MemorialDeleteConfirmPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialReminderSheetPreview() {
-    Theme(isDark = false) { MemorialContent(state = MemorialPreviewData.pageState().copy(reminder = MemorialPreviewData.reminderSheet), onIntent = {}) }
+    Theme { MemorialContent(state = MemorialPreviewData.pageState().copy(reminder = MemorialPreviewData.reminderSheet), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MemorialLargeFontPreview() {
-    Theme(isDark = false) { MemorialContent(state = MemorialPreviewData.pageState(), onIntent = {}) }
+    Theme { MemorialContent(state = MemorialPreviewData.pageState(), onIntent = {}) }
 }

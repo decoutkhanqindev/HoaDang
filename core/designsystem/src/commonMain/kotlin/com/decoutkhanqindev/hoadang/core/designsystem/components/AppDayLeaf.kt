@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
@@ -21,19 +22,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -49,19 +53,20 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.day_leaf_solar_t
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha30
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF0BEAlpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF1B0
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number150
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number16
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha90
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha92
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha85
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -90,8 +95,9 @@ fun AppDayLeaf(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .appGlass(RoundedCornerShape18dp)
-            .clip(RoundedCornerShape18dp)
+            .appGlass(RoundedCornerShape18dp, isFramed = true)
+            .padding(1.5.dp)
+            .clip(RoundedCornerShape16dp)
             .padding(bottom = if (actions == null) 14.dp else 0.dp),
     ) {
         AppDayLeafStrip(
@@ -141,7 +147,7 @@ fun AppDayLeaf(
                     .padding(top = 8.dp)
                     .fillMaxWidth()
                     .topDivider()
-                    .padding(start = 10.dp, top = 2.dp, end = 10.dp),
+                    .padding(start = 4.dp, top = 2.dp, end = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 itemVerticalAlignment = Alignment.CenterVertically,
                 content = actions,
@@ -157,60 +163,74 @@ private fun AppDayLeafStrip(
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
+    val style = BodySmallBold.merge(letterSpacing = 0.14.em)
+    val autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = style.fontSize)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 38.dp)
+            .heightIn(min = 40.dp)
             .drawWithCache {
-                val strip = Brush.verticalGradient(0f to c.leafStripTop, 1f to c.leafStripBottom)
-                val y = 0.5.dp.toPx()
-                val lineWidth = 1.dp.toPx()
+                val strip = Brush.verticalGradient(0f to c.leafStripTop, 0.52f to c.primaryMain, 1f to c.leafStripBottom)
+                val sheenWidth = 1.dp.toPx()
+                val lineWidth = 1.5.dp.toPx()
+                val sheenY = sheenWidth / 2
+                val lineY = size.height - lineWidth / 2
                 onDrawBehind {
                     drawRect(strip)
-                    drawLine(WhiteAlpha35, Offset(0f, y), Offset(size.width, y), lineWidth)
+                    drawLine(GoldFFF0BEAlpha35, Offset(0f, sheenY), Offset(size.width, sheenY), sheenWidth)
+                    drawLine(c.goldMain, Offset(0f, lineY), Offset(size.width, lineY), lineWidth)
                 }
             }
             .padding(horizontal = 14.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText(
             text = weekday.uppercase(),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f, fill = false),
             color = { c.inkOnPrimary },
             softWrap = false,
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = Number16.fontSize),
-            style = Number16,
+            autoSize = autoSize,
+            style = style,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-            AppDayLeafHole()
-            AppDayLeafHole()
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(22.dp),
+        ) {
+            AppDayLeafStud()
+            AppDayLeafStud()
         }
         BasicText(
             text = monthYear.uppercase(),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1.6f, fill = false),
             color = { c.inkOnPrimary },
             softWrap = false,
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = Number16.fontSize),
-            style = Number16.merge(textAlign = TextAlign.End),
+            autoSize = autoSize,
+            style = style,
         )
     }
 }
 
 @Composable
-private fun AppDayLeafHole() {
+private fun AppDayLeafStud() {
+    val c = LocalAppColors.current
+
     Spacer(
         modifier = Modifier
-            .size(10.dp)
+            .size(11.dp)
+            .dropShadow(CircleShape, Shadow(radius = 1.dp, color = BlackAlpha30, offset = DpOffset(0.dp, 1.dp)))
             .drawWithCache {
-                val ring = Stroke(1.dp.toPx())
-                onDrawBehind {
-                    drawCircle(WhiteAlpha92)
-                    drawCircle(BlackAlpha30, style = ring)
-                }
+                val metal = Brush.radialGradient(
+                    0f to GoldFFF1B0,
+                    0.45f to c.goldMain,
+                    1f to c.goldDeep,
+                    center = Offset(size.width * 0.35f, size.height * 0.3f),
+                    radius = size.minDimension * 0.955f,
+                )
+                onDrawBehind { drawCircle(metal) }
             },
     )
 }
@@ -223,7 +243,7 @@ private fun AppDayLeafPerforation() {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, top = 6.dp, end = 12.dp)
-            .height(5.dp)
+            .height(4.dp)
             .drawWithCache {
                 val radius = size.height / 2
                 val step = (size.width - size.height) / 25
@@ -231,7 +251,7 @@ private fun AppDayLeafPerforation() {
                 onDrawBehind {
                     repeat(26) { index ->
                         val center = Offset(radius + step * index, radius)
-                        drawCircle(WhiteAlpha90, radius, center)
+                        drawCircle(WhiteAlpha85, radius, center)
                         drawCircle(border, radius - ring.width / 2, center, style = ring)
                     }
                 }
@@ -356,8 +376,8 @@ private fun AppDayLeafFact(
             .padding(vertical = 7.dp),
         verticalArrangement = Arrangement.spacedBy(1.dp),
     ) {
-        Text(text = label, color = c.textMuted, style = LabelMediumSemiBold)
-        Text(text = value, color = c.textPrimary, style = BodyLargeBold)
+        Text(text = label, color = c.goldText, style = Eyebrow)
+        Text(text = value, color = c.textPrimary, style = BodyLargeSemiBold)
     }
 }
 
@@ -405,12 +425,6 @@ private fun AppDayLeafSample(hasActions: Boolean) {
 @Composable
 private fun AppDayLeafPreview() {
     AppPreviewBox { AppDayLeafSample(hasActions = true) }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppDayLeafDarkPreview() {
-    AppPreviewBox(isDark = true) { AppDayLeafSample(hasActions = false) }
 }
 
 @Preview(widthDp = 360, heightDp = 1100, fontScale = 2f)

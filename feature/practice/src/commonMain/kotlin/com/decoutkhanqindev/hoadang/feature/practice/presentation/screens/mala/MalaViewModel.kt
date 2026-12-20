@@ -63,7 +63,7 @@ class MalaViewModel(
     }
 
     override fun onIntent(intent: MalaIntent) = when (intent) {
-        MalaIntent.Bead.Count -> count()
+        is MalaIntent.Bead.Count -> count(intent.isSwipe)
         is MalaIntent.Session -> onSessionIntent(intent)
         is MalaIntent.Settings -> onSettingsIntent(intent)
         is MalaIntent.Phrase -> onPhraseIntent(intent)
@@ -161,7 +161,7 @@ class MalaViewModel(
         }
     }
 
-    private fun count() {
+    private fun count(isSwipe: Boolean) {
         val current = state.value
         if (current.isPaused || current.isLoading) return
         val previous = lastCount
@@ -173,7 +173,7 @@ class MalaViewModel(
         unrecordedBeads++
         updateState { copy(bead = bead, round = round, isRoundComplete = isRoundEnd) }
         refreshTotals()
-        sendEffect(MalaEffect.PlayBeadFeedback(isRoundEnd))
+        sendEffect(MalaEffect.PlayBeadFeedback(isRoundEnd, isSwipe))
         saveProgress(isInProgress = true)
     }
 

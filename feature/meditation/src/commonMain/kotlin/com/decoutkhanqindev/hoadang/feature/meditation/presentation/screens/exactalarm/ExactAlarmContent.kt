@@ -26,6 +26,7 @@ import com.decoutkhanqindev.hoadang.core.common.timeShort
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBadge
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
@@ -42,8 +43,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number26
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.exactalarm.state.ExactAlarmIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.exactalarm.state.ExactAlarmState
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.Res
@@ -71,16 +70,7 @@ fun ExactAlarmContent(
     val nextAt = state.nextAt?.let { timeShort(it) }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 400.dp,
-                redSize = 150.dp,
-                blueX = (-120).dp,
-                blueY = 520.dp,
-                blueSize = 210.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -212,15 +202,7 @@ private fun StepsCard(modifier: Modifier = Modifier) {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun ExactAlarmContentPreview() {
-    Theme(isDark = false) {
-        ExactAlarmContent(state = ExactAlarmState(nextAt = LocalTime(10, 30)), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun ExactAlarmContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         ExactAlarmContent(state = ExactAlarmState(nextAt = LocalTime(10, 30)), onIntent = {})
     }
 }
@@ -228,7 +210,7 @@ private fun ExactAlarmContentDarkPreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun ExactAlarmContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         ExactAlarmContent(state = ExactAlarmState(nextAt = LocalTime(10, 30)), onIntent = {})
     }
 }
@@ -236,7 +218,7 @@ private fun ExactAlarmContentLargeFontPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun ExactAlarmContentNoTimePreview() {
-    Theme(isDark = false) {
+    Theme {
         ExactAlarmContent(state = ExactAlarmState(), onIntent = {})
     }
 }

@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
@@ -18,11 +19,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
@@ -31,13 +35,15 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.paper_backdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.share_card_app_name
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha40
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -51,6 +57,7 @@ fun AppShareCard(
     content: @Composable () -> Unit,
 ) {
     val c = LocalAppColors.current
+    val backdropImage: ImageBitmap? = LocalPaperBackdrop.current?.image
 
     Box(
         modifier = modifier
@@ -69,17 +76,27 @@ fun AppShareCard(
             }
             .background(c.ground),
     ) {
-        AppIllustration(
-            image = Res.drawable.ill_lotus_red,
-            modifier = Modifier.offset(x = 170.dp, y = 60.dp),
-            size = 150.dp,
-            alpha = c.lotusAlpha,
-        )
-        AppIllustration(
-            image = Res.drawable.ill_lotus_blue,
-            modifier = Modifier.offset(x = (-70).dp, y = 190.dp),
-            size = 170.dp,
-            alpha = c.lotusAlpha,
+        if (LocalInspectionMode.current) {
+            Image(
+                painter = painterResource(Res.drawable.paper_backdrop),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                alignment = Alignment.TopCenter,
+            )
+        } else if (backdropImage != null) {
+            Image(
+                bitmap = backdropImage,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+                alignment = Alignment.TopCenter,
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .border(1.dp, GoldC09423Alpha40, RoundedCornerShape20dp),
         )
         Column(
             modifier = Modifier
@@ -153,10 +170,4 @@ private fun AppShareCardSample() {
 @Composable
 private fun AppShareCardPreview() {
     AppSheetPreviewBox { AppShareCardSample() }
-}
-
-@Preview(widthDp = 360, heightDp = 420)
-@Composable
-private fun AppShareCardDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppShareCardSample() }
 }

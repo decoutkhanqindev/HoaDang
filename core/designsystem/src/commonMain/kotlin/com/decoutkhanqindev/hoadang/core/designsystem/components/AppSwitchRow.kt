@@ -26,6 +26,7 @@ fun AppSwitchRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     hasDivider: Boolean = true,
 ) {
@@ -47,6 +48,7 @@ fun AppSwitchRow(
             .dimmed(!isEnabled),
         subtitle = subtitle,
         icon = icon,
+        colorIcon = colorIcon,
         hasDivider = hasDivider,
     ) {
         AppSwitch(isChecked = isChecked)
@@ -80,12 +82,6 @@ private fun AppSwitchRowSamples() {
 @Composable
 private fun AppSwitchRowPreview() {
     AppPreviewBox { AppSwitchRowSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSwitchRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSwitchRowSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

@@ -4,7 +4,7 @@ Mục tiêu: dev đọc là code được, không phải hỏi lại. Mỗi lu�
 
 ## Nguồn sự thật và khi tài liệu lệch nhau
 
-Thứ tự ưu tiên: [`prd.md`](../prd.md) (yêu cầu) → [`tech-design.md`](../tech-design.md) và `.claude/rules/` (kiến trúc, quy ước code) → [`design/user-flow.md`](../design/user-flow.md) (màn, điều hướng, quyết định UI) → [`design/motion-spec.md`](../design/motion-spec.md) (chuyển động) → [`design/assets.md`](../design/assets.md) (icon, tài nguyên) → bản vẽ (`~/reskin/figma-reskin/x-spiritual/`, canvas trong `CANVAS_LINK.txt`).
+Thứ tự ưu tiên: [`prd.md`](../prd.md) (yêu cầu) → [`tech-design.md`](../tech-design.md) và `.claude/rules/` (kiến trúc, quy ước code) → [`design/user-flow.md`](../design/user-flow.md) (màn, điều hướng, quyết định UI) → [`design/motion-spec.md`](../design/motion-spec.md) (chuyển động) → [`design/assets.md`](../design/assets.md) (icon, tài nguyên) → bản vẽ (`~/reskin/figma-reskin/x-spiritual-v2/` từ bản v2 19/12/2026, bàn giao ở [`design/revamp-v2/`](../design/revamp-v2/README.md); bản 14 ở `x-spiritual/`, canvas bản 14 trong `CANVAS_LINK.txt`).
 
 Chỗ tài liệu thiếu hoặc lệch nhau: người viết tự quyết theo vai PO, UI/UX (đối thủ trong deep-dive, best practice), ghi ở mục "Quyết định" của file luồng, không sửa lệch tài liệu gốc. Quyết định business lớn thì hỏi Khang.
 
@@ -35,94 +35,96 @@ Toạ độ đo ở cỡ chữ mặc định, khung 360 dp. Code dùng `Column` 
 
 ## Token màu
 
-Tên token là tên vai trò, giống nhau ở sáng và tối; dev cấp hai bộ `AppColors` (tech-design mục 13). Kính (`AppGlass`): nền trắng (sáng) hoặc `Surface/Glass` (tối) độ đục tối thiểu 0,72, làm mờ 18 dp, bão hoà 1,4, viền trắng 0,85 (sáng) / `rgba(200, 220, 255, 0.20)` (tối), bóng `0 10 28` đen 0,10 (sáng) / 0,35 (tối).
+Tên token là tên vai trò. Từ bản v2 (19/12/2026) app chỉ có một bộ `AppColors` (bỏ giao diện tối, Khang chốt). Thẻ giấy (`AppGlass`): nền giấy dó độ đục 0,82 (lớp phủ 0,94), làm mờ 14 dp, viền 1 dp `#C09423` @0,34, bóng ấm `0 8 22`; viền kim loại, trạng thái chọn và ánh xạ field `AppColors`: [`design/revamp-v2/tokens.md`](../design/revamp-v2/tokens.md).
 
 <!-- auto:tokens all -->
-| Token | Sáng | Tối | Biến trong nguồn thiết kế |
-|---|---|---|---|
-| `Background/Ground` | `#E8ECF2` | `#0E1522` | `GROUND` |
-| `Surface/Glass` | `#FFFFFF` | `#1A2436` | `GLASS` |
-| `Surface/Line` | `#CFD7E3` | `#2E3B52` | `GLASS_LINE` |
-| `Surface/Tint` | `#DDE6F4` | `#24314A` | `CHIP` |
-| `Primary/Main` | `#1F4E9E` | `#86AAEE` | `GOLD` |
-| `Primary/Light` | `#4A74BD` | `#A9C3F4` | `GOLD_HI` |
-| `Primary/Deep` | `#163B78` | `#C3D5F7` | `GOLD_DEEP` |
-| `Accent/Red` | `#C62828` | `#F2867E` | `EMERALD` |
-| `Accent/Red deep` | `#A6211E` | `#F7A49D` | `EMERALD_DEEP` |
-| `Accent/Red tint` | `#FBE2DF` | `#3A2428` | `EMERALD_TINT` |
-| `Ink/On primary` | `#FFFFFF` | `#0E1522` | `INK` |
-| `Text/Primary` | `#161B26` | `#EAF0F8` | `IVORY` |
-| `Text/Body` | `#2D3546` | `#CDD6E4` | `BODY_TXT` |
-| `Text/Muted` | `#4E5768` | `#9CA8BB` | `MUTED` |
-| `Text/Faint` | `#8A92A2` | `#6E7A8D` | `FAINT` |
-| `Status/Danger` | `#A63A2C` | `#F29384` | `DANGER` |
-| `Reader/Paper` | `#F7F1E2` | `#F7F1E2` | `PAPER` |
-| `Night/Ground` | `#0D1524` | `#0D1524` | `NIGHT` |
-| `Night/Text` | `#DDE5F2` | `#DDE5F2` | `NIGHT_TXT` |
-| `Night/Ember` | `#E89A55` | `#E89A55` | `EMBER` |
+| Token | Giá trị | Biến trong nguồn thiết kế |
+|---|---|---|
+| `Background/Ground` | `#F3E8D2` | `GROUND` |
+| `Surface/Glass` | `#FCF8EE` | `GLASS` |
+| `Surface/Line` | `#E3D3A6` | `GLASS_LINE` |
+| `Surface/Tint` | `#E3EAD6` | `CHIP` |
+| `Primary/Main` | `#4A7550` | `GOLD` |
+| `Primary/Light` | `#6E9468` | `GOLD_HI` |
+| `Primary/Deep` | `#2F5537` | `GOLD_DEEP` |
+| `Accent/Red` | `#B4574A` | `EMERALD` |
+| `Accent/Red deep` | `#9A4236` | `EMERALD_DEEP` |
+| `Accent/Red tint` | `#F4DED3` | `EMERALD_TINT` |
+| `Ink/On primary` | `#FBF3DC` | `INK` |
+| `Text/Primary` | `#2A2A1E` | `IVORY` |
+| `Text/Body` | `#4A4735` | `BODY_TXT` |
+| `Text/Muted` | `#6B6650` | `MUTED` |
+| `Text/Faint` | `#9C967B` | `FAINT` |
+| `Status/Danger` | `#A63A2C` | `DANGER` |
+| `Reader/Paper` | `#FBF6EA` | `PAPER` |
+| `Night/Ember` | `#E89A55` | `EMBER` |
+| `Gold/Light` | `#F6DD79` | `METAL_HI` |
+| `Gold/Main` | `#D9B24A` | `METAL` |
+| `Gold/Mid` | `#C09423` | `METAL_MID` |
+| `Gold/Deep` | `#906D16` | `METAL_DEEP` |
+| `Gold/Text` | `#7A5C12` | `METAL_TEXT` |
 <!-- /auto -->
 
 ## Kiểu chữ
 
-App dùng một font: Archivo 400–700 cho mọi kiểu chữ, Archivo ExtraCondensed 800 cho số lịch, bộ đếm (Khang chốt 30/11/2026). Cột "Gom từ bản vẽ" ghi tổ hợp đo trên bản vẽ hiện tại. `spec_build.py` phân vai theo dấu trong bản vẽ, không theo tên font: `title` = chữ dùng `lib.DISPLAY` (tiêu đề, lời khấn), `num` = chữ hẹp (`font-stretch` < 100%, số lịch, bộ đếm), `body` = chữ giao diện còn lại, `sys` = font hệ thống (chỉ ở bản vẽ thông báo, widget của máy); số là cỡ sp; hậu tố độ đậm: không có = 400, `m` 500, `s` 600, `b` 700, `x` 800. Cỡ chữ là `sp`, theo cỡ chữ của máy (không khoá). Bảng dưới gồm mọi kiểu đang có trên 94 màn; gom vào `AppTypography` trong `core:designsystem`.
+App dùng một font: Lora 400–700 cho mọi kiểu chữ, kể cả số lịch, bộ đếm (Lora 700) (bản v2, Khang duyệt 19/12/2026; trước đó Archivo, chốt 30/11/2026). Cột "Gom từ bản vẽ" ghi tổ hợp đo trên bản vẽ hiện tại. `spec_build.py` phân vai theo dấu trong bản vẽ, không theo tên font: `title` = chữ dùng `lib.DISPLAY` (tiêu đề, lời khấn; dấu `XsDisplay`), `num` = chữ số (dấu `XsNum` của `lib.NUM`, hoặc `font-stretch` < 100% ở bản cũ; số lịch, bộ đếm), `body` = chữ giao diện còn lại, `sys` = font hệ thống (chỉ ở bản vẽ thông báo, widget của máy); số là cỡ sp; hậu tố độ đậm: không có = 400, `m` 500, `s` 600, `b` 700, `x` 800. Cỡ chữ là `sp`, theo cỡ chữ của máy (không khoá). Bảng dưới gồm mọi kiểu đang có trên 94 màn; gom vào `AppTypography` trong `core:designsystem`.
 
 <!-- auto:type all -->
 | Kiểu chữ (`Typography.kt`) | Font | Độ đậm | Cỡ (sp) | Dòng (sp) | Gom từ bản vẽ |
 |---|---|---|---|---|---|
-| `DisplayLarge` | Archivo | 700 | 38 | 48 | Archivo 700 38 |
-| `DisplayMedium` | Archivo | 700 | 30 | 39 | Archivo 700 28, Archivo 700 30, Archivo 700 32 |
-| `HeadlineLarge` | Archivo | 700 | 26 | 34 | Archivo 700 24, Archivo 700 25, Archivo 700 26, Archivo 700 27 |
-| `HeadlineMedium` | Archivo | 700 | 22 | 29 | Archivo 600 22, Archivo 700 22 |
-| `HeadlineSmall` | Archivo | 700 | 21 | 27 | Archivo 700 21 |
-| `TitleLarge` | Archivo | 700 | 19 | 25 | Archivo 600 18, Archivo 700 18, Archivo 600 19, Archivo 700 19, Archivo 700 20 |
-| `TitleMedium` | Archivo | 700 | 16 | 22 | Archivo 700 15, Archivo 700 16 |
-| `TitleMediumSemiBold` | Archivo | 600 | 16 | 22 | Archivo 600 16, Archivo 600 17 |
-| `ReadingLarge` | Archivo | 500 | 20 | 34 | Archivo 500 20 |
-| `ReadingMedium` | Archivo | 500 | 19 | 32 | Archivo 500 18, Archivo 500 19 |
-| `ReadingSmall` | Archivo | 500 | 16 | 26 | Archivo 500 16 |
-| `BodyXLarge` | Archivo | 400 | 18 | 26 | Archivo 400 18 |
-| `BodyXLargeBold` | Archivo | 700 | 18 | 26 | Archivo 700 17, Archivo 700 18 |
-| `BodyXLargeMedium` | Archivo | 500 | 18 | 26 | Archivo 500 18 |
-| `BodyLarge` | Archivo | 400 | 16 | 22 | Archivo 400 15.5, Archivo 400 16 |
-| `BodyLargeBold` | Archivo | 700 | 16 | 22 | Archivo 700 15.5, Archivo 700 16, Archivo 900 16 |
-| `BodyLargeMedium` | Archivo | 500 | 16 | 22 | Archivo 500 15.5, Archivo 500 16 |
-| `BodyLargeSemiBold` | Archivo | 600 | 16 | 22 | Archivo 600 15.5, Archivo 600 16 |
-| `BodyMedium` | Archivo | 400 | 15 | 22 | Archivo 400 14.5, Archivo 400 15 |
-| `BodyMediumBold` | Archivo | 700 | 15 | 22 | Archivo 700 14.5, Archivo 700 15 |
-| `BodyMediumMedium` | Archivo | 500 | 15 | 22 | Archivo 500 14.5, Archivo 500 15 |
-| `BodyMediumSemiBold` | Archivo | 600 | 15 | 22 | Archivo 600 14.5, Archivo 600 15 |
-| `BodySmall` | Archivo | 400 | 14 | 20 | Archivo 400 13.5, Archivo 400 14 |
-| `BodySmallBold` | Archivo | 700 | 14 | 20 | Archivo 700 13.5, Archivo 700 14 |
-| `BodySmallMedium` | Archivo | 500 | 14 | 20 | Archivo 500 13.5, Archivo 500 14 |
-| `BodySmallSemiBold` | Archivo | 600 | 14 | 20 | Archivo 600 13.5, Archivo 600 14 |
-| `LabelLarge` | Archivo | 400 | 13 | 18 | Archivo 400 12.5, Archivo 400 13 |
-| `LabelLargeBold` | Archivo | 700 | 13 | 18 | Archivo 700 12.5, Archivo 700 13 |
-| `LabelLargeMedium` | Archivo | 500 | 13 | 18 | Archivo 500 12.5, Archivo 500 13 |
-| `LabelLargeSemiBold` | Archivo | 600 | 13 | 18 | Archivo 600 12.5, Archivo 600 13 |
-| `LabelMedium` | Archivo | 400 | 12 | 16 | Archivo 400 12 |
-| `LabelMediumBold` | Archivo | 700 | 12 | 16 | Archivo 700 12 |
-| `LabelMediumMedium` | Archivo | 500 | 12 | 16 | Archivo 500 12 |
-| `LabelMediumSemiBold` | Archivo | 600 | 12 | 16 | Archivo 600 11.5, Archivo 600 12 |
-| `LabelSmall` | Archivo | 400 | 11 | 14 | Archivo 400 11 |
-| `LabelSmallBold` | Archivo | 700 | 11 | 14 | Archivo 700 10.5, Archivo 700 11 |
-| `LabelSmallMedium` | Archivo | 500 | 11 | 14 | Archivo 500 11 |
-| `LabelSmallSemiBold` | Archivo | 600 | 11 | 14 | Archivo 600 11 |
-| `CaptionBold` | Archivo | 700 | 10 | 13 | Archivo 700 10 |
-| `CaptionMedium` | Archivo | 500 | 10 | 13 | Archivo 500 10 |
-| `Number150` | Archivo ExtraCondensed | 800 | 150 | 132 | Archivo 800 150 |
-| `Number100` | Archivo ExtraCondensed | 800 | 100 | 95 | Archivo 800 96, Archivo 800 100, Archivo 800 104, Archivo 800 118 |
-| `Number92` | Archivo ExtraCondensed | 800 | 92 | 90 | Archivo 800 92 |
-| `Number80` | Archivo ExtraCondensed | 800 | 80 | 76 | Archivo 800 76, Archivo 800 78, Archivo 800 80 |
-| `Number72` | Archivo ExtraCondensed | 800 | 72 | 72 | Archivo 800 72 |
-| `Number60` | Archivo ExtraCondensed | 800 | 60 | 58 | Archivo 800 56, Archivo 800 62 |
-| `Number44` | Archivo ExtraCondensed | 800 | 44 | 42 | Archivo 800 40, Archivo 800 44, Archivo 800 46 |
-| `Number30` | Archivo ExtraCondensed | 800 | 30 | 30 | Archivo 800 30 |
-| `Number26` | Archivo ExtraCondensed | 800 | 26 | 28 | Archivo 800 24, Archivo 800 26 |
-| `Number23` | Archivo ExtraCondensed | 800 | 23 | 24 | Archivo 800 23 |
-| `Number20` | Archivo ExtraCondensed | 800 | 20 | 22 | Archivo 400 19, Archivo 800 20, Archivo 800 21 |
-| `Number16` | Archivo ExtraCondensed | 800 | 16 | 18 | Archivo 800 15, Archivo 800 16, Archivo 400 17 |
-| `Number14` | Archivo ExtraCondensed | 400 | 14 | 16 | Archivo 400 13, Archivo 800 13.4, Archivo 400 14, Archivo 700 14 |
-| `Number12` | Archivo ExtraCondensed | 800 | 12 | 14 | Archivo 700 11, Archivo 800 11.8 |
+| `DisplayLarge` | Lora | 700 | 38 | 48 | Lora 700 38 |
+| `DisplayMedium` | Lora | 700 | 30 | 39 | Lora 700 28, Lora 700 30, Lora 700 32 |
+| `HeadlineLarge` | Lora | 700 | 26 | 34 | Lora 700 24, Lora 700 25, Lora 700 26, Lora 700 27 |
+| `HeadlineMedium` | Lora | 700 | 22 | 29 | Lora 600 22, Lora 700 22 |
+| `HeadlineSmall` | Lora | 700 | 21 | 27 | Lora 700 21 |
+| `TitleLarge` | Lora | 700 | 19 | 25 | Lora 600 18, Lora 700 18, Lora 600 19, Lora 700 19, Lora 700 20 |
+| `TitleMedium` | Lora | 700 | 16 | 22 | Lora 700 15, Lora 700 16 |
+| `TitleMediumSemiBold` | Lora | 600 | 16 | 22 | Lora 600 16, Lora 600 17 |
+| `ReadingLarge` | Lora | 500 | 20 | 34 | Lora 500 20 |
+| `ReadingMedium` | Lora | 500 | 19 | 32 | Lora 500 18, Lora 500 19 |
+| `ReadingSmall` | Lora | 500 | 16 | 26 | Lora 500 16 |
+| `BodyXLarge` | Lora | 400 | 18 | 26 | Lora 400 18 |
+| `BodyXLargeBold` | Lora | 700 | 18 | 26 | Lora 700 17, Lora 700 18 |
+| `BodyXLargeMedium` | Lora | 500 | 18 | 26 | Lora 500 18 |
+| `BodyLarge` | Lora | 400 | 16 | 22 | Lora 400 15.5, Lora 400 16 |
+| `BodyLargeBold` | Lora | 700 | 16 | 22 | Lora 700 15.5, Lora 700 16, Lora 900 16 |
+| `BodyLargeMedium` | Lora | 500 | 16 | 22 | Lora 500 15.5, Lora 500 16 |
+| `BodyLargeSemiBold` | Lora | 600 | 16 | 22 | Lora 600 15.5, Lora 600 16 |
+| `BodyMedium` | Lora | 400 | 15 | 22 | Lora 400 14.5, Lora 400 15 |
+| `BodyMediumBold` | Lora | 700 | 15 | 22 | Lora 700 14.5, Lora 700 15 |
+| `BodyMediumMedium` | Lora | 500 | 15 | 22 | Lora 500 14.5, Lora 500 15 |
+| `BodyMediumSemiBold` | Lora | 600 | 15 | 22 | Lora 600 14.5, Lora 600 15 |
+| `BodySmall` | Lora | 400 | 14 | 20 | Lora 400 13.5, Lora 400 14 |
+| `BodySmallBold` | Lora | 700 | 14 | 20 | Lora 700 13.5, Lora 700 14 |
+| `BodySmallMedium` | Lora | 500 | 14 | 20 | Lora 500 13.5, Lora 500 14 |
+| `BodySmallSemiBold` | Lora | 600 | 14 | 20 | Lora 600 13.5, Lora 600 14 |
+| `LabelLarge` | Lora | 400 | 13 | 18 | Lora 400 12.5, Lora 400 13 |
+| `LabelLargeBold` | Lora | 700 | 13 | 18 | Lora 700 12.5, Lora 700 13 |
+| `LabelLargeMedium` | Lora | 500 | 13 | 18 | Lora 500 12.5, Lora 500 13 |
+| `LabelLargeSemiBold` | Lora | 600 | 13 | 18 | Lora 600 12.5, Lora 600 13 |
+| `LabelMedium` | Lora | 400 | 12 | 16 | Lora 400 12 |
+| `LabelMediumBold` | Lora | 700 | 12 | 16 | Lora 700 11.5, Lora 700 12 |
+| `LabelMediumMedium` | Lora | 500 | 12 | 16 | Lora 500 12 |
+| `LabelMediumSemiBold` | Lora | 600 | 12 | 16 | Lora 600 11.5, Lora 600 12 |
+| `LabelSmall` | Lora | 400 | 11 | 14 | Lora 400 11 |
+| `LabelSmallBold` | Lora | 700 | 11 | 14 | Lora 700 10.5, Lora 700 10.9, Lora 700 11 |
+| `LabelSmallMedium` | Lora | 500 | 11 | 14 | Lora 500 11 |
+| `LabelSmallSemiBold` | Lora | 600 | 11 | 14 | Lora 600 11 |
+| `CaptionBold` | Lora | 700 | 10 | 13 | Lora 700 9.5, Lora 700 10 |
+| `CaptionMedium` | Lora | 500 | 10 | 13 | Lora 500 10 |
+| `Number150` | Lora | 700 | 150 | 132 | Lora 700 148 |
+| `Number100` | Lora | 700 | 100 | 95 | Lora 700 96, Lora 700 100, Lora 700 104, Lora 700 118 |
+| `Number92` | Lora | 700 | 92 | 90 | Lora 700 92 |
+| `Number80` | Lora | 700 | 80 | 76 | Lora 700 76, Lora 700 78, Lora 700 80 |
+| `Number72` | Lora | 700 | 72 | 72 | Lora 700 72 |
+| `Number60` | Lora | 700 | 60 | 58 | Lora 700 56, Lora 700 62 |
+| `Number44` | Lora | 700 | 44 | 42 | Lora 700 40, Lora 700 44, Lora 700 46 |
+| `Number30` | Lora | 700 | 30 | 30 | Lora 700 30 |
+| `Number26` | Lora | 700 | 26 | 28 | Lora 700 24, Lora 700 26 |
+| `Number23` | Lora | 700 | 23 | 24 | Lora 700 23 |
+| `Number20` | Lora | 700 | 20 | 22 | Lora 400 19, Lora 700 20, Lora 700 21 |
+| `Number16` | Lora | 700 | 16 | 18 | Lora 700 15, Lora 700 16, Lora 400 17 |
+| `Number14` | Lora | 400 | 14 | 16 | Lora 400 13, Lora 400 14 |
 | (không có) | font hệ thống | | | | Chỉ ở bản vẽ thông báo, widget của máy |
 <!-- /auto -->
 
@@ -132,7 +134,7 @@ Tên trong bản vẽ (cột 1) là giá trị `data-c` trong mục "Bố cục"
 
 | Bản vẽ | Composable | Gốc | Module |
 |---|---|---|---|
-| `Glass` | `AppGlass` | Mới (kính, Haze) | designsystem |
+| `Glass` | `AppGlass` | Mới (bản v2: thẻ giấy dó viền vàng nhạt, làm mờ bằng Haze) | designsystem |
 | `Button/Primary` | `AppPrimaryButton` | Aodamn | designsystem |
 | `Button/Secondary` | `AppSecondaryButton` | Mới, cùng khung `AppButtonBox` của Aodamn | designsystem |
 | `Button/Text` | `AppTextButton` | Aodamn | designsystem |
@@ -193,7 +195,6 @@ Bấm: mọi phần tử bấm được dùng `Modifier.onClick` của Aodamn (b
 | Lỗi đọc dữ liệu | Room / gói nội dung lỗi (hiếm) | Thẻ kính "Chưa mở được nội dung này" + nút "Thử lại"; ghi log cảnh báo; không văng app |
 | Không có mạng | App chạy offline (DP3); chỉ cập nhật gói nội dung và (bản 2) tải audio cần mạng | Không có màn "mất mạng" riêng; việc cần mạng báo bằng toast "Chưa có mạng, sẽ thử lại sau" |
 | Chữ lớn | Cỡ chữ của máy tới 200% (NFR-04) và mức chữ trong app (1.3) | Chữ xuống dòng, không cắt; thẻ cao theo nội dung; màn cuộn được; thanh tab giữ cao 68, chữ tab tối đa 1 dòng (nhỏ dần tới 11 sp) |
-| Giao diện tối | Cài đặt > Hiển thị (10.2) hoặc theo máy | Cùng component, đổi token (mục Token màu) |
 | Giảm chuyển động | Cờ của máy hoặc mức trong app | Bản giảm ở motion-spec mục 4, 13.5 |
 
 ## Hành vi chung
@@ -246,14 +247,14 @@ Theo [PRD mục 13](../prd.md); không gửi tên người, ghi chú, thông tin
 ## Công cụ
 
 - Pipeline bản vẽ: chạy trong `~/reskin` sau `source ~/reskin/env.sh` (cài đặt: [`HANDOFF.md`](../../HANDOFF.md) mục 4). Thứ tự:
-  1. Sửa code bản vẽ ở `figma-reskin/x-spiritual/` (`lib.py`, `screens_*.py`, `app.json`).
-  2. Ảnh từng module đã sửa: `python3 figma-reskin/x-spiritual/preview.py screens_<module>` (ra `_preview/screens_<module>/`).
-  3. Bộ bàn giao: `python3 .claude/skills/app-reskin/scripts/build_handoff.py figma-reskin/x-spiritual` (ra `x-spiritual/1 - Dev Handoff/`).
+  1. Sửa code bản vẽ ở `figma-reskin/x-spiritual-v2/` (`lib.py`, `screens_*.py`, `app.json`; bản 14 ở `x-spiritual/` giữ để so).
+  2. Ảnh từng module đã sửa: `python3 figma-reskin/x-spiritual-v2/preview.py screens_<module>` (ra `_preview/screens_<module>/`).
+  3. Bộ bàn giao: `python3 .claude/skills/app-reskin/scripts/build_handoff.py figma-reskin/x-spiritual-v2` (ra `x-spiritual-v2/1 - Dev Handoff/`).
   4. Chép `1 - Dev Handoff/flow.json` sang `~/Documents/HoaDang/docs/design/flow.json`, ảnh trong `1 - Dev Handoff/1 - Screens Reskin/` sang `docs/design/screens/` (giữ tên tệp).
-  5. Sơ đồ luồng: `python3 .claude/skills/app-reskin/scripts/flow_map.py figma-reskin/x-spiritual ~/Documents/HoaDang/docs/design/user-flow` (ra `flow-NN.png`, `flow-overview.png`, `_thumbs/`).
-  6. Phần tự trích của spec: `python3 figma-reskin/x-spiritual/spec_build.py ~/Documents/HoaDang/docs` (thêm `--fresh` để dựng lại mọi màn).
-  7. Canvas: `python3 figma-reskin/x-spiritual/gen.py <thư mục canvas>`, rồi publish (`HANDOFF.md` mục 6).
-- Kiểm tương phản: `python3 .claude/skills/app-reskin/scripts/contrast_audit.py figma-reskin/x-spiritual <thư mục ra> <module,module…>`; bản tối đặt `XS_THEME=lich-bloc-dark` trước lệnh.
+  5. Sơ đồ luồng: `python3 .claude/skills/app-reskin/scripts/flow_map.py figma-reskin/x-spiritual-v2 ~/Documents/HoaDang/docs/design/user-flow` (ra `flow-NN.png`, `flow-overview.png`, `_thumbs/`).
+  6. Phần tự trích của spec: `python3 figma-reskin/x-spiritual-v2/spec_build.py ~/Documents/HoaDang/docs` (thêm `--fresh` để dựng lại mọi màn).
+  7. Canvas: `python3 figma-reskin/x-spiritual-v2/gen.py <thư mục canvas>`, rồi publish (`HANDOFF.md` mục 6). Bản v2 chưa publish (Khang chọn dùng ảnh PNG, 19/12/2026).
+- Kiểm tương phản: `python3 .claude/skills/app-reskin/scripts/contrast_audit.py figma-reskin/x-spiritual-v2 <thư mục ra> <module,module…>`.
 - iOS: máy dựng tài liệu này không có Xcode, nên phần iOS chưa build được ở đây; cần một máy Mac có Xcode (`compileKotlinIosSimulatorArm64`).
 - Test: lớp kiểm, lệnh, báo cáo, review cuối ở [`test-plan.md`](test-plan.md).
 - Skill Android dùng được cho KMP / CMP (source set, giới hạn, cách tương đương cho iOS): [`skills-kmp-cmp.md`](skills-kmp-cmp.md).

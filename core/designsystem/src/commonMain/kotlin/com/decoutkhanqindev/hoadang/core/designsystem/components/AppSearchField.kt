@@ -135,12 +135,6 @@ private fun AppSearchFieldPreview() {
     AppPreviewBox { AppSearchFieldSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSearchFieldDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSearchFieldSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSearchFieldLargeFontPreview() {

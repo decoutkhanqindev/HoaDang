@@ -26,14 +26,12 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.KnobEEF2F8
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim0F141EAlpha25
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha45
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha60
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha80
+import kotlin.math.roundToInt
 
 @Composable
 fun AppSwitch(
@@ -57,7 +55,15 @@ fun AppSwitch(
                 .matchParentSize()
                 .clip(RoundedCornerShape16dp)
                 .background(c.switchOffTrack)
-                .border(1.dp, c.switchOffBorder, RoundedCornerShape16dp),
+                .border(1.2.dp, c.switchOffBorder, RoundedCornerShape16dp)
+                .innerShadow(
+                    shape = RoundedCornerShape16dp,
+                    shadow = Shadow(
+                        radius = 3.dp,
+                        color = c.switchOffShadow,
+                        offset = DpOffset(0.dp, 1.dp),
+                    ),
+                ),
         )
         Box(
             modifier = Modifier
@@ -68,12 +74,12 @@ fun AppSwitch(
                     shadow = Shadow(radius = 10.dp, color = c.primaryShadow, offset = DpOffset(0.dp, 4.dp)),
                 )
                 .clip(RoundedCornerShape16dp)
-                .background(Brush.verticalGradient(0f to c.primaryGradientTop, 1f to c.primaryGradientBottom))
+                .background(c.primaryBrush())
                 .innerShadow(
                     shape = RoundedCornerShape16dp,
-                    shadow = Shadow(radius = 1.dp, color = WhiteAlpha45, offset = DpOffset(0.dp, 1.dp)),
+                    shadow = Shadow(radius = 1.dp, color = WhiteAlpha80, offset = DpOffset(0.dp, 1.dp)),
                 )
-                .border(1.dp, WhiteAlpha60, RoundedCornerShape16dp),
+                .appGoldRim(RoundedCornerShape16dp, 1.2.dp),
         )
         Box(
             modifier = Modifier
@@ -81,9 +87,13 @@ fun AppSwitch(
                 .size(24.dp)
                 .dropShadow(
                     shape = CircleShape,
-                    shadow = Shadow(radius = 5.dp, color = Scrim0F141EAlpha25, offset = DpOffset(0.dp, 2.dp)),
+                    shadow = Shadow(radius = 5.dp, color = c.switchKnobShadow, offset = DpOffset(0.dp, 2.dp)),
                 )
-                .background(Brush.verticalGradient(0f to White, 1f to KnobEEF2F8), CircleShape),
+                .background(
+                    Brush.verticalGradient(0f to c.switchKnobTop, 1f to c.switchKnobBottom),
+                    CircleShape,
+                )
+                .border(1.dp, c.switchKnobBorder, CircleShape),
         )
     }
 }
@@ -100,12 +110,6 @@ private fun AppSwitchSamples() {
 @Composable
 private fun AppSwitchPreview() {
     AppPreviewBox { AppSwitchSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSwitchDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSwitchSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

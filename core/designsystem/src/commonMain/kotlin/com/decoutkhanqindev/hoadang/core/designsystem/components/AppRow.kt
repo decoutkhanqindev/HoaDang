@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -33,6 +34,8 @@ fun AppRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
+    iconTint: Color? = null,
     titleColor: Color = LocalAppColors.current.textPrimary,
     hasDivider: Boolean = true,
     trailing: @Composable RowScope.() -> Unit = {},
@@ -47,13 +50,25 @@ fun AppRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) {
-            Icon(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = c.primaryMain,
-            )
+        when {
+            colorIcon != null -> {
+                Image(
+                    painter = painterResource(colorIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp),
+                )
+            }
+            icon != null && iconTint != null -> {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    tint = iconTint,
+                )
+            }
+            icon != null -> {
+                AppMedal(icon = icon, size = 32.dp)
+            }
         }
 
         Column(
@@ -76,7 +91,7 @@ fun AppRow(
 private fun AppRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
-            AppRow(title = "Nhắc trước", subtitle = "Theo từng ngày giỗ", icon = Res.drawable.ic_bell)
+            AppRow(title = "Nhắc trước", subtitle = "Theo từng ngày giỗ", colorIcon = Res.drawable.hd_bell)
             AppRow(title = "Âm thanh", hasDivider = false)
         }
     }
@@ -86,12 +101,6 @@ private fun AppRowSamples() {
 @Composable
 private fun AppRowPreview() {
     AppPreviewBox { AppRowSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppRowSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

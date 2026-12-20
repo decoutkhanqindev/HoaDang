@@ -2,7 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.
 
 sealed interface MalaIntent {
     sealed interface Bead : MalaIntent {
-        data object Count : Bead
+        data class Count(val isSwipe: Boolean) : Bead
     }
 
     sealed interface Session : MalaIntent {

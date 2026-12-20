@@ -152,34 +152,35 @@
 - "phần 5/7" · `LabelLarge` · `Text/Muted`
 - **Sheet** `0,280 · 360×520` · bo 28
   - "Đọc" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,308 · 38×48` · → 6.1 Màn đọc
+  - **Button/Text** `306,308 · 37×48` · → 6.1 Màn đọc
     - "Xong" · `BodyMediumBold` · `Primary/Main`
-  - "CỠ CHỮ · THÊM VÀO CỠ CHỮ CỦA MÁY" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CỠ CHỮ · THÊM VÀO CỠ CHỮ CỦA MÁY" · `LabelMediumBold` · `Gold/Text`
   - "A" · `TitleMedium` · `Text/Muted`
-  - **Slider** `38,388 · 246×26` · nhãn "Cỡ chữ"
+  - **Slider** `37,391 · 246×26` · nhãn "Cỡ chữ"
   - "A" · `HeadlineLarge` · `Text/Primary`
-  - "NỀN" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Link** "Aa Sáng" `17,458 · 102×87` · bật, bo 16, → 6.1 Màn đọc
+  - "NỀN" · `LabelMediumBold` · `Gold/Text`
+  - **Link** "Aa Sáng" `17,463 · 102×90` · bật, bo 16, → 6.1 Màn đọc
     - "Aa" · `TitleLarge` · `Text/Primary`
     - "Sáng" · `BodySmallBold` · `Primary/Deep`
-  - **Link** "Aa Ngà" `129,458 · 102×87` · tắt, bo 16, → 6.3 Màn đọc · nền ngà
+  - **Link** "Aa Ngà" `129,463 · 102×90` · tắt, bo 16, → 6.3 Màn đọc · nền ngà
     - "Aa" · `TitleLarge` · `#3B2F1E` (cố định)
     - "Ngà" · `BodySmallMedium` · `Text/Body`
-  - **Link** "Aa Tối" `241,458 · 102×87` · tắt, bo 16, → 6.4 Màn đọc · nền tối
-    - "Aa" · `TitleLarge` · `Night/Text`
+  - **Link** "Aa Tối" `241,463 · 102×90` · tắt, bo 16, → 6.4 Màn đọc · nền tối
+    - "Aa" · `TitleLarge` · `#ECE3CB` (cố định)
     - "Tối" · `BodySmallMedium` · `Text/Body`
-  - "GIÃN DÒNG" · `LabelMediumSemiBold` · `Text/Muted`
-  - **Chip/Off** `17,589 · 100×40` · bo 14
+  - "GIÃN DÒNG" · `LabelMediumBold` · `Gold/Text`
+  - **Chip/Off** `17,597 · 100×40` · bo 14
     - "Vừa" · `BodyMediumMedium` · `Text/Body`
-  - **Chip/On** `125,589 · 100×40` · đang chọn, bo 14
+  - **Chip/On** `125,597 · 100×40` · đang chọn, bo 14
     - "Rộng" · `BodyMediumBold` · `Primary/Deep`
-  - **Chip/Off** `233,589 · 108×40` · bo 14
+  - **Chip/Off** `233,597 · 108×40` · bo 14
     - "Rất rộng" · `BodyMediumMedium` · `Text/Body`
-  - **Group** `17,645 · 326×68` · bo 20
-    - **Row** `34,648 · 292×62`
-      - icon `sun` 24 dp
+  - **Group** `17,653 · 326×68` · bo 20
+    - **Row** `34,656 · 292×62`
+      - **Medal** `34,671 · 32×32` · bo 50%
+        - icon `sun` 17 dp
       - "Giữ màn hình sáng khi đọc" · `BodyLargeSemiBold` · `Text/Primary`
-      - **Switch/On** `274,663 · 52×32` · nhãn "Giữ màn hình sáng khi đọc", bật, bo 16
+      - **Switch/On** `274,671 · 52×32` · nhãn "Giữ màn hình sáng khi đọc", bật, bo 16
 <!-- /auto -->
 
 <!-- auto:strings 6.2 -->
@@ -221,11 +222,11 @@
 Cùng `ReaderScreen`, `readerBackground = ivory`. Nền màn chuyển `#EFE6D2` → `Reader/Paper`; trang `Reader/Paper` viền trắng 0,7; chữ đoạn và thanh trên `Brown2E2414`, chữ phụ `Brown6E5E46` (đã có ở shared-designsystem mục 1.1, dòng `Reader/Paper`), vạch tiến độ `Brown7A6A52Alpha20` (`rgba(122, 106, 82, 0.2)`, thêm vào `Colors.kt`, quyết định 2).
 
 <!-- auto:layout 6.3 -->
-- "6:30" · `LabelLargeSemiBold` · `#2E2414` (cố định)
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 8.3 Trang bài kinh
     - icon `caret-left` 24 dp
-  - "Kinh A Di Đà" · `HeadlineSmall` · `#2E2414` (cố định) · nội dung từ gói (chữ mẫu)
+  - "Kinh A Di Đà" · `HeadlineSmall` · `Text/Primary` · nội dung từ gói (chữ mẫu)
   - **IconButton** `212,32 · 48×48` · nhãn "Mục lục", bo 24, → 6.5 Mục lục
     - icon `list-bullets` 24 dp
   - **IconButton** `260,32 · 48×48` · nhãn "Cỡ chữ và nền đọc", bo 24, → 6.2 Cài đặt đọc
@@ -257,27 +258,27 @@ Cùng `ReaderScreen`, `readerBackground = ivory`. Nền màn chuyển `#EFE6D2` 
   - tap "Thêm, báo sai chữ" → 6.6 Báo sai chữ
 <!-- /auto -->
 
-Cùng `ReaderScreen`, `readerBackground = dark`, độc lập với giao diện sáng / tối của app. Nền màn `Night/Ground`; trang chuyển `rgba(26, 39, 64, 0.85)` → `rgba(13, 21, 36, 0.9)`, viền `rgba(221, 229, 242, 0.14)`; chữ `Night/Text`, chữ phụ `Night/Text` 0,78 (`NightTextAlpha78`, nguồn bản vẽ `NIGHT_SUB`); nền màn là quầng `Night/Glow` → `Night/Ground` như màn thiền; thanh trạng thái chữ sáng.
+Cùng `ReaderScreen`, `readerBackground = dark`. Bản v2 (19/12/2026): nền màn vẫn là tranh giấy như mọi màn, chỉ trang đọc tối: dọc `#2A2C22` @0,97 → `#1E2018` @0,98, viền 1 dp `#C09423` @0,4, bóng `0 10 28` đen @0,3; chữ kem `#ECE3CB`, phụ `#ECE3CB` @0,68, kẻ `#ECE3CB` @0,16, đánh dấu / tiến độ `#A9C29A` (`design/revamp-v2/tokens.md` mục 4.6); thanh trạng thái chữ tối (nền màn sáng). Bản 14: nền màn quầng đêm `Night/Glow` → `Night/Ground`, chữ `Night/Text`, thanh trạng thái chữ sáng.
 
 <!-- auto:layout 6.4 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 8.3 Trang bài kinh
     - icon `caret-left` 24 dp
-  - "Kinh A Di Đà" · `HeadlineSmall` · `Night/Text` · nội dung từ gói (chữ mẫu)
+  - "Kinh A Di Đà" · `HeadlineSmall` · `Text/Primary` · nội dung từ gói (chữ mẫu)
   - **IconButton** `212,32 · 48×48` · nhãn "Mục lục", bo 24, → 6.5 Mục lục
     - icon `list-bullets` 24 dp
   - **IconButton** `260,32 · 48×48` · nhãn "Cỡ chữ và nền đọc", bo 24, → 6.2 Cài đặt đọc
     - icon `text-aa` 24 dp
   - **IconButton** `308,32 · 48×48` · nhãn "Thêm, báo sai chữ", bo 24, → 6.6 Báo sai chữ
     - icon `dots-three-vertical` 24 dp
-- "PHẦN 5/7 · KINH A DI ĐÀ" · `LabelMediumSemiBold` · `Night/Text` @0.78 · nội dung từ gói (chữ mẫu)
-- "Bát Nhã Tâm Kinh" · `HeadlineLarge` · `Night/Text` · nội dung từ gói (chữ mẫu)
-- "Quán Tự Tại Bồ Tát hành thâm Bát nhã Ba la mật đa thời, chiếu k…" · `ReadingLarge` · `Night/Text` · nội dung từ gói (chữ mẫu)
-- "Xá Lợi Tử, sắc bất dị không, không bất dị sắc, sắc tức thị khôn…" · `ReadingLarge` · `Night/Text` · nội dung từ gói (chữ mẫu)
-- "Xá Lợi Tử, thị chư pháp không tướng, bất sanh bất diệt, bất cấu…" · `ReadingLarge` · `Night/Text` · nội dung từ gói (chữ mẫu)
-- "Thị cố không trung vô sắc, vô thọ tưởng hành thức, vô nhãn nhĩ …" · `ReadingLarge` · `Night/Text` · nội dung từ gói (chữ mẫu)
-- "phần 5/7" · `LabelLarge` · `Night/Text` @0.78
+- "PHẦN 5/7 · KINH A DI ĐÀ" · `LabelMediumSemiBold` · `#ECE3CB` (cố định) @0.68 · nội dung từ gói (chữ mẫu)
+- "Bát Nhã Tâm Kinh" · `HeadlineLarge` · `#ECE3CB` (cố định) · nội dung từ gói (chữ mẫu)
+- "Quán Tự Tại Bồ Tát hành thâm Bát nhã Ba la mật đa thời, chiếu k…" · `ReadingLarge` · `#ECE3CB` (cố định) · nội dung từ gói (chữ mẫu)
+- "Xá Lợi Tử, sắc bất dị không, không bất dị sắc, sắc tức thị khôn…" · `ReadingLarge` · `#ECE3CB` (cố định) · nội dung từ gói (chữ mẫu)
+- "Xá Lợi Tử, thị chư pháp không tướng, bất sanh bất diệt, bất cấu…" · `ReadingLarge` · `#ECE3CB` (cố định) · nội dung từ gói (chữ mẫu)
+- "Thị cố không trung vô sắc, vô thọ tưởng hành thức, vô nhãn nhĩ …" · `ReadingLarge` · `#ECE3CB` (cố định) · nội dung từ gói (chữ mẫu)
+- "phần 5/7" · `LabelLarge` · `#ECE3CB` (cố định) @0.68
 <!-- /auto -->
 
 ## Màn 6.5 Mục lục (`TocSheet`)
@@ -412,12 +413,12 @@ Cùng `ReaderScreen`, `readerBackground = dark`, độc lập với giao diện 
   - **Field/Area** `17,462 · 326×112`
     - "Chỗ sai và chữ đúng" · `LabelLargeSemiBold` · `Text/Muted`
   - "Gửi kèm mã bài KADD-05 và bản nội dung 1.0.3. Không cần tài kho…" · `LabelLarge` · `Text/Muted`
-  - **Button/Primary** `17,634 · 158×54` · bo 18
+  - **Button/Primary** `17,634 · 158×54` · bo 16
     - icon `envelope-simple` 22 dp
     - "Gửi email" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,634 · 158×54` · bo 18
+  - **Button/Secondary** `185,634 · 158×54` · bo 16
     - icon `export` 22 dp
-    - "Biểu mẫu" · `BodyLargeBold` · `Primary/Main`
+    - "Biểu mẫu" · `BodyLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
 <!-- auto:strings 6.6 -->
@@ -466,9 +467,9 @@ Cùng `ReaderScreen`, có vị trí đọc cũ. Thẻ kính xanh ở đầu tran
     - icon `dots-three-vertical` 24 dp
 - icon `bookmark-simple` 22 dp
 - "Lần trước đọc tới phần 5: Bát Nhã Tâm Kinh" · `BodyMediumSemiBold` · `Text/Primary`
-- **Button/Text** `119,164 · 71×48` · → 6.1 Màn đọc
+- **Button/Text** `118,164 · 72×48` · → 6.1 Màn đọc
   - "Đọc từ đầu" · `BodySmallBold` · `Text/Body`
-- **Button/Primary** `204,164 · 112×40` · bo 18, → 6.1 Màn đọc
+- **Button/Primary** `204,164 · 112×40` · bo 16, → 6.1 Màn đọc
   - "Tiếp tục" · `BodyLargeBold` · `Ink/On primary`
 - "PHẦN 5/7 · KINH A DI ĐÀ" · `LabelMediumSemiBold` · `Text/Muted` · nội dung từ gói (chữ mẫu)
 - "Bát Nhã Tâm Kinh" · `HeadlineLarge` · `Text/Primary` · nội dung từ gói (chữ mẫu)

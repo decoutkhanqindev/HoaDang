@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppOptionRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
@@ -52,8 +53,6 @@ import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetDayRender
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetMonthRender
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRenderStyle
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.CountdownTargetUiModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.widget.CountdownTargetValue
@@ -117,9 +116,7 @@ fun WidgetSettingsContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 260.dp, redY = 700.dp, redSize = 150.dp, blueX = (-120).dp, blueY = 860.dp, blueSize = 200.dp),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -327,51 +324,25 @@ private fun textSizeTitle(value: WidgetTextSizeValue): StringResource = when (va
 @Preview(widthDp = 360, heightDp = 1060)
 @Composable
 private fun WidgetSettingsContentPreview() {
-    Theme(isDark = false) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender()), onIntent = {}) }
+    Theme { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender()), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1060)
 @Composable
 private fun WidgetSettingsContentIosPreview() {
-    Theme(isDark = false) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender(), isIos = true), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1060)
-@Composable
-private fun WidgetSettingsContentIosDarkPreview() {
-    Theme(isDark = true) { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender(), isIos = true), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1060)
-@Composable
-private fun WidgetSettingsContentCountdownDarkPreview() {
-    Theme(isDark = true) {
-        WidgetSettingsContent(
-            state = WidgetSettingsState(
-                type = WidgetTypeValue.COUNTDOWN,
-                preview = previewRender(),
-                countdownTargetId = "auto",
-                countdownTargets = listOf(
-                    CountdownTargetUiModel("auto", CountdownTargetValue.AUTO, null),
-                    CountdownTargetUiModel("deceased:1", CountdownTargetValue.DECEASED, "Bà nội"),
-                    CountdownTargetUiModel("moon_day", CountdownTargetValue.MOON_DAY, null),
-                ),
-            ),
-            onIntent = {},
-        )
-    }
+    Theme { WidgetSettingsContent(state = WidgetSettingsState(preview = previewRender(), isIos = true), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1800, fontScale = 2f)
 @Composable
 private fun WidgetSettingsContentLargeFontPreview() {
-    Theme(isDark = false) { WidgetSettingsContent(state = WidgetSettingsState(), onIntent = {}) }
+    Theme { WidgetSettingsContent(state = WidgetSettingsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1060)
 @Composable
 private fun WidgetSettingsContentMonthPreview() {
-    Theme(isDark = false) {
+    Theme {
         WidgetSettingsContent(state = WidgetSettingsState(type = WidgetTypeValue.MONTH, preview = previewRender()), onIntent = {})
     }
 }

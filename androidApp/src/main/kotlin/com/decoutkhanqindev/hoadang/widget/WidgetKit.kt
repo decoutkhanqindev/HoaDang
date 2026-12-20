@@ -19,7 +19,6 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
-import androidx.glance.color.ColorProvider as dayNightColor
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -47,50 +46,41 @@ data class WidgetPalette(
     val tear: ColorProvider,
 ) {
     companion object {
-        const val NUMBER_FONT = "sans-serif-condensed"
         const val TEXT_LIGHT = "light"
         const val TEXT_DARK = "dark"
         const val BACKGROUND_TRANSPARENT = "transparent"
         const val BACKGROUND_GLASS = "glass"
         const val BACKGROUND_DARK = "dark"
+
+        val PAPER = WidgetPalette(
+            text = ColorProvider(R.color.widget_text_primary),
+            muted = ColorProvider(R.color.widget_text_muted),
+            primary = ColorProvider(R.color.widget_primary_deep),
+            primaryMain = ColorProvider(R.color.widget_primary_main),
+            accent = ColorProvider(R.color.widget_accent_red_deep),
+            line = ColorProvider(R.color.widget_divider),
+            tear = ColorProvider(R.color.widget_tear),
+        )
+
+        val LIGHT = WidgetPalette(
+            text = ColorProvider(R.color.widget_light_text),
+            muted = ColorProvider(R.color.widget_light_muted),
+            primary = ColorProvider(R.color.widget_light_primary),
+            primaryMain = ColorProvider(R.color.widget_light_primary_main),
+            accent = ColorProvider(R.color.widget_light_accent),
+            line = ColorProvider(R.color.widget_light_line),
+            tear = ColorProvider(R.color.widget_light_tear),
+        )
     }
 }
 
-fun WidgetRenderStyle.palette(): WidgetPalette = when (resolvedTextColor()) {
-    WidgetPalette.TEXT_LIGHT -> WidgetPalette(
-        text = ColorProvider(R.color.widget_light_text),
-        muted = ColorProvider(R.color.widget_light_muted),
-        primary = ColorProvider(R.color.widget_light_primary),
-        primaryMain = ColorProvider(R.color.widget_light_primary_main),
-        accent = ColorProvider(R.color.widget_light_accent),
-        line = ColorProvider(R.color.widget_light_line),
-        tear = ColorProvider(R.color.widget_light_tear),
-    )
-    WidgetPalette.TEXT_DARK -> WidgetPalette(
-        text = ColorProvider(R.color.widget_dark_text),
-        muted = ColorProvider(R.color.widget_dark_muted),
-        primary = ColorProvider(R.color.widget_dark_primary),
-        primaryMain = ColorProvider(R.color.widget_dark_primary_main),
-        accent = ColorProvider(R.color.widget_dark_accent),
-        line = ColorProvider(R.color.widget_dark_line),
-        tear = ColorProvider(R.color.widget_dark_tear),
-    )
-    else -> WidgetPalette(
-        text = ColorProvider(R.color.widget_text_primary),
-        muted = ColorProvider(R.color.widget_text_muted),
-        primary = ColorProvider(R.color.widget_primary_deep),
-        primaryMain = ColorProvider(R.color.widget_primary_main),
-        accent = ColorProvider(R.color.widget_accent_red_deep),
-        line = ColorProvider(R.color.widget_divider),
-        tear = ColorProvider(R.color.widget_tear),
-    )
-}
-
-private fun WidgetRenderStyle.resolvedTextColor(): String? = when {
-    textColor == WidgetPalette.TEXT_LIGHT || textColor == WidgetPalette.TEXT_DARK -> textColor
-    background == WidgetPalette.BACKGROUND_GLASS -> null
-    background == WidgetPalette.BACKGROUND_DARK || background == WidgetPalette.BACKGROUND_TRANSPARENT -> WidgetPalette.TEXT_LIGHT
-    else -> WidgetPalette.TEXT_DARK
+fun WidgetRenderStyle.palette(): WidgetPalette = when (textColor) {
+    WidgetPalette.TEXT_LIGHT -> WidgetPalette.LIGHT
+    WidgetPalette.TEXT_DARK -> WidgetPalette.PAPER
+    else -> when (background) {
+        WidgetPalette.BACKGROUND_DARK, WidgetPalette.BACKGROUND_TRANSPARENT -> WidgetPalette.LIGHT
+        else -> WidgetPalette.PAPER
+    }
 }
 
 fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {
@@ -98,9 +88,9 @@ fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {
     val tone = { color: Int -> Color(ColorUtils.setAlphaComponent(context.getColor(color), alpha)) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS -> dayNightColor(day = tone(R.color.widget_glass_day), night = tone(R.color.widget_glass_night))
+        WidgetPalette.BACKGROUND_GLASS -> ColorProvider(tone(R.color.widget_glass))
         WidgetPalette.BACKGROUND_DARK -> ColorProvider(tone(R.color.widget_dark_background))
-        else -> ColorProvider(tone(R.color.widget_white))
+        else -> ColorProvider(tone(R.color.widget_paper))
     }
 }
 
@@ -109,10 +99,9 @@ fun WidgetRenderStyle.backgroundArgb(context: Context): Int? {
     val tone = { color: Int -> ColorUtils.setAlphaComponent(context.getColor(color), alpha) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS ->
-            tone(if (context.resources.configuration.isNightModeActive) R.color.widget_glass_night else R.color.widget_glass_day)
+        WidgetPalette.BACKGROUND_GLASS -> tone(R.color.widget_glass)
         WidgetPalette.BACKGROUND_DARK -> tone(R.color.widget_dark_background)
-        else -> tone(R.color.widget_white)
+        else -> tone(R.color.widget_paper)
     }
 }
 
@@ -173,13 +162,14 @@ fun textStyle(color: ColorProvider, size: Float, scale: Float, isBold: Boolean =
     color = color,
     fontSize = scaled(size, scale),
     fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium,
+    fontFamily = FontFamily.Serif,
 )
 
 fun numberStyle(color: ColorProvider, size: Float, scale: Float): TextStyle = TextStyle(
     color = color,
     fontSize = scaled(size, scale),
     fontWeight = FontWeight.Bold,
-    fontFamily = FontFamily(WidgetPalette.NUMBER_FONT),
+    fontFamily = FontFamily.Serif,
 )
 
 private fun scaled(size: Float, scale: Float): TextUnit = (size * scale).sp

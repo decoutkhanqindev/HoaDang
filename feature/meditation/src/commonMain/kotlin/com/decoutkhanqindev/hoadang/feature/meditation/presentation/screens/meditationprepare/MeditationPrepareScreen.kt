@@ -9,7 +9,6 @@ import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
-import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
@@ -25,12 +24,6 @@ fun MeditationPrepareScreen(
     val viewModel = koinViewModel<MeditationPrepareViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val tag = LocalTag.current
-    val systemBarsManager = koinInject<SystemBarsManager>()
-
-    LifecycleResumeEffect(systemBarsManager) {
-        systemBarsManager.setDarkBackground(tag, isDark = true)
-        onPauseOrDispose { systemBarsManager.setDarkBackground(tag, isDark = false) }
-    }
 
     LaunchedWithLifecycleEffect {
         viewModel.effect.collectCatching(

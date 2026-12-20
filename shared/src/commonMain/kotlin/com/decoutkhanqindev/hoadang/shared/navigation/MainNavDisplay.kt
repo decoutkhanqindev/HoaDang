@@ -33,10 +33,10 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBottomBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppBottomBarItem
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_practice
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_rites
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_today
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_calendar
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_practice
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_rites
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_today
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination.CalendarDestination
@@ -123,10 +123,10 @@ fun MainNavDisplay(
         }
         AppBottomBar(
             items = listOf(
-                AppBottomBarItem(label = stringResource(Res.string.main_tab_hom_nay), icon = DesignRes.drawable.ic_hd_today),
-                AppBottomBarItem(label = stringResource(Res.string.main_tab_lich), icon = DesignRes.drawable.ic_hd_calendar),
-                AppBottomBarItem(label = stringResource(Res.string.main_tab_le_viet), icon = DesignRes.drawable.ic_hd_rites),
-                AppBottomBarItem(label = stringResource(Res.string.main_tab_tu_tap), icon = DesignRes.drawable.ic_hd_practice),
+                AppBottomBarItem(label = stringResource(Res.string.main_tab_hom_nay), icon = DesignRes.drawable.hd_today),
+                AppBottomBarItem(label = stringResource(Res.string.main_tab_lich), icon = DesignRes.drawable.hd_calendar),
+                AppBottomBarItem(label = stringResource(Res.string.main_tab_le_viet), icon = DesignRes.drawable.hd_rites),
+                AppBottomBarItem(label = stringResource(Res.string.main_tab_tu_tap), icon = DesignRes.drawable.hd_practice),
             ),
             selectedIndex = selectedTab.barIndex(),
             onSelect = { index ->

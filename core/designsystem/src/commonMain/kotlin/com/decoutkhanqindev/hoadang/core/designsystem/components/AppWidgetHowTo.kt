@@ -75,12 +75,6 @@ private fun AppWidgetHowToPreview() {
     AppPreviewBox { AppWidgetHowToSample() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppWidgetHowToDarkPreview() {
-    AppPreviewBox(isDark = true) { AppWidgetHowToSample() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppWidgetHowToLargeFontPreview() {

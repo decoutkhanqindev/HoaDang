@@ -24,16 +24,21 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.ObserveReadingSt
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReaderSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReadingPositionUseCase
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.ReaderViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.datetime.LocalDate
 
-internal class FakeReaderSettingsRepository(settings: ReaderSettings = ReaderSettings()) : ReaderSettingsRepository {
+internal class FakeReaderSettingsRepository(
+    settings: ReaderSettings = ReaderSettings(),
+    private val loadDelayMillis: Long = 0,
+) : ReaderSettingsRepository {
     val settings = MutableStateFlow(settings)
 
-    override fun observeReaderSettings(): Flow<ReaderSettings> = settings
+    override fun observeReaderSettings(): Flow<ReaderSettings> = settings.onStart { delay(loadDelayMillis) }
 
     override suspend fun saveReaderSettings(settings: ReaderSettings) {
         this.settings.value = settings

@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLinkChip
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
@@ -56,8 +58,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.ReadingProgressUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraChipUiModel
@@ -90,16 +91,7 @@ fun SutrasContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -163,7 +155,7 @@ private fun SectionTitle(text: String) {
             .padding(start = 4.dp, top = 22.dp, end = 4.dp, bottom = 10.dp)
             .semantics { heading() },
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 
@@ -256,11 +248,12 @@ private fun CategoryCard(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        Spacer(
+        Image(
+            painter = painterResource(sutraCategoryIcon(category.iconKey)),
+            contentDescription = null,
             modifier = Modifier
                 .padding(bottom = 14.dp)
-                .size(28.dp)
-                .drawIcon(painterResource(sutraCategoryIcon(category.iconKey))) { c.primaryMain },
+                .size(28.dp),
         )
         BasicText(
             text = category.name,
@@ -339,25 +332,19 @@ private fun previewSutrasState() = SutrasState(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutrasContentPreview() {
-    Theme(isDark = false) { SutrasContent(state = previewSutrasState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun SutrasContentDarkPreview() {
-    Theme(isDark = true) { SutrasContent(state = previewSutrasState(), onIntent = {}) }
+    Theme { SutrasContent(state = previewSutrasState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun SutrasContentLargeFontPreview() {
-    Theme(isDark = false) { SutrasContent(state = previewSutrasState(), onIntent = {}) }
+    Theme { SutrasContent(state = previewSutrasState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutrasContentEmptyPreview() {
-    Theme(isDark = false) {
+    Theme {
         SutrasContent(state = previewSutrasState().copy(inProgress = null, favorites = emptyList()), onIntent = {})
     }
 }
@@ -365,5 +352,5 @@ private fun SutrasContentEmptyPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutrasContentLoadingPreview() {
-    Theme(isDark = false) { SutrasContent(state = SutrasState(), onIntent = {}) }
+    Theme { SutrasContent(state = SutrasState(), onIntent = {}) }
 }

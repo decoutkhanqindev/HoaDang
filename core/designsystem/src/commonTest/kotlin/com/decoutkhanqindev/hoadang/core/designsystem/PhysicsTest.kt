@@ -15,7 +15,10 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class PhysicsTest {
-    private fun strike() = DampedOscillator(stiffness = 1500f, dampingRatio = 0.25f)
+    private fun strike() = DampedOscillator(
+        stiffness = AppMotion.Spring.StrikeStiffness,
+        dampingRatio = AppMotion.Spring.StrikeDampingRatio,
+    )
 
     private fun DampedOscillator.peakAfter(seconds: Float, frame: Float = 1f / 60f): Float {
         var peak = 0f
@@ -136,6 +139,22 @@ class PhysicsTest {
     }
 
     @Test
+    fun `repeated swings in time with the pendulum stay under the limit`() {
+        val bell = Pendulum(AppMotion.Physics.BellLengthDp, AppMotion.Physics.BellDampingRatio)
+
+        var peak = 0f
+        repeat(20) {
+            bell.swing(6f, maxDegrees = 9f)
+            repeat(60) {
+                bell.step(1f / 60f)
+                peak = maxOf(peak, abs(bell.angleDegrees))
+            }
+        }
+
+        assertTrue(peak in 7f..9.2f, "swung $peak degrees")
+    }
+
+    @Test
     fun `pivot pushed right swings the pendulum left`() {
         val tassel = Pendulum(AppMotion.Physics.TasselLengthDp, AppMotion.Physics.TasselDampingRatio)
 
@@ -143,6 +162,35 @@ class PhysicsTest {
 
         assertTrue(tassel.angleDegrees < 0f)
         assertFalse(tassel.isAtRest)
+    }
+
+    @Test
+    fun `a chain let go after a drag goes straight on to the new target`() {
+        val chain = SpringChain(count = 10)
+        chain.displace(30f)
+        chain.moveTo(36f)
+
+        var previous = chain.offset(0)
+        repeat(8) {
+            chain.step(1f / 60f)
+            assertTrue(chain.offset(0) >= previous)
+            previous = chain.offset(0)
+        }
+        repeat(60) { chain.step(1f / 60f) }
+
+        assertTrue(chain.isAtRest)
+        for (index in 0 until 10) assertEquals(36f, chain.offset(index))
+    }
+
+    @Test
+    fun `a chain let go without a new target returns to where it was`() {
+        val chain = SpringChain(count = 10)
+        chain.displace(12f)
+
+        repeat(60) { chain.step(1f / 60f) }
+
+        assertTrue(chain.isAtRest)
+        for (index in 0 until 10) assertEquals(0f, chain.offset(index))
     }
 
     @Test

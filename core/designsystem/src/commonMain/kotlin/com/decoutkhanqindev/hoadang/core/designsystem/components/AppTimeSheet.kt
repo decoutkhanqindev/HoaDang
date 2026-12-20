@@ -71,12 +71,6 @@ private fun AppTimeSheetPreview() {
     AppSheetPreviewBox { AppTimeSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 420)
-@Composable
-private fun AppTimeSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppTimeSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 620, fontScale = 2f)
 @Composable
 private fun AppTimeSheetLargeFontPreview() {

@@ -37,6 +37,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppInputSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
@@ -53,7 +54,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
@@ -72,8 +73,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.domain.usecase.occasion.AddCustomOfferingUseCase
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.OfferingItemUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.PrayerLinkUiModel
@@ -132,16 +131,7 @@ fun FestivalContent(
     val header = state.header
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -449,7 +439,7 @@ private fun PrayerRow(
     AppRow(
         title = prayer.title,
         subtitle = subtitle,
-        icon = DesignRes.drawable.ic_hd_scroll,
+        colorIcon = DesignRes.drawable.hd_scroll,
         hasDivider = hasDivider,
         modifier = Modifier.onClick(shape = RoundedCornerShape20dp, action = onClick),
     ) {
@@ -576,15 +566,7 @@ private fun ErrorCard(onBack: () -> Unit) {
 @Preview(widthDp = 360)
 @Composable
 private fun FestivalContentPreview() {
-    Theme(isDark = false) {
-        FestivalContent(state = previewFestivalState(), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun FestivalContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         FestivalContent(state = previewFestivalState(), onIntent = {})
     }
 }
@@ -592,7 +574,7 @@ private fun FestivalContentDarkPreview() {
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun FestivalContentLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         FestivalContent(state = previewFestivalState(), onIntent = {})
     }
 }
@@ -600,7 +582,7 @@ private fun FestivalContentLargeFontPreview() {
 @Preview(widthDp = 360)
 @Composable
 private fun FestivalContentCheckedPreview() {
-    Theme(isDark = false) {
+    Theme {
         FestivalContent(state = previewFestivalState(checkedCount = 2), onIntent = {})
     }
 }

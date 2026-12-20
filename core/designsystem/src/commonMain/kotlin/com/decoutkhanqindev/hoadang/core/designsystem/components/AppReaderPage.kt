@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,47 +21,53 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.shadow.Shadow
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
+import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha35
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue163B78
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1F4E9EAlpha12
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEE
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue86AAEEAlpha14
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C280AAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha30
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C280AAlpha14
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown5C4A1EAlpha12
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CB
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha10
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha16
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CBAlpha68
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha34
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha40
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink1E2018Alpha98
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink2A2C22Alpha97
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF1E2C0Alpha97
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF7Alpha97
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown7A6A52Alpha20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night0D1524Alpha90
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Night1A2740Alpha85
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha14
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha16
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerTopShape22dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha70
 
 @Composable
 fun AppReaderPage(
@@ -76,48 +83,73 @@ fun AppReaderPage(
 ) {
     val c = LocalAppColors.current
     val shape = RoundedCornerTopShape22dp
-    val textColor = when (background) {
-        AppReaderBackground.LIGHT -> c.textPrimary
-        AppReaderBackground.IVORY -> c.readerText
-        AppReaderBackground.DARK -> c.nightText
-    }
-    val subColor = when (background) {
-        AppReaderBackground.LIGHT -> c.textMuted
-        AppReaderBackground.IVORY -> c.readerSub
-        AppReaderBackground.DARK -> NightDDE5F2Alpha78
-    }
-    val trackColor = when (background) {
-        AppReaderBackground.LIGHT -> c.readerTrack
-        AppReaderBackground.IVORY -> Brown7A6A52Alpha20
-        AppReaderBackground.DARK -> NightDDE5F2Alpha16
-    }
-    val fillColor = if (background == AppReaderBackground.LIGHT) c.primaryMain else subColor
+    val textColor by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> c.textPrimary
+            AppReaderBackground.IVORY -> c.readerText
+            AppReaderBackground.DARK -> CreamECE3CB
+        },
+    )
+    val subColor by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> c.textMuted
+            AppReaderBackground.IVORY -> c.readerSub
+            AppReaderBackground.DARK -> CreamECE3CBAlpha68
+        },
+    )
+    val trackColor by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> c.readerTrack
+            AppReaderBackground.IVORY -> Brown7A6A52Alpha20
+            AppReaderBackground.DARK -> CreamECE3CBAlpha16
+        },
+    )
+    val fillColor by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> c.primaryMain
+            AppReaderBackground.IVORY -> c.readerSub
+            AppReaderBackground.DARK -> CreamECE3CBAlpha68
+        },
+    )
     val markText = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryDeep
-        AppReaderBackground.IVORY -> Blue163B78
-        AppReaderBackground.DARK -> NightDDE5F2
+        AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryDeep
+        AppReaderBackground.DARK -> CreamECE3CB
     }
-    val markFill = when (background) {
-        AppReaderBackground.LIGHT -> c.surfaceTint
-        AppReaderBackground.IVORY -> Blue1F4E9EAlpha12
-        AppReaderBackground.DARK -> Blue86AAEEAlpha14
-    }
-    val markLine = when (background) {
-        AppReaderBackground.LIGHT -> c.primaryMain
-        AppReaderBackground.IVORY -> Blue1F4E9E
-        AppReaderBackground.DARK -> Blue86AAEE
-    }
-    val surface = when (background) {
-        AppReaderBackground.LIGHT -> Modifier.appGlass(shape = shape, fill = c.glass80)
-        AppReaderBackground.IVORY -> Modifier
-            .dropShadow(shape, Shadow(radius = 28.dp, color = Brown3C280AAlpha12, offset = DpOffset(0.dp, 10.dp)))
-            .background(c.readerPaper, shape)
-            .border(1.dp, WhiteAlpha70, shape)
-        AppReaderBackground.DARK -> Modifier
-            .dropShadow(shape, Shadow(radius = 28.dp, color = BlackAlpha35, offset = DpOffset(0.dp, 10.dp)))
-            .background(Brush.verticalGradient(0f to Night1A2740Alpha85, 1f to Night0D1524Alpha90), shape)
-            .border(1.dp, NightDDE5F2Alpha14, shape)
-    }
+    val markFill by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> c.surfaceTint
+            AppReaderBackground.IVORY -> c.glassTintPrimaryTop
+            AppReaderBackground.DARK -> CreamECE3CBAlpha10
+        },
+    )
+    val markLine by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT, AppReaderBackground.IVORY -> c.primaryMain
+            AppReaderBackground.DARK -> JadeA9C29A
+        },
+    )
+    val paperTop by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> PaperFFFDF7Alpha97
+            AppReaderBackground.IVORY -> PaperF1E2C0Alpha97
+            AppReaderBackground.DARK -> Ink2A2C22Alpha97
+        },
+    )
+    val paperBottom by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> PaperFFFDF7Alpha97
+            AppReaderBackground.IVORY -> PaperF1E2C0Alpha97
+            AppReaderBackground.DARK -> Ink1E2018Alpha98
+        },
+    )
+    val shadowColor by animateReaderColor(
+        when (background) {
+            AppReaderBackground.LIGHT -> Brown5C4A1EAlpha12
+            AppReaderBackground.IVORY -> Brown3C280AAlpha14
+            AppReaderBackground.DARK -> BlackAlpha30
+        },
+    )
+    val paperBorder = if (background == AppReaderBackground.LIGHT) GoldC09423Alpha34 else GoldC09423Alpha40
     val fontSize = when (fontStep.coerceIn(0, 4)) {
         0 -> 16
         1 -> 18
@@ -138,7 +170,17 @@ fun AppReaderPage(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 10.dp)
-            .then(surface),
+            .dropShadow(shape) {
+                radius = 28.dp.toPx()
+                color = shadowColor
+                offset = Offset(0f, 10.dp.toPx())
+            }
+            .drawWithCache {
+                val outline = shape.createOutline(size, layoutDirection, this)
+                val paper = Brush.verticalGradient(0f to paperTop, 1f to paperBottom)
+                onDrawBehind { drawOutline(outline, paper) }
+            }
+            .border(1.dp, paperBorder, shape),
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -158,8 +200,8 @@ fun AppReaderPage(
                             title = part.title,
                             eyebrowStyle = eyebrowStyle,
                             titleStyle = titleStyle,
-                            textColor = textColor,
-                            subColor = subColor,
+                            textColor = { textColor },
+                            subColor = { subColor },
                         )
                     }
                 }
@@ -172,10 +214,10 @@ fun AppReaderPage(
                         text = paragraph,
                         style = paragraphStyle,
                         modifier = Modifier.padding(bottom = 16.dp),
-                        color = textColor,
+                        color = { textColor },
                         markText = markText,
-                        markFill = markFill,
-                        markLine = markLine,
+                        markFill = { markFill },
+                        markLine = { markLine },
                     )
                 }
             }
@@ -205,11 +247,22 @@ fun AppReaderPage(
                             )
                         },
                 )
-                Text(text = progressLabel, color = subColor, style = LabelLarge)
+                BasicText(text = progressLabel, color = { subColor }, style = LabelLarge)
             }
         }
     }
 }
+
+@Composable
+fun animateReaderColor(target: Color): State<Color> = animateColorAsState(
+    targetValue = target,
+    animationSpec = motionSpec(
+        level = LocalMotionLevel.current,
+        full = tween(300, easing = AppMotion.Easing.Calm),
+        reduced = tween(AppMotion.DurationMillis.Quick),
+    ),
+    label = "ReaderColor",
+)
 
 @Composable
 private fun AppReaderPartTitle(
@@ -217,20 +270,20 @@ private fun AppReaderPartTitle(
     title: String?,
     eyebrowStyle: TextStyle,
     titleStyle: TextStyle,
-    textColor: Color,
-    subColor: Color,
+    textColor: () -> Color,
+    subColor: () -> Color,
 ) {
     Column(modifier = Modifier.padding(bottom = 14.dp)) {
         if (eyebrow != null) {
-            Text(text = eyebrow, color = subColor, style = eyebrowStyle)
+            BasicText(text = eyebrow, color = { subColor() }, style = eyebrowStyle)
         }
         if (title != null) {
-            Text(
+            BasicText(
                 text = title,
                 modifier = Modifier
                     .padding(top = 6.dp)
                     .semantics { heading() },
-                color = textColor,
+                color = { textColor() },
                 style = titleStyle,
             )
         }
@@ -281,12 +334,6 @@ private fun AppReaderPagePreview() {
 @Composable
 private fun AppReaderPageIvoryPreview() {
     AppPreviewBox { AppReaderPageSample(AppReaderBackground.IVORY) }
-}
-
-@Preview(widthDp = 360, heightDp = 640)
-@Composable
-private fun AppReaderPageDarkPreview() {
-    AppPreviewBox(isDark = true) { AppReaderPageSample(AppReaderBackground.DARK) }
 }
 
 @Preview(widthDp = 360, heightDp = 640, fontScale = 2f)

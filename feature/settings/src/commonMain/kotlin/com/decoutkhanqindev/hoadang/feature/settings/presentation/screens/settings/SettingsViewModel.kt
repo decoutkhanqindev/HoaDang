@@ -16,7 +16,6 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.settings.WidgetTypeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsIntent
@@ -42,7 +41,7 @@ class SettingsViewModel(
     init {
         observe(observeDisplaySettingsUseCase()) { settings ->
             updateState {
-                copy(fontLevel = FontLevelValue.of(settings.fontLevel), themeMode = ThemeModeValue.of(settings.themeMode))
+                copy(fontLevel = FontLevelValue.of(settings.fontLevel))
             }
         }
         observe(observeAppShellSettingsUseCase()) { settings ->

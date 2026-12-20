@@ -157,12 +157,6 @@ private fun AppReportTypoSheetPreview() {
     AppSheetPreviewBox { AppReportTypoSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 600)
-@Composable
-private fun AppReportTypoSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppReportTypoSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 1100, fontScale = 2f)
 @Composable
 private fun AppReportTypoSheetLargeFontPreview() {

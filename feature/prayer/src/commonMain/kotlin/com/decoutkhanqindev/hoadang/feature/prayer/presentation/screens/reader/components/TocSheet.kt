@@ -151,12 +151,6 @@ private fun TocSheetPreview() {
     AppSheetPreviewBox { TocSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 560)
-@Composable
-private fun TocSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { TocSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 900, fontScale = 2f)
 @Composable
 private fun TocSheetLargeFontPreview() {

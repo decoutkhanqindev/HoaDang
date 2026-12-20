@@ -119,12 +119,6 @@ private fun AppSegmentedTabsPreview() {
     AppPreviewBox { AppSegmentedTabsSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppSegmentedTabsDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSegmentedTabsSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppSegmentedTabsLargeFontPreview() {

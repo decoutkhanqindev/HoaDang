@@ -158,7 +158,7 @@ data class MalaPhraseState(
 
 | Intent | Xử lý | State / Effect |
 |---|---|---|
-| `Bead.Count(atMillis)` (một chạm hoặc một lần vuốt qua ngưỡng) | Bỏ qua khi `isPaused`; bỏ khi chống chạm nhầm bật và cách lần trước < 300 ms; hạt cuối vòng thì tròn chuỗi; đang `isRoundComplete` thì sang vòng mới, hạt 1; ghi `PracticePrefs` ngay | `bead`, `round`, `isRoundComplete`, `todayBeads`; Effect `BeadFeedback(isRoundEnd)` |
+| `Bead.Count(isSwipe)` (một chạm hoặc một lần vuốt qua ngưỡng) | Bỏ qua khi `isPaused`; bỏ khi chống chạm nhầm bật và cách lần trước < 300 ms; hạt cuối vòng thì tròn chuỗi; đang `isRoundComplete` thì sang vòng mới, hạt 1; ghi `PracticePrefs` ngay | `bead`, `round`, `isRoundComplete`, `todayBeads`; Effect `BeadFeedback(isRoundEnd)` |
 | `Session.Pause` | Ghi buổi (số hạt, phút) | `isPaused = true`; tắt giữ màn hình |
 | `Session.Resume` | | `isPaused = false` |
 | `Session.EndSession` | Ghi buổi; `isMalaInProgress = false` | Effect `NavigateToPractice` |
@@ -172,7 +172,7 @@ data class MalaPhraseState(
 | `NavigateBack` | Như `Pause` rồi về | Effect `NavigateBack` |
 
 - Content xử lý cử chỉ: chạm (một ngón), vuốt trái (ngưỡng 24 dp hoặc 40% nấc, lò xo về khi chưa tới; motion-spec mục 7), cử chỉ vừa chạm vừa vuốt chỉ gửi một `Bead.Count`, chạm hai ngón không gửi.
-- `BeadFeedback` → Screen: rung `TICK` (hoặc `CONFIRM` khi tròn chuỗi) nếu bật; tiếng hạt gỗ nếu bật; chuông nhỏ khi tròn chuỗi nếu bật.
+- `PlayBeadFeedback(isRoundEnd, isSwipe)` → Screen: rung `TICK` khi chạm, `THRESHOLD` khi vuốt (hoặc `CONFIRM` khi tròn chuỗi) nếu bật; tiếng hạt gỗ nếu bật; chuông nhỏ khi tròn chuỗi nếu bật.
 - Thời gian đang lần đo bằng `TimeSource.Monotonic` khi không tạm dừng; `sessionMinutes`, `todayMinutes` cập nhật mỗi phút.
 - Giữ màn hình sáng khi ở 7.7, không tạm dừng, `isKeepScreenOn` (`ScreenAwakeManager.setKeepAwake("mala", …)`).
 
@@ -235,7 +235,7 @@ Rủi ro: độ trễ âm thanh trên máy Android tầm thấp (spike tech-desi
 | F09-4 | `Unit` (ViewModel) | Gõ tới 108 với mục tiêu 108; gõ thêm 5; đổi mục tiêu thành 54 | `GoalReached` một lần; đếm 113; không báo lại |
 | F09-5 | `Unit` (ViewModel) | `RequestReset` khi 8 lần; khi 54 lần | Đặt lại luôn; hỏi trước |
 | F09-6 | `Unit` (ViewModel) | Tự gõ 60 nhịp mỗi phút trong 5 giây; đổi sang 120 ở giây thứ 3; `AppBackgrounded` | 5 `AutoBeat` (rồi nhịp nhanh hơn từ nhịp sau); dừng |
-| F09-7 | `Unit` (ViewModel chuỗi hạt) | 108 lần `Count` cách 400 ms; thêm 1 lần; hai lần cách 250 ms khi bật / tắt chống chạm nhầm; `Count` khi tạm dừng | Tròn chuỗi vòng 1, `BeadFeedback(isRoundEnd = true)`; vòng 2 hạt 1; bỏ / đếm lần hai; không đếm |
+| F09-7 | `Unit` (ViewModel chuỗi hạt) | 108 lần `Count` cách 400 ms; thêm 1 lần; hai lần cách 250 ms khi bật / tắt chống chạm nhầm; `Count` khi tạm dừng | Tròn chuỗi vòng 1, `PlayBeadFeedback(isRoundEnd = true)`; vòng 2 hạt 1; bỏ / đếm lần hai; không đếm |
 | F09-8 | `Unit` (ViewModel) | Đổi 108 → 54 khi đang ở hạt 42 | Hỏi; đồng ý thì hạt 0 vòng 1, `todayBeads` giữ |
 | F09-9 | `Unit` (ViewModel) | Sau mỗi hạt; mở lại khi `isMalaInProgress` | `PracticePrefs` có hạt mới; vào thẳng `isPaused` |
 | F09-10 | `Unit` (ViewModel, `TimeSource` giả) | Lần 5 phút, tạm dừng 3 phút, lần 2 phút | `sessionMinutes` 7 |

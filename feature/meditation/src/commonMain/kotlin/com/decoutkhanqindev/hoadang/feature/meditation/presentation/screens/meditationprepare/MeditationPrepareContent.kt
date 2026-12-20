@@ -21,7 +21,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -32,22 +31,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlueC9D8F0Alpha14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.DarkAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number100
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8D2Alpha42
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha28
-import com.decoutkhanqindev.hoadang.core.ui.NightBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationprepare.state.MeditationPrepareIntent
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationprepare.state.MeditationPrepareState
 import com.decoutkhanqindev.hoadang.feature.meditation.resources.Res
@@ -66,59 +63,58 @@ fun MeditationPrepareContent(
     onIntent: (MeditationPrepareIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    CompositionLocalProvider(LocalAppColors provides DarkAppColors) {
-        val c = LocalAppColors.current
+    val c = LocalAppColors.current
 
-        Box(modifier = modifier.fillMaxSize()) {
-            NightBackdrop()
-            Column(
+    Box(modifier = modifier.fillMaxSize()) {
+        AppPaperBackdrop(veil = PaperF3E8D2Alpha42)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.systemBars)
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .windowInsetsPadding(WindowInsets.systemBars)
-                    .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                    .fillMaxWidth()
+                    .padding(start = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    AppIconButton(
-                        icon = DesignRes.drawable.ic_x,
-                        contentDescription = stringResource(Res.string.meditation_cancel),
-                        onClick = { onIntent(MeditationPrepareIntent.NavigateBack) },
-                        tint = c.nightText,
-                    )
-                    BasicText(
-                        text = stringResource(Res.string.meditation_prepare_title),
-                        color = { c.nightText },
-                        style = BodyLargeSemiBold,
-                        modifier = Modifier.padding(start = 2.dp),
-                    )
-                }
-                Spacer(modifier = Modifier.height(174.dp))
-                Countdown(secondsLeft = state.secondsLeft)
-                BasicText(
-                    text = stringResource(Res.string.meditation_prepare_posture),
-                    color = { c.nightText },
-                    style = HeadlineMedium.copy(textAlign = TextAlign.Center),
-                    modifier = Modifier.padding(start = 30.dp, top = 50.dp, end = 30.dp),
+                AppIconButton(
+                    icon = DesignRes.drawable.ic_x,
+                    contentDescription = stringResource(Res.string.meditation_cancel),
+                    onClick = { onIntent(MeditationPrepareIntent.NavigateBack) },
+                    tint = c.textPrimary,
                 )
                 BasicText(
-                    text = stringResource(Res.string.meditation_prepare_bell_note),
-                    color = { NightDDE5F2Alpha78 },
-                    style = BodySmall.copy(textAlign = TextAlign.Center),
-                    modifier = Modifier.padding(start = 30.dp, top = 10.dp, end = 30.dp),
-                )
-                Spacer(modifier = Modifier.weight(1f).height(32.dp))
-                AppTextButton(
-                    text = stringResource(Res.string.meditation_skip),
-                    onClick = { onIntent(MeditationPrepareIntent.NavigateToMeditation) },
-                    modifier = Modifier.padding(bottom = 32.dp),
-                    color = c.nightText,
+                    text = stringResource(Res.string.meditation_prepare_title),
+                    color = { c.textPrimary },
+                    style = BodyLargeSemiBold.withHalo(),
+                    modifier = Modifier.padding(start = 2.dp),
                 )
             }
+            Spacer(modifier = Modifier.height(174.dp))
+            Countdown(secondsLeft = state.secondsLeft)
+            BasicText(
+                text = stringResource(Res.string.meditation_prepare_posture),
+                color = { c.textPrimary },
+                style = HeadlineMedium.withHalo().copy(textAlign = TextAlign.Center),
+                modifier = Modifier.padding(start = 16.dp, top = 50.dp, end = 16.dp),
+            )
+            BasicText(
+                text = stringResource(Res.string.meditation_prepare_bell_note),
+                color = { c.textMuted },
+                style = BodySmall.withHalo().copy(textAlign = TextAlign.Center),
+                modifier = Modifier.padding(start = 30.dp, top = 10.dp, end = 30.dp),
+            )
+            Spacer(modifier = Modifier.weight(1f).height(32.dp))
+            AppTextButton(
+                text = stringResource(Res.string.meditation_skip),
+                onClick = { onIntent(MeditationPrepareIntent.NavigateToMeditation) },
+                modifier = Modifier.padding(bottom = 32.dp),
+                color = c.textPrimary,
+                hasHalo = true,
+            )
         }
     }
 }
@@ -133,9 +129,9 @@ private fun Countdown(secondsLeft: Int) {
             .size(200.dp)
             .appGlass(
                 shape = CircleShape,
-                fill = BlueC9D8F0Alpha14,
+                fill = c.glass86,
                 isBlurred = false,
-                borderColor = WhiteAlpha28,
+                isFramed = true,
             )
             .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -146,16 +142,16 @@ private fun Countdown(secondsLeft: Int) {
             animationSpec = if (LocalMotionLevel.current == MotionLevel.FULL) tween(300, easing = AppMotion.Easing.Calm) else snap(),
             label = "PrepareCountdown",
         ) { seconds ->
-            BasicText(text = seconds.toString(), color = { c.nightText }, style = Number100)
+            BasicText(text = seconds.toString(), color = { c.primaryDeep }, style = Number100)
         }
-        BasicText(text = unit, color = { NightDDE5F2Alpha78 }, style = BodySmall)
+        BasicText(text = unit, color = { c.textMuted }, style = BodySmall)
     }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MeditationPrepareContentPreview() {
-    Theme(isDark = false) {
+    Theme {
         MeditationPrepareContent(state = MeditationPrepareState(secondsLeft = 7), onIntent = {})
     }
 }
@@ -163,7 +159,7 @@ private fun MeditationPrepareContentPreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MeditationPrepareContentLargeFontPreview() {
-    Theme(isDark = true) {
+    Theme {
         MeditationPrepareContent(state = MeditationPrepareState(secondsLeft = 7), onIntent = {})
     }
 }

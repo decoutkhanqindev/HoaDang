@@ -155,12 +155,6 @@ private fun AppTextFieldPreview() {
     AppPreviewBox { AppTextFieldSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppTextFieldDarkPreview() {
-    AppPreviewBox(isDark = true) { AppTextFieldSamples() }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppTextFieldLargeFontPreview() {

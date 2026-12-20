@@ -34,6 +34,11 @@ class SpringChain(
         isAtRest = false
     }
 
+    fun displace(distance: Float) {
+        for (index in 0 until count) offsets[index] += distance
+        isAtRest = false
+    }
+
     fun step(dtSeconds: Float) {
         if (isAtRest) return
         val h = FixedStepClock.STEP_SECONDS

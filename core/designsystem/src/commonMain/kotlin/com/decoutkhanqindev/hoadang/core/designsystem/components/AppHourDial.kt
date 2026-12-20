@@ -26,26 +26,25 @@ import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hour_dial_description
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hour_dial_description_no_current
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.AntherFFD866
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue1B448C
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue3F6FC4
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Blue9DB9EC
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GlowF6A93B
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GlowF6A93BAlpha00
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha45
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldE6BF49
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldE9C25A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldE9C25AAlpha00
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79Alpha90
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF4C8Alpha35
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade3B6142
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade5E8A60
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Pod9AA645Alpha80
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PodC3CC72
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PodE0C25A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PodEEF0B8
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.StamenEE9A2E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.StamenF4B43C
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha00
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha50
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha70
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha85
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.cos
@@ -61,7 +60,7 @@ fun AppHourDial(
 ) {
     val c = LocalAppColors.current
     val textMeasurer = rememberTextMeasurer()
-    val labelStyle = Number14
+    val labelStyle = LabelLargeBold
     val goodLabels = labels.filterIndexed { index, _ -> index in goodHourIndexes }.joinToString(", ")
     val currentLabel = currentHourIndex?.let { labels.getOrNull(it) }
     val description = if (currentLabel != null) {
@@ -109,7 +108,7 @@ fun AppHourDial(
                 val petalStart = Offset(center, center - r0)
                 val petalEnd = Offset(center, center - r1)
                 val onFill = Brush.linearGradient(
-                    0f to Blue9DB9EC, 0.35f to Blue3F6FC4, 1f to Blue1B448C,
+                    0f to JadeA9C29A, 0.35f to Jade5E8A60, 1f to Jade3B6142,
                     start = petalStart,
                     end = petalEnd,
                 )
@@ -148,7 +147,7 @@ fun AppHourDial(
                     end = Offset(center, center - ri),
                 )
                 val glow = Brush.radialGradient(
-                    0.35f to GlowF6A93B, 1f to GlowF6A93BAlpha00,
+                    0.35f to GoldE9C25A, 1f to GoldE9C25AAlpha00,
                     center = pivot,
                     radius = r0 * 0.95f,
                 )
@@ -196,7 +195,7 @@ fun AppHourDial(
                     textMeasurer.measure(
                         text = label,
                         style = labelStyle.copy(
-                            color = if (index in goodHourIndexes) White else c.dialOffLabel,
+                            color = if (index in goodHourIndexes) c.inkOnPrimary else c.dialOffLabel,
                         ),
                     )
                 }
@@ -208,14 +207,14 @@ fun AppHourDial(
                         rotate(degrees = index * 30f, pivot = pivot) {
                             drawPath(petal, if (isGood) onFill else offFill)
                             clipRect(top = labelBandTop, bottom = labelBandBottom, clipOp = ClipOp.Difference) {
-                                drawPath(veins, if (isGood) WhiteAlpha35 else c.dialOffVein, style = veinStroke)
+                                drawPath(veins, if (isGood) GoldFFF4C8Alpha35 else c.dialOffVein, style = veinStroke)
                                 drawLine(ribFill, ribStart, ribEnd, strokeWidth = ribWidth, cap = StrokeCap.Round)
                             }
                             drawPath(
                                 path = petal,
                                 color = when {
                                     isCurrent -> c.accentRed
-                                    isGood -> WhiteAlpha70
+                                    isGood -> GoldF6DD79Alpha90
                                     else -> c.dialOffEdge
                                 },
                                 style = if (isCurrent) currentStroke else edgeStroke,
@@ -225,13 +224,13 @@ fun AppHourDial(
                     repeat(12) { index ->
                         rotate(degrees = index * 30f + 15f, pivot = pivot) {
                             drawPath(innerPetal, innerFill)
-                            drawPath(innerPetal, WhiteAlpha85, style = fineStroke)
+                            drawPath(innerPetal, GoldC09423Alpha45, style = fineStroke)
                         }
                     }
                     drawCircle(glow, radius = r0 * 0.95f, center = pivot)
-                    drawPath(oddStamens, StamenEE9A2E, style = stamenStroke)
-                    drawPath(evenStamens, StamenF4B43C, style = stamenStroke)
-                    drawPath(anthers, AntherFFD866)
+                    drawPath(oddStamens, GoldC09423, style = stamenStroke)
+                    drawPath(evenStamens, GoldE6BF49, style = stamenStroke)
+                    drawPath(anthers, GoldF6DD79)
                     drawCircle(podFill, radius = podRadius, center = pivot)
                     drawCircle(PodE0C25A, radius = podRadius, center = pivot, style = fineStroke)
                     drawPath(seeds, Pod9AA645Alpha80)
@@ -269,12 +268,6 @@ private fun AppHourDialSamples() {
 @Composable
 private fun AppHourDialPreview() {
     AppPreviewBox { AppHourDialSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppHourDialDarkPreview() {
-    AppPreviewBox(isDark = true) { AppHourDialSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

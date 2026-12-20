@@ -27,6 +27,7 @@ import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateWheel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
@@ -45,8 +46,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MonthGridUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.dateconverter.ConvertDirectionValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.dateconverter.ConvertErrorUiModel
@@ -95,9 +94,7 @@ fun DateConverterContent(
     val isSolar = state.direction == ConvertDirectionValue.SOLAR_TO_LUNAR
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(redX = 238.dp, redY = 612.dp, redSize = 190.dp, blueX = (-130).dp, blueY = 300.dp, blueSize = 240.dp),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -376,7 +373,7 @@ private fun ErrorCard(
 @Preview(widthDp = 360, heightDp = 860)
 @Composable
 private fun DateConverterSolarPreview() {
-    Theme(isDark = false) {
+    Theme {
         DateConverterContent(state = DateConverterPreviewData.solar(), onIntent = {})
     }
 }
@@ -384,7 +381,7 @@ private fun DateConverterSolarPreview() {
 @Preview(widthDp = 360, heightDp = 860)
 @Composable
 private fun DateConverterLunarPreview() {
-    Theme(isDark = false) {
+    Theme {
         DateConverterContent(state = DateConverterPreviewData.lunar(), onIntent = {})
     }
 }
@@ -392,7 +389,7 @@ private fun DateConverterLunarPreview() {
 @Preview(widthDp = 360, heightDp = 860)
 @Composable
 private fun DateConverterErrorPreview() {
-    Theme(isDark = false) {
+    Theme {
         DateConverterContent(state = DateConverterPreviewData.error(), onIntent = {})
     }
 }
@@ -400,7 +397,7 @@ private fun DateConverterErrorPreview() {
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun DateConverterLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         DateConverterContent(state = DateConverterPreviewData.solar(), onIntent = {})
     }
 }

@@ -40,6 +40,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLunarDateSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRejectHapticEffect
@@ -72,8 +73,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.AnniversaryKindValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.RelationValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.labelRes
@@ -180,16 +179,7 @@ fun DeceasedFormContent(
     AppRejectHapticEffect(hasError = hasError)
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 520.dp,
-                redSize = 190.dp,
-                blueX = (-110).dp,
-                blueY = 220.dp,
-                blueSize = 190.dp,
-            ),
-        )
+        AppPaperBackdrop()
         if (!state.isLoading) {
             Column(
                 modifier = Modifier
@@ -381,6 +371,7 @@ private fun PortraitSheet(
                     title = stringResource(Res.string.deceased_form_photo_remove),
                     subtitle = stringResource(Res.string.deceased_form_photo_remove_note),
                     icon = DesignRes.drawable.ic_trash,
+                    iconTint = c.accentRedDeep,
                     titleColor = c.accentRedDeep,
                     hasDivider = false,
                     onClick = { onIntent(DeceasedFormIntent.Photo.RemovePhoto) },
@@ -398,6 +389,7 @@ private fun PortraitSheetRow(
     titleColor: Color,
     onClick: () -> Unit,
     hasDivider: Boolean = true,
+    iconTint: Color? = null,
 ) {
     val c = LocalAppColors.current
 
@@ -405,6 +397,7 @@ private fun PortraitSheetRow(
         title = title,
         subtitle = subtitle,
         icon = icon,
+        iconTint = iconTint,
         titleColor = titleColor,
         hasDivider = hasDivider,
         modifier = Modifier
@@ -598,35 +591,29 @@ private fun fieldErrorText(error: FieldErrorValue, required: StringResource): St
 @Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun DeceasedFormEmptyPreview() {
-    Theme(isDark = false) { DeceasedFormContent(state = DeceasedFormState(), onIntent = {}) }
+    Theme { DeceasedFormContent(state = DeceasedFormState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun DeceasedFormFilledPreview() {
-    Theme(isDark = false) { DeceasedFormContent(state = DeceasedFormPreviewData.filled(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1000)
-@Composable
-private fun DeceasedFormDarkPreview() {
-    Theme(isDark = true) { DeceasedFormContent(state = DeceasedFormPreviewData.filled(), onIntent = {}) }
+    Theme { DeceasedFormContent(state = DeceasedFormPreviewData.filled(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun DeceasedFormErrorsPreview() {
-    Theme(isDark = false) { DeceasedFormContent(state = DeceasedFormPreviewData.errors(), onIntent = {}) }
+    Theme { DeceasedFormContent(state = DeceasedFormPreviewData.errors(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun DeceasedFormDatePickerPreview() {
-    Theme(isDark = false) { DeceasedFormContent(state = DeceasedFormPreviewData.picker(), onIntent = {}) }
+    Theme { DeceasedFormContent(state = DeceasedFormPreviewData.picker(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1000, fontScale = 2f)
 @Composable
 private fun DeceasedFormLargeFontPreview() {
-    Theme(isDark = false) { DeceasedFormContent(state = DeceasedFormPreviewData.filled(), onIntent = {}) }
+    Theme { DeceasedFormContent(state = DeceasedFormPreviewData.filled(), onIntent = {}) }
 }

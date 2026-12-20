@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchField
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchResultRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.highlightMatches
@@ -54,7 +55,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_back
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
@@ -64,8 +65,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerSearchResultUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.state.PrayerSearchIntent
@@ -100,16 +100,7 @@ fun PrayerSearchContent(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -171,7 +162,7 @@ private fun Results(
 ) {
     val c = LocalAppColors.current
     val match = searchMatchStyle(c)
-    val scroll = painterResource(DesignRes.drawable.ic_hd_scroll)
+    val scroll = painterResource(DesignRes.drawable.hd_scroll)
     val caret = painterResource(DesignRes.drawable.ic_caret_right)
 
     Column(modifier = modifier) {
@@ -248,7 +239,7 @@ private fun CategoryChips(
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (categories.isNotEmpty()) {
-            BasicText(text = stringResource(Res.string.prayers_by_category), color = { c.textPrimary }, style = TitleLarge)
+            BasicText(text = stringResource(Res.string.prayers_by_category), color = { c.textPrimary }, style = TitleLarge.withHalo())
         }
         ChipFlow(categories = categories, onClick = onClick, isCentered = false)
     }
@@ -323,25 +314,19 @@ private fun previewResultsState() = PrayerSearchState(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PrayerSearchContentPreview() {
-    Theme(isDark = false) { PrayerSearchContent(state = previewResultsState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun PrayerSearchContentDarkPreview() {
-    Theme(isDark = true) { PrayerSearchContent(state = previewResultsState(), onIntent = {}) }
+    Theme { PrayerSearchContent(state = previewResultsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun PrayerSearchContentLargeFontPreview() {
-    Theme(isDark = false) { PrayerSearchContent(state = previewResultsState(), onIntent = {}) }
+    Theme { PrayerSearchContent(state = previewResultsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PrayerSearchContentEmptyPreview() {
-    Theme(isDark = false) {
+    Theme {
         PrayerSearchContent(
             state = PrayerSearchState(query = "xyz", hasSearched = true, categories = previewCategories()),
             onIntent = {},
@@ -352,5 +337,5 @@ private fun PrayerSearchContentEmptyPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PrayerSearchContentBlankPreview() {
-    Theme(isDark = false) { PrayerSearchContent(state = PrayerSearchState(categories = previewCategories()), onIntent = {}) }
+    Theme { PrayerSearchContent(state = PrayerSearchState(categories = previewCategories()), onIntent = {}) }
 }

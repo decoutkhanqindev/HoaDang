@@ -1,7 +1,5 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.portraitcrop
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +29,6 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathFillType
@@ -47,19 +44,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRoundButtonFace
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink0E1217Alpha95
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.NightDDE5F2Alpha78
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamF3EBD8
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamF3EBD8Alpha75
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Scrim080C16Alpha66
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
@@ -84,7 +83,6 @@ import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_use
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_zoom_in
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.portrait_crop_zoom_out
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 
@@ -94,7 +92,6 @@ fun PortraitCropContent(
     onIntent: (PortraitCropIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val c = LocalAppColors.current
     val image = state.image
     var turns by rememberSaveable { mutableIntStateOf(0) }
     var scale by rememberSaveable { mutableFloatStateOf(1f) }
@@ -116,100 +113,102 @@ fun PortraitCropContent(
         onIntent(PortraitCropIntent.ConfirmCrop(CoverCrop.of(bitmap.width.toFloat(), bitmap.height.toFloat(), 1f, turns, scale, offsetX, offsetY)))
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(c.nightGround)
-            .windowInsetsPadding(WindowInsets.statusBars)
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(bottom = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
+    Box(modifier = modifier.fillMaxSize()) {
+        AppPaperBackdrop(veil = Ink0E1217Alpha95)
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-                .padding(horizontal = 4.dp),
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .padding(bottom = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            AppTextButton(
-                text = stringResource(Res.string.portrait_crop_cancel),
-                onClick = { onIntent(PortraitCropIntent.NavigateBack) },
-                modifier = Modifier.align(Alignment.CenterStart),
-                color = c.nightText,
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .padding(horizontal = 4.dp),
+            ) {
+                AppTextButton(
+                    text = stringResource(Res.string.portrait_crop_cancel),
+                    onClick = { onIntent(PortraitCropIntent.NavigateBack) },
+                    modifier = Modifier.align(Alignment.CenterStart),
+                    color = CreamF3EBD8,
+                )
+                BasicText(
+                    text = stringResource(Res.string.portrait_crop_title),
+                    modifier = Modifier.align(Alignment.Center),
+                    color = { CreamF3EBD8 },
+                    style = TitleLarge,
+                )
+                AppTextButton(
+                    text = stringResource(Res.string.portrait_crop_done),
+                    onClick = ::confirm,
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                    color = GoldF6DD79,
+                    isEnabled = canConfirm,
+                )
+            }
+            if (image != null) {
+                CropArea(
+                    image = image,
+                    turns = { turns },
+                    scale = { scale },
+                    offsetX = { offsetX },
+                    offsetY = { offsetY },
+                    onTransform = { zoom, panX, panY -> update(turns, scale * zoom, offsetX + panX, offsetY + panY) },
+                    modifier = Modifier
+                        .padding(start = 20.dp, top = 20.dp, end = 20.dp)
+                        .fillMaxWidth()
+                        .aspectRatio(0.8f),
+                )
+            } else {
+                Spacer(
+                    modifier = Modifier
+                        .padding(start = 20.dp, top = 20.dp, end = 20.dp)
+                        .fillMaxWidth()
+                        .aspectRatio(0.8f),
+                )
+            }
+            BasicText(
+                text = stringResource(Res.string.portrait_crop_hint),
+                modifier = Modifier.padding(start = 24.dp, top = 20.dp, end = 24.dp),
+                color = { CreamF3EBD8 },
+                style = BodyMedium.merge(textAlign = TextAlign.Center),
+            )
+            Row(
+                modifier = Modifier.padding(top = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(36.dp),
+            ) {
+                RoundButton(
+                    icon = DesignRes.drawable.ic_arrow_counter_clockwise,
+                    label = stringResource(Res.string.portrait_crop_rotate),
+                    onClick = { update(turns + 3, scale, 0f, 0f) },
+                )
+                RoundButton(
+                    icon = DesignRes.drawable.ic_arrow_clockwise,
+                    label = stringResource(Res.string.portrait_crop_reset),
+                    onClick = { update(0, 1f, 0f, 0f) },
+                )
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            AppPrimaryButton(
+                text = stringResource(Res.string.portrait_crop_use),
+                onClick = ::confirm,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .fillMaxWidth(),
+                icon = DesignRes.drawable.ic_check,
+                isEnabled = image != null,
+                isLoading = state.isSaving,
             )
             BasicText(
-                text = stringResource(Res.string.portrait_crop_title),
-                modifier = Modifier.align(Alignment.Center),
-                color = { c.nightText },
-                style = TitleLarge,
-            )
-            AppTextButton(
-                text = stringResource(Res.string.portrait_crop_done),
-                onClick = ::confirm,
-                modifier = Modifier.align(Alignment.CenterEnd),
-                color = c.primaryLight,
-                isEnabled = canConfirm,
+                text = stringResource(Res.string.portrait_crop_note),
+                modifier = Modifier.padding(start = 24.dp, top = 10.dp, end = 24.dp),
+                color = { CreamF3EBD8Alpha75 },
+                style = LabelLarge.merge(textAlign = TextAlign.Center),
             )
         }
-        if (image != null) {
-            CropArea(
-                image = image,
-                turns = { turns },
-                scale = { scale },
-                offsetX = { offsetX },
-                offsetY = { offsetY },
-                onTransform = { zoom, panX, panY -> update(turns, scale * zoom, offsetX + panX, offsetY + panY) },
-                modifier = Modifier
-                    .padding(start = 20.dp, top = 20.dp, end = 20.dp)
-                    .fillMaxWidth()
-                    .aspectRatio(0.8f),
-            )
-        } else {
-            Spacer(
-                modifier = Modifier
-                    .padding(start = 20.dp, top = 20.dp, end = 20.dp)
-                    .fillMaxWidth()
-                    .aspectRatio(0.8f),
-            )
-        }
-        BasicText(
-            text = stringResource(Res.string.portrait_crop_hint),
-            modifier = Modifier.padding(start = 24.dp, top = 20.dp, end = 24.dp),
-            color = { c.nightText },
-            style = BodyMedium.merge(textAlign = TextAlign.Center),
-        )
-        Row(
-            modifier = Modifier.padding(top = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(36.dp),
-        ) {
-            RoundButton(
-                icon = DesignRes.drawable.ic_arrow_counter_clockwise,
-                label = stringResource(Res.string.portrait_crop_rotate),
-                onClick = { update(turns + 3, scale, 0f, 0f) },
-            )
-            RoundButton(
-                icon = DesignRes.drawable.ic_arrow_clockwise,
-                label = stringResource(Res.string.portrait_crop_reset),
-                onClick = { update(0, 1f, 0f, 0f) },
-            )
-        }
-        Spacer(modifier = Modifier.weight(1f))
-        AppPrimaryButton(
-            text = stringResource(Res.string.portrait_crop_use),
-            onClick = ::confirm,
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth(),
-            icon = DesignRes.drawable.ic_check,
-            isEnabled = image != null,
-            isLoading = state.isSaving,
-        )
-        BasicText(
-            text = stringResource(Res.string.portrait_crop_note),
-            modifier = Modifier.padding(start = 24.dp, top = 10.dp, end = 24.dp),
-            color = { NightDDE5F2Alpha78 },
-            style = LabelLarge.merge(textAlign = TextAlign.Center),
-        )
     }
 }
 
@@ -301,29 +300,15 @@ private fun RoundButton(
     label: String,
     onClick: () -> Unit,
 ) {
-    val c = LocalAppColors.current
-
     Column(
         modifier = Modifier.onClick(action = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .appGlass(RoundedCornerShape26dp, fill = c.nightGlow, isBlurred = false),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(icon),
-                contentDescription = null,
-                modifier = Modifier.size(22.dp),
-                colorFilter = ColorFilter.tint(c.nightText),
-            )
-        }
+        AppRoundButtonFace(icon = icon, size = 52.dp)
         BasicText(
             text = label,
             modifier = Modifier.padding(top = 6.dp),
-            color = { c.nightText },
+            color = { CreamF3EBD8 },
             style = LabelLargeSemiBold,
         )
     }
@@ -332,5 +317,5 @@ private fun RoundButton(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun PortraitCropLoadingPreview() {
-    Theme(isDark = false) { PortraitCropContent(state = PortraitCropState(), onIntent = {}) }
+    Theme { PortraitCropContent(state = PortraitCropState(), onIntent = {}) }
 }

@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -79,8 +80,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalScreenAnimatedScope
 import com.decoutkhanqindev.hoadang.core.ui.LocalSharedTransitionScope
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.core.ui.appSharedBounds
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.CurrentHourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.DayDetailHeaderUiModel
@@ -142,17 +141,7 @@ fun DayDetailContent(
     val leaf = state.leaf
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 292.dp,
-                redY = 690.dp,
-                redSize = 200.dp,
-                blueX = (-140).dp,
-                blueY = 1010.dp,
-                blueSize = 250.dp,
-            ),
-            scrollY = { scrollState.value },
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -658,12 +647,6 @@ private fun previewState(isToday: Boolean = true, isFull: Boolean = true): DayDe
 @Composable
 private fun DayDetailContentPreview() {
     Theme { DayDetailContent(state = previewState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1540)
-@Composable
-private fun DayDetailContentDarkPreview() {
-    Theme(isDark = true) { DayDetailContent(state = previewState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 2600, fontScale = 2f)

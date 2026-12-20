@@ -15,13 +15,12 @@ internal class DisplaySettingsRepositoryImpl(
         combine(dataStoreManager.display.filterNotNull(), dataStoreManager.appShell.filterNotNull()) { display, appShell ->
             DisplaySettings(
                 fontLevel = display.fontLevel,
-                themeMode = display.themeMode,
                 interest = appShell.interest,
             )
         }.distinctUntilChanged()
 
     override suspend fun saveDisplaySettings(settings: DisplaySettings) {
-        dataStoreManager.updateDisplay { it.copy(fontLevel = settings.fontLevel, themeMode = settings.themeMode) }.join()
+        dataStoreManager.updateDisplay { it.copy(fontLevel = settings.fontLevel) }.join()
         dataStoreManager.updateAppShell { it.copy(interest = settings.interest) }.join()
     }
 }

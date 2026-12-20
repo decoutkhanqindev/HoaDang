@@ -20,7 +20,6 @@ import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.InterestValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ReaderBackgroundValue
-import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.ThemeModeValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings.state.DisplaySettingsState
@@ -64,7 +63,6 @@ class DisplaySettingsViewModel(
 
     override fun onIntent(intent: DisplaySettingsIntent) = when (intent) {
         is DisplaySettingsIntent.SelectFontLevel -> saveSettings { copy(fontLevel = intent.level.key) }
-        is DisplaySettingsIntent.SelectThemeMode -> saveSettings { copy(themeMode = intent.mode.key) }
         is DisplaySettingsIntent.SelectInterest -> saveSettings { copy(interest = intent.interest.key) }
         is DisplaySettingsIntent.SelectReaderBackground -> selectReaderBackground(intent.background)
         DisplaySettingsIntent.NavigateBack -> sendEffect(DisplaySettingsEffect.NavigateBack)
@@ -75,7 +73,6 @@ class DisplaySettingsViewModel(
         updateState {
             copy(
                 fontLevel = FontLevelValue.of(settings.fontLevel),
-                themeMode = ThemeModeValue.of(settings.themeMode),
                 interest = InterestValue.of(settings.interest),
             )
         }

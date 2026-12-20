@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -44,7 +43,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
-import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.topDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
@@ -66,6 +64,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.weekday_short_tu
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.weekday_short_wednesday
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
@@ -73,7 +72,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number14
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number23
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
@@ -153,7 +151,7 @@ fun AppMonthGrid(
                     color = if (index == 6) c.accentRed else c.textMuted,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
-                    style = Number14,
+                    style = LabelLargeBold,
                 )
             }
         }
@@ -398,12 +396,6 @@ private fun AppMonthGridSamples() {
 @Composable
 private fun AppMonthGridPreview() {
     AppPreviewBox { AppMonthGridSamples() }
-}
-
-@Preview(widthDp = 360, heightDp = 900)
-@Composable
-private fun AppMonthGridDarkPreview() {
-    AppPreviewBox(isDark = true) { AppMonthGridSamples() }
 }
 
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)

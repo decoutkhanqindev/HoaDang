@@ -148,12 +148,6 @@ private fun AppMemorialCardPreview() {
     AppPreviewBox { AppMemorialCardSamples() }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppMemorialCardDarkPreview() {
-    AppPreviewBox(isDark = true) { AppMemorialCardSamples() }
-}
-
 @Preview(widthDp = 360, heightDp = 1000, fontScale = 2f)
 @Composable
 private fun AppMemorialCardLargeFontPreview() {

@@ -22,7 +22,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.step_indicator_l
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape3dp
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.WhiteAlpha70
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFCF8EEAlpha85
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha40
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -50,8 +52,8 @@ fun AppStepIndicator(
                                 Modifier.background(c.primaryMain)
                             } else {
                                 Modifier
-                                    .background(WhiteAlpha70)
-                                    .border(1.dp, c.handle, RoundedCornerShape3dp)
+                                    .background(PaperFCF8EEAlpha85)
+                                    .border(1.dp, GoldC09423Alpha40, RoundedCornerShape3dp)
                             },
                         ),
                 )
@@ -60,7 +62,7 @@ fun AppStepIndicator(
         Text(
             text = stringResource(Res.string.step_indicator_label, current, total),
             color = c.textMuted,
-            style = LabelLargeSemiBold,
+            style = LabelLargeSemiBold.withHalo(),
         )
     }
 }
@@ -69,12 +71,6 @@ fun AppStepIndicator(
 @Composable
 private fun AppStepIndicatorPreview() {
     AppPreviewBox { AppStepIndicator(current = 2, total = 4) }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppStepIndicatorDarkPreview() {
-    AppPreviewBox(isDark = true) { AppStepIndicator(current = 2, total = 4) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

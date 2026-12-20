@@ -43,45 +43,47 @@
 - "Đang làm dở" · `TitleLarge` · `Text/Primary`
 - **Group** `16,127 · 328×146` · bo 20
   - **Row** `33,130 · 294×80` · nhãn "Chuỗi hạt", → 7.9 Chuỗi hạt · tạm dừng
+    - icon `hd-mala` 32 dp
     - "Chuỗi hạt" · `BodyLargeSemiBold` · `Text/Primary`
     - "Hạt 42/108 · vòng 2 · đang tạm dừng" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
   - **Row** `33,210 · 294×60` · nhãn "Kinh A Di Đà", → 6.7 Màn đọc · tiếp tục
-    - icon `hd-sutra` 24 dp
+    - icon `hd-sutra` 32 dp
     - "Kinh A Di Đà" · `BodyLargeSemiBold` · `Text/Primary`
     - "Đang đọc phần 5/7" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **PracticeCard** `16,291 · 159×120` · nhãn "Gõ mõ", bo 16, → 7.2 Gõ mõ
-  - icon `hd-mo` 28 dp
+- **PracticeCard** `16,291 · 159×132` · nhãn "Gõ mõ", bo 18, → 7.2 Gõ mõ
+  - icon `hd-mo` 52 dp
   - "Gõ mõ" · `BodyLargeBold` · `Text/Primary`
   - "Hôm nay 54 lần" · `LabelLarge` · `Text/Muted`
-- **PracticeCard** `185,291 · 159×120` · nhãn "Chuỗi hạt", bo 16, → 7.7 Chuỗi hạt
+- **PracticeCard** `185,291 · 159×132` · nhãn "Chuỗi hạt", bo 18, → 7.7 Chuỗi hạt
+  - icon `hd-mala` 52 dp
   - "Chuỗi hạt" · `BodyLargeBold` · `Text/Primary`
   - "Hôm nay 258 hạt" · `LabelLarge` · `Text/Muted`
-- **PracticeCard** `16,421 · 159×120` · nhãn "Tủ kinh", bo 16, → 8.1 Tủ kinh
-  - icon `hd-sutra` 28 dp
+- **PracticeCard** `16,433 · 159×132` · nhãn "Tủ kinh", bo 18, → 8.1 Tủ kinh
+  - icon `hd-sutra` 52 dp
   - "Tủ kinh" · `BodyLargeBold` · `Text/Primary`
   - "14 bài, chạy offline" · `LabelLarge` · `Text/Muted`
-- **PracticeCard** `185,421 · 159×120` · nhãn "Thiền", bo 16, → 9.1 Thiền · chuẩn bị
-  - icon `hd-bodhi` 28 dp
+- **PracticeCard** `185,433 · 159×132` · nhãn "Thiền", bo 18, → 9.1 Thiền · chuẩn bị
+  - icon `hd-bodhi` 52 dp
   - "Thiền" · `BodyLargeBold` · `Text/Primary`
   - "Hẹn giờ có chuông" · `LabelLarge` · `Text/Muted`
-- **PracticeCard** `16,551 · 328×120` · nhãn "Chuông chánh niệm", bo 16, → 9.9 Chuông chánh niệm
-  - icon `hd-bell` 28 dp
+- **PracticeCard** `16,575 · 328×82` · nhãn "Chuông chánh niệm", bo 18, → 9.9 Chuông chánh niệm
+  - icon `hd-bell` 52 dp
   - "Chuông chánh niệm" · `BodyLargeBold` · `Text/Primary`
   - "Đang bật · mỗi 30 phút, 7:00–21:00" · `LabelLarge` · `Text/Muted`
 - **BottomNav/Tu tập** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `94,717 · 84×58` · nhãn "Lịch", → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `93,717 · 83×58` · nhãn "Lịch", → 3.1 Lịch tháng
+    - icon `hd-calendar` 26 dp
     - "Lịch" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lễ Việt" `177,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `176,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `263,717 · 86×58` · nhãn "Tu tập", bo 19, → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `262,717 · 85×58` · nhãn "Tu tập", bo 18, → 7.1 Tu tập
+    - icon `hd-practice` 32 dp
     - "Tu tập" · `LabelLargeBold` · `Primary/Deep`
 <!-- /auto -->
 
@@ -89,7 +91,7 @@
 
 - Như 2.1: cuộn dọc, thanh trên "Tu tập" ghim, thanh tab nổi ghim đáy, đệm đáy 104 dp.
 - "Đang làm dở": nhóm hàng (chuỗi hạt đang tạm dừng: icon tràng hạt, "Chuỗi hạt", "Hạt 42/108 · vòng 2 · đang tạm dừng"; bài đang đọc dở: icon `hd-sutra`, tên bài, "Đang đọc phần 5/7"). Không có việc dở thì ẩn cả mục.
-- Lưới 2 cột cách 10: `PracticeCard` (kính bo 16, viền trên 5 `Accent/Red` 0,9, lỗ treo trắng 8 ở giữa mép trên; icon 28, tên `BodyLargeBold`, trạng thái `LabelLarge` `Text/Muted`): Gõ mõ ("Hôm nay 54 lần"), Chuỗi hạt ("Hôm nay 258 hạt"), Tủ kinh ("14 bài, chạy offline"), Thiền ("Hẹn giờ có chuông"); Chuông chánh niệm chiếm cả hàng ("Đang bật · mỗi 30 phút, 7:00–21:00" / "Đang tắt").
+- Lưới 2 cột cách 10: `PracticeCard` (bản v2: thẻ giấy bo 18, icon màu 52, tên `BodyLargeBold`, trạng thái `LabelLarge` `Text/Muted`; bỏ viền đỏ trên và lỗ treo của bản 14): Gõ mõ ("Hôm nay 54 lần"), Chuỗi hạt ("Hôm nay 258 hạt"), Tủ kinh ("14 bài, chạy offline"), Thiền ("Hẹn giờ có chuông"); Chuông chánh niệm chiếm cả hàng, xếp ngang cao 82 (icon trái, chữ phải; "Đang bật · mỗi 30 phút, 7:00–21:00" / "Đang tắt").
 
 **Trạng thái và dữ liệu**
 
@@ -114,15 +116,15 @@
 |---|---|---|---|
 | Chuỗi hạt | Row | 294×80 | → 7.9 Chuỗi hạt · tạm dừng |
 | Kinh A Di Đà | Row | 294×60 | → 6.7 Màn đọc · tiếp tục |
-| Gõ mõ | PracticeCard | 159×120 | → 7.2 Gõ mõ |
-| Chuỗi hạt | PracticeCard | 159×120 | → 7.7 Chuỗi hạt |
-| Tủ kinh | PracticeCard | 159×120 | → 8.1 Tủ kinh |
-| Thiền | PracticeCard | 159×120 | → 9.1 Thiền · chuẩn bị |
-| Chuông chánh niệm | PracticeCard | 328×120 | → 9.9 Chuông chánh niệm |
-| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
-| Lịch | Link | 84×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 86×58 | → 7.1 Tu tập |
+| Gõ mõ | PracticeCard | 159×132 | → 7.2 Gõ mõ |
+| Chuỗi hạt | PracticeCard | 159×132 | → 7.7 Chuỗi hạt |
+| Tủ kinh | PracticeCard | 159×132 | → 8.1 Tủ kinh |
+| Thiền | PracticeCard | 159×132 | → 9.1 Thiền · chuẩn bị |
+| Chuông chánh niệm | PracticeCard | 328×82 | → 9.9 Chuông chánh niệm |
+| Hôm nay | Link | 83×58 | → 2.1 Hôm nay |
+| Lịch | Link | 83×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 85×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 <!-- auto:strings 7.1 -->
@@ -192,10 +194,10 @@
   - "Mõ gỗ" · `BodyLargeBold` · `Primary/Deep`
   - "Chuông" · `BodyLargeMedium` · `Text/Muted`
   - "Khánh" · `BodyLargeMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.3 Gõ mõ · tự gõ
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.3 Gõ mõ · tự gõ
   - icon `play` 22 dp
-  - "Tự gõ" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tự gõ" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 <!-- /auto -->
@@ -224,7 +226,7 @@
 
 | Phần tử | Việc làm | Phản hồi |
 |---|---|---|
-| Chạm pháp khí | `todayCount + 1`, `allTimeCount + 1` | Tiếng, rung `haptic.tick`, hoạt ảnh gõ (motion-spec mục 8 và 13: mõ lún 95% rồi bật, vòng sóng; chuông lắc theo con lắc) trong cùng một khung hình; chấm kế tiếp sáng lên |
+| Chạm pháp khí | `todayCount + 1`, `allTimeCount + 1` | Tiếng, rung `haptic.tick`, hoạt ảnh gõ (motion-spec mục 8 và 13: mõ nén 4% rồi nảy, vòng sóng; chuông lắc theo con lắc) trong cùng một khung hình; chấm kế tiếp sáng lên |
 | Chạm hai ngón cùng lúc | Tính 1 lần | |
 | Gõ dồn nhanh hơn 120 ms một lần | Vẫn đếm đủ; mỗi tiếng sau nhỏ hơn tiếng trước 6%, không dưới 70% (motion-spec mục 13) | |
 | Tab pháp khí | Đổi pháp khí, tiếng theo `soundIdByInstrument` | Pháp khí mờ chéo, `haptic.toggle` |
@@ -307,13 +309,13 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - "Mõ gỗ" · `BodyLargeBold` · `Primary/Deep`
   - "Chuông" · `BodyLargeMedium` · `Text/Muted`
   - "Khánh" · `BodyLargeMedium` · `Text/Muted`
-- **Glass** `16,626 · 328×100` · bo 18
-  - "NHỊP TỰ GÕ" · `LabelMediumSemiBold` · `Text/Muted`
+- **Glass** `16,626 · 328×103` · bo 18
+  - "NHỊP TỰ GÕ" · `LabelMediumBold` · `Gold/Text`
   - "60 lần mỗi phút" · `BodySmallBold` · `Primary/Deep`
-  - **Slider** `31,667 · 296×26` · nhãn "Nhịp tự gõ"
+  - **Slider** `31,669 · 296×26` · nhãn "Nhịp tự gõ"
   - "Rất chậm" · `LabelMedium` · `Text/Muted`
   - "Rất nhanh" · `LabelMedium` · `Text/Muted`
-- **Button/Primary** `16,736 · 328×50` · bo 18, → 7.2 Gõ mõ
+- **Button/Primary** `16,739 · 328×50` · bo 16, → 7.2 Gõ mõ
   - icon `pause` 22 dp
   - "Dừng tự gõ" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
@@ -373,15 +375,15 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - "Mõ gỗ" · `BodyLargeBold` · `Primary/Deep`
   - "Chuông" · `BodyLargeMedium` · `Text/Muted`
   - "Khánh" · `BodyLargeMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.3 Gõ mõ · tự gõ
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.3 Gõ mõ · tự gõ
   - icon `play` 22 dp
-  - "Tự gõ" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tự gõ" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 - **Sheet** `0,160 · 360×640` · bo 28
   - "Chọn tiếng" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,188 · 38×48` · → 7.2 Gõ mõ
+  - **Button/Text** `306,188 · 37×48` · → 7.2 Gõ mõ
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **GlassTabs** `17,242 · 328×50` · bo 20
     - "Mõ" · `BodyLargeBold` · `Primary/Deep`
@@ -402,17 +404,18 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
     - "Tiếng khô, nhẹ" · `LabelLarge` · `Text/Muted`
     - **Button** `299,425 · 44×44` · nhãn "Nghe thử Mõ tre", bo 22
       - icon `play` 18 dp
-  - **Group** `17,488 · 326×154` · bo 20
-    - **VolumeRow** `34,491 · 292×68`
+  - **Group** `17,488 · 326×176` · bo 20
+    - **VolumeRow** `34,491 · 292×71`
       - "Âm lượng pháp khí" · `BodyMediumSemiBold` · `Text/Primary`
       - icon `speaker-low` 22 dp
-      - **Slider** `66,523 · 228×26` · nhãn "Âm lượng pháp khí"
+      - **Slider** `66,526 · 228×26` · nhãn "Âm lượng pháp khí"
       - icon `speaker-high` 22 dp
-    - **Row** `34,560 · 292×79`
-      - icon `speaker-slash` 24 dp
+    - **Row** `34,563 · 292×98`
+      - **Medal** `34,596 · 32×32` · bo 50%
+        - icon `speaker-slash` 17 dp
       - "Tắt tiếng" · `BodyLargeSemiBold` · `Text/Primary`
       - "Chỉ còn rung và hình; không đổi âm lượng của máy" · `BodySmall` · `Text/Muted`
-      - **Switch/Off** `274,584 · 52×32` · nhãn "Tắt tiếng pháp khí", tắt, bo 16
+      - **Switch/Off** `274,596 · 52×32` · nhãn "Tắt tiếng pháp khí", tắt, bo 16
 <!-- /auto -->
 
 <!-- auto:strings 7.4 -->
@@ -479,15 +482,15 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - "Mõ gỗ" · `BodyLargeBold` · `Primary/Deep`
   - "Chuông" · `BodyLargeMedium` · `Text/Muted`
   - "Khánh" · `BodyLargeMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.3 Gõ mõ · tự gõ
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.3 Gõ mõ · tự gõ
   - icon `play` 22 dp
-  - "Tự gõ" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tự gõ" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 - **Sheet** `0,530 · 360×270` · bo 28
   - "Mục tiêu mỗi lần" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,558 · 38×48` · → 7.2 Gõ mõ
+  - **Button/Text** `306,558 · 37×48` · → 7.2 Gõ mõ
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Chip/Off** `17,616 · 54×40` · bo 14, → 7.2 Gõ mõ
     - "21" · `BodyMediumMedium` · `Text/Body`
@@ -536,7 +539,7 @@ Cùng `InstrumentScreen`, đang tự gõ. Khác 7.2: dòng nhắc "Đang tự g�
   - tap "Đặt lại" → 7.2 Gõ mõ
 <!-- /auto -->
 
-Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính (thay chỗ nút chuyển và hai nút): triện đỏ 44 có dấu tích, "Đã đủ 108 lần", "Hôm nay · tổng cộng 12.534 lần"; `AppPrimaryButton` "Gõ tiếp" và nút kính "Đặt lại". Thẻ trôi lên, mờ dần vào 300 ms; `haptic.confirm` (rung một hồi dài, motion-spec mục 8). Vẫn chạm pháp khí để gõ tiếp được; "Gõ tiếp" ẩn thẻ. Dòng nhắc "Mỗi hạt là một lần · đã tròn vòng".
+Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính nằm dưới nút chuyển pháp khí (nút chuyển vẫn hiện), thay chỗ hai nút; đang tự gõ thì thẻ nhịp và nút dừng nằm dưới thẻ này: triện đỏ 44 có dấu tích, "Đã đủ 108 lần", "Hôm nay · tổng cộng 12.534 lần"; `AppPrimaryButton` "Gõ tiếp" và nút kính "Đặt lại". Thẻ trôi lên, mờ dần vào 300 ms; `haptic.confirm` (rung một hồi dài, motion-spec mục 8). Vẫn chạm pháp khí để gõ tiếp được; "Gõ tiếp" ẩn thẻ. Dòng nhắc "Mỗi hạt là một lần · đã tròn vòng".
 
 <!-- auto:layout 7.6 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
@@ -563,9 +566,9 @@ Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính (th
     - icon `check` 20 dp
   - "Đã đủ 108 lần" · `TitleLarge` · `Text/Primary`
   - "Hôm nay · tổng cộng 12.534 lần" · `BodySmall` · `Text/Muted`
-  - **Button/Primary** `31,698 · 144×46` · bo 18, → 7.2 Gõ mõ
+  - **Button/Primary** `31,698 · 144×46` · bo 16, → 7.2 Gõ mõ
     - "Gõ tiếp" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Secondary** `185,698 · 144×46` · bo 18, → 7.2 Gõ mõ
+  - **Button/Secondary** `185,698 · 144×46` · bo 16, → 7.2 Gõ mõ
     - icon `arrow-counter-clockwise` 22 dp
     - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 <!-- /auto -->
@@ -616,17 +619,17 @@ Cùng `InstrumentScreen`, `todayCount` vừa chạm mục tiêu. Thẻ kính (th
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt chuỗi hạt", bo 24, → 7.10 Cài đặt chuỗi hạt
     - icon `gear-six` 24 dp
 - **Link** "CÂU NIỆM Nam mô A Di Đà Phật" `16,96 · 328×47` · nhãn "Đổi câu niệm", → 7.11 Câu niệm
-  - "CÂU NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CÂU NIỆM" · `LabelMediumBold` · `Text/Muted`
   - "Nam mô A Di Đà Phật" · `HeadlineMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "42" · `Number80` · `Primary/Deep`
 - "/ 108" · `BodyXLargeBold` · `Text/Muted`
 - "Vòng 2 · hôm nay 258 hạt, 14 phút" · `BodySmallMedium` · `Text/Muted`
 - **Button** `0,300 · 360×250` · nhãn "Lần một hạt"
 - "Chạm, hoặc vuốt sang trái, để lần một hạt" · `BodySmallMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.9 Chuỗi hạt · tạm dừng
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.9 Chuỗi hạt · tạm dừng
   - icon `pause` 22 dp
-  - "Tạm dừng" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tạm dừng" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 <!-- /auto -->
@@ -724,16 +727,16 @@ Cùng `MalaScreen`. Hạt mẫu châu đỏ 46 có tua về giữa, hai vòng s�
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt chuỗi hạt", bo 24, → 7.10 Cài đặt chuỗi hạt
     - icon `gear-six` 24 dp
 - **Link** "CÂU NIỆM Nam mô A Di Đà Phật" `16,96 · 328×47` · nhãn "Đổi câu niệm", → 7.11 Câu niệm
-  - "CÂU NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CÂU NIỆM" · `LabelMediumBold` · `Text/Muted`
   - "Nam mô A Di Đà Phật" · `HeadlineMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "108" · `Number80` · `Primary/Deep`
 - "/ 108" · `BodyXLargeBold` · `Text/Muted`
 - "Tròn vòng 2 · hôm nay 216 hạt" · `BodySmallMedium` · `Text/Muted`
 - **Button** `0,300 · 360×250` · nhãn "Lần một hạt"
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.9 Chuỗi hạt · tạm dừng
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.9 Chuỗi hạt · tạm dừng
   - icon `pause` 22 dp
-  - "Tạm dừng" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tạm dừng" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 - "Tròn một chuỗi" · `HeadlineMedium` · `Accent/Red deep`
@@ -783,7 +786,7 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt chuỗi hạt", bo 24, → 7.10 Cài đặt chuỗi hạt
     - icon `gear-six` 24 dp
 - **Link** "CÂU NIỆM Nam mô A Di Đà Phật" `16,96 · 328×47` · nhãn "Đổi câu niệm", → 7.11 Câu niệm
-  - "CÂU NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CÂU NIỆM" · `LabelMediumBold` · `Text/Muted`
   - "Nam mô A Di Đà Phật" · `HeadlineMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "42" · `Number80` · `Primary/Deep`
 - "/ 108" · `BodyXLargeBold` · `Text/Muted`
@@ -793,10 +796,10 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
   - icon `pause` 30 dp
   - "Đang tạm dừng" · `HeadlineSmall` · `Text/Primary`
   - "Đã lưu chỗ đang lần: hạt 42, vòng 2. Thoát ra rồi mở lại vẫn ti…" · `BodySmall` · `Text/Muted`
-  - **Button/Primary** `49,442 · 262×50` · bo 18, → 7.7 Chuỗi hạt
+  - **Button/Primary** `49,442 · 262×50` · bo 16, → 7.7 Chuỗi hạt
     - icon `play` 22 dp
     - "Tiếp tục" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Text** `133,498 · 94×48` · → 7.1 Tu tập
+  - **Button/Text** `132,498 · 97×48` · → 7.1 Tu tập
     - "Kết thúc buổi" · `BodyMediumBold` · `Text/Muted`
 <!-- /auto -->
 
@@ -844,24 +847,24 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt chuỗi hạt", bo 24, → 7.10 Cài đặt chuỗi hạt
     - icon `gear-six` 24 dp
 - **Link** "CÂU NIỆM Nam mô A Di Đà Phật" `16,96 · 328×47` · nhãn "Đổi câu niệm", → 7.11 Câu niệm
-  - "CÂU NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CÂU NIỆM" · `LabelMediumBold` · `Text/Muted`
   - "Nam mô A Di Đà Phật" · `HeadlineMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "42" · `Number80` · `Primary/Deep`
 - "/ 108" · `BodyXLargeBold` · `Text/Muted`
 - "Vòng 2 · hôm nay 258 hạt, 14 phút" · `BodySmallMedium` · `Text/Muted`
 - **Button** `0,300 · 360×250` · nhãn "Lần một hạt"
 - "Chạm, hoặc vuốt sang trái, để lần một hạt" · `BodySmallMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.9 Chuỗi hạt · tạm dừng
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.9 Chuỗi hạt · tạm dừng
   - icon `pause` 22 dp
-  - "Tạm dừng" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tạm dừng" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 - **Sheet** `0,70 · 360×730` · bo 28
   - "Cài đặt chuỗi hạt" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,98 · 38×48` · → 7.7 Chuỗi hạt
+  - **Button/Text** `306,98 · 37×48` · → 7.7 Chuỗi hạt
     - "Xong" · `BodyMediumBold` · `Primary/Main`
-  - "SỐ HẠT MỖI CHUỖI" · `LabelMediumSemiBold` · `Text/Muted`
+  - "SỐ HẠT MỖI CHUỖI" · `LabelMediumBold` · `Gold/Text`
   - **Chip/Off** `17,178 · 64×40` · bo 14, → 7.7 Chuỗi hạt
     - "18" · `BodyMediumMedium` · `Text/Body`
   - **Chip/Off** `89,178 · 64×40` · bo 14, → 7.7 Chuỗi hạt
@@ -871,37 +874,41 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
   - **Chip/On** `233,178 · 64×40` · đang chọn, bo 14, → 7.7 Chuỗi hạt
     - "108" · `BodyMediumBold` · `Primary/Deep`
   - "Đổi số hạt thì bắt đầu chuỗi mới; số hạt hôm nay vẫn giữ." · `LabelLarge` · `Text/Muted`
-  - **Group** `17,258 · 326×436` · bo 20
-    - **Row** `34,261 · 292×80`
-      - icon `vibrate` 24 dp
+  - **Group** `17,276 · 326×439` · bo 20
+    - **Row** `34,279 · 292×80`
+      - **Medal** `34,303 · 32×32` · bo 50%
+        - icon `vibrate` 17 dp
       - "Rung mỗi hạt" · `BodyLargeSemiBold` · `Text/Primary`
       - "Rung nhẹ; tròn chuỗi thì rung mạnh hơn" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,285 · 52×32` · nhãn "Rung mỗi hạt", bật, bo 16
-    - **Row** `34,341 · 292×80`
-      - icon `waveform` 24 dp
+      - **Switch/On** `274,303 · 52×32` · nhãn "Rung mỗi hạt", bật, bo 16
+    - **Row** `34,359 · 292×80`
+      - **Medal** `34,383 · 32×32` · bo 50%
+        - icon `waveform` 17 dp
       - "Tiếng mỗi hạt" · `BodyLargeSemiBold` · `Text/Primary`
       - "Tiếng hạt gỗ chạm nhau, rất nhỏ" · `BodySmall` · `Text/Muted`
-      - **Switch/Off** `274,365 · 52×32` · nhãn "Tiếng mỗi hạt", tắt, bo 16
-    - **Row** `34,421 · 292×61`
-      - icon `hd-bell` 24 dp
+      - **Switch/Off** `274,383 · 52×32` · nhãn "Tiếng mỗi hạt", tắt, bo 16
+    - **Row** `34,439 · 292×61`
+      - icon `hd-bell` 32 dp
       - "Chuông khi tròn chuỗi" · `BodyLargeSemiBold` · `Text/Primary`
       - "Một tiếng chuông nhỏ" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,435 · 52×32` · nhãn "Chuông khi tròn chuỗi", bật, bo 16
-    - **VolumeRow** `34,482 · 292×68`
+      - **Switch/On** `274,453 · 52×32` · nhãn "Chuông khi tròn chuỗi", bật, bo 16
+    - **VolumeRow** `34,500 · 292×71`
       - "Âm lượng" · `BodyMediumSemiBold` · `Text/Primary`
       - icon `speaker-low` 22 dp
-      - **Slider** `66,514 · 228×26` · nhãn "Âm lượng chuỗi hạt"
+      - **Slider** `66,535 · 228×26` · nhãn "Âm lượng chuỗi hạt"
       - icon `speaker-high` 22 dp
-    - **Row** `34,551 · 292×61`
-      - icon `sun` 24 dp
+    - **Row** `34,572 · 292×61`
+      - **Medal** `34,586 · 32×32` · bo 50%
+        - icon `sun` 17 dp
       - "Giữ màn hình sáng" · `BodyLargeSemiBold` · `Text/Primary`
       - "Khi đang lần hạt" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,565 · 52×32` · nhãn "Giữ màn hình sáng", bật, bo 16
-    - **Row** `34,612 · 292×79`
-      - icon `shield-check` 24 dp
+      - **Switch/On** `274,586 · 52×32` · nhãn "Giữ màn hình sáng", bật, bo 16
+    - **Row** `34,633 · 292×79`
+      - **Medal** `34,657 · 32×32` · bo 50%
+        - icon `shield-check` 17 dp
       - "Chống chạm nhầm" · `BodyLargeSemiBold` · `Text/Primary`
       - "Bỏ qua hai lần chạm cách nhau dưới 0,3 giây" · `BodySmall` · `Text/Muted`
-      - **Switch/On** `274,636 · 52×32` · nhãn "Chống chạm nhầm", bật, bo 16
+      - **Switch/On** `274,657 · 52×32` · nhãn "Chống chạm nhầm", bật, bo 16
 <!-- /auto -->
 
 <!-- auto:strings 7.10 -->
@@ -962,23 +969,23 @@ Cùng `MalaScreen`. Hạt mờ 0,38, chạm không đếm; thẻ kính giữa m�
   - **IconButton** `308,32 · 48×48` · nhãn "Cài đặt chuỗi hạt", bo 24, → 7.10 Cài đặt chuỗi hạt
     - icon `gear-six` 24 dp
 - **Link** "CÂU NIỆM Nam mô A Di Đà Phật" `16,96 · 328×47` · nhãn "Đổi câu niệm", → 7.11 Câu niệm
-  - "CÂU NIỆM" · `LabelMediumSemiBold` · `Text/Muted`
+  - "CÂU NIỆM" · `LabelMediumBold` · `Text/Muted`
   - "Nam mô A Di Đà Phật" · `HeadlineMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
 - "42" · `Number80` · `Primary/Deep`
 - "/ 108" · `BodyXLargeBold` · `Text/Muted`
 - "Vòng 2 · hôm nay 258 hạt, 14 phút" · `BodySmallMedium` · `Text/Muted`
 - **Button** `0,300 · 360×250` · nhãn "Lần một hạt"
 - "Chạm, hoặc vuốt sang trái, để lần một hạt" · `BodySmallMedium` · `Text/Muted`
-- **Button/Secondary** `16,626 · 156×54` · bo 18, → 7.9 Chuỗi hạt · tạm dừng
+- **Button/Secondary** `16,626 · 156×54` · bo 16, → 7.9 Chuỗi hạt · tạm dừng
   - icon `pause` 22 dp
-  - "Tạm dừng" · `BodyLargeBold` · `Primary/Main`
-- **Button/Secondary** `182,626 · 162×54` · bo 18
+  - "Tạm dừng" · `BodyLargeBold` · `Primary/Deep`
+- **Button/Secondary** `182,626 · 162×54` · bo 16
   - icon `arrow-counter-clockwise` 22 dp
   - "Đặt lại" · `BodyLargeBold` · `Text/Muted`
 - **Sheet** `0,280 · 360×520` · bo 28
   - "Câu niệm" · `HeadlineSmall` · `Text/Primary`
   - "Hiện phía trên chuỗi hạt" · `BodySmall` · `Text/Muted`
-  - **Button/Text** `305,308 · 38×48` · → 7.7 Chuỗi hạt
+  - **Button/Text** `306,308 · 37×48` · → 7.7 Chuỗi hạt
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Link** "Nam mô A Di Đà Phật" `17,362 · 326×55` · bật, → 7.7 Chuỗi hạt
     - "Nam mô A Di Đà Phật" · `TitleMedium` · `Primary/Deep` · nội dung từ gói (chữ mẫu)

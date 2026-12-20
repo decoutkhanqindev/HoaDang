@@ -8,4 +8,6 @@ data class AppWidgetFaceColors(
     val primary: Color,
     val primaryDeep: Color,
     val accent: Color,
+    val line: Color,
+    val tear: Color,
 )

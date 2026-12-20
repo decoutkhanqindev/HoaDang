@@ -61,6 +61,7 @@
     - "ngày nữa" · `LabelSmallBold` · `Accent/Red deep`
 - **MemorialCard** `16,303 · 328×129` · nhãn "Ngày giỗ Ông nội", bo 18, → 4.7 Trang ngày giỗ
   - **Portrait/Default** `31,335 · 50×66`
+    - icon `hd-lantern` 38 dp
   - "Ông nội" · `TitleLarge` · `Text/Primary`
   - "Nguyễn Văn Phúc" · `BodySmall` · `Text/Muted`
   - "12 tháng Giêng âm · Thứ Tư 17/2" · `BodyMediumSemiBold` · `Text/Body`
@@ -70,6 +71,7 @@
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
 - **MemorialCard** `16,442 · 328×109` · nhãn "Ngày giỗ Ông ngoại", bo 18, → 4.7 Trang ngày giỗ
   - **Portrait/Default** `31,464 · 50×66`
+    - icon `hd-lantern` 38 dp
   - "Ông ngoại" · `TitleLarge` · `Text/Primary`
   - "Trần Văn Hải" · `BodySmall` · `Text/Muted`
   - "25/3 âm · Thứ Bảy 1/5" · `BodyMediumSemiBold` · `Text/Body`
@@ -78,14 +80,14 @@
     - "144" · `Number20` · `Primary/Deep`
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
 - "Sự kiện khác" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,600 · 328×88` · nhãn "Sinh nhật mẹ (âm lịch)", bo 16, → 4.8 Thêm sự kiện
+- **Stub** `16,600 · 328×90` · nhãn "Sinh nhật mẹ (âm lịch)", bo 16, → 4.8 Thêm sự kiện
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "27" · `Number44` · `Primary/Main`
   - "tháng 1" · `LabelMediumSemiBold` · `Text/Body`
   - "Sinh nhật mẹ (âm lịch)" · `BodyLargeBold` · `Text/Primary`
   - "20 tháng Chạp âm · còn 50 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,698 · 328×88` · nhãn "Kỷ niệm ngày cưới", bo 16, → 4.8 Thêm sự kiện
+- **Stub** `16,700 · 328×90` · nhãn "Kỷ niệm ngày cưới", bo 16, → 4.8 Thêm sự kiện
   - "THỨ NĂM" · `LabelMediumBold` · `Primary/Main`
   - "18" · `Number44` · `Primary/Main`
   - "tháng 3" · `LabelMediumSemiBold` · `Text/Body`
@@ -93,17 +95,17 @@
   - "18/3 dương lịch · còn 100 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -152,12 +154,12 @@
 | Ngày giỗ Bà nội | MemorialCard | 328×109 | → 4.7 Trang ngày giỗ |
 | Ngày giỗ Ông nội | MemorialCard | 328×129 | → 4.7 Trang ngày giỗ |
 | Ngày giỗ Ông ngoại | MemorialCard | 328×109 | → 4.7 Trang ngày giỗ |
-| Sinh nhật mẹ (âm lịch) | Stub | 328×88 | → 4.8 Thêm sự kiện |
-| Kỷ niệm ngày cưới | Stub | 328×88 | → 4.8 Thêm sự kiện |
-| Hôm nay | Link | 84×58 | → 2.1 Hôm nay |
-| Lịch | Link | 86×58 | → 3.1 Lịch tháng |
-| Lễ Việt | Link | 84×58 | → 5.1 Dịp lễ |
-| Tu tập | Link | 84×58 | → 7.1 Tu tập |
+| Sinh nhật mẹ (âm lịch) | Stub | 328×90 | → 4.8 Thêm sự kiện |
+| Kỷ niệm ngày cưới | Stub | 328×90 | → 4.8 Thêm sự kiện |
+| Hôm nay | Link | 83×58 | → 2.1 Hôm nay |
+| Lịch | Link | 85×58 | → 3.1 Lịch tháng |
+| Lễ Việt | Link | 83×58 | → 5.1 Dịp lễ |
+| Tu tập | Link | 83×58 | → 7.1 Tu tập |
 <!-- /auto -->
 
 **Đo lường.** Không có event riêng.
@@ -239,27 +241,28 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
 - **Glass** `16,172 · 328×443` · bo 24
   - **Empty** `39,195 · 282×397`
     - **Portrait/Default** `136,195 · 88×116`
+      - icon `hd-lantern` 67 dp
     - **Seal** `190,287 · 44×44` · bo 12
       - icon `plus` 22 dp
     - "Chưa có ngày giỗ nào" · `HeadlineMedium` · `Text/Primary`
     - "Thêm ngày giỗ của ông bà, cha mẹ. App tự đổi sang ngày dương mỗ…" · `BodyMedium` · `Text/Muted`
-    - **Button/Primary** `39,480 · 282×54` · bo 18, → 4.4 Thêm ngày giỗ
+    - **Button/Primary** `39,480 · 282×54` · bo 16, → 4.4 Thêm ngày giỗ
       - icon `plus` 22 dp
       - "Thêm ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
-    - **Button/Text** `114,544 · 132×48` · → 4.8 Thêm sự kiện
+    - **Button/Text** `113,544 · 135×48` · → 4.8 Thêm sự kiện
       - "Thêm sự kiện khác" · `BodyMediumBold` · `Primary/Main`
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 <!-- /auto -->
 
@@ -318,6 +321,7 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - "ngày nữa" · `LabelSmallBold` · `Accent/Red deep`
 - **MemorialCard** `16,303 · 328×129` · nhãn "Ngày giỗ Ông nội", bo 18, → 4.7 Trang ngày giỗ
   - **Portrait/Default** `31,335 · 50×66`
+    - icon `hd-lantern` 38 dp
   - "Ông nội" · `TitleLarge` · `Text/Primary`
   - "Nguyễn Văn Phúc" · `BodySmall` · `Text/Muted`
   - "12 tháng Giêng âm · Thứ Tư 17/2" · `BodyMediumSemiBold` · `Text/Body`
@@ -327,6 +331,7 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
 - **MemorialCard** `16,442 · 328×109` · nhãn "Ngày giỗ Ông ngoại", bo 18, → 4.7 Trang ngày giỗ
   - **Portrait/Default** `31,464 · 50×66`
+    - icon `hd-lantern` 38 dp
   - "Ông ngoại" · `TitleLarge` · `Text/Primary`
   - "Trần Văn Hải" · `BodySmall` · `Text/Muted`
   - "25/3 âm · Thứ Bảy 1/5" · `BodyMediumSemiBold` · `Text/Body`
@@ -335,14 +340,14 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - "144" · `Number20` · `Primary/Deep`
     - "ngày nữa" · `LabelSmallBold` · `Primary/Deep`
 - "Sự kiện khác" · `TitleLarge` · `Text/Primary`
-- **Stub** `16,600 · 328×88` · nhãn "Sinh nhật mẹ (âm lịch)", bo 16, → 4.8 Thêm sự kiện
+- **Stub** `16,600 · 328×90` · nhãn "Sinh nhật mẹ (âm lịch)", bo 16, → 4.8 Thêm sự kiện
   - "THỨ TƯ" · `LabelMediumBold` · `Primary/Main`
   - "27" · `Number44` · `Primary/Main`
   - "tháng 1" · `LabelMediumSemiBold` · `Text/Body`
   - "Sinh nhật mẹ (âm lịch)" · `BodyLargeBold` · `Text/Primary`
   - "20 tháng Chạp âm · còn 50 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
-- **Stub** `16,698 · 328×88` · nhãn "Kỷ niệm ngày cưới", bo 16, → 4.8 Thêm sự kiện
+- **Stub** `16,700 · 328×90` · nhãn "Kỷ niệm ngày cưới", bo 16, → 4.8 Thêm sự kiện
   - "THỨ NĂM" · `LabelMediumBold` · `Primary/Main`
   - "18" · `Number44` · `Primary/Main`
   - "tháng 3" · `LabelMediumSemiBold` · `Text/Body`
@@ -350,17 +355,17 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
   - "18/3 dương lịch · còn 100 ngày" · `BodySmall` · `Text/Muted`
   - icon `caret-right` 20 dp
 - **BottomNav/Lịch** `0,717 · 360×58`
-  - **Link** "Hôm nay" `10,717 · 84×58` · nhãn "Hôm nay", → 2.1 Hôm nay
-    - icon `hd-today` 24 dp
+  - **Link** "Hôm nay" `10,717 · 83×58` · nhãn "Hôm nay", → 2.1 Hôm nay
+    - icon `hd-today` 26 dp
     - "Hôm nay" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Lịch" `96,717 · 86×58` · nhãn "Lịch", bo 19, → 3.1 Lịch tháng
-    - icon `hd-calendar` 24 dp
+  - **Link** "Lịch" `96,717 · 85×58` · nhãn "Lịch", bo 18, → 3.1 Lịch tháng
+    - icon `hd-calendar` 32 dp
     - "Lịch" · `LabelLargeBold` · `Primary/Deep`
-  - **Link** "Lễ Việt" `183,717 · 84×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
-    - icon `hd-rites` 24 dp
+  - **Link** "Lễ Việt" `184,717 · 83×58` · nhãn "Lễ Việt", → 5.1 Dịp lễ
+    - icon `hd-rites` 26 dp
     - "Lễ Việt" · `LabelLargeMedium` · `Text/Muted`
-  - **Link** "Tu tập" `267,717 · 84×58` · nhãn "Tu tập", → 7.1 Tu tập
-    - icon `hd-practice` 24 dp
+  - **Link** "Tu tập" `267,717 · 83×58` · nhãn "Tu tập", → 7.1 Tu tập
+    - icon `hd-practice` 26 dp
     - "Tu tập" · `LabelLargeMedium` · `Text/Muted`
 - **Sheet** `0,500 · 360×300` · bo 28
   - "Thêm mới" · `HeadlineSmall` · `Text/Primary`
@@ -368,12 +373,13 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - "Đóng" · `BodyMediumBold` · `Primary/Main`
   - **Group** `17,576 · 326×165` · bo 20
     - **Row** `34,579 · 292×80` · nhãn "Ngày giỗ", → 4.4 Thêm ngày giỗ
-      - icon `hd-portrait` 24 dp
+      - icon `hd-portrait` 32 dp
       - "Ngày giỗ" · `BodyLargeSemiBold` · `Text/Primary`
       - "Người đã khuất, tự nhắc trước 7 ngày" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp
     - **Row** `34,659 · 292×79` · nhãn "Sự kiện", → 4.8 Thêm sự kiện
-      - icon `calendar-plus` 24 dp
+      - **Medal** `34,683 · 32×32` · bo 50%
+        - icon `calendar-plus` 17 dp
       - "Sự kiện" · `BodyLargeSemiBold` · `Text/Primary`
       - "Sinh nhật âm lịch, ngày kỷ niệm, việc riêng" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp
@@ -447,9 +453,10 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `316,32 · 28×48` · → 4.7 Trang ngày giỗ
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Portrait/Default** `16,92 · 70×93` · nhãn "Chọn ảnh", → 4.11 Canh khung ảnh
+  - icon `hd-lantern` 53 dp
 - **Button/Text** `102,96 · 90×48` · → 4.11 Canh khung ảnh
   - icon `image` 18 dp
   - "Chọn ảnh" · `BodyMediumBold` · `Primary/Main`
@@ -457,19 +464,19 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
 - **Field/Text** `16,207 · 328×76`
   - "Họ và tên" · `LabelLargeSemiBold` · `Text/Muted`
 - "Quan hệ" · `LabelLargeSemiBold` · `Text/Muted`
-- **Chip/Off** `16,327 · 85×40` · bo 14
+- **Chip/Off** `16,327 · 88×40` · bo 14
   - "Ông nội" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `109,327 · 77×40` · đang chọn, bo 14
+- **Chip/On** `112,327 · 77×40` · đang chọn, bo 14
   - "Bà nội" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `194,327 · 102×40` · bo 14
+- **Chip/Off** `196,327 · 104×40` · bo 14
   - "Ông ngoại" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `16,375 · 92×40` · bo 14
   - "Bà ngoại" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `116,375 · 60×40` · bo 14
+- **Chip/Off** `116,375 · 59×40` · bo 14
   - "Cha" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `183,375 · 53×40` · bo 14
+- **Chip/Off** `183,375 · 54×40` · bo 14
   - "Mẹ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `244,375 · 67×40` · bo 14
+- **Chip/Off** `245,375 · 67×40` · bo 14
   - "Khác" · `BodyMediumMedium` · `Text/Body`
 - **Field/Select** `16,433 · 328×100`
   - "Ngày mất (âm lịch)" · `LabelLargeSemiBold` · `Text/Muted`
@@ -477,7 +484,7 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - "8 tháng 11 năm Mậu Dần (1998)" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `calendar-blank` 20 dp
   - "Dương lịch: Thứ Bảy 26/12/1998" · `LabelLarge` · `Text/Muted`
-- **Button/Text** `16,533 · 179×48`
+- **Button/Text** `16,533 · 183×48`
   - icon `hd-convert` 18 dp
   - "Tôi chỉ biết ngày dương" · `BodyMediumBold` · `Primary/Main`
 - **Glass** `16,587 · 328×66` · bo 16
@@ -492,7 +499,7 @@ Cùng `MemorialsScreen`, chưa có người đã khuất và sự kiện. `AppEm
     - icon `caret-right` 20 dp
 - **Field/Area** `16,765 · 328×116`
   - "Ghi chú (tuỳ chọn)" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Primary** `16,903 · 328×54` · bo 18, → 4.7 Trang ngày giỗ
+- **Button/Primary** `16,903 · 328×54` · bo 16, → 4.7 Trang ngày giỗ
   - "Lưu ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -538,18 +545,18 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 | Phần tử | Component | Kích thước dp | Đích |
 |---|---|---|---|
 | Quay lại | IconButton | 48×48 | → 4.1 Ngày giỗ và sự kiện |
-| Lưu | Button/Text | 27×48 (mở rộng vùng chạm lên 48) | → 4.7 Trang ngày giỗ |
+| Lưu | Button/Text | 28×48 (mở rộng vùng chạm lên 48) | → 4.7 Trang ngày giỗ |
 | Chọn ảnh | Portrait/Default | 70×93 | → 4.11 Canh khung ảnh |
 | Chọn ảnh | Button/Text | 90×48 | → 4.11 Canh khung ảnh |
-| Ông nội | Chip/Off | 85×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Ông nội | Chip/Off | 88×40 (mở rộng vùng chạm lên 48) | trong màn |
 | Bà nội | Chip/On | 77×40 (mở rộng vùng chạm lên 48) | trong màn |
-| Ông ngoại | Chip/Off | 102×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Ông ngoại | Chip/Off | 104×40 (mở rộng vùng chạm lên 48) | trong màn |
 | Bà ngoại | Chip/Off | 92×40 (mở rộng vùng chạm lên 48) | trong màn |
-| Cha | Chip/Off | 60×40 (mở rộng vùng chạm lên 48) | trong màn |
-| Mẹ | Chip/Off | 53×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Cha | Chip/Off | 59×40 (mở rộng vùng chạm lên 48) | trong màn |
+| Mẹ | Chip/Off | 54×40 (mở rộng vùng chạm lên 48) | trong màn |
 | Khác | Chip/Off | 67×40 (mở rộng vùng chạm lên 48) | trong màn |
 | Ngày mất (âm lịch) | Link | 328×52 | → 4.5 Chọn ngày âm |
-| Tôi chỉ biết ngày dương | Button/Text | 179×48 | trong màn |
+| Tôi chỉ biết ngày dương | Button/Text | 183×48 | trong màn |
 | Nhắc | Link | 328×52 | → 4.6 Nhắc ngày giỗ |
 | Lưu ngày giỗ | Button/Primary | 328×54 | → 4.7 Trang ngày giỗ |
 <!-- /auto -->
@@ -584,13 +591,13 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 
 <!-- auto:a11y 4.4 -->
 - Nhãn trình đọc màn hình: Quay lại (nút); Lưu (nút); Chọn ảnh (nút); Chọn ảnh (nút); Ông nội (nút); Bà nội (nút); Ông ngoại (nút); Bà ngoại (nút); Cha (nút); Mẹ (nút); Khác (nút); Ngày mất (âm lịch) (nút); Tôi chỉ biết ngày dương (nút); Nhắc (nút); Lưu ngày giỗ (nút).
-- "Lưu" 27×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Ông nội" 85×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Lưu" 28×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Ông nội" 88×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Bà nội" 77×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Ông ngoại" 102×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Ông ngoại" 104×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Bà ngoại" 92×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Cha" 60×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Mẹ" 53×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Cha" 59×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Mẹ" 54×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Khác" 67×40 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
@@ -626,9 +633,10 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `316,32 · 28×48` · → 4.7 Trang ngày giỗ
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Portrait/Default** `16,92 · 70×93` · nhãn "Chọn ảnh", → 4.11 Canh khung ảnh
+  - icon `hd-lantern` 53 dp
 - **Button/Text** `102,96 · 90×48` · → 4.11 Canh khung ảnh
   - icon `image` 18 dp
   - "Chọn ảnh" · `BodyMediumBold` · `Primary/Main`
@@ -636,19 +644,19 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 - **Field/Text** `16,207 · 328×76`
   - "Họ và tên" · `LabelLargeSemiBold` · `Text/Muted`
 - "Quan hệ" · `LabelLargeSemiBold` · `Text/Muted`
-- **Chip/Off** `16,327 · 85×40` · bo 14
+- **Chip/Off** `16,327 · 88×40` · bo 14
   - "Ông nội" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `109,327 · 77×40` · đang chọn, bo 14
+- **Chip/On** `112,327 · 77×40` · đang chọn, bo 14
   - "Bà nội" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `194,327 · 102×40` · bo 14
+- **Chip/Off** `196,327 · 104×40` · bo 14
   - "Ông ngoại" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `16,375 · 92×40` · bo 14
   - "Bà ngoại" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `116,375 · 60×40` · bo 14
+- **Chip/Off** `116,375 · 59×40` · bo 14
   - "Cha" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `183,375 · 53×40` · bo 14
+- **Chip/Off** `183,375 · 54×40` · bo 14
   - "Mẹ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `244,375 · 67×40` · bo 14
+- **Chip/Off** `245,375 · 67×40` · bo 14
   - "Khác" · `BodyMediumMedium` · `Text/Body`
 - **Field/Select** `16,433 · 328×100`
   - "Ngày mất (âm lịch)" · `LabelLargeSemiBold` · `Text/Muted`
@@ -656,7 +664,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - "8 tháng 11 năm Mậu Dần (1998)" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `calendar-blank` 20 dp
   - "Dương lịch: Thứ Bảy 26/12/1998" · `LabelLarge` · `Text/Muted`
-- **Button/Text** `16,533 · 179×48`
+- **Button/Text** `16,533 · 183×48`
   - icon `hd-convert` 18 dp
   - "Tôi chỉ biết ngày dương" · `BodyMediumBold` · `Primary/Main`
 - **Glass** `16,587 · 328×66` · bo 16
@@ -671,11 +679,11 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - icon `caret-right` 20 dp
 - **Field/Area** `16,765 · 328×116`
   - "Ghi chú (tuỳ chọn)" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Primary** `16,903 · 328×54` · bo 18, → 4.7 Trang ngày giỗ
+- **Button/Primary** `16,903 · 328×54` · bo 16, → 4.7 Trang ngày giỗ
   - "Lưu ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,300 · 360×500` · bo 28
   - "Ngày mất (âm lịch)" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,328 · 38×48` · → 4.4 Thêm ngày giỗ
+  - **Button/Text** `306,328 · 37×48` · → 4.4 Thêm ngày giỗ
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - **Wheel** `17,386 · 326×220`
     - "6" · `BodySmallMedium` · `Text/Muted`
@@ -766,9 +774,10 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `316,32 · 28×48` · → 4.7 Trang ngày giỗ
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Portrait/Default** `16,92 · 70×93` · nhãn "Chọn ảnh", → 4.11 Canh khung ảnh
+  - icon `hd-lantern` 53 dp
 - **Button/Text** `102,96 · 90×48` · → 4.11 Canh khung ảnh
   - icon `image` 18 dp
   - "Chọn ảnh" · `BodyMediumBold` · `Primary/Main`
@@ -776,19 +785,19 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 - **Field/Text** `16,207 · 328×76`
   - "Họ và tên" · `LabelLargeSemiBold` · `Text/Muted`
 - "Quan hệ" · `LabelLargeSemiBold` · `Text/Muted`
-- **Chip/Off** `16,327 · 85×40` · bo 14
+- **Chip/Off** `16,327 · 88×40` · bo 14
   - "Ông nội" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `109,327 · 77×40` · đang chọn, bo 14
+- **Chip/On** `112,327 · 77×40` · đang chọn, bo 14
   - "Bà nội" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `194,327 · 102×40` · bo 14
+- **Chip/Off** `196,327 · 104×40` · bo 14
   - "Ông ngoại" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `16,375 · 92×40` · bo 14
   - "Bà ngoại" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `116,375 · 60×40` · bo 14
+- **Chip/Off** `116,375 · 59×40` · bo 14
   - "Cha" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `183,375 · 53×40` · bo 14
+- **Chip/Off** `183,375 · 54×40` · bo 14
   - "Mẹ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `244,375 · 67×40` · bo 14
+- **Chip/Off** `245,375 · 67×40` · bo 14
   - "Khác" · `BodyMediumMedium` · `Text/Body`
 - **Field/Select** `16,433 · 328×100`
   - "Ngày mất (âm lịch)" · `LabelLargeSemiBold` · `Text/Muted`
@@ -796,7 +805,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - "8 tháng 11 năm Mậu Dần (1998)" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `calendar-blank` 20 dp
   - "Dương lịch: Thứ Bảy 26/12/1998" · `LabelLarge` · `Text/Muted`
-- **Button/Text** `16,533 · 179×48`
+- **Button/Text** `16,533 · 183×48`
   - icon `hd-convert` 18 dp
   - "Tôi chỉ biết ngày dương" · `BodyMediumBold` · `Primary/Main`
 - **Glass** `16,587 · 328×66` · bo 16
@@ -811,11 +820,11 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - icon `caret-right` 20 dp
 - **Field/Area** `16,765 · 328×116`
   - "Ghi chú (tuỳ chọn)" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Primary** `16,903 · 328×54` · bo 18, → 4.7 Trang ngày giỗ
+- **Button/Primary** `16,903 · 328×54` · bo 16, → 4.7 Trang ngày giỗ
   - "Lưu ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,240 · 360×560` · bo 28
   - "Nhắc ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `305,268 · 38×48` · → 4.4 Thêm ngày giỗ
+  - **Button/Text** `306,268 · 37×48` · → 4.4 Thêm ngày giỗ
     - "Xong" · `BodyMediumBold` · `Primary/Main`
   - "Nhắc trước" · `LabelLargeSemiBold` · `Text/Muted`
   - **Stepper** `17,350 · 164×48` · bo 16
@@ -844,7 +853,8 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
       - icon `caret-down` 20 dp
   - **Group** `17,558 · 326×88` · bo 20
     - **Row** `34,561 · 292×82`
-      - icon `bell-ringing` 24 dp
+      - **Medal** `34,586 · 32×32` · bo 50%
+        - icon `bell-ringing` 17 dp
       - "Nhắc thêm chiều hôm trước" · `BodyLargeSemiBold` · `Text/Primary`
       - "Lúc 18:00, Thứ Ba 15/12" · `BodySmall` · `Text/Muted`
       - **Switch/On** `274,586 · 52×32` · nhãn "Nhắc thêm chiều hôm trước", bật, bo 16
@@ -937,7 +947,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - "Nhắc trước 7 ngày lúc 9:00" · `BodyMediumSemiBold` · `Text/Primary`
     - "và chiều hôm trước lúc 18:00" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **Button/Primary** `16,432 · 328×54` · bo 18, → 5.8 Văn khấn mùng 1
+- **Button/Primary** `16,432 · 328×54` · bo 16, → 5.8 Văn khấn mùng 1
   - icon `hd-scroll` 22 dp
   - "Văn khấn giỗ thường" · `BodyLargeBold` · `Ink/On primary`
 - **Glass** `16,504 · 328×252` · bo 20
@@ -1063,7 +1073,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm sự kiện" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.1 Ngày giỗ và sự kiện
+  - **Button/Text** `316,32 · 28×48` · → 4.1 Ngày giỗ và sự kiện
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Field/Text** `16,96 · 328×76`
   - "Tên sự kiện" · `LabelLargeSemiBold` · `Text/Muted`
@@ -1079,7 +1089,8 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
   - "Năm nay: Thứ Tư 27/1/2027" · `LabelLarge` · `Text/Muted`
 - **Group** `16,402 · 328×85` · bo 20
   - **Row** `33,405 · 294×79`
-    - icon `repeat` 24 dp
+    - **Medal** `33,429 · 32×32` · bo 50%
+      - icon `repeat` 17 dp
     - "Lặp lại hằng năm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Tự tính lại ngày dương mỗi năm" · `BodySmall` · `Text/Muted`
     - **Switch/On** `275,429 · 52×32` · nhãn "Lặp lại hằng năm", bật, bo 16
@@ -1089,7 +1100,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
     - icon `bell-ringing` 22 dp
     - "Trước 1 ngày lúc 9:00" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
-- **Button/Primary** `16,609 · 328×54` · bo 18, → 4.1 Ngày giỗ và sự kiện
+- **Button/Primary** `16,609 · 328×54` · bo 16, → 4.1 Ngày giỗ và sự kiện
   - "Lưu sự kiện" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -1111,7 +1122,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 | Phần tử | Component | Kích thước dp | Đích |
 |---|---|---|---|
 | Quay lại | IconButton | 48×48 | → 4.1 Ngày giỗ và sự kiện |
-| Lưu | Button/Text | 27×48 (mở rộng vùng chạm lên 48) | → 4.1 Ngày giỗ và sự kiện |
+| Lưu | Button/Text | 28×48 (mở rộng vùng chạm lên 48) | → 4.1 Ngày giỗ và sự kiện |
 | Ngày | Link | 328×52 | → 4.5 Chọn ngày âm |
 | Lặp lại hằng năm | Switch/On | 52×32 (mở rộng vùng chạm lên 48) | trong màn |
 | Nhắc | Link | 328×52 | → 4.6 Nhắc ngày giỗ |
@@ -1139,7 +1150,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 
 <!-- auto:a11y 4.8 -->
 - Nhãn trình đọc màn hình: Quay lại (nút); Lưu (nút); Ngày (nút); Lặp lại hằng năm (công tắc); Nhắc (nút); Lưu sự kiện (nút).
-- "Lưu" 27×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Lưu" 28×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - "Lặp lại hằng năm" 52×32 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
@@ -1194,7 +1205,7 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
     - "Nhắc trước 7 ngày lúc 9:00" · `BodyMediumSemiBold` · `Text/Primary`
     - "và chiều hôm trước lúc 18:00" · `BodySmall` · `Text/Muted`
     - icon `caret-right` 20 dp
-- **Button/Primary** `16,432 · 328×54` · bo 18, → 5.8 Văn khấn mùng 1
+- **Button/Primary** `16,432 · 328×54` · bo 16, → 5.8 Văn khấn mùng 1
   - icon `hd-scroll` 22 dp
   - "Văn khấn giỗ thường" · `BodyLargeBold` · `Ink/On primary`
 - **Glass** `16,504 · 328×252` · bo 20
@@ -1212,9 +1223,9 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 - **ConfirmSheet** `0,510 · 360×290` · bo 28
   - "Xoá ngày giỗ của Bà nội?" · `HeadlineSmall` · `Text/Primary`
   - "Lời nhắc của ngày giỗ này cũng bị xoá. Ngay sau khi xoá vẫn hoà…" · `BodyMedium` · `Text/Body`
-  - **Button/Danger** `17,635 · 326×54` · bo 18, → 4.1 Ngày giỗ và sự kiện
+  - **Button/Danger** `17,635 · 326×54` · bo 16, → 4.1 Ngày giỗ và sự kiện
     - "Xoá" · `BodyLargeBold` · `Ink/On primary`
-  - **Button/Text** `166,693 · 29×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `165,693 · 29×48` · → 4.7 Trang ngày giỗ
     - "Huỷ" · `BodyMediumBold` · `Text/Muted`
 <!-- /auto -->
 
@@ -1272,32 +1283,32 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `316,32 · 28×48` · → 4.7 Trang ngày giỗ
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Portrait/Photo** `16,92 · 70×93` · nhãn "Ảnh của Bà nội, chạm để đổi", → 4.12 Ảnh người đã khuất
-- **Button/Text** `102,96 · 76×48` · → 4.12 Ảnh người đã khuất
+- **Button/Text** `102,96 · 77×48` · → 4.12 Ảnh người đã khuất
   - icon `image` 18 dp
   - "Đổi ảnh" · `BodyMediumBold` · `Primary/Main`
-- **Button/Text** `196,96 · 107×48` · → 4.11 Canh khung ảnh
+- **Button/Text** `197,96 · 108×48` · → 4.11 Canh khung ảnh
   - icon `crop` 18 dp
   - "Canh khung" · `BodyMediumBold` · `Primary/Main`
 - "Ảnh chỉ lưu trên máy này, có trong file sao lưu." · `BodySmall` · `Text/Muted`
 - **Field/Text** `16,207 · 328×76`
   - "Họ và tên" · `LabelLargeSemiBold` · `Text/Muted`
 - "Quan hệ" · `LabelLargeSemiBold` · `Text/Muted`
-- **Chip/Off** `16,327 · 85×40` · bo 14
+- **Chip/Off** `16,327 · 88×40` · bo 14
   - "Ông nội" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `109,327 · 77×40` · đang chọn, bo 14
+- **Chip/On** `112,327 · 77×40` · đang chọn, bo 14
   - "Bà nội" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `194,327 · 102×40` · bo 14
+- **Chip/Off** `196,327 · 104×40` · bo 14
   - "Ông ngoại" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `16,375 · 92×40` · bo 14
   - "Bà ngoại" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `116,375 · 60×40` · bo 14
+- **Chip/Off** `116,375 · 59×40` · bo 14
   - "Cha" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `183,375 · 53×40` · bo 14
+- **Chip/Off** `183,375 · 54×40` · bo 14
   - "Mẹ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `244,375 · 67×40` · bo 14
+- **Chip/Off** `245,375 · 67×40` · bo 14
   - "Khác" · `BodyMediumMedium` · `Text/Body`
 - **Field/Select** `16,433 · 328×100`
   - "Ngày mất (âm lịch)" · `LabelLargeSemiBold` · `Text/Muted`
@@ -1305,7 +1316,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
     - "8 tháng 11 năm Mậu Dần (1998)" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `calendar-blank` 20 dp
   - "Dương lịch: Thứ Bảy 26/12/1998" · `LabelLarge` · `Text/Muted`
-- **Button/Text** `16,533 · 179×48`
+- **Button/Text** `16,533 · 183×48`
   - icon `hd-convert` 18 dp
   - "Tôi chỉ biết ngày dương" · `BodyMediumBold` · `Primary/Main`
 - **Glass** `16,587 · 328×66` · bo 16
@@ -1320,7 +1331,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
     - icon `caret-right` 20 dp
 - **Field/Area** `16,765 · 328×116`
   - "Ghi chú (tuỳ chọn)" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Primary** `16,903 · 328×54` · bo 18, → 4.7 Trang ngày giỗ
+- **Button/Primary** `16,903 · 328×54` · bo 16, → 4.7 Trang ngày giỗ
   - "Lưu ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -1371,26 +1382,26 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
 **Mục đích.** Đặt khuôn mặt vào khung vòm 4:5 trước khi lưu (F04, tech-design mục 13.3).
 
 <!-- auto:layout 4.11 -->
-- "6:30" · `LabelLargeSemiBold` · `Night/Text`
+- "6:30" · `LabelLargeSemiBold` · `#F3EBD8` (cố định)
 - **Button/Text** `12,32 · 29×48` · → 4.4 Thêm ngày giỗ
-  - "Huỷ" · `BodyMediumBold` · `Night/Text`
-- "Canh khung ảnh" · `TitleLarge` · `Night/Text`
-- **Button/Text** `310,32 · 38×48` · → 4.10 Thêm ngày giỗ · có ảnh
-  - "Xong" · `BodyMediumBold` · `#A9C3F4` (cố định)
-- "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to." · `BodyMedium` · `Night/Text`
+  - "Huỷ" · `BodyMediumBold` · `#F3EBD8` (cố định)
+- "Canh khung ảnh" · `TitleLarge` · `#F3EBD8` (cố định)
+- **Button/Text** `311,32 · 37×48` · → 4.10 Thêm ngày giỗ · có ảnh
+  - "Xong" · `BodyMediumBold` · `Gold/Light`
+- "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to." · `BodyMedium` · `#F3EBD8` (cố định)
 - **Button** `110,578 · 52×52` · nhãn "Xoay", bo 26
   - icon `arrow-counter-clockwise` 22 dp
-- "Xoay" · `LabelLargeSemiBold` · `Night/Text`
+- "Xoay" · `LabelLargeSemiBold` · `#F3EBD8` (cố định)
 - **Button** `198,578 · 52×52` · nhãn "Đặt lại", bo 26
   - icon `arrow-clockwise` 22 dp
-- "Đặt lại" · `LabelLargeSemiBold` · `Night/Text`
-- **Button/Primary** `16,676 · 328×54` · bo 18, → 4.10 Thêm ngày giỗ · có ảnh
+- "Đặt lại" · `LabelLargeSemiBold` · `#F3EBD8` (cố định)
+- **Button/Primary** `16,676 · 328×54` · bo 16, → 4.10 Thêm ngày giỗ · có ảnh
   - icon `check` 22 dp
   - "Dùng ảnh này" · `BodyLargeBold` · `Ink/On primary`
-- "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này." · `LabelLarge` · `Night/Text` @0.78
+- "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này." · `LabelLarge` · `#F3EBD8` (cố định) @0.75
 <!-- /auto -->
 
-**Ghi chú bố cục.** Nền đêm (`Night/Ground`, chữ `Night/Text`); không có thanh tab. Ảnh lớn (320 × 400 ở bản vẽ) dưới lớp che tối 0,66 có lỗ vòm 228 × 285 (bán kính trên 114), viền vòm trắng 2, lưới chia ba trắng 0,35 trong vòm. Thanh trên: nút chữ "Huỷ", tiêu đề "Canh khung ảnh", nút chữ "Xong" (`Primary/Light`). Câu hướng dẫn "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to."; hai nút tròn kính 52 có chữ dưới: "Xoay" (`arrow-counter-clockwise`), "Đặt lại" (`arrow-clockwise`); `AppPrimaryButton` "Dùng ảnh này" (icon `check`); câu nhỏ "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này."
+**Ghi chú bố cục.** Nền tối: bản v2 là tranh giấy phủ `Ink1C1E16Alpha84`, chữ kem `#F3EBD8` (phụ @0,75), "Xong" `#F6DD79` (bản 14: `Night/Ground`, chữ `Night/Text`); thanh trạng thái chữ sáng; không có thanh tab. Ảnh lớn (320 × 400 ở bản vẽ) dưới lớp che tối 0,66 có lỗ vòm 228 × 285 (bán kính trên 114), viền vòm trắng 2, lưới chia ba trắng 0,35 trong vòm. Thanh trên: nút chữ "Huỷ", tiêu đề "Canh khung ảnh", nút chữ "Xong" (`Primary/Light`). Câu hướng dẫn "Kéo để đặt khuôn mặt vào giữa vòm. Chụm hai ngón để phóng to."; hai nút tròn kính 52 có chữ dưới: "Xoay" (`arrow-counter-clockwise`), "Đặt lại" (`arrow-clockwise`); `AppPrimaryButton` "Dùng ảnh này" (icon `check`); câu nhỏ "Ảnh được thu nhỏ, bỏ thông tin vị trí và chỉ lưu trên máy này."
 
 **Trạng thái và tương tác**
 
@@ -1424,7 +1435,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
 <!-- auto:a11y 4.11 -->
 - Nhãn trình đọc màn hình: Huỷ (nút); Xong (nút); Xoay (nút); Đặt lại (nút); Dùng ảnh này (nút).
 - "Huỷ" 29×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
-- "Xong" 38×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- "Xong" 37×48 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
 
@@ -1461,32 +1472,32 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 4.1 Ngày giỗ và sự kiện
     - icon `caret-left` 24 dp
   - "Thêm ngày giỗ" · `HeadlineSmall` · `Text/Primary`
-  - **Button/Text** `317,32 · 27×48` · → 4.7 Trang ngày giỗ
+  - **Button/Text** `316,32 · 28×48` · → 4.7 Trang ngày giỗ
     - "Lưu" · `BodyMediumBold` · `Primary/Main`
 - **Portrait/Photo** `16,92 · 70×93` · nhãn "Ảnh của Bà nội, chạm để đổi", → 4.12 Ảnh người đã khuất
-- **Button/Text** `102,96 · 76×48` · → 4.12 Ảnh người đã khuất
+- **Button/Text** `102,96 · 77×48` · → 4.12 Ảnh người đã khuất
   - icon `image` 18 dp
   - "Đổi ảnh" · `BodyMediumBold` · `Primary/Main`
-- **Button/Text** `196,96 · 107×48` · → 4.11 Canh khung ảnh
+- **Button/Text** `197,96 · 108×48` · → 4.11 Canh khung ảnh
   - icon `crop` 18 dp
   - "Canh khung" · `BodyMediumBold` · `Primary/Main`
 - "Ảnh chỉ lưu trên máy này, có trong file sao lưu." · `BodySmall` · `Text/Muted`
 - **Field/Text** `16,207 · 328×76`
   - "Họ và tên" · `LabelLargeSemiBold` · `Text/Muted`
 - "Quan hệ" · `LabelLargeSemiBold` · `Text/Muted`
-- **Chip/Off** `16,327 · 85×40` · bo 14
+- **Chip/Off** `16,327 · 88×40` · bo 14
   - "Ông nội" · `BodyMediumMedium` · `Text/Body`
-- **Chip/On** `109,327 · 77×40` · đang chọn, bo 14
+- **Chip/On** `112,327 · 77×40` · đang chọn, bo 14
   - "Bà nội" · `BodyMediumBold` · `Primary/Deep`
-- **Chip/Off** `194,327 · 102×40` · bo 14
+- **Chip/Off** `196,327 · 104×40` · bo 14
   - "Ông ngoại" · `BodyMediumMedium` · `Text/Body`
 - **Chip/Off** `16,375 · 92×40` · bo 14
   - "Bà ngoại" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `116,375 · 60×40` · bo 14
+- **Chip/Off** `116,375 · 59×40` · bo 14
   - "Cha" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `183,375 · 53×40` · bo 14
+- **Chip/Off** `183,375 · 54×40` · bo 14
   - "Mẹ" · `BodyMediumMedium` · `Text/Body`
-- **Chip/Off** `244,375 · 67×40` · bo 14
+- **Chip/Off** `245,375 · 67×40` · bo 14
   - "Khác" · `BodyMediumMedium` · `Text/Body`
 - **Field/Select** `16,433 · 328×100`
   - "Ngày mất (âm lịch)" · `LabelLargeSemiBold` · `Text/Muted`
@@ -1494,7 +1505,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
     - "8 tháng 11 năm Mậu Dần (1998)" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `calendar-blank` 20 dp
   - "Dương lịch: Thứ Bảy 26/12/1998" · `LabelLarge` · `Text/Muted`
-- **Button/Text** `16,533 · 179×48`
+- **Button/Text** `16,533 · 183×48`
   - icon `hd-convert` 18 dp
   - "Tôi chỉ biết ngày dương" · `BodyMediumBold` · `Primary/Main`
 - **Glass** `16,587 · 328×66` · bo 16
@@ -1509,7 +1520,7 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
     - icon `caret-right` 20 dp
 - **Field/Area** `16,765 · 328×116`
   - "Ghi chú (tuỳ chọn)" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Primary** `16,903 · 328×54` · bo 18, → 4.7 Trang ngày giỗ
+- **Button/Primary** `16,903 · 328×54` · bo 16, → 4.7 Trang ngày giỗ
   - "Lưu ngày giỗ" · `BodyLargeBold` · `Ink/On primary`
 - **Sheet** `0,470 · 360×330` · bo 28
   - "Ảnh của Bà nội" · `HeadlineSmall` · `Text/Primary`
@@ -1517,12 +1528,14 @@ Cùng `DeceasedFormScreen` khi có ảnh. Khác 4.4: khung ảnh hiện ảnh (c
     - "Đóng" · `BodyMediumBold` · `Primary/Main`
   - **Group** `17,546 · 326×207` · bo 20
     - **Row** `34,549 · 292×61` · nhãn "Chọn ảnh khác", → 4.11 Canh khung ảnh
-      - icon `image` 24 dp
+      - **Medal** `34,563 · 32×32` · bo 50%
+        - icon `image` 17 dp
       - "Chọn ảnh khác" · `BodyLargeSemiBold` · `Text/Primary`
       - "Mở thư viện ảnh của máy" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp
     - **Row** `34,610 · 292×61` · nhãn "Canh lại khung", → 4.11 Canh khung ảnh
-      - icon `crop` 24 dp
+      - **Medal** `34,624 · 32×32` · bo 50%
+        - icon `crop` 17 dp
       - "Canh lại khung" · `BodyLargeSemiBold` · `Text/Primary`
       - "Kéo, phóng to, xoay ảnh đang có" · `BodySmall` · `Text/Muted`
       - icon `caret-right` 20 dp

@@ -11,9 +11,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_blue
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_lotus_red
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_lantern
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -34,11 +32,8 @@ fun AppIllustration(
 
 @Composable
 private fun AppIllustrationSamples() {
-    val alpha = LocalAppColors.current.lotusAlpha
-
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        AppIllustration(image = Res.drawable.ill_lotus_red, alpha = alpha)
-        AppIllustration(image = Res.drawable.ill_lotus_blue, alpha = alpha)
+        AppIllustration(image = Res.drawable.hd_lantern)
     }
 }
 
@@ -46,12 +41,6 @@ private fun AppIllustrationSamples() {
 @Composable
 private fun AppIllustrationPreview() {
     AppPreviewBox { AppIllustrationSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppIllustrationDarkPreview() {
-    AppPreviewBox(isDark = true) { AppIllustrationSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

@@ -75,7 +75,7 @@
 
 <!-- auto:layout 1.2 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **Button/Text** `298,28 · 50×48` · → 2.1 Hôm nay
+- **Button/Text** `300,28 · 48×48` · → 2.1 Hôm nay
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "THỨ BA" · `Number14` · `Ink/On primary`
 - "12 · 2026" · `Number14` · `Ink/On primary`
@@ -84,7 +84,7 @@
 - "năm Bính Ngọ" · `BodySmallMedium` · `Text/Muted`
 - "Hoa Đăng" · `DisplayMedium` · `Text/Primary`
 - "Xem ngày âm, nhớ ngày giỗ, có sẵn văn khấn và giờ tu tập cho mỗ…" · `BodyXLarge` · `Text/Body`
-- **Button/Primary** `16,646 · 328×54` · bo 18, → 1.3 Cỡ chữ
+- **Button/Primary** `16,646 · 328×54` · bo 16, → 1.3 Cỡ chữ
   - "Bắt đầu" · `BodyLargeBold` · `Ink/On primary`
 - "Không cần tài khoản · dùng được khi không có mạng" · `BodySmall` · `Text/Muted`
 <!-- /auto -->
@@ -128,9 +128,9 @@
 
 <!-- auto:layout 1.3 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **Steps** `20,40 · 190×14`
+- **Steps** `20,40 · 192×17`
   - "Bước 1/4" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Text** `298,28 · 50×48` · → 1.4 Điều quan tâm
+- **Button/Text** `300,28 · 48×48` · → 1.4 Điều quan tâm
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "Chọn cỡ chữ" · `HeadlineLarge` · `Text/Primary`
 - "Đang theo cỡ chữ của máy. Đổi lại được trong Cài đặt." · `BodyMedium` · `Text/Muted`
@@ -148,7 +148,7 @@
 - **Link** "Aa Rất lớn" `241,506 · 103×112` · tắt, bo 18, → 1.3 Cỡ chữ
   - "Aa" · `DisplayLarge` · `Text/Primary`
   - "Rất lớn" · `BodyMediumMedium` · `Text/Body`
-- **Button/Primary** `16,680 · 328×54` · bo 18, → 1.4 Điều quan tâm
+- **Button/Primary** `16,680 · 328×54` · bo 16, → 1.4 Điều quan tâm
   - "Tiếp tục" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -198,9 +198,9 @@
 
 <!-- auto:layout 1.4 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **Steps** `20,40 · 190×14`
+- **Steps** `20,40 · 193×17`
   - "Bước 2/4" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Text** `298,28 · 50×48` · → 1.5 Bật nhắc
+- **Button/Text** `300,28 · 48×48` · → 1.5 Bật nhắc
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "Bạn mở app để làm gì?" · `HeadlineLarge` · `Text/Primary`
 - "Để xếp thẻ trên màn Hôm nay cho hợp. Đổi lại được trong Cài đặt." · `BodyMedium` · `Text/Muted`
@@ -216,7 +216,7 @@
   - icon `sun-horizon` 26 dp
   - "Cả hai" · `BodyXLargeBold` · `Primary/Deep`
   - "Lịch và lễ ở trên, tu tập ngay bên dưới" · `BodySmall` · `Text/Muted`
-- **Button/Primary** `16,680 · 328×54` · bo 18, → 1.5 Bật nhắc
+- **Button/Primary** `16,680 · 328×54` · bo 16, → 1.5 Bật nhắc
   - "Tiếp tục" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -259,15 +259,15 @@
 
 <!-- auto:layout 1.5 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **Steps** `20,40 · 190×14`
+- **Steps** `20,40 · 193×17`
   - "Bước 3/4" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Text** `298,28 · 50×48` · → 1.6 Gợi ý widget
+- **Button/Text** `300,28 · 48×48` · → 1.6 Gợi ý widget
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "Nhắc mùng 1, rằm, dịp lễ" · `HeadlineLarge` · `Text/Primary`
 - "Chạm vào thông báo là mở đúng bài văn khấn của ngày đó." · `BodyMedium` · `Text/Muted`
-- "18:00" · `System` · `Ink/On primary`
-- "Thứ Ba, 8 tháng 12" · `System` · `Ink/On primary` @0.9
-- **Notification** `28,278 · 304×125` · bo 24
+- "18:00" · `System` · `#FFFFFF` (cố định)
+- "Thứ Ba, 8 tháng 12" · `System` · `#FFFFFF` (cố định) @0.9
+- **Notification** `28,278 · 304×128` · bo 24
   - **AppMark** `44,292 · 20×20` · bo 5
   - "Hoa Đăng · 18:00" · `System` · `#4A505C` (cố định)
   - "Mai là mùng 1 tháng 11, thứ Tư" · `System` · `#171A20` (cố định)
@@ -275,21 +275,21 @@
   - "Tụng kinh" · `System` · `Primary/Main`
 - **Group** `16,434 · 328×188` · bo 20
   - **Row** `33,437 · 294×61`
-    - icon `hd-moon-full` 24 dp
+    - icon `hd-moon-full` 32 dp
     - "Mùng 1 và rằm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Chiều hôm trước, lúc 18:00" · `BodySmall` · `Text/Muted`
   - **Row** `33,498 · 294×61`
-    - icon `hd-festival` 24 dp
+    - icon `hd-festival` 32 dp
     - "Dịp lễ trong năm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Trước 7 ngày và trước 1 ngày" · `BodySmall` · `Text/Muted`
   - **Row** `33,559 · 294×60`
-    - icon `hd-portrait` 24 dp
+    - icon `hd-portrait` 32 dp
     - "Ngày giỗ bạn thêm" · `BodyLargeSemiBold` · `Text/Primary`
     - "Trước 7 ngày, lúc 9:00" · `BodySmall` · `Text/Muted`
-- **Button/Primary** `16,644 · 328×54` · bo 18, → 1.6 Gợi ý widget
+- **Button/Primary** `16,644 · 328×54` · bo 16, → 1.6 Gợi ý widget
   - icon `bell-ringing` 22 dp
   - "Bật nhắc" · `BodyLargeBold` · `Ink/On primary`
-- **Button/Text** `156,704 · 49×48` · → 1.6 Gợi ý widget
+- **Button/Text** `156,704 · 48×48` · → 1.6 Gợi ý widget
   - "Để sau" · `BodyMediumBold` · `Text/Muted`
 - "Máy sẽ hỏi quyền gửi thông báo" · `LabelLarge` · `Text/Muted`
 <!-- /auto -->
@@ -343,9 +343,9 @@
 
 <!-- auto:layout 1.6 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
-- **Steps** `20,40 · 190×14`
+- **Steps** `20,40 · 193×17`
   - "Bước 4/4" · `LabelLargeSemiBold` · `Text/Muted`
-- **Button/Text** `298,28 · 50×48` · → 2.1 Hôm nay
+- **Button/Text** `300,28 · 48×48` · → 2.1 Hôm nay
   - "Bỏ qua" · `BodyMediumBold` · `Text/Muted`
 - "Thêm widget lịch" · `HeadlineLarge` · `Text/Primary`
 - "Thấy ngày âm mỗi lần mở máy, không cần mở app." · `BodyMedium` · `Text/Muted`
@@ -359,7 +359,7 @@
 - **Glass** `16,548 · 328×70` · bo 18
   - icon `gear-six` 24 dp
   - "Đổi nền, màu chữ, cỡ chữ của widget trong Cài đặt, mục Widget." · `BodySmall` · `Text/Body`
-- **Button/Primary** `16,680 · 328×54` · bo 18, → 2.1 Hôm nay
+- **Button/Primary** `16,680 · 328×54` · bo 16, → 2.1 Hôm nay
   - "Xong" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
@@ -397,7 +397,7 @@
 | 2 | Bước thêm widget trên iPhone chưa có chữ | Chốt câu chữ khi kiểm trên iPhone thật | Không viết theo trí nhớ thứ hay đổi giữa các bản iOS |
 | 3 | "Bỏ qua" ở 1.2 bỏ cả lần đầu hay chỉ bước đó | Bỏ cả lần đầu, dùng mặc định | user-flow 1.2: "Bỏ qua" → 2.1 |
 | 4 | Back stack riêng của 1.2–1.6 và ViewModel chung | `OnboardingNavDisplay` (ở `shared`) giữ back stack các bước (`WelcomeStepDestination` … `WidgetStepDestination`), là nguồn duy nhất của bước đang mở (khôi phục được khi app bị huỷ); `OnboardingViewModel` không giữ bước, biết bước qua cụm Intent (`Welcome`, `TextSize`…) để gửi `onboarding_step` | Rule `navigation.md`; tránh lệch giữa ViewModel và back stack (7-11) |
-| 5 | Mẫu thông báo ở 1.5 | Mùng 1 / rằm kế tiếp tính từ ngày mai (`ObserveUpcomingUseCase`), ngày hôm trước, giờ theo cài đặt nhắc; màn khoá mẫu dùng màu đêm (`nightGlow` → `nightGround`) ở cả giao diện sáng và tối, thẻ thông báo theo giao diện | Bản vẽ chỉ có bản sáng; nền xanh → nâu của bản vẽ thành sáng chói ở giao diện tối (7-11) |
+| 5 | Mẫu thông báo ở 1.5 | Mùng 1 / rằm kế tiếp tính từ ngày mai (`ObserveUpcomingUseCase`), ngày hôm trước, giờ theo cài đặt nhắc; màn khoá mẫu dùng hình nền mẫu của điện thoại (`appWallpaper`, chữ trắng), thẻ thông báo giấy (bản v2; trước đó màu đêm `nightGlow` → `nightGround` cho cả hai giao diện) | Bản vẽ chỉ có bản sáng; app bỏ giao diện tối ở bản v2 |
 | 6 | Chữ các bước thêm widget trên iPhone | Chốt 09/12/2026 sau khi chạy trên iOS 27 simulator: "Chạm và giữ chỗ trống trên Màn hình chính", "Chạm nút ở góc trên bên trái, chọn Thêm tiện ích", "Tìm Hoa Đăng, chọn cỡ rồi thêm". Bản iOS mới nút góc trên trái là biểu tượng, bản cũ là chữ "Sửa", nên câu chỉ vị trí nút | Câu tạm trước đó "Chạm Sửa, rồi Thêm tiện ích" không khớp iOS 27 |
 | 7 | iOS chưa có `ReminderScheduler` tới M-iOS | "Bật nhắc" vẫn xin quyền và sang 1.6, bỏ bước đặt lại nhắc khi chưa có (`getOrNull`) | Onboarding là màn đầu tiên, không để app iOS cài mới bị lỗi trước M-iOS (7-11) |
 | 8 | Khung chọn "Android / iPhone" ở bước 4 | Bỏ; chỉ hiện các bước của máy đang dùng. Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Bản vẽ 1.6 đã bỏ khung chọn |

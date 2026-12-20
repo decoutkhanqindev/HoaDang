@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,8 +29,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -63,7 +64,7 @@ fun AppSearchResultRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Spacer(modifier = Modifier.size(24.dp).drawIcon(icon) { colors.primaryMain })
+        Image(painter = icon, contentDescription = null, modifier = Modifier.size(32.dp))
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -90,7 +91,7 @@ fun highlightMatches(text: String, ranges: List<IntRange>, style: SpanStyle): An
 @Composable
 private fun AppSearchResultRowSamples() {
     val c = LocalAppColors.current
-    val icon = painterResource(Res.drawable.ic_hd_scroll)
+    val icon = painterResource(Res.drawable.hd_scroll)
     val caret = painterResource(Res.drawable.ic_caret_right)
     AppGlass(shape = RoundedCornerShape20dp) {
         Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
@@ -120,12 +121,6 @@ private fun AppSearchResultRowSamples() {
 @Composable
 private fun AppSearchResultRowPreview() {
     AppPreviewBox { AppSearchResultRowSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSearchResultRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSearchResultRowSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

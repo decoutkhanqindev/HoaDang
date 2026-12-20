@@ -104,14 +104,6 @@ private fun AppToastPreview() {
     }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppToastDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        AppToast(message = "Đã lưu thay đổi", actionLabel = "Hoàn tác", onAction = {})
-    }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppToastLargeFontPreview() {

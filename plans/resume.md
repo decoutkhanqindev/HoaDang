@@ -1,5 +1,15 @@
 # Điểm dừng (resume)
 
+## Điểm dừng mới nhất (20/12/2026, máy nhà)
+
+Revamp UI v2 (R0–R6 và rà soát cuối) đã xong và gộp vào `main`. Phần gói 012 bên dưới là lịch sử, "chưa push" ở đó không còn đúng. Việc kế tiếp:
+
+1. Kiểm trên máy thật: rung, chạm hai ngón; 9.10 trên máy Android 12 (API 31–32).
+2. Cần từ máy văn phòng: thư mục bản vẽ `x-spiritual-v2` (gói 012 không có); biên dịch widget Swift.
+3. Lịch sử git đã đổi tác giả và hash (`6e2c0d5`, `1922644`, `0bb71dc` thay `ab601a4`, `9858070`, `0f219b1`): máy văn phòng lấy lại repo, không merge với bản cũ.
+
+## Gói handoff 012 (19/12/2026)
+
 Cập nhật 19/12/2026, **gói handoff 012** (máy văn phòng → máy nhà). Phiên máy văn phòng 19/12 (điều phối qua bridge Lark, chế độ TỰ CHỦ — Khang tạm không duyệt):
 
 **1. Việc A — dọn code (chỉ phần test được trên AVD/simulator): XONG.** 10 commit đã gộp lên `main` (HEAD `6e2c0d5`), CHƯA push. Sửa: chuông thiền mất sau reboot (kiểm `adb reboot` AVD: kêu), receiver có hạn giờ, tim yêu thích kẹt, onboarding Back, "gần đây" thiếu bài, tiếng chuông iOS không chép lại, cài đặt lưu lỗi → hoàn lại + báo, sao lưu báo lỗi ghi, bộ chọn ngày nhầm tháng, `app_open` iOS gửi 2 lần (chi tiết `build-log.md`). Việc chỉ-máy-thật + nội dung/config phát hành: BỎ QUA đợt này (Khang chốt). 2 món treo (gom DatePicker today+prayer về `core:ui`; CompositionLocal trong item lazy) đã GỘP sang phần code revamp, CHƯA làm.

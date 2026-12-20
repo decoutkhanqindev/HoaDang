@@ -26,6 +26,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLunarDateSheet
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRejectHapticEffect
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReminderSheet
@@ -45,8 +46,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.DatePickerModeValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.columns
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.datepicker.dateOf
@@ -109,16 +108,7 @@ fun EventFormContent(
     AppRejectHapticEffect(hasError = fields.titleError != null || date.dateError != null)
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 470.dp,
-                redSize = 190.dp,
-                blueX = (-110).dp,
-                blueY = 200.dp,
-                blueSize = 190.dp,
-            ),
-        )
+        AppPaperBackdrop()
         if (!state.isLoading) {
             Column(
                 modifier = Modifier
@@ -292,23 +282,17 @@ private fun DatePickerSheet(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun EventFormEmptyPreview() {
-    Theme(isDark = false) { EventFormContent(state = EventFormState(), onIntent = {}) }
+    Theme { EventFormContent(state = EventFormState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun EventFormFilledPreview() {
-    Theme(isDark = false) { EventFormContent(state = EventFormPreviewData.filled(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun EventFormDarkPreview() {
-    Theme(isDark = true) { EventFormContent(state = EventFormPreviewData.filled(), onIntent = {}) }
+    Theme { EventFormContent(state = EventFormPreviewData.filled(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun EventFormLargeFontPreview() {
-    Theme(isDark = false) { EventFormContent(state = EventFormPreviewData.filled(), onIntent = {}) }
+    Theme { EventFormContent(state = EventFormPreviewData.filled(), onIntent = {}) }
 }

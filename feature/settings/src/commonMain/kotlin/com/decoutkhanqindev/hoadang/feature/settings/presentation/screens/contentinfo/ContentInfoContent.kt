@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
@@ -36,10 +37,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToas
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_arrow_counter_clockwise
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_calendar
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
@@ -47,8 +48,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.state.ContentInfoIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.contentinfo.state.ContentInfoState
 import com.decoutkhanqindev.hoadang.feature.settings.resources.Res
@@ -84,16 +83,7 @@ fun ContentInfoContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 270.dp,
-                redY = 110.dp,
-                redSize = 140.dp,
-                blueX = (-120).dp,
-                blueY = 330.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -147,17 +137,17 @@ fun ContentInfoContent(
                     AppRow(
                         title = stringResource(Res.string.content_info_van_khan),
                         subtitle = stringResource(Res.string.content_info_nguon_ghi_o_trang_tung_bai),
-                        icon = DesignRes.drawable.ic_hd_scroll,
+                        colorIcon = DesignRes.drawable.hd_scroll,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_kinh_va_chu),
                         subtitle = stringResource(Res.string.content_info_ban_dich_ghi_o_trang_tung_bai),
-                        icon = DesignRes.drawable.ic_hd_sutra,
+                        colorIcon = DesignRes.drawable.hd_sutra,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_dip_le_ngay_nghi_le),
                         subtitle = stringResource(Res.string.content_info_bo_luat_lao_dong),
-                        icon = DesignRes.drawable.ic_hd_festival,
+                        colorIcon = DesignRes.drawable.hd_festival,
                     )
                     AppRow(
                         title = stringResource(Res.string.content_info_cau_moi_ngay),
@@ -167,7 +157,7 @@ fun ContentInfoContent(
                     AppRow(
                         title = stringResource(Res.string.content_info_am_lich),
                         subtitle = stringResource(Res.string.content_info_thuat_toan_ho_ngoc_duc),
-                        icon = DesignRes.drawable.ic_hd_calendar,
+                        colorIcon = DesignRes.drawable.hd_calendar,
                         hasDivider = false,
                     )
                 }
@@ -197,19 +187,13 @@ fun ContentInfoContent(
 @Preview(widthDp = 360, heightDp = 980)
 @Composable
 private fun ContentInfoContentPreview() {
-    Theme(isDark = false) { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 980)
-@Composable
-private fun ContentInfoContentDarkPreview() {
-    Theme(isDark = true) { ContentInfoContent(state = previewContentInfoState().copy(isChecking = true), onIntent = {}) }
+    Theme { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1800, fontScale = 2f)
 @Composable
 private fun ContentInfoContentLargeFontPreview() {
-    Theme(isDark = false) { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
+    Theme { ContentInfoContent(state = previewContentInfoState(), onIntent = {}) }
 }
 
 private fun previewContentInfoState() = ContentInfoState(contentVersion = "1.0.3", updatedDate = "1/12/2026")

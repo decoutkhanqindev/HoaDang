@@ -33,6 +33,7 @@ fun AppValueRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     icon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
     value: String? = null,
     hasDivider: Boolean = true,
 ) {
@@ -45,6 +46,7 @@ fun AppValueRow(
             .semantics { role = Role.Button },
         subtitle = subtitle,
         icon = icon,
+        colorIcon = colorIcon,
         hasDivider = hasDivider,
     ) {
         if (value != null) {
@@ -85,12 +87,6 @@ private fun AppValueRowSamples() {
 @Composable
 private fun AppValueRowPreview() {
     AppPreviewBox { AppValueRowSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppValueRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppValueRowSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

@@ -39,6 +39,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF6EEDAAlpha92
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -74,15 +76,15 @@ fun AppTopBar(
                     .graphicsLayer { alpha = glassAlpha.value }
                     .appGlass(
                         shape = RectangleShape,
-                        fill = c.glass40,
+                        fill = PaperF6EEDAAlpha92,
                         isBlurred = true,
-                        blurRadius = 20.dp,
+                        blurRadius = 18.dp,
                         hasShadow = false,
                         borderColor = Color.Transparent,
                     )
                     .drawBehind {
                         val y = size.height - 0.5.dp.toPx()
-                        drawLine(c.glassBorder, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+                        drawLine(c.navBorder, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
                     },
             )
         }
@@ -113,7 +115,7 @@ fun AppTopBar(
                 color = contentColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = if (isLarge) HeadlineLarge else HeadlineSmall,
+                style = (if (isLarge) HeadlineLarge else HeadlineSmall).withHalo(),
             )
 
             actions()
@@ -128,18 +130,6 @@ private fun AppTopBarPreview() {
         AppTopBar(
             title = "Cài đặt",
             onNavigateBack = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppTopBarDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        AppTopBar(
-            title = "Cài đặt",
-            onNavigateBack = {},
-            isScrolled = true,
         )
     }
 }

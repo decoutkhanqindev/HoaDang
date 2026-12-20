@@ -30,8 +30,10 @@ class Pendulum(
     var isAtRest: Boolean by mutableStateOf(true)
         private set
 
-    fun swing(amplitudeDegrees: Float) {
-        velocityRadians += amplitudeDegrees.toRadians() * omega
+    fun swing(amplitudeDegrees: Float, maxDegrees: Float = DEFAULT_MAX_DEGREES) {
+        val limit = maxDegrees.toRadians()
+        val room = sqrt((limit * limit - angleRadians * angleRadians).coerceAtLeast(0f)) * omega
+        velocityRadians = (velocityRadians + amplitudeDegrees.toRadians() * omega).coerceIn(-room, room)
         isAtRest = false
     }
 
@@ -65,6 +67,7 @@ class Pendulum(
 
     companion object {
         const val DEFAULT_REST_THRESHOLD_DEGREES = 0.3f
+        private const val DEFAULT_MAX_DEGREES = 90f
         private const val PIVOT_EPSILON = 1f
     }
 }

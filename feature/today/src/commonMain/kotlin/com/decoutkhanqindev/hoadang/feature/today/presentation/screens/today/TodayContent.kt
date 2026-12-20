@@ -41,6 +41,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -69,9 +71,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bodhi
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_mo
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bodhi
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_mo
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_share_network
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
@@ -87,14 +89,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.core.ui.datepicker.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.DayLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.QuoteUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.UpcomingUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.dayLeafSharedKey
-import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.DatePickerSheet
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.components.TearableDayLeaf
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayDayState
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
@@ -166,16 +166,7 @@ fun TodayContent(
     val day = state.day
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -209,7 +200,12 @@ fun TodayContent(
         DatePickerSheet(
             isVisible = state.picker.showDatePicker,
             picker = state.picker.picker,
-            onIntent = onIntent,
+            onModeChange = { onIntent(TodayIntent.Picker.ChangePickerMode(it)) },
+            onSelectDate = { onIntent(TodayIntent.Picker.SelectPickerDate(it)) },
+            onChangeMonth = { onIntent(TodayIntent.Picker.ChangePickerMonth(it)) },
+            onSelectToday = { onIntent(TodayIntent.Picker.SelectPickerToday) },
+            onConfirm = { onIntent(TodayIntent.Picker.ConfirmPickerDate) },
+            onDismiss = { onIntent(TodayIntent.Picker.DismissDatePicker) },
         )
         ShareSheets(state = state, shareLayer = shareLayer, onIntent = onIntent)
         AppToastHost(
@@ -448,7 +444,7 @@ private fun SectionTitle(text: String) {
             .padding(top = 20.dp, bottom = 10.dp)
             .semantics { heading() },
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 
@@ -617,19 +613,19 @@ private fun PracticeSection(onIntent: (TodayIntent) -> Unit) {
     SectionTitle(text = stringResource(Res.string.today_practice))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_mo,
+            icon = DesignRes.drawable.hd_mo,
             text = stringResource(Res.string.today_practice_instrument),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToInstrument) },
             modifier = Modifier.weight(1f),
         )
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_sutra,
+            icon = DesignRes.drawable.hd_sutra,
             text = stringResource(Res.string.today_practice_sutras),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToSutras) },
             modifier = Modifier.weight(1f),
         )
         AppTieTag(
-            icon = DesignRes.drawable.ic_hd_bodhi,
+            icon = DesignRes.drawable.hd_bodhi,
             text = stringResource(Res.string.today_practice_meditation),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToMeditationSetup) },
             modifier = Modifier.weight(1f),
@@ -770,12 +766,6 @@ private fun previewState(
 @Composable
 private fun TodayContentPreview() {
     Theme { TodayContent(state = previewState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1100)
-@Composable
-private fun TodayContentDarkPreview() {
-    Theme(isDark = true) { TodayContent(state = previewState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1600, fontScale = 2f)

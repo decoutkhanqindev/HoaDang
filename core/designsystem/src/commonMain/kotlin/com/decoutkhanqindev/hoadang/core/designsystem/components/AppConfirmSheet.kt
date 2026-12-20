@@ -122,46 +122,6 @@ private fun AppConfirmSheetBodyPreview() {
     }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppConfirmSheetBodyDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        AppGlass(
-            shape = RoundedCornerTopShape28dp,
-            fill = LocalAppColors.current.glass78,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
-            ) {
-                Text(
-                    text = "Xoá ngày giỗ?",
-                    modifier = Modifier.semantics { heading() },
-                    color = LocalAppColors.current.textPrimary,
-                    style = HeadlineSmall,
-                )
-                Text(
-                    text = "Thao tác này không thể hoàn tác.",
-                    modifier = Modifier.padding(top = 18.dp),
-                    color = LocalAppColors.current.textBody,
-                    style = BodyMedium,
-                )
-                AppDangerButton(
-                    text = "Xoá",
-                    onClick = {},
-                    modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
-                )
-                AppTextButton(
-                    text = "Huỷ",
-                    onClick = {},
-                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
-                    color = LocalAppColors.current.textMuted,
-                )
-            }
-        }
-    }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppConfirmSheetBodyLargeFontPreview() {

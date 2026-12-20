@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +39,7 @@ fun AppOptionRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     leadingIcon: DrawableResource? = null,
+    colorIcon: DrawableResource? = null,
 ) {
     val c = LocalAppColors.current
     val haptic = LocalHaptic.current
@@ -66,13 +68,22 @@ fun AppOptionRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (leadingIcon != null) {
-            Icon(
-                painter = painterResource(leadingIcon),
-                contentDescription = null,
-                modifier = Modifier.size(26.dp),
-                tint = if (isSelected) c.primaryMain else c.textMuted,
-            )
+        when {
+            colorIcon != null -> {
+                Image(
+                    painter = painterResource(colorIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp),
+                )
+            }
+            leadingIcon != null -> {
+                Icon(
+                    painter = painterResource(leadingIcon),
+                    contentDescription = null,
+                    modifier = Modifier.size(26.dp),
+                    tint = if (isSelected) c.primaryMain else c.textMuted,
+                )
+            }
         }
 
         Column(
@@ -109,12 +120,6 @@ private fun AppOptionRowSamples() {
 @Composable
 private fun AppOptionRowPreview() {
     AppPreviewBox { AppOptionRowSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppOptionRowDarkPreview() {
-    AppPreviewBox(isDark = true) { AppOptionRowSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

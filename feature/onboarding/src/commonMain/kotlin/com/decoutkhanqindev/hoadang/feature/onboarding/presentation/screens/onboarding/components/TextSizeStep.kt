@@ -15,7 +15,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButto
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.MiniLeafUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
@@ -42,7 +41,6 @@ fun TextSizeStep(
     StepScaffold(
         stepNumber = 1,
         onSkip = onSkip,
-        spot = LotusSpot(redX = 260.dp, redY = 240.dp, redSize = 160.dp, blueX = (-120).dp, blueY = 360.dp, blueSize = 200.dp),
         bottom = {
             Row(
                 modifier = Modifier.fillMaxWidth(),

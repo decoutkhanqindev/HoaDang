@@ -66,7 +66,7 @@ private fun todayViewModel(
 @OptIn(ExperimentalTestApi::class)
 private fun ComposeUiTest.showToday(viewModel: TodayViewModel) {
     setContent {
-        Theme(isDark = false) {
+        Theme {
             val state by viewModel.state.collectAsState()
             TodayContent(state = state, onIntent = viewModel::onIntent)
         }

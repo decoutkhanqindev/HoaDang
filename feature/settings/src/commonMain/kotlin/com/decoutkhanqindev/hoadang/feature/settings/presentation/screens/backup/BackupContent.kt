@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppConfirmSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
@@ -49,8 +50,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.backup.BackupSummaryUiModel
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup.state.BackupState
@@ -85,16 +84,7 @@ fun BackupContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 260.dp,
-                redY = 300.dp,
-                redSize = 150.dp,
-                blueX = (-110).dp,
-                blueY = 520.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -227,13 +217,13 @@ private fun BackupCard(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun BackupContentPreview() {
-    Theme(isDark = false) { BackupContent(state = BackupState(deceasedCount = 5, eventCount = 2), onIntent = {}) }
+    Theme { BackupContent(state = BackupState(deceasedCount = 5, eventCount = 2), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun BackupContentRestorePreview() {
-    Theme(isDark = false) {
+    Theme {
         BackupContent(
             state = BackupState(
                 deceasedCount = 5,
@@ -245,14 +235,8 @@ private fun BackupContentRestorePreview() {
     }
 }
 
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun BackupContentDarkPreview() {
-    Theme(isDark = true) { BackupContent(state = BackupState(deceasedCount = 5, eventCount = 2, isExporting = true), onIntent = {}) }
-}
-
 @Preview(widthDp = 360, heightDp = 1300, fontScale = 2f)
 @Composable
 private fun BackupContentLargeFontPreview() {
-    Theme(isDark = false) { BackupContent(state = BackupState(deceasedCount = 5, eventCount = 2), onIntent = {}) }
+    Theme { BackupContent(state = BackupState(deceasedCount = 5, eventCount = 2), onIntent = {}) }
 }

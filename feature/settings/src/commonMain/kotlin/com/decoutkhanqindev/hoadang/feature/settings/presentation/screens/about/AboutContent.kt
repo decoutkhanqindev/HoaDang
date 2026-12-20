@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLogo
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -40,8 +41,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.components.LicensesSheet
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.state.AboutIntent
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.about.state.AboutState
@@ -70,16 +69,7 @@ fun AboutContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 230.dp,
-                redY = 110.dp,
-                redSize = 180.dp,
-                blueX = (-110).dp,
-                blueY = 360.dp,
-                blueSize = 180.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -159,19 +149,11 @@ fun AboutContent(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun AboutContentPreview() {
-    Theme(isDark = false) { AboutContent(state = AboutState(versionName = "1.0.0", versionCode = "100"), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun AboutContentLicensesPreview() {
-    Theme(isDark = true) {
-        AboutContent(state = AboutState(versionName = "1.0.0", versionCode = "100", showLicenses = true), onIntent = {})
-    }
+    Theme { AboutContent(state = AboutState(versionName = "1.0.0", versionCode = "100"), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1300, fontScale = 2f)
 @Composable
 private fun AboutContentLargeFontPreview() {
-    Theme(isDark = false) { AboutContent(state = AboutState(versionName = "1.0.0", versionCode = "100"), onIntent = {}) }
+    Theme { AboutContent(state = AboutState(versionName = "1.0.0", versionCode = "100"), onIntent = {}) }
 }

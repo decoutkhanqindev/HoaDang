@@ -19,7 +19,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_gear_six
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.PlatformValue
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.model.onboarding.WidgetSampleUiModel
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
@@ -64,7 +63,6 @@ fun WidgetStep(
     StepScaffold(
         stepNumber = 4,
         onSkip = onSkip,
-        spot = LotusSpot(redX = 270.dp, redY = 360.dp, redSize = 150.dp, blueX = (-120).dp, blueY = 520.dp, blueSize = 180.dp),
         bottom = {
             AppPrimaryButton(
                 text = stringResource(Res.string.widget_intro_xong),

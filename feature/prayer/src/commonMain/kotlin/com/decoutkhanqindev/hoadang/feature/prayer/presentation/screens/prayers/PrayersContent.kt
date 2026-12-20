@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -34,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
@@ -45,16 +45,16 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_clock
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_incense
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_incense
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_tray
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_heart
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
@@ -65,9 +65,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCardUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.RecentPrayerUiModel
@@ -106,16 +105,7 @@ fun PrayersContent(
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -185,7 +175,7 @@ private fun SectionTitle(text: String) {
         text = text,
         modifier = Modifier.padding(top = 22.dp, bottom = 10.dp),
         color = { c.textPrimary },
-        style = TitleLarge,
+        style = TitleLarge.withHalo(),
     )
 }
 
@@ -281,7 +271,8 @@ private fun CategoryRows(
         categories.forEachIndexed { index, category ->
             AppRow(
                 title = category.name,
-                icon = categoryIcon(category.iconKey),
+                icon = categoryMedalIcon(category.iconKey),
+                colorIcon = categoryColorIcon(category.iconKey),
                 hasDivider = index < categories.lastIndex,
                 modifier = Modifier
                     .onClick(action = { onClick(category) })
@@ -328,16 +319,21 @@ private fun readLabel(daysAgo: Int, date: LocalDate): String = when {
     else -> stringResource(Res.string.prayers_read_on, date.day, date.month.ordinal + 1)
 }
 
-private fun categoryIcon(iconKey: String): DrawableResource = when (iconKey) {
-    "moon" -> DesignRes.drawable.ic_hd_moon_full
-    "lantern", "tet", "sparkle" -> DesignRes.drawable.ic_sparkle
-    "festival" -> DesignRes.drawable.ic_hd_festival
-    "portrait" -> DesignRes.drawable.ic_hd_portrait
+private fun categoryColorIcon(iconKey: String): DrawableResource? = when (iconKey) {
+    "moon" -> DesignRes.drawable.hd_moon_full
+    "lantern", "tet", "sparkle" -> DesignRes.drawable.hd_tray
+    "festival" -> DesignRes.drawable.hd_festival
+    "portrait" -> DesignRes.drawable.hd_portrait
+    "house", "shield", "family", "heart" -> null
+    "incense" -> DesignRes.drawable.hd_incense
+    "bell", "pagoda" -> DesignRes.drawable.hd_bell
+    else -> DesignRes.drawable.hd_scroll
+}
+
+private fun categoryMedalIcon(iconKey: String): DrawableResource? = when (iconKey) {
     "house", "shield" -> DesignRes.drawable.ic_shield_check
     "family", "heart" -> DesignRes.drawable.ic_heart
-    "incense" -> DesignRes.drawable.ic_hd_incense
-    "bell", "pagoda" -> DesignRes.drawable.ic_hd_bell
-    else -> DesignRes.drawable.ic_hd_scroll
+    else -> null
 }
 
 @Composable
@@ -413,29 +409,23 @@ private fun previewPrayersState() = PrayersState(
 @Preview(widthDp = 360, heightDp = 1000)
 @Composable
 private fun PrayersContentPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 1000)
-@Composable
-private fun PrayersContentDarkPreview() {
-    Theme(isDark = true) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun PrayersContentLargeFontPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360)
 @Composable
 private fun PrayersContentEmptyPreview() {
-    Theme(isDark = false) { PrayersContent(state = previewPrayersState().copy(favorites = emptyList(), recent = emptyList()), onIntent = {}) }
+    Theme { PrayersContent(state = previewPrayersState().copy(favorites = emptyList(), recent = emptyList()), onIntent = {}) }
 }
 
 @Preview(widthDp = 360)
 @Composable
 private fun PrayersContentLoadingPreview() {
-    Theme(isDark = false) { PrayersContent(state = PrayersState(), onIntent = {}) }
+    Theme { PrayersContent(state = PrayersState(), onIntent = {}) }
 }

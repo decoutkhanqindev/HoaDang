@@ -72,7 +72,7 @@ private fun calendarViewModel(): CalendarViewModel {
 private fun ComposeUiTest.showCalendar() {
     val viewModel = calendarViewModel()
     setContent {
-        Theme(isDark = false) {
+        Theme {
             val state by viewModel.state.collectAsState()
             CalendarContent(state = state, onIntent = viewModel::onIntent)
         }

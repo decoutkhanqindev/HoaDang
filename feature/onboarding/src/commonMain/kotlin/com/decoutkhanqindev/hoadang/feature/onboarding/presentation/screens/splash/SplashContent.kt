@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLogo
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
@@ -38,8 +39,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape30dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.splash.state.SplashIntent
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.splash_hoa_dang
@@ -55,10 +54,6 @@ fun SplashContent(
     val isAnimated = LocalMotionLevel.current == MotionLevel.FULL && !LocalInspectionMode.current
     val elapsed = remember { Animatable(if (isAnimated) 0f else 960f) }
     val currentOnIntent by rememberUpdatedState(onIntent)
-    val window = LocalWindowInfo.current.containerSize
-    val density = LocalDensity.current
-    val width = with(density) { window.width.toDp() }
-    val height = with(density) { window.height.toDp() }
 
     LaunchedEffect(elapsed) {
         elapsed.animateTo(960f, tween(durationMillis = 960, easing = LinearEasing))
@@ -69,17 +64,7 @@ fun SplashContent(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = (width - 156.dp) / 2 + 108.dp,
-                redY = (height - 156.dp) / 2 + 72.dp,
-                redSize = 156.dp,
-                blueX = (width - 150.dp) / 2 - 115.dp,
-                blueY = (height - 150.dp) / 2 - 130.dp,
-                blueSize = 150.dp,
-            ),
-            bloom = { phase(elapsed.value, 0f, 600f, AppMotion.Easing.Enter) },
-        )
+        AppPaperBackdrop()
         AppGlass(
             modifier = Modifier
                 .size(width = 260.dp, height = 267.dp)
@@ -135,12 +120,6 @@ private fun phase(elapsedMillis: Float, startMillis: Float, endMillis: Float, ea
 @Composable
 private fun SplashContentPreview() {
     Theme { SplashContent(onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun SplashContentDarkPreview() {
-    Theme(isDark = true) { SplashContent(onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)

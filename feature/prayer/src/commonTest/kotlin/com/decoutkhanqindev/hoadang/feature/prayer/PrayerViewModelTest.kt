@@ -1,7 +1,10 @@
 package com.decoutkhanqindev.hoadang.feature.prayer
 
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import com.decoutkhanqindev.hoadang.core.domain.model.DevoteeInfo
+import com.decoutkhanqindev.hoadang.core.domain.model.ReaderBackground
+import com.decoutkhanqindev.hoadang.core.domain.model.ReaderSettings
 import com.decoutkhanqindev.hoadang.core.domain.model.ReadingState
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerBlockUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerOfferingUiModel
@@ -13,15 +16,15 @@ import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.s
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.Res
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayer_favorite_added
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.prayer_favorite_removed
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.advanceTimeBy
-import kotlinx.coroutines.test.runCurrent
-import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.datetime.LocalDate
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PrayerViewModelTest {
@@ -59,6 +62,18 @@ class PrayerViewModelTest {
             )
             assertTrue(state.fill.showDevoteeCard)
             assertNull(state.reader.resume)
+        }
+    }
+
+    @Test
+    fun `the page waits for the reader settings so it never opens on the wrong background`() {
+        val settings = FakeReaderSettingsRepository(ReaderSettings(background = ReaderBackground.DARK), loadDelayMillis = 200)
+        viewModelTest({ prayerViewModel(settings = settings) }) { viewModel, _ ->
+            assertTrue(viewModel.state.value.isLoading)
+            advanceTimeBy(200)
+            runCurrent()
+            assertFalse(viewModel.state.value.isLoading)
+            assertEquals(AppReaderBackground.DARK, viewModel.state.value.reader.background)
         }
     }
 

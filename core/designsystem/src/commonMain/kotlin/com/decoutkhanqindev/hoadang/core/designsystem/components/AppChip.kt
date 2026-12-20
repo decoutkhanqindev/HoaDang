@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -44,6 +45,7 @@ fun AppChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    isRose: Boolean = false,
 ) {
     val haptic = LocalHaptic.current
 
@@ -66,6 +68,7 @@ fun AppChip(
             text = text,
             isSelected = isSelected,
             modifier = Modifier.requiredHeightIn(min = 40.dp),
+            isRose = isRose,
         )
     }
 }
@@ -76,6 +79,8 @@ fun AppChipFace(
     isSelected: Boolean,
     modifier: Modifier = Modifier,
     isCompact: Boolean = false,
+    isRose: Boolean = false,
+    horizontalPadding: Dp = if (isCompact) 4.dp else 15.dp,
 ) {
     val c = LocalAppColors.current
     val level = LocalMotionLevel.current
@@ -112,15 +117,11 @@ fun AppChipFace(
             modifier = Modifier
                 .matchParentSize()
                 .graphicsLayer { alpha = pick.value }
-                .appGlassPick(RoundedCornerShape14dp, isTinted = true),
+                .appGlassPick(RoundedCornerShape14dp, isTinted = !isRose, isRose = isRose),
         )
         BasicText(
             text = text,
-            modifier = if (isCompact) {
-                Modifier.padding(horizontal = 4.dp, vertical = 6.dp)
-            } else {
-                Modifier.padding(horizontal = 15.dp, vertical = 4.dp)
-            },
+            modifier = Modifier.padding(horizontal = horizontalPadding, vertical = if (isCompact) 6.dp else 4.dp),
             color = { textColor.value },
             maxLines = 2,
             style = when {
@@ -174,12 +175,6 @@ private fun AppChipSamples() {
 @Composable
 private fun AppChipPreview() {
     AppPreviewBox { AppChipSamples() }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppChipDarkPreview() {
-    AppPreviewBox(isDark = true) { AppChipSamples() }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

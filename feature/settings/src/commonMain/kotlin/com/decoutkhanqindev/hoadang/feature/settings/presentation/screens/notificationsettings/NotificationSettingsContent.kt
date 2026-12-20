@@ -39,6 +39,7 @@ import com.decoutkhanqindev.hoadang.core.common.time24
 import com.decoutkhanqindev.hoadang.core.common.timeShort
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
@@ -54,10 +55,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_clock
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_bell
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -66,8 +67,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.notification.NotificationSheetValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel.Companion.TIME_STEP_MINUTES
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.components.WindowRangeSheet
@@ -125,16 +124,7 @@ fun NotificationSettingsContent(
     )
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 120.dp,
-                redSize = 160.dp,
-                blueX = (-120).dp,
-                blueY = 790.dp,
-                blueSize = 200.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -150,7 +140,7 @@ fun NotificationSettingsContent(
             NotificationGroup(label = stringResource(Res.string.notification_settings_mung_1_va_ram)) {
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_nhac_mung_1_va_ram),
-                    icon = DesignRes.drawable.ic_hd_moon_full,
+                    colorIcon = DesignRes.drawable.hd_moon_full,
                     isChecked = state.isMoonDaysEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleMoonDays(it)) },
                 )
@@ -176,7 +166,7 @@ fun NotificationSettingsContent(
                 AppValueRow(
                     title = stringResource(Res.string.notification_settings_dip_le_trong_nam),
                     subtitle = occasionSummary(state),
-                    icon = DesignRes.drawable.ic_hd_festival,
+                    colorIcon = DesignRes.drawable.hd_festival,
                     onClick = { onIntent(NotificationSettingsIntent.NavigateToFestivalReminders) },
                     hasDivider = false,
                 )
@@ -185,7 +175,7 @@ fun NotificationSettingsContent(
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_nhac_ngay_gio),
                     subtitle = stringResource(Res.string.notification_settings_tung_ngay_gio_co_gio_nhac_rieng),
-                    icon = DesignRes.drawable.ic_hd_portrait,
+                    colorIcon = DesignRes.drawable.hd_portrait,
                     isChecked = state.isAnniversariesEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleAnniversaries(it)) },
                     hasDivider = false,
@@ -195,7 +185,7 @@ fun NotificationSettingsContent(
                 AppSwitchRow(
                     title = stringResource(Res.string.notification_settings_chuong_chanh_niem),
                     subtitle = stringResource(Res.string.notification_settings_moi_n_phut, state.bellIntervalMinutes),
-                    icon = DesignRes.drawable.ic_hd_bell,
+                    colorIcon = DesignRes.drawable.hd_bell,
                     isChecked = state.isBellEnabled,
                     onCheckedChange = { onIntent(NotificationSettingsIntent.ToggleMindfulness(it)) },
                 )
@@ -338,21 +328,13 @@ private fun occasionSummary(state: NotificationSettingsState): String {
 @Preview(widthDp = 360, heightDp = 960)
 @Composable
 private fun NotificationSettingsContentPreview() {
-    Theme(isDark = false) { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 960)
-@Composable
-private fun NotificationSettingsContentDarkPreview() {
-    Theme(isDark = true) {
-        NotificationSettingsContent(state = previewNotificationState().copy(isNotificationOff = false), onIntent = {})
-    }
+    Theme { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun NotificationSettingsContentLargeFontPreview() {
-    Theme(isDark = false) { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
+    Theme { NotificationSettingsContent(state = previewNotificationState(), onIntent = {}) }
 }
 
 private fun previewNotificationState() = NotificationSettingsState(

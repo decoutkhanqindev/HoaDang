@@ -39,6 +39,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_new
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
@@ -78,7 +79,7 @@ fun PhoneMock(
                 shape = RoundedCornerShape30dp,
                 shadow = Shadow(radius = 34.dp, color = c.glassShadow, offset = DpOffset(0.dp, 16.dp)),
             )
-            .background(c.nightGround, RoundedCornerShape30dp)
+            .background(Ground0E1522, RoundedCornerShape30dp)
             .padding(5.dp)
             .clip(RoundedCornerShape26dp)
             .clearAndSetSemantics {},

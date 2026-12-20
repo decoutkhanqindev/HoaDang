@@ -78,22 +78,6 @@ private fun AppIconButtonPreview() {
     }
 }
 
-@Preview(widthDp = 360)
-@Composable
-private fun AppIconButtonDarkPreview() {
-    AppPreviewBox(isDark = true) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            AppIconButton(
-                icon = Res.drawable.ic_caret_left,
-                contentDescription = "Quay lại",
-                onClick = {},
-            )
-        }
-    }
-}
-
 @Preview(widthDp = 360, fontScale = 2f)
 @Composable
 private fun AppIconButtonLargeFontPreview() {

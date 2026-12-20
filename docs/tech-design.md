@@ -115,7 +115,7 @@ Tên module chốt lúc khởi tạo; bảng này để chia việc, không ph�
 | `core:data` | `core:domain`, `core:database`, `core:datastore`, `core:content`, `core:common` |
 | `core:platform` | `core:domain`, `core:common` |
 | `core:designsystem` | `core:common` |
-| `core:ui` | `core:designsystem`, `core:navigation`, `core:common` |
+| `core:ui` | `core:domain` (bảng chọn ngày dùng chung), `core:designsystem`, `core:navigation`, `core:common` |
 | `core:navigation` | Không module nào của app |
 | `feature:*` | `core:domain`, `core:ui`, `core:designsystem`, `core:navigation`, `core:common`; Manager của `core:platform` (inject thẳng như Aodamn). **Không** `core:data`, `core:database`, `core:content`, không feature khác |
 | `shared` | Mọi module ở trên |
@@ -273,7 +273,7 @@ Trước 01/12/2026 là module riêng `core:calendar`; gộp vào `core:domain` 
 ## 13. Giao diện, theme, tài nguyên
 
 - **Theme theo Aodamn:** `core:designsystem/theme/` chỉ có `Colors.kt`, `Typography.kt`, `Shapes.kt`, `Theme.kt`, toàn `val` cấp file. UI import từng tên rồi đọc thẳng; không `MaterialTheme.*`, không mã hex hay `RoundedCornerShape(...)` ngoài theme ([theme của Aodamn](https://github.com/decoutkhanqindev/Aodamn/tree/1815a6c6ad207abeed6192b72190cdf002ec10ee/app/src/main/java/com/decoutkhanqindev/aodamn/presentation/theme)).
-- **Khác Aodamn (đã chốt, mục 18 việc 1):** Aodamn luôn dùng nền tối. PRD cần giao diện sáng / tối / theo máy và nền giấy ngà cho màn đọc. Cách làm: bảng màu gốc vẫn là `val` phẳng trong `Colors.kt`; riêng màu theo vai trò (nền, chữ, viền, nhấn) gom vào `AppColors` có bản sáng và bản tối, cấp qua `LocalAppColors` trong `Theme`. Đây là tầng trung gian mà Aodamn đã bỏ; dự án cần vì có ba chế độ giao diện.
+- **Khác Aodamn (đã chốt, mục 18 việc 1; bản v2 chốt lại 19/12/2026):** Aodamn luôn dùng nền tối. Bản v2 "sen giấy dó" chỉ còn giao diện sáng (Khang chốt bỏ giao diện tối): `AppColors` một bản `LightAppColors`, trang đọc nền Tối dùng `ReaderDarkAppColors`; tầng `AppColors` vẫn giữ để đổi màu theo vai trò ở một chỗ. Trước v2: PRD cần giao diện sáng / tối / theo máy và nền giấy ngà cho màn đọc. Cách làm: bảng màu gốc vẫn là `val` phẳng trong `Colors.kt`; riêng màu theo vai trò (nền, chữ, viền, nhấn) gom vào `AppColors` có bản sáng và bản tối, cấp qua `LocalAppColors` trong `Theme`. Đây là tầng trung gian mà Aodamn đã bỏ; dự án cần vì có ba chế độ giao diện.
 - **Cỡ chữ:** `Typography` dùng `sp` theo cỡ chữ hệ thống, không khoá cỡ chữ. Android 14 trở lên cho phóng chữ tới 200% ([Android](https://developer.android.com/about/versions/14/features)). Vùng chạm tối thiểu 48×48 dp trên Android ([Android](https://developer.android.com/guide/topics/ui/accessibility/apps)). Trên iOS, Apple ghi kích thước mặc định của nút là 44×44 pt và tối thiểu 28×28 pt ([Apple](https://developer.apple.com/design/human-interface-guidelines/accessibility)); app dùng 44×44 pt cho mọi nút.
 - **Resources của Compose Multiplatform:**
   - chuỗi tiếng Việt ở `composeResources/values/strings.xml`;
@@ -284,9 +284,10 @@ Trước 01/12/2026 là module riêng `core:calendar`; gộp vào `core:domain` 
 
 ### 13.1 Bộ thiết kế đã chốt (28/11/2026)
 
-- Theme "Lịch bloc xanh đỏ": kính mờ làm ngôn ngữ chính; hai hoa sen sau kính (sen hồng đỏ là dương lịch, súng xanh là âm lịch; vẽ vector chân thực có chuyển màu từ 30/11/2026, `plans/lotus-redesign.md`). Một font Archivo cho toàn app: Archivo 400–700 cho chữ, Archivo ExtraCondensed 800 cho số lịch, bộ đếm (Khang chốt 30/11/2026; trước đó Anton cho số, Spectral cho tiêu đề và lời khấn).
+- Bản v2 "sen giấy dó" (Khang duyệt 19/12/2026, thay theme bên dưới): nền là tranh giấy dó vẽ tay (`paper_backdrop.webp`, đứng yên khi chuyển màn), thẻ giấy khung vàng kim, men ngọc `#4A7550` làm màu chính, sen hồng `#B4574A` làm màu nhấn, 21 icon màu `hd_*`; một font Lora 400–700 (số Lora 700); chỉ giao diện sáng. Bàn giao, token, component, chuyển động: [`design/revamp-v2/`](design/revamp-v2/README.md); nguồn bản vẽ `~/reskin/figma-reskin/x-spiritual-v2`.
+- Bản 14 (trước v2): theme "Lịch bloc xanh đỏ": kính mờ làm ngôn ngữ chính; hai hoa sen sau kính (sen hồng đỏ là dương lịch, súng xanh là âm lịch; vẽ vector chân thực có chuyển màu từ 30/11/2026, `plans/lotus-redesign.md`). Một font Archivo cho toàn app: Archivo 400–700 cho chữ, Archivo ExtraCondensed 800 cho số lịch, bộ đếm (Khang chốt 30/11/2026; trước đó Anton cho số, Spectral cho tiêu đề và lời khấn).
 - 88 màn bản 1 và 6 màn mẫu bản 2, sơ đồ luồng, `flow.json`, quyết định thiết kế: [`design/user-flow.md`](design/user-flow.md). Icon và tài nguyên hình: [`design/assets.md`](design/assets.md). Chuyển động, rung, mức giảm chuyển động: [`design/motion-spec.md`](design/motion-spec.md).
-- Token màu theo vai trò (Background, Surface, Primary, Accent, Text, Night) nằm trong `TOKENS` của file nguồn thiết kế `~/reskin/figma-reskin/x-spiritual/lib.py`. Khi dựng `Colors.kt`, `AppColors` thì lấy từ đó.
+- Token màu theo vai trò (Background, Surface, Primary, Accent, Text, Gold) nằm trong `THEMES['sen-giay']` của file nguồn thiết kế `~/reskin/figma-reskin/x-spiritual-v2/lib.py` (bản 14: `TOKENS` của `x-spiritual/lib.py`). Khi dựng `Colors.kt`, `AppColors` thì lấy từ đó, cách dùng ở `design/revamp-v2/tokens.md`.
 - Token chuyển động (`motion.*`, `ease.*`, `spring.*`) và token rung (`haptic.*`) ở `design/motion-spec.md` mục 2–3. Chuyển động đặt ở `core:designsystem`; rung và mức chuyển động của hệ thống đi qua Manager ở `core:platform`.
 
 ### 13.2 Khác nhau giữa Android và iOS ở giao diện
@@ -330,7 +331,7 @@ Một bộ UI chung trong commonMain. Chỗ hai nền tảng khác nhau đi qua 
 
 Chi tiết, danh sách và nơi dùng: [`design/assets.md`](design/assets.md); tệp xuất sẵn ở [`design/assets/`](design/assets/).
 
-- 21 icon riêng `ic_hd_*` và hình `ill_lotus_red`, `ill_lotus_blue`, `ill_lotus_lamp` (có chuyển màu: Compose Multiplatform 1.12.2 đọc `gradient` trong vector XML), `ill_portrait_lantern` là vector XML, đặt ở `core:designsystem/src/commonMain/composeResources/drawable/`. Compose Multiplatform đọc vector XML của Android trên cả hai nền tảng ([Kotlin, resources setup](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html)), nên một tệp phục vụ cả Android và iOS.
+- 21 icon màu `hd_*.webp` (từ 20 dp), bộ nét `ic_hd_*` (vector XML, dưới 20 dp), tranh nền `paper_backdrop.webp` và dấu app `ill_app_mark.webp` (bản v2, `design/revamp-v2/assets.md`) đặt ở `core:designsystem/src/commonMain/composeResources/drawable/`; bản 14 dùng thêm hình vector `ill_lotus_red`, `ill_lotus_blue`, `ill_lotus_lamp`, `ill_portrait_lantern` (đã gỡ). Compose Multiplatform đọc vector XML của Android trên cả hai nền tảng ([Kotlin, resources setup](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html)), nên một tệp phục vụ cả Android và iOS.
 - Phần riêng từng nền tảng nằm ngoài `composeResources`:
   - Android: adaptive icon có lớp đơn sắc, icon màn chờ, icon thông báo, icon cho widget Glance, ảnh xem trước widget cho Android 11;
   - iOS: AppIcon sáng, tối, tô màu; ảnh LaunchScreen; icon trong Widget Extension.
@@ -354,7 +355,7 @@ Chi tiết, danh sách và nơi dùng: [`design/assets.md`](design/assets.md); t
   - mức Giảm và Tối thiểu (motion-spec mục 4): không chạy, vẽ khung cuối (trạng thái đứng yên); lật trang đổi sang trượt ngang 150 ms (mức Giảm) hoặc đổi trang ngay (Tối thiểu);
   - máy báo bộ nhớ thấp, Android 11, chế độ tiết kiệm pin: như mức Giảm;
   - mỗi màn chỉ một Lottie chạy cùng lúc; dừng khi ra khỏi màn hình hoặc app vào nền;
-  - đọc tệp lỗi (`rememberLottieComposition` trả null hoặc `isFailure`): vẽ hình vector tĩnh tương ứng (`ill_lotus_red`, dấu app), không để trống.
+  - đọc tệp lỗi (`rememberLottieComposition` trả null hoặc `isFailure`): vẽ hình tĩnh tương ứng (icon màu `hd_*`, dấu app), không để trống.
 - Hiệu năng: đọc trạng thái hoạt ảnh trong lambda vẽ (`drawBehind`, `Canvas`, `graphicsLayer`) để không dựng lại composable mỗi khung ([Android, Compose performance](https://developer.android.com/develop/ui/compose/performance/bestpractices)); ngân sách và cách đo ở motion-spec mục 12, 13.6.
 - Mức chuyển động (Đầy đủ / Giảm / Tối thiểu) lấy từ `MotionManager` (mục 13.2), thêm cờ tiết kiệm pin; bảng bản giảm của từng vật ở motion-spec mục 13.5.
 
@@ -438,7 +439,7 @@ Việc 1–6, 9, 12 chốt ngày 28/11/2026: Khang uỷ quyền Claude chọn ph
 
 | # | Câu hỏi | Đề xuất của người viết |
 |---|---|---|
-| 1 | Giao diện sáng / tối (khác Aodamn) | **Đã chốt:** `AppColors` sáng / tối qua `LocalAppColors`; bảng màu gốc vẫn là `val` phẳng. Lý do: PRD cần sáng / tối / theo máy và nền ngà cho màn đọc |
+| 1 | Giao diện sáng / tối (khác Aodamn) | **Đã chốt:** `AppColors` sáng / tối qua `LocalAppColors`; bảng màu gốc vẫn là `val` phẳng. Lý do: PRD cần sáng / tối / theo máy và nền ngà cho màn đọc. **Chốt lại 19/12/2026 (bản v2):** bỏ giao diện tối, `AppColors` chỉ còn bản sáng (+ `ReaderDarkAppColors` cho trang đọc nền Tối) |
 | 2 | minSdk 30 (Aodamn) hay 26 (PRD) | **Đã chốt:** 30. Lý do: spec, AVD kiểm và bản thay thế (Android 11 nền đục) đều tính từ API 30; hạ xuống 26 thì thêm quyền ghi ảnh cho Android 8–9 (lưu ảnh không cần quyền chỉ từ Android 10, shared-platform mục 2) và AVD API 26. Xem lại khi có số liệu thiết bị của người dùng |
 | 3 | Material3 1.9.0 (ổn định) hay 1.12.0-alpha03 (đi cặp CMP 1.12.2) | **Đã chốt:** 1.9.0; như Aodamn, hạn chế dùng component Material trực tiếp. Lý do: bản ổn định; Haze 2.1.0 build với material3 1.9.0 (mục 2) |
 | 4 | AGP 9.3.1 (trong dải KGP) hay 9.5.x như Aodamn | **Đã chốt:** 9.3.1, nâng khi bảng tương thích của Kotlin có 9.5 |

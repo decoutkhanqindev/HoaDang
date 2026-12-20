@@ -72,12 +72,6 @@ private fun AppReaderMoreSheetPreview() {
     AppSheetPreviewBox { AppReaderMoreSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 300)
-@Composable
-private fun AppReaderMoreSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppReaderMoreSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 500, fontScale = 2f)
 @Composable
 private fun AppReaderMoreSheetLargeFontPreview() {

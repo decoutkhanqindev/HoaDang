@@ -76,6 +76,18 @@ class ReaderViewModelTest {
     }
 
     @Test
+    fun `the page waits for the reader settings so it never opens on the wrong background`() {
+        val settings = FakeReaderSettingsRepository(ReaderSettings(background = ReaderBackground.DARK), loadDelayMillis = 200)
+        readerTest(settings = settings) { viewModel, _ ->
+            assertTrue(viewModel.state.value.isLoading)
+            advanceTimeBy(200)
+            runCurrent()
+            assertFalse(viewModel.state.value.isLoading)
+            assertEquals(AppReaderBackground.DARK, viewModel.state.value.reader.background)
+        }
+    }
+
+    @Test
     fun `a missing sutra goes back with a message`() = readerTest(contentId = "khong_co") { _, effects ->
         assertEquals(listOf<ReaderEffect>(ReaderEffect.NavigateBack(isMissing = true)), effects)
     }

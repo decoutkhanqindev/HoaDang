@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import org.jetbrains.compose.resources.painterResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_down
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_pick_month_year
@@ -70,8 +71,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.AnniversaryKindValue
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.DayCellUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.DayItemUiModel
@@ -158,16 +157,7 @@ fun CalendarContent(
     val month = state.month
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 238.dp,
-                redY = 612.dp,
-                redSize = 190.dp,
-                blueX = (-130).dp,
-                blueY = 300.dp,
-                blueSize = 240.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -535,15 +525,7 @@ private fun kindName(kind: AnniversaryKindValue): StringResource = when (kind) {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun CalendarContentPreview() {
-    Theme(isDark = false) {
-        CalendarContent(state = CalendarPreviewData.monthState(), onIntent = {})
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun CalendarContentDarkPreview() {
-    Theme(isDark = true) {
+    Theme {
         CalendarContent(state = CalendarPreviewData.monthState(), onIntent = {})
     }
 }
@@ -551,7 +533,7 @@ private fun CalendarContentDarkPreview() {
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun CalendarMemorialDayPreview() {
-    Theme(isDark = false) {
+    Theme {
         CalendarContent(state = CalendarPreviewData.memorialDayState(), onIntent = {})
     }
 }
@@ -559,7 +541,7 @@ private fun CalendarMemorialDayPreview() {
 @Preview(widthDp = 320, heightDp = 900)
 @Composable
 private fun CalendarLongNamePreview() {
-    Theme(isDark = false) {
+    Theme {
         CalendarContent(state = CalendarPreviewData.memorialDayState(fullName = "Nguyễn Thị Hoàng Lan Phương Thảo Ngọc Bích"), onIntent = {})
     }
 }
@@ -567,7 +549,7 @@ private fun CalendarLongNamePreview() {
 @Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun CalendarSixWeeksPreview() {
-    Theme(isDark = false) {
+    Theme {
         CalendarContent(state = CalendarPreviewData.monthState(year = 2026, month = 8), onIntent = {})
     }
 }
@@ -575,7 +557,7 @@ private fun CalendarSixWeeksPreview() {
 @Preview(widthDp = 360, heightDp = 1400, fontScale = 2f)
 @Composable
 private fun CalendarLargeFontPreview() {
-    Theme(isDark = false) {
+    Theme {
         CalendarContent(state = CalendarPreviewData.monthState(), onIntent = {})
     }
 }

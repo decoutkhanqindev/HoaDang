@@ -25,6 +25,7 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderBackground
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderError
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppReaderLoading
@@ -46,7 +47,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
-import com.decoutkhanqindev.hoadang.core.ui.ReaderBackdrop
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReaderIndex
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReadingPositionUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.components.TocSheet
@@ -79,16 +79,11 @@ fun ReaderContent(
     listState: LazyListState = rememberLazyListState(),
 ) {
     val c = LocalAppColors.current
-    val background = state.reader.background
-    val contentColor = when (background) {
-        AppReaderBackground.LIGHT -> c.textPrimary
-        AppReaderBackground.IVORY -> c.readerText
-        AppReaderBackground.DARK -> c.nightText
-    }
+    val contentColor = c.textPrimary
     val title = state.header?.title.orEmpty()
 
     Box(modifier = modifier.fillMaxSize()) {
-        ReaderBackdrop(background = background)
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -331,10 +326,4 @@ private fun ReaderContentReportPreview() {
 @Composable
 private fun ReaderContentLargeFontPreview() {
     Theme { ReaderContent(state = ReaderPreviewData.reading(fontStep = 4), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun ReaderContentDarkThemePreview() {
-    Theme(isDark = true) { ReaderContent(state = ReaderPreviewData.reading(), onIntent = {}) }
 }

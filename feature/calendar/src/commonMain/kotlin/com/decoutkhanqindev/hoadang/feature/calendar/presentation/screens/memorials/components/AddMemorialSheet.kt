@@ -16,9 +16,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorials.state.MemorialsIntent
@@ -58,7 +58,7 @@ fun AddMemorialSheet(
                 AddRow(
                     title = stringResource(Res.string.memorials_add_sheet_deceased),
                     subtitle = stringResource(Res.string.memorials_add_sheet_deceased_note),
-                    icon = DesignRes.drawable.ic_hd_portrait,
+                    colorIcon = DesignRes.drawable.hd_portrait,
                     hasDivider = true,
                     onClick = { onIntent(MemorialsIntent.NavigateToDeceasedForm) },
                 )
@@ -78,7 +78,8 @@ fun AddMemorialSheet(
 private fun AddRow(
     title: String,
     subtitle: String,
-    icon: DrawableResource,
+    colorIcon: DrawableResource? = null,
+    icon: DrawableResource? = null,
     hasDivider: Boolean,
     onClick: () -> Unit,
 ) {
@@ -86,6 +87,7 @@ private fun AddRow(
         title = title,
         subtitle = subtitle,
         icon = icon,
+        colorIcon = colorIcon,
         hasDivider = hasDivider,
         modifier = Modifier
             .heightIn(min = 68.dp)

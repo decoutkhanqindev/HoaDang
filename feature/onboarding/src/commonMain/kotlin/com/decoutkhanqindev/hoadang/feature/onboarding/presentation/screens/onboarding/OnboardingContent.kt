@@ -68,58 +68,49 @@ fun OnboardingContent(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun WelcomeStepPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.WELCOME, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.WELCOME, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun TextSizeStepPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.TEXT_SIZE, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.TEXT_SIZE, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun InterestsStepPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.INTERESTS, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.INTERESTS, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun RemindersStepPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.REMINDERS, previewOnboardingState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun RemindersStepGrantedDarkPreview() {
-    Theme(isDark = true) {
-        val state = previewOnboardingState()
-        OnboardingContent(OnboardingStepValue.REMINDERS, state.copy(reminder = state.reminder.copy(isGranted = true)), onIntent = {})
-    }
+    Theme { OnboardingContent(OnboardingStepValue.REMINDERS, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun WidgetStepPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.WIDGET, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.WIDGET, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun TextSizeStepLargeFontPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.TEXT_SIZE, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.TEXT_SIZE, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun RemindersStepLargeFontPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.REMINDERS, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.REMINDERS, previewOnboardingState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun WidgetStepLargeFontPreview() {
-    Theme(isDark = false) { OnboardingContent(OnboardingStepValue.WIDGET, previewOnboardingState(), onIntent = {}) }
+    Theme { OnboardingContent(OnboardingStepValue.WIDGET, previewOnboardingState(), onIntent = {}) }
 }
 
 private fun previewOnboardingState() = OnboardingState(

@@ -45,7 +45,7 @@ private fun detailState(isFull: Boolean) = DayDetailState(
 fun ComposeUiTest.detailShowsOnlyKnownBlocksScenario() {
     var isFull by mutableStateOf(true)
     setContent {
-        Theme(isDark = false, motionLevel = MotionLevel.MINIMAL) {
+        Theme(motionLevel = MotionLevel.MINIMAL) {
             DayDetailContent(state = detailState(isFull), onIntent = {})
         }
     }

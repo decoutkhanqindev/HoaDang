@@ -42,6 +42,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLinkChip
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchField
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSearchResultRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.highlightMatches
@@ -50,8 +51,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_back
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_left
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_scroll
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_sutra
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_scroll
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -59,8 +60,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraCategoryUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.SutraSearchResultUiModel
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.model.sutraCategoryIcon
@@ -98,16 +98,7 @@ fun SutraSearchContent(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 214.dp,
-                redY = 96.dp,
-                redSize = 200.dp,
-                blueX = (-120).dp,
-                blueY = 566.dp,
-                blueSize = 250.dp,
-            ),
-        )
+        AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -170,8 +161,8 @@ private fun Results(
     val c = LocalAppColors.current
     val match = searchMatchStyle(c)
     val icons = mapOf(
-        DesignRes.drawable.ic_hd_sutra to painterResource(DesignRes.drawable.ic_hd_sutra),
-        DesignRes.drawable.ic_hd_scroll to painterResource(DesignRes.drawable.ic_hd_scroll),
+        DesignRes.drawable.hd_sutra to painterResource(DesignRes.drawable.hd_sutra),
+        DesignRes.drawable.hd_scroll to painterResource(DesignRes.drawable.hd_scroll),
     )
     val caret = painterResource(DesignRes.drawable.ic_caret_right)
     val subtitles = results.map { result ->
@@ -257,7 +248,7 @@ private fun CategoryChips(
                 text = stringResource(Res.string.sutras_categories),
                 modifier = Modifier.semantics { heading() },
                 color = { c.textPrimary },
-                style = TitleLarge,
+                style = TitleLarge.withHalo(),
             )
         }
         ChipFlow(categories = categories, onClick = onClick, isCentered = false)
@@ -299,25 +290,19 @@ private fun previewResultsState() = SutraSearchState(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutraSearchContentPreview() {
-    Theme(isDark = false) { SutraSearchContent(state = previewResultsState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun SutraSearchContentDarkPreview() {
-    Theme(isDark = true) { SutraSearchContent(state = previewResultsState(), onIntent = {}) }
+    Theme { SutraSearchContent(state = previewResultsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun SutraSearchContentLargeFontPreview() {
-    Theme(isDark = false) { SutraSearchContent(state = previewResultsState(), onIntent = {}) }
+    Theme { SutraSearchContent(state = previewResultsState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutraSearchContentEmptyPreview() {
-    Theme(isDark = false) {
+    Theme {
         SutraSearchContent(state = SutraSearchState(query = "xyz", hasSearched = true, categories = previewCategories()), onIntent = {})
     }
 }
@@ -325,5 +310,5 @@ private fun SutraSearchContentEmptyPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun SutraSearchContentBlankPreview() {
-    Theme(isDark = false) { SutraSearchContent(state = SutraSearchState(categories = previewCategories()), onIntent = {}) }
+    Theme { SutraSearchContent(state = SutraSearchState(categories = previewCategories()), onIntent = {}) }
 }

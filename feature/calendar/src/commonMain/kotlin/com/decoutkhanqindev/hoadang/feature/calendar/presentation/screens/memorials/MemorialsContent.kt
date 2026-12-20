@@ -40,6 +40,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMemorialCard
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
@@ -56,14 +57,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
-import com.decoutkhanqindev.hoadang.core.ui.LotusBackdrop
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MemorialCardUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.anniversaryKindLine
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.relationLabel
@@ -113,16 +112,7 @@ fun MemorialsContent(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        LotusBackdrop(
-            spot = LotusSpot(
-                redX = 250.dp,
-                redY = 230.dp,
-                redSize = 190.dp,
-                blueX = (-120).dp,
-                blueY = 470.dp,
-                blueSize = 220.dp,
-            ),
-        )
+        AppPaperBackdrop()
         LazyColumn(
             state = listState,
             modifier = Modifier
@@ -254,7 +244,7 @@ private fun SectionTitle(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    BasicText(text = text, modifier = modifier, color = { color }, style = TitleLarge)
+    BasicText(text = text, modifier = modifier, color = { color }, style = TitleLarge.withHalo())
 }
 
 @Composable
@@ -414,25 +404,19 @@ private fun ErrorCard(
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialsContentPreview() {
-    Theme(isDark = false) { MemorialsContent(state = MemorialsPreviewData.listState(), onIntent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 800)
-@Composable
-private fun MemorialsContentDarkPreview() {
-    Theme(isDark = true) { MemorialsContent(state = MemorialsPreviewData.listState(), onIntent = {}) }
+    Theme { MemorialsContent(state = MemorialsPreviewData.listState(), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialsEmptyPreview() {
-    Theme(isDark = false) { MemorialsContent(state = MemorialsState(isLoading = false), onIntent = {}) }
+    Theme { MemorialsContent(state = MemorialsState(isLoading = false), onIntent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialsEventsOnlyPreview() {
-    Theme(isDark = false) {
+    Theme {
         MemorialsContent(state = MemorialsPreviewData.listState().copy(memorials = emptyList()), onIntent = {})
     }
 }
@@ -440,7 +424,7 @@ private fun MemorialsEventsOnlyPreview() {
 @Preview(widthDp = 360, heightDp = 800)
 @Composable
 private fun MemorialsAddSheetPreview() {
-    Theme(isDark = false) {
+    Theme {
         MemorialsContent(state = MemorialsPreviewData.listState().copy(showAddSheet = true), onIntent = {})
     }
 }
@@ -448,7 +432,7 @@ private fun MemorialsAddSheetPreview() {
 @Preview(widthDp = 320, heightDp = 800)
 @Composable
 private fun MemorialsLongNamePreview() {
-    Theme(isDark = false) {
+    Theme {
         MemorialsContent(state = MemorialsPreviewData.listState(fullName = "Nguyễn Thị Hoàng Lan Phương Thảo Ngọc Bích"), onIntent = {})
     }
 }
@@ -456,5 +440,5 @@ private fun MemorialsLongNamePreview() {
 @Preview(widthDp = 360, heightDp = 800, fontScale = 2f)
 @Composable
 private fun MemorialsLargeFontPreview() {
-    Theme(isDark = false) { MemorialsContent(state = MemorialsPreviewData.listState(), onIntent = {}) }
+    Theme { MemorialsContent(state = MemorialsPreviewData.listState(), onIntent = {}) }
 }

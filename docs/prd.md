@@ -177,7 +177,7 @@ Thứ tự khối 2 và 3 đổi theo lựa chọn ở bước 3 của mục 6.3
 
 | Nhóm | Mục |
 |---|---|
-| Hiển thị | Cỡ chữ (theo hệ thống, chỉnh thêm trong app); giao diện sáng / tối / theo máy; nền màn đọc |
+| Hiển thị | Cỡ chữ (theo hệ thống, chỉnh thêm trong app); nền màn đọc (bản v2 bỏ chọn giao diện sáng / tối / theo máy, Khang chốt 19/12/2026) |
 | Thông báo | Bật / tắt từng loại (mùng 1 và rằm, dịp lễ, giỗ, chuông chánh niệm); giờ nhắc |
 | Thông tin tín chủ | Họ tên, địa chỉ (chỉ lưu trên máy) để điền vào văn khấn |
 | Dữ liệu | Sao lưu (xuất file), khôi phục (nhập file) |
@@ -447,7 +447,7 @@ Thứ tự khối 2 và 3 đổi theo lựa chọn ở bước 3 của mục 6.3
 - **Cỡ chữ**:
   - theo cỡ chữ hệ thống, cộng thêm mức chỉnh trong app. Android 14 trở lên cho phép phóng chữ tới 200% ([Android](https://developer.android.com/about/versions/14/features)); iOS dùng Dynamic Type;
   - không khoá cỡ chữ: chữ luôn scale theo cài đặt của máy.
-- **Giao diện**: sáng / tối / theo máy.
+- **Giao diện**: chỉ sáng (bản v2 "sen giấy dó", Khang chốt 19/12/2026; trước đó sáng / tối / theo máy). Đọc buổi tối dùng nền màn đọc Tối.
 - **Dữ liệu người dùng**:
   - lưu trên máy và giữ nguyên qua mọi bản cập nhật (có test migration);
   - sao lưu bằng hai cách: xuất / nhập file (chuyển được giữa Android và iOS) và sao lưu của hệ điều hành. Android Auto Backup cho tối đa 25 MB mỗi app ([Android](https://developer.android.com/identity/data/autobackup)).
@@ -576,7 +576,7 @@ Các tính năng nhỏ làm UX tốt hơn, lấy từ app đối thủ trong dee
 
 | Tính năng | Giá trị | Bản |
 |---|---|---|
-| Giao diện tối | Đọc, khấn buổi tối không chói mắt; đã vẽ mẫu (`design/giao-dien-toi.png`) | P0 |
+| Giao diện tối | Đọc, khấn buổi tối không chói mắt; đã vẽ mẫu (`design/giao-dien-toi.png`). Bản v2 (Khang chốt 19/12/2026): bỏ giao diện tối của app, giữ nền màn đọc Tối cho đọc / khấn buổi tối | P0 (bản v2: thay bằng nền đọc Tối) |
 | Chia sẻ ảnh tờ lịch, câu mỗi ngày | Gửi cho người nhà qua Zalo, Facebook; đã có ở màn 2.6, 2.7 | P0 |
 | Văn khấn yêu thích, xem gần đây, tìm không dấu | Mở lại bài hay dùng trong một chạm; đã có ở màn 5.4, 5.5 | P0 |
 | Giữ màn hình sáng khi đọc, khấn, lần hạt | Không bị tắt màn giữa bài; đã có ở màn 6.2, 7.10 | P0 |

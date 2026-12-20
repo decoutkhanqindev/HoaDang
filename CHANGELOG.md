@@ -5,6 +5,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 20/12/2026
+
+### Revamp giao diện v2 "sen giấy" (R0–R6, gộp từ nhánh `revamp-v2`)
+
+- Giao diện mới cho cả app, widget và icon: nền tranh giấy, kính giấy viền vàng, chữ Lora, icon màu, bỏ giao diện tối. Nguồn và quyết định: [`docs/design/revamp-v2/README.md`](docs/design/revamp-v2/README.md).
+- Chuyển động vật lý cho mõ, chuông, khánh, chuỗi hạt, nhang; đổi nền trang đọc mờ dần: [`motion.md`](docs/design/revamp-v2/motion.md) mục 3.
+- Rà soát cuối (`/code-review`, `/simplify`, ANR, đối chiếu bản vẽ trên máy ảo): gõ pháp khí được bằng bàn phím; đổi pháp khí mờ chéo; trang đọc mở đúng nền ngay từ đầu; 5.9 nền Tối đọc được thẻ "Thêm họ tên, địa chỉ"; màn chào hiện lại hai tờ giấy sau tờ lịch; viền đôi của con triện đúng khoảng cách; thẻ ngày không cắt chữ "CHỦ NHẬT".
+
 ## 19/12/2026
 
 ### Chuyển máy 012 (máy văn phòng → máy nhà)

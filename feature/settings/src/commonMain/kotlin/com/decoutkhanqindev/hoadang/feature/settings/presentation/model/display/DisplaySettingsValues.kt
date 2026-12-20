@@ -12,16 +12,6 @@ enum class FontLevelValue(val key: String) {
     }
 }
 
-enum class ThemeModeValue(val key: String) {
-    LIGHT("light"),
-    DARK("dark"),
-    SYSTEM("system");
-
-    companion object {
-        fun of(key: String): ThemeModeValue = entries.find { it.key == key } ?: SYSTEM
-    }
-}
-
 enum class ReaderBackgroundValue {
     LIGHT,
     IVORY,

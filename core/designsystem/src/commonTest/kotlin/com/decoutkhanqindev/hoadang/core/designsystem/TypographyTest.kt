@@ -11,22 +11,21 @@ import kotlin.test.assertEquals
 
 class TypographyTest {
     private val fonts = AppFonts(
-        archivo = FontFamily.SansSerif,
-        archivoExtraCondensed = FontFamily.Monospace,
+        lora = FontFamily.Serif,
     )
     private val typography = appTypography(fonts)
 
     @Test
-    fun `appTypography DisplayLarge has correct Archivo 700 38 48`() {
-        assertEquals(fonts.archivo, typography.displayLarge.fontFamily)
+    fun `appTypography DisplayLarge has correct Lora 700 38 48`() {
+        assertEquals(fonts.lora, typography.displayLarge.fontFamily)
         assertEquals(FontWeight.Bold, typography.displayLarge.fontWeight)
         assertEquals(38.sp, typography.displayLarge.fontSize)
         assertEquals(48.sp, typography.displayLarge.lineHeight)
     }
 
     @Test
-    fun `appTypography BodyLarge has correct Archivo 400 16 22`() {
-        assertEquals(fonts.archivo, typography.bodyLarge.fontFamily)
+    fun `appTypography BodyLarge has correct Lora 400 16 22`() {
+        assertEquals(fonts.lora, typography.bodyLarge.fontFamily)
         assertEquals(FontWeight.Normal, typography.bodyLarge.fontWeight)
         assertEquals(16.sp, typography.bodyLarge.fontSize)
         assertEquals(22.sp, typography.bodyLarge.lineHeight)
@@ -34,14 +33,14 @@ class TypographyTest {
 
     @Test
     fun `appTypography Number150 is the biggest Number row`() {
-        assertEquals(fonts.archivoExtraCondensed, typography.number150.fontFamily)
-        assertEquals(FontWeight.ExtraBold, typography.number150.fontWeight)
+        assertEquals(fonts.lora, typography.number150.fontFamily)
+        assertEquals(FontWeight.Bold, typography.number150.fontWeight)
         assertEquals(150.sp, typography.number150.fontSize)
         assertEquals(132.sp, typography.number150.lineHeight)
     }
 
     @Test
-    fun `Eyebrow is LabelMediumSemiBold with 0_06 em letter spacing`() {
-        assertEquals(typography.labelMediumSemiBold.copy(letterSpacing = 0.06.em), typography.eyebrow)
+    fun `Eyebrow is LabelMediumBold with 0_08 em letter spacing`() {
+        assertEquals(typography.labelMediumBold.copy(letterSpacing = 0.08.em), typography.eyebrow)
     }
 }

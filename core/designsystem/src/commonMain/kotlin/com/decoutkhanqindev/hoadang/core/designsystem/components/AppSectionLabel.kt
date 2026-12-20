@@ -11,19 +11,21 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 
 @Composable
 fun AppSectionLabel(
     text: String,
     modifier: Modifier = Modifier,
 ) {
+    val c = LocalAppColors.current
     Text(
         text = text.uppercase(),
         modifier = modifier
             .padding(start = 4.dp, end = 4.dp, bottom = 8.dp)
             .semantics { heading() },
-        color = LocalAppColors.current.textMuted,
-        style = Eyebrow,
+        color = c.goldText,
+        style = Eyebrow.withHalo(),
     )
 }
 
@@ -31,12 +33,6 @@ fun AppSectionLabel(
 @Composable
 private fun AppSectionLabelPreview() {
     AppPreviewBox { AppSectionLabel(text = "Nhắc nhở") }
-}
-
-@Preview(widthDp = 360)
-@Composable
-private fun AppSectionLabelDarkPreview() {
-    AppPreviewBox(isDark = true) { AppSectionLabel(text = "Nhắc nhở") }
 }
 
 @Preview(widthDp = 360, fontScale = 2f)

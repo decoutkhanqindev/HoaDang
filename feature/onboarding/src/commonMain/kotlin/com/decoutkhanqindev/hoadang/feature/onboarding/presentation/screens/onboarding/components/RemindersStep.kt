@@ -26,23 +26,24 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButto
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_moon_full
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape26dp
-import com.decoutkhanqindev.hoadang.core.ui.LotusSpot
 import com.decoutkhanqindev.hoadang.feature.onboarding.presentation.screens.onboarding.state.OnboardingReminderState
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.Res
 import com.decoutkhanqindev.hoadang.feature.onboarding.resources.reminders_intro_bat_nhac
@@ -80,7 +81,6 @@ fun RemindersStep(
     StepScaffold(
         stepNumber = 3,
         onSkip = onSkip,
-        spot = LotusSpot(redX = 270.dp, redY = 470.dp, redSize = 150.dp, blueX = (-120).dp, blueY = 430.dp, blueSize = 180.dp),
         bottom = {
             AppPrimaryButton(
                 text = stringResource(Res.string.reminders_intro_bat_nhac),
@@ -116,12 +116,12 @@ fun RemindersStep(
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_mung_1_va_ram),
                     subtitle = stringResource(Res.string.reminders_intro_chieu_hom_truoc_luc, time24(reminder.moonDayTime)),
-                    icon = DesignRes.drawable.ic_hd_moon_full,
+                    colorIcon = DesignRes.drawable.hd_moon_full,
                 )
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_dip_le_trong_nam),
                     subtitle = daysBeforeText(reminder.occasionDaysBefore),
-                    icon = DesignRes.drawable.ic_hd_festival,
+                    colorIcon = DesignRes.drawable.hd_festival,
                 )
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_ngay_gio_ban_them),
@@ -130,7 +130,7 @@ fun RemindersStep(
                         reminder.anniversaryDaysBefore,
                         timeShort(reminder.anniversaryTime),
                     ),
-                    icon = DesignRes.drawable.ic_hd_portrait,
+                    colorIcon = DesignRes.drawable.hd_portrait,
                     hasDivider = false,
                 )
             }
@@ -151,17 +151,17 @@ private fun LockScreenPreview(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape26dp)
-            .background(Brush.verticalGradient(listOf(c.nightGlow, c.nightGround)))
+            .appWallpaper()
             .clearAndSetSemantics {}
             .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        BasicText(text = time, color = { c.nightText }, style = Number44)
+        BasicText(text = time, color = { White }, style = Number44)
         if (sample != null) {
             BasicText(
                 text = sample.eveningDate,
                 modifier = Modifier.padding(top = 2.dp),
-                color = { c.nightText },
+                color = { White },
                 style = BodySmallMedium,
             )
         }

@@ -193,12 +193,6 @@ private fun AppSoundPickerSheetPreview() {
     AppSheetPreviewBox { AppSoundPickerSheetSample() }
 }
 
-@Preview(widthDp = 360, heightDp = 520)
-@Composable
-private fun AppSoundPickerSheetDarkPreview() {
-    AppSheetPreviewBox(isDark = true) { AppSoundPickerSheetSample() }
-}
-
 @Preview(widthDp = 360, heightDp = 900, fontScale = 2f)
 @Composable
 private fun AppSoundPickerSheetLargeFontPreview() {
