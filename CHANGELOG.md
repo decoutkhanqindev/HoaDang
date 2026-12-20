@@ -7,6 +7,15 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 20/12/2026
 
+### Chuyển máy 013 (máy nhà → máy văn phòng)
+
+- Gói 013 mang revamp UI v2 đã xong về máy văn phòng. Từ gói 012 (`1922644`) có 15 commit, đã push hết (`f76e059`). Việc cần máy Mac và cách nhận: `plans/resume.md` mục "Điểm dừng mới nhất"; cách đóng gói: `HANDOFF.md` mục 8 dòng 013; ghi chú phiên: `context/notes/may-nha-2026-12-19-20.md`.
+
+### Sửa sau revamp
+
+- Chạm nhanh hai lần vào một mục chỉ mở một màn; trước đây mở hai màn giống nhau nên phải Back hai lần. Chi tiết: `plans/build-log.md` dòng "Mở màn bằng `navigateTo`".
+- Gõ mõ, Chuỗi hạt và màn báo thức chính xác có dải kính ở thanh trên khi cuộn như các màn khác.
+
 ### Revamp giao diện v2 "sen giấy" (R0–R6, gộp từ nhánh `revamp-v2`)
 
 - Giao diện mới cho cả app, widget và icon: nền tranh giấy, kính giấy viền vàng, chữ Lora, icon màu, bỏ giao diện tối. Nguồn và quyết định: [`docs/design/revamp-v2/README.md`](docs/design/revamp-v2/README.md).
