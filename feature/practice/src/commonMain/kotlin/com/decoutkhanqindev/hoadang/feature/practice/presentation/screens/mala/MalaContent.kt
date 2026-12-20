@@ -17,8 +17,10 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -176,7 +178,7 @@ fun MalaContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 PhraseBlock(state = state, onIntent = onIntent)
-                Row(modifier = Modifier.padding(top = 13.dp), verticalAlignment = Alignment.Bottom) {
+                Row(modifier = Modifier.padding(top = 16.dp), verticalAlignment = Alignment.Bottom) {
                     BeadCounter(bead = state.bead, color = c.primaryDeep)
                     BasicText(
                         text = stringResource(Res.string.mala_beads_suffix, state.beadsPerRound),
@@ -189,7 +191,7 @@ fun MalaContent(
                     text = progressLine(state),
                     color = { c.textMuted },
                     style = BodySmallMedium.withHalo().copy(textAlign = TextAlign.Center),
-                    modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 16.dp),
+                    modifier = Modifier.padding(start = 16.dp, top = 1.dp, end = 16.dp),
                 )
                 Box(modifier = Modifier.fillMaxWidth().padding(top = 42.dp), contentAlignment = Alignment.Center) {
                     MalaString(state = state, colors = c, onCount = { onIntent(MalaIntent.Bead.Count(isSwipe = it)) })
@@ -202,7 +204,12 @@ fun MalaContent(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         if (state.isRoundComplete) {
-                            BasicText(text = stringResource(Res.string.mala_round_done), color = { c.accentRedDeep }, style = HeadlineMedium.withHalo())
+                            BasicText(
+                                text = stringResource(Res.string.mala_round_done),
+                                modifier = Modifier.padding(top = 4.dp),
+                                color = { c.accentRedDeep },
+                                style = HeadlineMedium.withHalo(),
+                            )
                             BasicText(text = stringResource(Res.string.mala_next_round, state.round + 1), color = { c.textMuted }, style = BodySmall.withHalo())
                         } else {
                             BasicText(
@@ -213,21 +220,28 @@ fun MalaContent(
                         }
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 17.dp, end = 16.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 16.dp, top = 17.dp, end = 16.dp)
+                            .height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         AppSecondaryButton(
                             text = stringResource(Res.string.mala_pause),
                             onClick = { onIntent(MalaIntent.Session.Pause) },
                             icon = DesignRes.drawable.ic_pause,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
                         )
                         AppSecondaryButton(
                             text = stringResource(Res.string.mala_reset),
                             onClick = { onIntent(MalaIntent.Session.RequestReset) },
                             icon = DesignRes.drawable.ic_arrow_counter_clockwise,
                             color = c.textMuted,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight(),
                         )
                     }
                 }

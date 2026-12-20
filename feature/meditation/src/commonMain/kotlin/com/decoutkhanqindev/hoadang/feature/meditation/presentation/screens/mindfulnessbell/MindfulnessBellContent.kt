@@ -167,7 +167,7 @@ fun MindfulnessBellContent(
                     .graphicsLayer {
                         alpha = settingsAlpha.value
                     },
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column {
                     AppSectionLabel(text = stringResource(Res.string.mindfulness_interval_label), startPadding = 0.dp)
@@ -206,7 +206,6 @@ fun MindfulnessBellContent(
                 }
                 BasicText(
                     text = stringResource(Res.string.mindfulness_footer),
-                    modifier = Modifier.padding(horizontal = 2.dp),
                     color = { c.textMuted },
                     style = BodySmall,
                 )
@@ -406,7 +405,7 @@ private fun WindowFields(
     Row(
         modifier = Modifier
             .touchOutset(vertical = 4.dp)
-            .padding(bottom = 8.dp),
+            .padding(bottom = 9.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         AppSelectField(

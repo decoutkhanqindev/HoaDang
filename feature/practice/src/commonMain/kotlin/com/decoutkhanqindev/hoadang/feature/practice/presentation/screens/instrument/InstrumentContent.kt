@@ -4,11 +4,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -170,19 +173,26 @@ fun InstrumentContent(
                 )
             }
             if (!state.isGoalReached && !state.auto.isRunning) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     AppSecondaryButton(
                         text = stringResource(Res.string.instrument_auto),
                         onClick = { onIntent(InstrumentIntent.Auto.StartAuto) },
                         icon = DesignRes.drawable.ic_play,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                     )
                     AppSecondaryButton(
                         text = stringResource(Res.string.instrument_reset),
                         onClick = { onIntent(InstrumentIntent.Strike.RequestReset) },
                         icon = DesignRes.drawable.ic_arrow_counter_clockwise,
                         color = c.textMuted,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                     )
                 }
             }
@@ -281,12 +291,17 @@ private fun GoalCard(
                     BasicText(text = stringResource(Res.string.instrument_all_time, count(state.allTimeCount)), color = { c.textMuted }, style = BodySmall)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 AppPrimaryButton(
                     text = stringResource(Res.string.instrument_continue),
                     onClick = { onIntent(InstrumentIntent.Strike.ContinueAfterGoal) },
                     height = 46.dp,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
                 AppSecondaryButton(
                     text = stringResource(Res.string.instrument_reset),
@@ -294,7 +309,9 @@ private fun GoalCard(
                     icon = DesignRes.drawable.ic_arrow_counter_clockwise,
                     color = c.textMuted,
                     height = 46.dp,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
             }
         }

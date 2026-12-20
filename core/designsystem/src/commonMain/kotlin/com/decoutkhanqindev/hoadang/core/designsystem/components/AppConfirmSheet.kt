@@ -76,7 +76,7 @@ fun AppConfirmSheet(
             onClick = onDismiss,
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
-                .padding(top = 4.dp),
+                .padding(top = 4.dp, bottom = 11.dp),
             color = c.textMuted,
         )
     }
