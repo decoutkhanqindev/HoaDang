@@ -61,9 +61,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
@@ -223,16 +224,16 @@ private fun FestivalHeaderSection(header: FestivalHeaderUiModel) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Column(modifier = Modifier.weight(1f)) {
-                    BasicText(text = eyebrow.uppercase(), color = { c.accentRedDeep }, style = LabelMediumSemiBold)
+                    BasicText(text = eyebrow.uppercase(), color = { c.accentRedDeep }, style = Eyebrow)
                     BasicText(
                         text = header.name,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = 3.dp),
                         color = { c.textPrimary },
                         style = HeadlineLarge,
                     )
                     BasicText(
                         text = header.weekdayName,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = 2.dp),
                         color = { c.textBody },
                         style = BodyLargeSemiBold,
                     )
@@ -330,7 +331,7 @@ private fun OfferingsSection(
                     text = stringResource(OccasionRes.string.occasion_offerings_keep, instanceDate.day, instanceDate.month.number, instanceDate.year),
                     modifier = Modifier.padding(top = 8.dp),
                     color = { c.textMuted },
-                    style = LabelLargeSemiBold,
+                    style = LabelLarge,
                 )
             }
         }
@@ -414,7 +415,7 @@ private fun PrayersSection(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape20dp,
         ) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                 prayers.forEachIndexed { index, prayer ->
                     PrayerRow(
                         prayer = prayer,
@@ -506,7 +507,7 @@ private fun ReminderSection(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppSwitchRow(
                 title = stringResource(OccasionRes.string.occasion_reminder_section),
                 subtitle = daysText?.replaceFirstChar { it.uppercase() },

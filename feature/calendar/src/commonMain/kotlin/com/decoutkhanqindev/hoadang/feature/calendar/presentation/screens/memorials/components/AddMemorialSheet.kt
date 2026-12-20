@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -97,7 +96,7 @@ private fun AddRow(
             painter = painterResource(DesignRes.drawable.ic_caret_right),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-            colorFilter = ColorFilter.tint(LocalAppColors.current.textMuted),
+            colorFilter = ColorFilter.tint(LocalAppColors.current.textFaint),
         )
     }
 }

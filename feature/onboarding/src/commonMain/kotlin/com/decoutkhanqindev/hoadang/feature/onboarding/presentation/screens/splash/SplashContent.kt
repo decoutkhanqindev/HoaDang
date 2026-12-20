@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,9 +21,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -67,7 +66,9 @@ fun SplashContent(
         AppPaperBackdrop()
         AppGlass(
             modifier = Modifier
-                .size(width = 260.dp, height = 267.dp)
+                .padding(bottom = 34.dp)
+                .width(260.dp)
+                .heightIn(min = 267.dp)
                 .graphicsLayer {
                     val t = phase(elapsed.value, 200f, 560f, AppMotion.Easing.Enter)
                     alpha = t
@@ -80,7 +81,7 @@ fun SplashContent(
             Column(
                 modifier = Modifier
                     .align(Alignment.Center)
-                    .padding(horizontal = 16.dp),
+                    .padding(start = 16.dp, top = 22.dp, end = 16.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
@@ -95,7 +96,7 @@ fun SplashContent(
                 BasicText(
                     text = stringResource(Res.string.splash_hoa_dang),
                     modifier = Modifier
-                        .padding(top = 20.dp)
+                        .padding(top = 18.dp)
                         .semantics { heading() }
                         .graphicsLayer { alpha = phase(elapsed.value, 560f, 860f, AppMotion.Easing.Enter) },
                     style = DisplayMedium.copy(color = c.textPrimary, textAlign = TextAlign.Center),

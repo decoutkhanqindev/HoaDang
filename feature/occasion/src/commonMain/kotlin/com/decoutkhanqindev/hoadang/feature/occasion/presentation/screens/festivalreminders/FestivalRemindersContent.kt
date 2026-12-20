@@ -30,18 +30,16 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.components.occasionDateText
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.reminder.OccasionToggleUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.state.FestivalRemindersIntent
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivalreminders.state.FestivalRemindersState
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.Res
-import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_duong_lich
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_ghep_va
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_n_n_dip_dang_bat
-import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_ngay_am
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_nhac_dip_le
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_nhac_luc
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_nhac_tat_ca_dip_le
-import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_tiet
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.festival_reminders_truoc_n_ngay
 import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringResource
@@ -63,8 +61,8 @@ fun FestivalRemindersContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
         ) {
             AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
@@ -74,7 +72,7 @@ fun FestivalRemindersContent(
                     colorIcon = DesignRes.drawable.hd_festival,
                     isChecked = state.isAllEnabled,
                     onCheckedChange = { onIntent(FestivalRemindersIntent.ToggleAll(it)) },
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                    modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
                     hasDivider = false,
                 )
             }
@@ -91,7 +89,7 @@ fun FestivalRemindersContent(
                         .padding(top = 14.dp),
                     shape = RoundedCornerShape20dp,
                 ) {
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+                    Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                         state.items.forEachIndexed { index, item ->
                             AppSwitchRow(
                                 title = item.name,
@@ -115,13 +113,8 @@ fun FestivalRemindersContent(
 }
 
 @Composable
-private fun dateText(item: OccasionToggleUiModel): String? = when {
-    item.lunarDate != null ->
-        stringResource(Res.string.festival_reminders_ngay_am, item.lunarDate).replaceFirstChar { it.uppercase() }
-    item.solarTermName != null -> stringResource(Res.string.festival_reminders_tiet, item.solarTermName)
-    item.solarDayMonth != null -> stringResource(Res.string.festival_reminders_duong_lich, item.solarDayMonth)
-    else -> null
-}
+private fun dateText(item: OccasionToggleUiModel): String? =
+    occasionDateText(lunarDate = item.lunarDate, solarTermName = item.solarTermName, solarDayMonth = item.solarDayMonth)
 
 @Composable
 private fun scheduleSummary(daysBefore: List<Int>, time: LocalTime): String {

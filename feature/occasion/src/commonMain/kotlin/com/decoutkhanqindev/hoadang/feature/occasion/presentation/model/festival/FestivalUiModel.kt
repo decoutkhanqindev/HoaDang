@@ -9,6 +9,7 @@ import com.decoutkhanqindev.hoadang.core.common.weekdayName
 import com.decoutkhanqindev.hoadang.core.common.weekdayShort
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarDate
 import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
+import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionInstance
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
@@ -78,7 +79,7 @@ fun OccasionInstance.toHighlightUiModel(): FestivalHighlightUiModel {
     val lunar = this.lunar
     return FestivalHighlightUiModel(
         occasionId = occasion.id,
-        name = occasion.name,
+        name = displayName(),
         summary = occasion.summary,
         date = date,
         weekdayName = weekdayName(date),
@@ -93,13 +94,13 @@ fun OccasionInstance.toHighlightUiModel(): FestivalHighlightUiModel {
 fun OccasionInstance.toRowUiModel(): FestivalRowUiModel {
     val lunar = this.lunar
     val solarTerm = occasion.rule.let { rule ->
-        if (rule is com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule.SolarTermDay) {
+        if (rule is OccasionDateRule.SolarTermDay) {
             solarTermName(rule.term)
         } else null
     }
     return FestivalRowUiModel(
         occasionId = occasion.id,
-        name = occasion.name,
+        name = displayName(),
         date = date,
         weekdayShort = weekdayShort(date),
         day = date.day,
@@ -114,7 +115,7 @@ fun OccasionInstance.toRowUiModel(): FestivalRowUiModel {
 fun OccasionInstance.toHeaderUiModel(): FestivalHeaderUiModel {
     val lunar = this.lunar
     val solarTerm = occasion.rule.let { rule ->
-        if (rule is com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule.SolarTermDay) {
+        if (rule is OccasionDateRule.SolarTermDay) {
             solarTermName(rule.term)
         } else null
     }
@@ -125,7 +126,7 @@ fun OccasionInstance.toHeaderUiModel(): FestivalHeaderUiModel {
             FestivalHeaderUiModel.CATEGORY_YEARLY -> Res.string.occasion_category_yearly
             else -> null
         },
-        name = occasion.name,
+        name = displayName(),
         summary = occasion.summary,
         instanceDate = date,
         weekdayName = solarDateWithWeekday(date),
@@ -133,4 +134,13 @@ fun OccasionInstance.toHeaderUiModel(): FestivalHeaderUiModel {
         solarTermName = solarTerm,
         daysLeft = daysLeft,
     )
+}
+
+private fun OccasionInstance.displayName(): String {
+    val lunar = lunar
+    return if (occasion.rule is OccasionDateRule.LunarMonthly && lunar != null) {
+        "${occasion.name} ${lunarMonthName(lunar.month, lunar.isLeapMonth)}"
+    } else {
+        occasion.name
+    }
 }

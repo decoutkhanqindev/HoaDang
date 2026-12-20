@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
@@ -86,8 +87,16 @@ fun AppDateStub(
                 autoSize = TextAutoSize.StepBased(minFontSize = 4.sp, maxFontSize = weekdayStyle.fontSize),
                 style = weekdayStyle,
             )
-            Text(text = day, color = toneColor, style = Number44)
-            Text(text = month, color = c.textBody, style = LabelMediumSemiBold)
+            Text(text = day, modifier = Modifier.lineBox(Number44.lineHeight), color = toneColor, style = Number44)
+            BasicText(
+                text = month,
+                modifier = Modifier.padding(horizontal = 5.dp),
+                color = { c.textBody },
+                softWrap = false,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 4.sp, maxFontSize = LabelMediumSemiBold.fontSize),
+                style = LabelMediumSemiBold,
+            )
         }
         AppDateStubTear()
         Column(

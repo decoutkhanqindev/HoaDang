@@ -71,7 +71,9 @@ fun WidgetPreview(
         WidgetTypeValue.MONTH -> 300 to 300
         WidgetTypeValue.DAY_SMALL, WidgetTypeValue.COUNTDOWN -> 156 to 156
     }
-    val effectiveOpacity = if (isIos) 100 else opacityPercent
+    val fillAlpha = if (isIos) 1f else WidgetRender.fillAlpha(background.key, opacityPercent / 100f)
+    val hasFrame = fill != null && (isIos || background != WidgetBackgroundValue.DARK)
+    val frameColor = LocalAppColors.current.glassBorder
 
     Box(
         modifier = modifier
@@ -86,13 +88,14 @@ fun WidgetPreview(
         Box(
             modifier = Modifier
                 .size(width.dp, height.dp)
-                .clip(RoundedCornerShape24dp),
+                .clip(RoundedCornerShape24dp)
+                .then(if (hasFrame) Modifier.border(1.dp, frameColor, RoundedCornerShape24dp) else Modifier),
         ) {
             if (fill != null) {
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .graphicsLayer { alpha = effectiveOpacity / 100f }
+                        .graphicsLayer { alpha = fillAlpha }
                         .background(fill),
                 )
             }

@@ -56,13 +56,13 @@ fun MonthYearPickerSheet(
                     items = (1..12).map { stringResource(Res.string.calendar_picker_month, it) },
                     selectedIndex = picker.month - 1,
                     label = stringResource(Res.string.calendar_picker_month_label),
-                    width = 120.dp,
+                    width = 150.dp,
                 ),
                 AppWheelColumn(
                     items = years,
                     selectedIndex = picker.year - MonthGridUiModel.FIRST_YEAR,
                     label = stringResource(Res.string.calendar_picker_year_label),
-                    width = 96.dp,
+                    width = 110.dp,
                 ),
             ),
             onSelect = { column, index ->
@@ -74,7 +74,7 @@ fun MonthYearPickerSheet(
                     },
                 )
             },
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = 14.dp),
         )
         if (picker.lunarMonths.isNotEmpty()) {
             BasicText(
@@ -88,7 +88,7 @@ fun MonthYearPickerSheet(
                 style = BodySmall.copy(textAlign = TextAlign.Center),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 24.dp, top = 8.dp, end = 24.dp),
+                    .padding(top = 12.dp),
             )
         }
         AppTextButton(
@@ -97,7 +97,7 @@ fun MonthYearPickerSheet(
             leadingIcon = DesignRes.drawable.ic_calendar_check,
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
-                .padding(top = 8.dp, bottom = 16.dp),
+                .padding(top = 8.dp),
         )
     }
 }

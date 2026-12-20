@@ -40,6 +40,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_dots_three_vertical
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_list_bullets
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_text_aa
@@ -218,7 +219,9 @@ private fun ReaderPage(
                     line = stringResource(Res.string.reader_resume_line, resume.position.partIndex + 1, resume.partTitle),
                     onReadFromStart = { onIntent(ReaderIntent.Reader.ReadFromStart) },
                     onContinue = { onIntent(ReaderIntent.Reader.ContinueReading) },
-                    modifier = Modifier.padding(bottom = 18.dp),
+                    modifier = Modifier
+                        .padding(bottom = 16.dp)
+                        .touchOutset(horizontal = 4.dp),
                 )
             }
         } else {

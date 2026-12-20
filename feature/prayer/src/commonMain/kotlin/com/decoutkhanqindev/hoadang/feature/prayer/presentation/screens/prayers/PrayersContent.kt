@@ -4,9 +4,11 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -173,7 +175,7 @@ private fun SectionTitle(text: String) {
     val c = LocalAppColors.current
     BasicText(
         text = text,
-        modifier = Modifier.padding(top = 22.dp, bottom = 10.dp),
+        modifier = Modifier.padding(top = 18.dp, bottom = 10.dp),
         color = { c.textPrimary },
         style = TitleLarge.withHalo(),
     )
@@ -186,12 +188,17 @@ private fun FavoriteGrid(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         favorites.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 pair.forEach { favorite ->
                     FavoriteCard(
                         favorite = favorite,
                         onClick = { onClick(favorite) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                     )
                 }
                 if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
@@ -210,19 +217,18 @@ private fun FavoriteCard(
 
     Column(
         modifier = modifier
-            .heightIn(min = 112.dp)
+            .heightIn(min = 114.dp)
             .appGlass(RoundedCornerShape18dp)
             .onClick(shape = RoundedCornerShape18dp, action = onClick)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 contentDescription = favorite.title
             }
-            .padding(14.dp),
+            .padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Spacer(
             modifier = Modifier
-                .padding(bottom = 8.dp)
                 .size(20.dp)
                 .drawIcon(painterResource(DesignRes.drawable.ic_heart)) { c.accentRed },
         )
@@ -231,7 +237,7 @@ private fun FavoriteCard(
             text = favorite.categoryName,
             color = { c.textMuted },
             style = LabelLarge,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }
@@ -274,6 +280,7 @@ private fun CategoryRows(
                 icon = categoryMedalIcon(category.iconKey),
                 colorIcon = categoryColorIcon(category.iconKey),
                 hasDivider = index < categories.lastIndex,
+                minHeight = 52.dp,
                 modifier = Modifier
                     .onClick(action = { onClick(category) })
                     .semantics(mergeDescendants = true) { role = Role.Button },

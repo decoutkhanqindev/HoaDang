@@ -70,8 +70,8 @@ fun AppCheckRow(
                 Box(
                     modifier = Modifier
                         .matchParentSize()
-                        .appGlass(RoundedCornerShape9dp, blurRadius = 6.dp, hasShadow = false)
-                        .border(1.5.dp, c.radioOffBorder, RoundedCornerShape9dp),
+                        .appGlass(RoundedCornerShape9dp, blurRadius = 6.dp)
+                        .border(1.dp, c.radioOffBorder, RoundedCornerShape9dp),
                 )
             }
             AppSeal(
@@ -106,7 +106,7 @@ fun AppCheckRow(
 @Composable
 private fun AppCheckRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppCheckRow(text = "Hoa tươi", isChecked = true, onCheckedChange = {})
             AppCheckRow(text = "Trái cây", subtitle = "Năm loại", isChecked = false, onCheckedChange = {})
             AppCheckRow(text = "Hương", isChecked = false, onCheckedChange = {}, hasDivider = false)

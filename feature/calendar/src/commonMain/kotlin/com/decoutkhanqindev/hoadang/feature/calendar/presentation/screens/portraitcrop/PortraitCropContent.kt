@@ -120,14 +120,14 @@ fun PortraitCropContent(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(bottom = 16.dp),
+                .padding(bottom = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp)
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = 12.dp),
             ) {
                 AppTextButton(
                     text = stringResource(Res.string.portrait_crop_cancel),

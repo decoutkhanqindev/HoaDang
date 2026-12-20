@@ -34,6 +34,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_x
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
@@ -111,7 +112,7 @@ fun MeditationPrepareContent(
             AppTextButton(
                 text = stringResource(Res.string.meditation_skip),
                 onClick = { onIntent(MeditationPrepareIntent.NavigateToMeditation) },
-                modifier = Modifier.padding(bottom = 32.dp),
+                modifier = Modifier.padding(bottom = 12.dp),
                 color = c.textPrimary,
                 hasHalo = true,
             )
@@ -129,7 +130,7 @@ private fun Countdown(secondsLeft: Int) {
             .size(200.dp)
             .appGlass(
                 shape = CircleShape,
-                fill = c.glass86,
+                fill = c.pickBottom,
                 isBlurred = false,
                 isFramed = true,
             )
@@ -142,7 +143,12 @@ private fun Countdown(secondsLeft: Int) {
             animationSpec = if (LocalMotionLevel.current == MotionLevel.FULL) tween(300, easing = AppMotion.Easing.Calm) else snap(),
             label = "PrepareCountdown",
         ) { seconds ->
-            BasicText(text = seconds.toString(), color = { c.primaryDeep }, style = Number100)
+            BasicText(
+                text = seconds.toString(),
+                modifier = Modifier.lineBox(Number100.lineHeight),
+                color = { c.primaryDeep },
+                style = Number100,
+            )
         }
         BasicText(text = unit, color = { c.textMuted }, style = BodySmall)
     }

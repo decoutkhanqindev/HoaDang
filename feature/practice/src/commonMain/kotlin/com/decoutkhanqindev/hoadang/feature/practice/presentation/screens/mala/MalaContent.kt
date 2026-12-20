@@ -80,6 +80,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.goldRimBrush
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
@@ -93,6 +94,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha45
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldF6DD79Alpha90
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.JadeA9C29A
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -104,7 +106,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number80
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperDCCB9F
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperF3E8CF
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF6
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape22dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.components.MalaMotion
@@ -174,28 +176,28 @@ fun MalaContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 PhraseBlock(state = state, onIntent = onIntent)
-                Row(modifier = Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
+                Row(modifier = Modifier.padding(top = 13.dp), verticalAlignment = Alignment.Bottom) {
                     BeadCounter(bead = state.bead, color = c.primaryDeep)
                     BasicText(
                         text = stringResource(Res.string.mala_beads_suffix, state.beadsPerRound),
                         color = { c.textMuted },
                         style = BodyXLargeBold.withHalo(),
-                        modifier = Modifier.padding(start = 6.dp, bottom = 14.dp),
+                        modifier = Modifier.padding(start = 8.dp, bottom = 1.dp),
                     )
                 }
                 BasicText(
                     text = progressLine(state),
                     color = { c.textMuted },
                     style = BodySmallMedium.withHalo().copy(textAlign = TextAlign.Center),
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 16.dp),
                 )
-                Box(modifier = Modifier.fillMaxWidth().padding(top = 46.dp), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.fillMaxWidth().padding(top = 42.dp), contentAlignment = Alignment.Center) {
                     MalaString(state = state, colors = c, onCount = { onIntent(MalaIntent.Bead.Count(isSwipe = it)) })
                     PausedCard(state = state, onIntent = onIntent)
                 }
                 if (!state.isPaused) {
                     Column(
-                        modifier = Modifier.heightIn(min = 52.dp).padding(horizontal = 16.dp),
+                        modifier = Modifier.heightIn(min = 59.dp).padding(start = 16.dp, top = 7.dp, end = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
@@ -211,7 +213,7 @@ fun MalaContent(
                         }
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 24.dp, end = 16.dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 17.dp, end = 16.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         AppSecondaryButton(
@@ -317,7 +319,12 @@ private fun BeadCount(
     bead: Int,
     color: Color,
 ) {
-    BasicText(text = bead.toString(), color = { color }, style = Number80.withHalo())
+    BasicText(
+        text = bead.toString(),
+        modifier = Modifier.lineBox(Number80.lineHeight),
+        color = { color },
+        style = Number80.withHalo(),
+    )
 }
 
 @Composable
@@ -531,11 +538,10 @@ private fun PausedCard(
         exit = fadeOut(tween(duration)) + slideOutVertically(tween(duration)) { rise },
         modifier = Modifier.padding(horizontal = 30.dp),
     ) {
-        AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
+        AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape22dp) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 24.dp, end = 20.dp, bottom = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 19.dp, top = 18.dp, end = 19.dp, bottom = 19.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Image(
                     painter = painterResource(DesignRes.drawable.ic_pause),
@@ -543,7 +549,12 @@ private fun PausedCard(
                     modifier = Modifier.size(30.dp),
                     colorFilter = ColorFilter.tint(c.primaryMain),
                 )
-                BasicText(text = stringResource(Res.string.mala_paused_title), color = { c.textPrimary }, style = HeadlineMedium)
+                BasicText(
+                    text = stringResource(Res.string.mala_paused_title),
+                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                    color = { c.textPrimary },
+                    style = HeadlineSmall,
+                )
                 BasicText(
                     text = stringResource(Res.string.mala_paused_note, state.bead, state.round),
                     color = { c.textMuted },
@@ -554,7 +565,7 @@ private fun PausedCard(
                     onClick = { onIntent(MalaIntent.Session.Resume) },
                     icon = DesignRes.drawable.ic_play,
                     height = 50.dp,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 6.dp),
                 )
                 AppTextButton(
                     text = stringResource(Res.string.mala_end_session),

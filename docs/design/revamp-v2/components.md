@@ -62,7 +62,7 @@ Ký hiệu: **API** = đổi chữ ký hàm; **Mới** = component / modifier m�
 | `LotusDial` | `AppHourDial` | Tokens 4.3 |
 | `MemorialCard` | `AppMemorialCard` | Giấy; khung ảnh thờ mới |
 | `Portrait/*` | `AppPortraitFrame` | Thanh treo trên khung: `METAL_RIM` (bản 14: chuyển màu xanh); ảnh mặc định khi chưa có ảnh: nền dọc `#F1E8D0` → `#FBF7EC`, icon màu `hd_lantern` rộng 0,86 × khung, sát đáy cách 6 %. **Bỏ** `ill_portrait_lantern` |
-| `AppMark` | `AppLogo` | Icon app mới (assets.md mục 3): vẽ từ `ill_app_mark.xml` (vector xuất từ icon app, cắt vuông), bo 24 %, bóng `#3C3014` @0,22, viền trong 1 dp `#C09423` @0,25. **Bỏ** `ill_lotus_lamp` |
+| `AppMark` | `AppLogo` | Icon app mới (assets.md mục 3): vẽ từ `ill_app_mark.xml` (vector xuất từ icon app, cắt vuông), bo 24 %, bóng `#3C3014` @0,22, không viền (theo bản vẽ 1.1, 10.9). **Bỏ** `ill_lotus_lamp` |
 | Khung ảnh chia sẻ (2.6, 2.7) | `AppShareCard`, `AppShareSheet` | Nền khung là tranh (cover) thay hai hoa sen SVG; bóng `#5C4A1E` @0,18; viền trong 1 dp `#C09423` @0,4. Ảnh xuất ra (PNG) cũng có tranh |
 | `TieTag` | `AppTieTag` (2.1 "Tu tập hôm nay") | Bỏ dải đỏ và lỗ xỏ dây ở đỉnh; đệm trên 12, dưới 10; icon màu 40 dp; bo 16; chữ 700 15 `textPrimary` |
 | `PracticeCard` (7.1) | `PracticeCard` (feature:practice) | Bỏ dải đỏ và lỗ; icon màu 52 dp; đệm 14; bo 18. Thẻ rộng (span 2): xếp ngang, icon trái, chữ phải, cách 14. Chuỗi hạt dùng icon `hd_mala` (bản 14 vẽ riêng) |

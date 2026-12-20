@@ -4,10 +4,10 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
@@ -35,6 +35,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
@@ -84,8 +85,8 @@ fun DisplaySettingsContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
@@ -95,9 +96,11 @@ fun DisplaySettingsContent(
                 onSelect = { onIntent(DisplaySettingsIntent.SelectFontLevel(it)) },
             )
             Column {
-                AppSectionLabel(text = stringResource(Res.string.display_settings_nen_man_doc))
+                AppSectionLabel(text = stringResource(Res.string.display_settings_nen_man_doc), startPadding = 0.dp)
                 Row(
-                    modifier = Modifier.padding(top = 2.dp),
+                    modifier = Modifier
+                        .padding(top = 2.dp)
+                        .touchOutset(vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     ReaderBackgroundValue.entries.forEach { background ->
@@ -139,7 +142,7 @@ private fun FontLevelSection(
     val c = LocalAppColors.current
 
     Column {
-        AppSectionLabel(text = stringResource(Res.string.display_settings_co_chu))
+        AppSectionLabel(text = stringResource(Res.string.display_settings_co_chu), startPadding = 0.dp)
         if (preview != null) {
             AppMiniLeaf(
                 weekday = preview.weekday,
@@ -149,7 +152,7 @@ private fun FontLevelSection(
                 lunarYear = stringResource(Res.string.display_settings_nam_n, preview.lunarYear),
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .padding(top = 2.dp, bottom = 14.dp),
+                    .padding(top = 3.dp, bottom = 15.dp),
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -166,7 +169,7 @@ private fun FontLevelSection(
         }
         BasicText(
             text = stringResource(Res.string.display_settings_theo_co_chu_cua_may_cong_them_muc),
-            modifier = Modifier.padding(top = 10.dp),
+            modifier = Modifier.padding(top = 9.dp),
             color = { c.textMuted },
             style = BodySmall,
         )
@@ -181,9 +184,11 @@ private fun InterestSection(
     val c = LocalAppColors.current
 
     Column {
-        AppSectionLabel(text = stringResource(Res.string.display_settings_man_hom_nay_uu_tien))
-        Row(
-            modifier = Modifier.padding(top = 2.dp),
+        AppSectionLabel(text = stringResource(Res.string.display_settings_man_hom_nay_uu_tien), startPadding = 0.dp)
+        FlowRow(
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .touchOutset(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             InterestValue.entries.forEach { value ->

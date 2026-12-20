@@ -61,7 +61,7 @@ fun MeditationDoneContent(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(top = 92.dp),
+                    .padding(top = 96.dp),
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 AppIncense(
@@ -102,7 +102,7 @@ fun MeditationDoneContent(
                 text = stringResource(Res.string.meditation_done_action),
                 onClick = { onIntent(MeditationDoneIntent.NavigateToPractice) },
                 modifier = Modifier
-                    .padding(top = 40.dp, bottom = 46.dp)
+                    .padding(top = 40.dp, bottom = 26.dp)
                     .fillMaxWidth(),
             )
         }

@@ -44,7 +44,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_sutra
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sparkle
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
@@ -88,13 +88,13 @@ fun ContentInfoContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
         ) {
             AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
                 Column(modifier = Modifier.padding(start = 17.dp, top = 16.dp, end = 17.dp, bottom = 17.dp)) {
-                    BasicText(text = stringResource(Res.string.content_info_ban_noi_dung), color = { c.textMuted }, style = LabelMediumSemiBold)
+                    BasicText(text = stringResource(Res.string.content_info_ban_noi_dung), color = { c.goldText }, style = Eyebrow)
                     BasicText(text = state.contentVersion, color = { c.textPrimary }, style = DisplayMedium)
                     if (state.updatedDate.isNotEmpty()) {
                         BasicText(
@@ -108,7 +108,7 @@ fun ContentInfoContent(
                         onClick = { onIntent(ContentInfoIntent.CheckContentUpdate) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 16.dp),
+                            .padding(top = 12.dp),
                         icon = DesignRes.drawable.ic_arrow_counter_clockwise,
                         isEnabled = !state.isChecking,
                         isLoading = state.isChecking,
@@ -130,10 +130,10 @@ fun ContentInfoContent(
             }
             AppSectionLabel(
                 text = stringResource(Res.string.content_info_nguon_theo_loai_noi_dung),
-                modifier = Modifier.padding(top = 22.dp),
+                modifier = Modifier.padding(top = 18.dp),
             )
             AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
-                Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 2.dp)) {
+                Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                     AppRow(
                         title = stringResource(Res.string.content_info_van_khan),
                         subtitle = stringResource(Res.string.content_info_nguon_ghi_o_trang_tung_bai),
@@ -164,7 +164,7 @@ fun ContentInfoContent(
             }
             BasicText(
                 text = stringResource(Res.string.content_info_thay_chu_sai),
-                modifier = Modifier.padding(start = 4.dp, top = 16.dp, end = 4.dp),
+                modifier = Modifier.padding(top = 11.dp),
                 color = { c.textMuted },
                 style = BodySmall,
             )

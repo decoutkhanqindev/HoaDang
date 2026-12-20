@@ -45,7 +45,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToas
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_shield_check
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -88,9 +88,9 @@ fun DevoteeInfoContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .imePadding()
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 68.dp, end = 16.dp, bottom = 24.dp),
         ) {
             AppTextField(
@@ -142,11 +142,11 @@ fun DevoteeInfoContent(
                         .padding(top = 20.dp),
                     shape = RoundedCornerShape20dp,
                 ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
+                    Column(modifier = Modifier.padding(17.dp)) {
                         BasicText(
                             text = stringResource(Res.string.devotee_info_xem_truoc_trong_loi_khan),
-                            color = { c.textMuted },
-                            style = LabelMediumSemiBold,
+                            color = { c.goldText },
+                            style = Eyebrow,
                         )
                         AppMarkedText(
                             text = preview,
@@ -173,6 +173,7 @@ fun DevoteeInfoContent(
             AppTextButton(
                 text = saveLabel,
                 onClick = { onIntent(DevoteeInfoIntent.SaveDevoteeInfo) },
+                modifier = Modifier.padding(end = 12.dp),
                 isEnabled = !state.isSaving,
             )
         }

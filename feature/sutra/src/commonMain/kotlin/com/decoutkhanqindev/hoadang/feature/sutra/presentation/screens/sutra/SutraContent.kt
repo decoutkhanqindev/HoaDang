@@ -52,8 +52,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number16
@@ -113,7 +113,7 @@ fun SutraContent(
                     HeaderCard(detail = detail)
                     AppSectionLabel(
                         text = stringResource(Res.string.sutra_source),
-                        modifier = Modifier.padding(top = 20.dp),
+                        modifier = Modifier.padding(top = 13.dp),
                     )
                     SourceGroup(detail = detail)
                     if (detail.parts.size >= 2) PartsCard(parts = detail.parts)
@@ -176,11 +176,15 @@ private fun HeaderCard(detail: SutraDetailUiModel) {
         shape = RoundedCornerShape20dp,
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(17.dp),
         ) {
             if (detail.categoryName.isNotEmpty()) {
-                BasicText(text = detail.categoryName.uppercase(), color = { c.textMuted }, style = LabelMediumSemiBold)
+                BasicText(
+                    text = detail.categoryName.uppercase(),
+                    modifier = Modifier.padding(bottom = 4.dp),
+                    color = { c.goldText },
+                    style = Eyebrow,
+                )
             }
             BasicText(
                 text = detail.title,
@@ -192,7 +196,7 @@ private fun HeaderCard(detail: SutraDetailUiModel) {
             if (detail.intro.isNotEmpty()) {
                 BasicText(
                     text = detail.intro,
-                    modifier = Modifier.padding(top = 6.dp),
+                    modifier = Modifier.padding(top = 10.dp),
                     color = { c.textBody },
                     style = BodyMedium,
                 )
@@ -243,7 +247,7 @@ private fun SourceRow(
     ) {
         BasicText(
             text = value,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.widthIn(max = 150.dp),
             color = { c.textMuted },
             style = BodyMediumMedium.copy(textAlign = TextAlign.End),
         )
@@ -261,24 +265,26 @@ private fun PartsCard(parts: List<String>) {
         shape = RoundedCornerShape20dp,
     ) {
         Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(17.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             BasicText(
                 text = stringResource(Res.string.sutra_parts),
-                modifier = Modifier.semantics { heading() },
+                modifier = Modifier
+                    .padding(bottom = 4.dp)
+                    .semantics { heading() },
                 color = { c.textPrimary },
                 style = TitleLarge,
             )
             parts.forEachIndexed { index, part ->
                 Row(
                     modifier = Modifier.semantics(mergeDescendants = true) {},
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     BasicText(
                         text = "${index + 1}",
-                        modifier = Modifier.widthIn(min = 20.dp),
+                        modifier = Modifier.widthIn(min = 10.dp),
                         color = { c.textMuted },
                         style = Number16,
                     )

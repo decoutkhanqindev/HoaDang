@@ -51,6 +51,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
@@ -150,14 +151,14 @@ fun MemorialContent(
                 ThisYearBlock(
                     header = header,
                     onReminderClick = { onIntent(MemorialIntent.Reminder.ShowReminderSheet) },
-                    modifier = Modifier.padding(top = 14.dp),
+                    modifier = Modifier.padding(top = 10.dp),
                 )
                 if (state.page.prayerId != null) {
                     AppPrimaryButton(
                         text = stringResource(prayerLabel(header.kind)),
                         onClick = { onIntent(MemorialIntent.Page.NavigateToPrayer) },
                         modifier = Modifier
-                            .padding(top = 12.dp)
+                            .padding(top = 6.dp)
                             .fillMaxWidth(),
                         colorIcon = DesignRes.drawable.hd_scroll,
                     )
@@ -165,10 +166,10 @@ fun MemorialContent(
                 OfferingsBlock(
                     offerings = state.page.offerings,
                     onIntent = onIntent,
-                    modifier = Modifier.padding(top = 16.dp),
+                    modifier = Modifier.padding(top = 18.dp),
                 )
                 state.page.note?.let { note ->
-                    NoteBlock(note = note, modifier = Modifier.padding(top = 16.dp))
+                    NoteBlock(note = note, modifier = Modifier.padding(top = 18.dp))
                 }
             }
         }
@@ -234,18 +235,15 @@ private fun HeaderBlock(
             photo = header.photo,
             contentDescription = stringResource(Res.string.memorial_photo_description, relation),
         )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(top = 2.dp),
-        ) {
+        Column(modifier = Modifier.weight(1f)) {
             BasicText(text = relation, color = { c.textPrimary }, style = DisplayMedium)
             BasicText(text = header.fullName, color = { c.textBody }, style = BodyLargeSemiBold)
             BasicText(text = deathLine, color = { c.textMuted }, style = BodySmall)
             AppBadge(
                 text = anniversaryKindLine(header.kind, header.yearNumber),
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = 6.dp),
                 tint = AppGlassTint.RED,
+                height = 26.dp,
             )
         }
     }
@@ -263,18 +261,15 @@ private fun ThisYearBlock(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(start = 17.dp, top = 17.dp, end = 17.dp, bottom = 4.dp)) {
+        Column(modifier = Modifier.padding(17.dp)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = 12.dp)
-                    .bottomDivider(),
+                    .bottomDivider()
+                    .padding(bottom = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(top = 8.dp, bottom = 14.dp),
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
                     BasicText(text = stringResource(Res.string.memorial_this_year), color = { c.textMuted }, style = LabelMediumSemiBold)
                     BasicText(
                         text = stringResource(Res.string.memorial_next_lunar, header.nextLunarText),
@@ -307,7 +302,13 @@ private fun CountSeal(daysLeft: Int) {
             BasicText(text = stringResource(DesignRes.string.memorial_today), color = { color }, maxLines = 1, style = LabelLargeBold)
         } else {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                BasicText(text = daysLeft.toString(), color = { color }, maxLines = 1, style = Number44)
+                BasicText(
+                    text = daysLeft.toString(),
+                    modifier = Modifier.lineBox(Number44.lineHeight),
+                    color = { color },
+                    maxLines = 1,
+                    style = Number44,
+                )
                 BasicText(text = stringResource(DesignRes.string.memorial_days_left), color = { color }, maxLines = 1, style = LabelMediumBold)
             }
         }
@@ -353,7 +354,7 @@ private fun ReminderRow(
             painter = painterResource(DesignRes.drawable.ic_caret_right),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-            colorFilter = ColorFilter.tint(c.textMuted),
+            colorFilter = ColorFilter.tint(c.textFaint),
         )
     }
 }
@@ -374,7 +375,7 @@ private fun OfferingsBlock(
             BasicText(
                 text = stringResource(Res.string.memorial_offerings),
                 modifier = Modifier
-                    .padding(bottom = 4.dp)
+                    .padding(bottom = 5.dp)
                     .semantics { heading() },
                 color = { c.textPrimary },
                 style = TitleLarge,

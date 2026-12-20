@@ -190,14 +190,16 @@ fun DeceasedFormContent(
                     .imePadding()
                     .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp)
                     .windowInsetsPadding(WindowInsets.navigationBars),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 PhotoBlock(photo = state.photo, relation = relation, onIntent = onIntent)
                 AppTextField(
                     label = stringResource(Res.string.deceased_form_full_name),
                     value = fields.fullName,
                     onValueChange = { onIntent(DeceasedFormIntent.Field.ChangeFullName(it)) },
-                    modifier = Modifier.bringIntoViewRequester(nameRequester),
+                    modifier = Modifier
+                        .bringIntoViewRequester(nameRequester)
+                        .padding(top = 8.dp),
                     error = fields.fullNameError?.let { fieldErrorText(it, Res.string.deceased_form_error_full_name) },
                 )
                 RelationBlock(
@@ -206,15 +208,17 @@ fun DeceasedFormContent(
                     relationError = fields.relationError,
                     customRelationError = fields.customRelationError,
                     onIntent = onIntent,
-                    modifier = Modifier.bringIntoViewRequester(relationRequester),
+                    modifier = Modifier
+                        .bringIntoViewRequester(relationRequester)
+                        .padding(top = 4.dp),
                 )
                 DeathDateBlock(state = state, onIntent = onIntent, modifier = Modifier.bringIntoViewRequester(dateRequester))
-                state.date.thisYear?.let { ThisYearCard(preview = it) }
                 AppSelectField(
                     label = stringResource(Res.string.deceased_form_reminder),
                     value = state.reminder.rowText(),
                     onClick = { onIntent(DeceasedFormIntent.Reminder.ShowReminderSheet) },
                     leadingIcon = DesignRes.drawable.ic_bell_ringing,
+                    modifier = Modifier.padding(top = 4.dp),
                     trailingIcon = DesignRes.drawable.ic_caret_right,
                 )
                 AppTextArea(
@@ -227,13 +231,14 @@ fun DeceasedFormContent(
                     } else {
                         null
                     },
+                    modifier = Modifier.padding(top = 4.dp),
                     minHeight = 92.dp,
                 )
                 AppPrimaryButton(
                     text = stringResource(if (state.isEditing) Res.string.deceased_form_save_edit else Res.string.deceased_form_save_add),
                     onClick = { onIntent(DeceasedFormIntent.Form.ConfirmSave) },
                     modifier = Modifier
-                        .padding(top = 6.dp)
+                        .padding(top = 8.dp)
                         .fillMaxWidth(),
                     isLoading = state.isSaving,
                 )
@@ -247,6 +252,7 @@ fun DeceasedFormContent(
             AppTextButton(
                 text = stringResource(Res.string.deceased_form_save),
                 onClick = { onIntent(DeceasedFormIntent.Form.ConfirmSave) },
+                modifier = Modifier.padding(end = 12.dp),
                 isEnabled = !state.isSaving && !state.isLoading,
             )
         }
@@ -297,8 +303,12 @@ private fun PhotoBlock(
                 stringResource(Res.string.deceased_form_pick_photo)
             },
         )
-        Column(modifier = Modifier.weight(1f)) {
-            Row {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(top = 4.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                 if (hasPhoto) {
                     AppTextButton(
                         text = stringResource(Res.string.deceased_form_change_photo),
@@ -348,7 +358,7 @@ private fun PortraitSheet(
         )
         AppGlass(
             modifier = Modifier
-                .padding(top = 8.dp, bottom = 16.dp)
+                .padding(top = 8.dp)
                 .fillMaxWidth(),
             shape = RoundedCornerShape20dp,
         ) {
@@ -425,13 +435,10 @@ private fun RelationBlock(
 ) {
     val c = LocalAppColors.current
 
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    Column(modifier = modifier) {
         BasicText(
             text = stringResource(Res.string.deceased_form_relation),
-            modifier = Modifier.padding(start = 2.dp),
+            modifier = Modifier.padding(start = 2.dp, bottom = 5.dp),
             color = { c.textMuted },
             style = LabelLargeSemiBold,
         )
@@ -460,6 +467,7 @@ private fun RelationBlock(
                 label = stringResource(Res.string.deceased_form_custom_relation),
                 value = customRelation,
                 onValueChange = { onIntent(DeceasedFormIntent.Field.ChangeCustomRelation(it)) },
+                modifier = Modifier.padding(top = 8.dp),
                 error = customRelationError?.let { fieldErrorText(it, Res.string.deceased_form_error_custom_relation) },
             )
         }
@@ -490,15 +498,19 @@ private fun DeathDateBlock(
             onClick = { onIntent(DeceasedFormIntent.Date.ShowSolarDatePicker) },
             leadingIcon = DesignRes.drawable.ic_hd_convert,
         )
+        date.thisYear?.let { ThisYearCard(preview = it, modifier = Modifier.padding(top = 6.dp)) }
     }
 }
 
 @Composable
-private fun ThisYearCard(preview: AnniversaryPreviewUiModel) {
+private fun ThisYearCard(
+    preview: AnniversaryPreviewUiModel,
+    modifier: Modifier = Modifier,
+) {
     val c = LocalAppColors.current
 
     AppGlass(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape16dp,
         tint = AppGlassTint.PRIMARY,
     ) {

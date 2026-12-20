@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -28,6 +27,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSeal
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_festival
@@ -112,7 +112,7 @@ fun RemindersStep(
                 .padding(top = 14.dp),
             shape = RoundedCornerShape20dp,
         ) {
-            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 2.dp)) {
+            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                 AppRow(
                     title = stringResource(Res.string.reminders_intro_mung_1_va_ram),
                     subtitle = stringResource(Res.string.reminders_intro_chieu_hom_truoc_luc, time24(reminder.moonDayTime)),
@@ -156,7 +156,7 @@ private fun LockScreenPreview(
             .padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        BasicText(text = time, color = { White }, style = Number44)
+        BasicText(text = time, modifier = Modifier.lineBox(Number44.lineHeight), color = { White }, style = Number44)
         if (sample != null) {
             BasicText(
                 text = sample.eveningDate,

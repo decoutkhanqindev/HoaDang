@@ -89,15 +89,15 @@ fun BackupContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             AppGlass(modifier = Modifier.fillMaxWidth()) {
                 Row(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    modifier = Modifier.padding(horizontal = 17.dp, vertical = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Spacer(
@@ -148,7 +148,7 @@ fun BackupContent(
                     onClick = { onIntent(BackupIntent.PickBackupFile) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp),
+                        .padding(top = 8.dp),
                     icon = DesignRes.drawable.ic_download_simple,
                     isEnabled = !state.isBusy,
                     isLoading = state.isRestoring,
@@ -201,11 +201,11 @@ private fun BackupCard(
 ) {
     val c = LocalAppColors.current
     AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(start = 17.dp, top = 16.dp, end = 17.dp, bottom = 17.dp)) {
+        Column(modifier = Modifier.padding(17.dp)) {
             BasicText(text = title, color = { c.textPrimary }, style = TitleLarge)
             BasicText(
                 text = description,
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = 8.dp),
                 color = { c.textBody },
                 style = BodyMedium,
             )

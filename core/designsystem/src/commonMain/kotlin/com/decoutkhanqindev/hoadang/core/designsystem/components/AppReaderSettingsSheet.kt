@@ -5,8 +5,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -42,8 +45,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.reader_settings_
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3B2F1E
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.CreamECE3CB
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink26281E
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ink2A2A1E
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.PaperFFFDF7
@@ -114,7 +117,8 @@ private fun AppReaderSettingsSheetContent(
 
     AppSectionLabel(
         text = stringResource(Res.string.reader_settings_font_size),
-        modifier = Modifier.padding(top = 6.dp),
+        modifier = Modifier.padding(top = 6.dp, bottom = 5.dp),
+        startPadding = 0.dp,
     )
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -139,13 +143,14 @@ private fun AppReaderSettingsSheetContent(
             text = stringResource(Res.string.reader_font_sample),
             modifier = Modifier.clearAndSetSemantics {},
             color = c.textPrimary,
-            style = HeadlineMedium,
+            style = HeadlineLarge,
         )
     }
 
     AppSectionLabel(
         text = stringResource(Res.string.reader_settings_background),
-        modifier = Modifier.padding(top = 18.dp),
+        modifier = Modifier.padding(top = 18.dp, bottom = 3.dp),
+        startPadding = 0.dp,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         AppReaderBackgroundOption(
@@ -176,32 +181,42 @@ private fun AppReaderSettingsSheetContent(
 
     AppSectionLabel(
         text = stringResource(Res.string.reader_settings_line_spacing),
-        modifier = Modifier.padding(top = 18.dp),
+        modifier = Modifier.padding(top = 16.dp),
+        startPadding = 0.dp,
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = Modifier.height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         AppChip(
             text = stringResource(Res.string.reader_line_spacing_normal),
             isSelected = lineSpacing == AppReaderLineSpacing.NORMAL,
             onClick = { onLineSpacingSelect(AppReaderLineSpacing.NORMAL) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
         AppChip(
             text = stringResource(Res.string.reader_line_spacing_wide),
             isSelected = lineSpacing == AppReaderLineSpacing.WIDE,
             onClick = { onLineSpacingSelect(AppReaderLineSpacing.WIDE) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
         AppChip(
             text = stringResource(Res.string.reader_line_spacing_extra_wide),
             isSelected = lineSpacing == AppReaderLineSpacing.EXTRA_WIDE,
             onClick = { onLineSpacingSelect(AppReaderLineSpacing.EXTRA_WIDE) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
     }
 
     AppGlass(
         modifier = Modifier
-            .padding(top = 16.dp)
+            .padding(top = 12.dp)
             .fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
@@ -209,7 +224,7 @@ private fun AppReaderSettingsSheetContent(
             title = stringResource(Res.string.reader_settings_keep_screen_on),
             isChecked = isKeepScreenOn,
             onCheckedChange = onKeepScreenOnChange,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+            modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
             icon = Res.drawable.ic_sun,
             hasDivider = false,
         )

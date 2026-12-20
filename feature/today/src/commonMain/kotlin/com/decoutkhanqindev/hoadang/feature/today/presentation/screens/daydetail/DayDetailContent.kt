@@ -39,7 +39,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFact
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.isLargeText
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
@@ -72,7 +75,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -314,8 +316,8 @@ private fun HeaderCard(
         val weekday = header.weekday.uppercase()
         BasicText(
             text = if (header.isToday) stringResource(Res.string.day_detail_today_line, weekday) else weekday,
-            color = { c.textMuted },
-            style = LabelMediumSemiBold,
+            color = { c.goldText },
+            style = Eyebrow,
         )
         BasicText(
             text = stringResource(Res.string.day_detail_date, header.day, header.month, header.year),
@@ -340,33 +342,14 @@ private fun HeaderCard(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Fact(label = stringResource(Res.string.day_detail_day), value = header.dayCanChi)
-                Fact(label = stringResource(Res.string.day_detail_year), value = header.yearCanChi)
+                AppFact(label = stringResource(Res.string.day_detail_day), value = header.dayCanChi)
+                AppFact(label = stringResource(Res.string.day_detail_year), value = header.yearCanChi)
             }
             Column(modifier = Modifier.weight(1f)) {
-                Fact(label = stringResource(Res.string.day_detail_month), value = header.monthCanChi)
-                Fact(label = stringResource(Res.string.day_detail_solar_term), value = header.solarTerm)
+                AppFact(label = stringResource(Res.string.day_detail_month), value = header.monthCanChi)
+                AppFact(label = stringResource(Res.string.day_detail_solar_term), value = header.solarTerm)
             }
         }
-    }
-}
-
-@Composable
-private fun Fact(
-    label: String,
-    value: String,
-) {
-    val c = LocalAppColors.current
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .bottomDivider()
-            .padding(vertical = 7.dp),
-        verticalArrangement = Arrangement.spacedBy(1.dp),
-    ) {
-        BasicText(text = label, color = { c.textMuted }, style = LabelMediumSemiBold)
-        BasicText(text = value, color = { c.textPrimary }, style = BodyLargeBold)
     }
 }
 
@@ -378,13 +361,17 @@ private fun HoursCard(
 ) {
     val c = LocalAppColors.current
     val labels = remember { Chi.entries.map(::chiName) }
+    val isStacked = isLargeText()
 
     DetailCard(modifier = modifier) {
         CardTitle(text = stringResource(Res.string.day_detail_good_hours))
-        Row(
-            modifier = Modifier.padding(top = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        FlowRow(
+            modifier = Modifier
+                .padding(top = 10.dp)
+                .fillMaxWidth(),
+            horizontalArrangement = if (isStacked) Arrangement.Center else Arrangement.spacedBy(14.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+            maxItemsInEachRow = if (isStacked) 1 else 2,
         ) {
             AppHourDial(
                 labels = labels,
@@ -392,7 +379,7 @@ private fun HoursCard(
                 currentHourIndex = currentHour?.index,
                 size = 140.dp,
             )
-            Column(modifier = Modifier.weight(1f)) {
+            Column(modifier = if (isStacked) Modifier.fillMaxWidth() else Modifier.weight(1f)) {
                 hours.forEach { hour ->
                     Row(
                         modifier = Modifier
@@ -504,8 +491,8 @@ private fun StarGroup(
     BasicText(
         text = label,
         modifier = Modifier.padding(top = 12.dp, bottom = 8.dp),
-        color = { c.textMuted },
-        style = LabelMediumSemiBold,
+        color = { c.goldText },
+        style = Eyebrow,
     )
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -538,7 +525,6 @@ private fun ReferenceLine() {
     val c = LocalAppColors.current
 
     Row(
-        modifier = Modifier.padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Image(

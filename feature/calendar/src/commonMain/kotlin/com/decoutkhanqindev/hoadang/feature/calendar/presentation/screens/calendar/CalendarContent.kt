@@ -21,6 +21,8 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import org.jetbrains.compose.resources.painterResource
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_down
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.calendar_pick_month_year
@@ -218,9 +220,12 @@ private fun MonthBlock(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(top = 14.dp, bottom = 12.dp)) {
+        Column(modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)) {
             Row(
-                modifier = Modifier.padding(start = 17.dp, end = 3.dp),
+                modifier = Modifier
+                    .padding(start = 17.dp, end = 9.dp)
+                    .touchOutset(vertical = 3.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val pickLabel = stringResource(Res.string.calendar_pick_month_year)
@@ -233,10 +238,18 @@ private fun MonthBlock(
                             role = Role.Button
                         },
                     verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    BasicText(text = grid.month.toString(), color = { c.primaryDeep }, style = Number60)
-                    Column(modifier = Modifier.padding(bottom = 8.dp)) {
+                    BasicText(
+                        text = grid.month.toString(),
+                        modifier = Modifier.lineBox(Number60.lineHeight),
+                        color = { c.primaryDeep },
+                        style = Number60,
+                    )
+                    Column(
+                        modifier = Modifier.padding(bottom = 7.dp),
+                        verticalArrangement = Arrangement.spacedBy((-2).dp),
+                    ) {
                         BasicText(text = stringResource(monthName(grid.month)), color = { c.textPrimary }, style = TitleLarge)
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BasicText(
@@ -277,7 +290,7 @@ private fun MonthBlock(
                 modifier = Modifier.padding(start = 17.dp, top = 2.dp, end = 17.dp),
             )
             SwipeableGrid(grid = grid, onIntent = onIntent)
-            AppMonthGridLegend(modifier = Modifier.padding(top = 4.dp))
+            AppMonthGridLegend()
         }
     }
 }
@@ -297,7 +310,6 @@ private fun SwipeableGrid(
         selectedIndex = grid.selectedIndex,
         onSelect = { index -> grid.cells.getOrNull(index)?.let { onIntent(CalendarIntent.Month.SelectDay(it.date)) } },
         modifier = Modifier
-            .padding(top = 4.dp)
             .graphicsLayer { translationX = offsetX.value }
             .pointerInput(grid.canGoPrevious, grid.canGoNext, isAnimated) {
                 val edge = 12.dp.toPx()
@@ -343,7 +355,7 @@ private fun DayCards(
     onIntent: (CalendarIntent) -> Unit,
 ) {
     Column(
-        modifier = Modifier.padding(top = 10.dp),
+        modifier = Modifier.padding(top = 22.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         month.selectedDay?.let { stub ->

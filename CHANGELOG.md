@@ -12,6 +12,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Giao diện mới cho cả app, widget và icon: nền tranh giấy, kính giấy viền vàng, chữ Lora, icon màu, bỏ giao diện tối. Nguồn và quyết định: [`docs/design/revamp-v2/README.md`](docs/design/revamp-v2/README.md).
 - Chuyển động vật lý cho mõ, chuông, khánh, chuỗi hạt, nhang; đổi nền trang đọc mờ dần: [`motion.md`](docs/design/revamp-v2/motion.md) mục 3.
 - Rà soát cuối (`/code-review`, `/simplify`, ANR, đối chiếu bản vẽ trên máy ảo): gõ pháp khí được bằng bàn phím; đổi pháp khí mờ chéo; trang đọc mở đúng nền ngay từ đầu; 5.9 nền Tối đọc được thẻ "Thêm họ tên, địa chỉ"; màn chào hiện lại hai tờ giấy sau tờ lịch; viền đôi của con triện đúng khoảng cách; thẻ ngày không cắt chữ "CHỦ NHẬT".
+- So từng màn với bản vẽ và xem lại ở cỡ chữ 200%: chỉnh khoảng cách, cỡ chữ, màu ở các luồng 1–11; sửa chữ tràn, cắt ở thanh tab, bánh xe ngày, hàng cài đặt và bốn widget; widget "Kính mờ" đục hơn, có viền vàng. Chi tiết: `plans/build-log.md` dòng "Revamp v2: so từng màn với bản vẽ".
 
 ## 19/12/2026
 

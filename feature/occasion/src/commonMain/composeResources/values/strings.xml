@@ -10,6 +10,7 @@
     <string name="occasion_highlight_today">Hôm nay</string>
     <string name="occasion_highlight_tomorrow">Ngày mai</string>
     <string name="occasion_highlight_chip">Còn %1$d ngày</string>
+    <string name="occasion_highlight_line">%1$s · %2$s %3$s</string>
     <string name="occasion_shopping">Sắm lễ</string>
     <string name="occasion_row_days_left">%1$s · %2$s</string>
     <string name="occasion_row_past">%1$s · đã qua</string>
@@ -43,9 +44,9 @@
     <string name="festival_reminders_nhac_luc">Nhắc %1$s, lúc %2$s.</string>
     <string name="festival_reminders_truoc_n_ngay">trước %1$d ngày</string>
     <string name="festival_reminders_ghep_va">%1$s và %2$s</string>
-    <string name="festival_reminders_ngay_am">%1$s âm</string>
-    <string name="festival_reminders_tiet">Tiết %1$s</string>
-    <string name="festival_reminders_duong_lich">%1$s dương lịch</string>
+    <string name="occasion_date_lunar">%1$s âm</string>
+    <string name="occasion_date_term">Tiết %1$s</string>
+    <string name="occasion_date_solar">%1$s dương lịch</string>
     <string name="occasion_category_monthly">Hằng tháng</string>
     <string name="occasion_category_yearly">Hằng năm</string>
     <string name="occasion_offerings_add">Thêm món</string>

@@ -27,7 +27,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.reminder_sheet_d
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.reminder_sheet_evening
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.reminder_sheet_time
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -115,7 +114,7 @@ private fun AppReminderSheetContent(
         Text(
             text = stringResource(Res.string.reminder_sheet_days_range),
             color = c.textMuted,
-            style = LabelLarge,
+            style = BodySmall,
         )
     }
     Row(
@@ -160,7 +159,7 @@ private fun AppReminderSheetContent(
                 title = stringResource(Res.string.reminder_sheet_evening),
                 isChecked = isEveningEnabled,
                 onCheckedChange = onEveningChange,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
                 subtitle = eveningLine,
                 icon = Res.drawable.ic_bell_ringing,
                 hasDivider = false,

@@ -5,11 +5,14 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -97,11 +100,14 @@ fun PracticeContent(
                 .appBlurSource(zIndex = 1f)
                 .verticalScroll(scrollState)
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 16.dp, top = 58.dp, end = 16.dp, bottom = 24.dp + bottomBarInset),
+                .padding(start = 16.dp, top = 63.dp, end = 16.dp, bottom = 24.dp + bottomBarInset),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             InProgressSection(mala = state.malaInProgress, reading = state.readingInProgress, onIntent = onIntent)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 PracticeCard(
                     icon = DesignRes.drawable.hd_mo,
                     title = stringResource(Res.string.practice_instrument),
@@ -111,7 +117,9 @@ fun PracticeContent(
                         stringResource(Res.string.practice_instrument_empty)
                     },
                     onClick = { onIntent(PracticeIntent.NavigateToInstrument) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
                 PracticeCard(
                     icon = DesignRes.drawable.hd_mala,
@@ -122,23 +130,32 @@ fun PracticeContent(
                         stringResource(Res.string.practice_mala_empty)
                     },
                     onClick = { onIntent(PracticeIntent.NavigateToMala) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 PracticeCard(
                     icon = DesignRes.drawable.hd_sutra,
                     title = stringResource(Res.string.practice_sutras),
                     status = stringResource(Res.string.practice_sutra_count, state.sutraCount),
                     onClick = { onIntent(PracticeIntent.NavigateToSutras) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
                 PracticeCard(
                     icon = DesignRes.drawable.hd_bodhi,
                     title = stringResource(Res.string.practice_meditation),
                     status = stringResource(Res.string.practice_meditation_status),
                     onClick = { onIntent(PracticeIntent.NavigateToMeditation) },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                 )
             }
             PracticeCard(
@@ -204,7 +221,7 @@ private fun RowCaret() {
     val c = LocalAppColors.current
     val caret = painterResource(DesignRes.drawable.ic_caret_right)
 
-    Spacer(modifier = Modifier.size(20.dp).drawIcon(caret) { c.textMuted })
+    Spacer(modifier = Modifier.size(20.dp).drawIcon(caret) { c.textFaint })
 }
 
 @Composable
@@ -238,10 +255,16 @@ private fun PracticeCard(
             }
         } else {
             Column(
-                modifier = Modifier.padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.padding(start = 15.dp, top = 15.dp, end = 15.dp, bottom = 17.dp),
+                verticalArrangement = Arrangement.spacedBy(1.dp),
             ) {
-                Image(painter = painterResource(icon), contentDescription = null, modifier = Modifier.size(52.dp))
+                Image(
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .padding(bottom = 7.dp)
+                        .size(52.dp),
+                )
                 BasicText(text = title, color = { c.textPrimary }, style = BodyLargeBold)
                 BasicText(text = status, color = { c.textMuted }, style = LabelLarge)
             }

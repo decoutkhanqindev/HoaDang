@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
@@ -37,11 +40,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number60
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.calendar.chiName
@@ -82,7 +89,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number44
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReadingMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
@@ -611,24 +617,33 @@ private fun upcomingSubtitle(item: UpcomingUiModel): String {
 @Composable
 private fun PracticeSection(onIntent: (TodayIntent) -> Unit) {
     SectionTitle(text = stringResource(Res.string.today_practice))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = Modifier.height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         AppTieTag(
             icon = DesignRes.drawable.hd_mo,
             text = stringResource(Res.string.today_practice_instrument),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToInstrument) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
         AppTieTag(
             icon = DesignRes.drawable.hd_sutra,
             text = stringResource(Res.string.today_practice_sutras),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToSutras) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
         AppTieTag(
             icon = DesignRes.drawable.hd_bodhi,
             text = stringResource(Res.string.today_practice_meditation),
             onClick = { onIntent(TodayIntent.Upcoming.NavigateToMeditationSetup) },
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
         )
     }
 }
@@ -663,12 +678,24 @@ private fun QuoteCard(
         shape = RoundedCornerShape20dp,
     ) {
         Column(
-            modifier = Modifier.padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(20.dp),
         ) {
-            BasicText(text = stringResource(Res.string.today_quote_mark), color = { c.accentRed }, style = Number44)
+            BasicText(
+                text = stringResource(Res.string.today_quote_mark),
+                modifier = Modifier
+                    .height(with(LocalDensity.current) { 34.sp.toDp() })
+                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
+                    .lineBox(Number60.lineHeight),
+                color = { c.accentRed },
+                style = Number60,
+            )
             BasicText(text = quote.text, color = { c.textPrimary }, style = ReadingMedium)
-            BasicText(text = quote.source, color = { c.textMuted }, style = BodySmallSemiBold)
+            BasicText(
+                text = quote.source,
+                modifier = Modifier.padding(top = 8.dp),
+                color = { c.textMuted },
+                style = BodySmallSemiBold,
+            )
         }
         action()
     }

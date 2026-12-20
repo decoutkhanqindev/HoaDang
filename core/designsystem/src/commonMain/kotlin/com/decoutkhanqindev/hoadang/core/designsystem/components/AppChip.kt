@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,6 +45,8 @@ fun AppChip(
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
     isRose: Boolean = false,
+    isCompact: Boolean = false,
+    horizontalPadding: Dp = 16.dp,
 ) {
     val haptic = LocalHaptic.current
 
@@ -67,8 +68,10 @@ fun AppChip(
         AppChipFace(
             text = text,
             isSelected = isSelected,
-            modifier = Modifier.requiredHeightIn(min = 40.dp),
+            modifier = Modifier.padding(vertical = 4.dp),
+            isCompact = isCompact,
             isRose = isRose,
+            horizontalPadding = horizontalPadding,
         )
     }
 }
@@ -80,7 +83,7 @@ fun AppChipFace(
     modifier: Modifier = Modifier,
     isCompact: Boolean = false,
     isRose: Boolean = false,
-    horizontalPadding: Dp = if (isCompact) 4.dp else 15.dp,
+    horizontalPadding: Dp = if (isCompact) 4.dp else 16.dp,
 ) {
     val c = LocalAppColors.current
     val level = LocalMotionLevel.current
@@ -152,7 +155,7 @@ fun AppLinkChip(
     ) {
         Box(
             modifier = Modifier
-                .requiredHeightIn(min = 40.dp)
+                .padding(vertical = 4.dp)
                 .appGlass(RoundedCornerShape14dp, blurRadius = 10.dp)
                 .padding(horizontal = 15.dp),
             contentAlignment = Alignment.Center,

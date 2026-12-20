@@ -110,8 +110,8 @@ fun SettingsContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
@@ -209,7 +209,7 @@ private fun SettingsGroup(
     Column {
         AppSectionLabel(text = label)
         AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp), content = content)
+            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp), content = content)
         }
     }
 }

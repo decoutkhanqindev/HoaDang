@@ -335,7 +335,7 @@ private fun EmptyBlock(
 
 @Composable
 private fun EmptyArt(sealColor: Color) {
-    Box(modifier = Modifier.padding(start = 10.dp, bottom = 12.dp)) {
+    Box(modifier = Modifier.padding(start = 10.dp, bottom = 34.dp)) {
         AppPortraitFrame(size = 88.dp, photo = null)
         AppSeal(
             size = 44.dp,

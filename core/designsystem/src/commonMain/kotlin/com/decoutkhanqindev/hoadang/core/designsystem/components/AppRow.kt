@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
@@ -38,6 +39,7 @@ fun AppRow(
     iconTint: Color? = null,
     titleColor: Color = LocalAppColors.current.textPrimary,
     hasDivider: Boolean = true,
+    minHeight: Dp = 56.dp,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val c = LocalAppColors.current
@@ -45,7 +47,7 @@ fun AppRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = minHeight)
             .bottomDivider(hasDivider),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -90,7 +92,7 @@ fun AppRow(
 @Composable
 private fun AppRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppRow(title = "Nhắc trước", subtitle = "Theo từng ngày giỗ", colorIcon = Res.drawable.hd_bell)
             AppRow(title = "Âm thanh", hasDivider = false)
         }

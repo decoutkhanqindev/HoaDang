@@ -32,6 +32,7 @@ data class WidgetRender(
         const val TYPE_COUNTDOWN = "countdown"
         val TYPES = listOf(TYPE_DAY_SMALL, TYPE_DAY_WIDE, TYPE_MONTH, TYPE_COUNTDOWN)
         const val WIDE_MODE_QUOTE = "quote"
+        const val BACKGROUND_GLASS = "glass"
         const val FULL_MOON_DAY = 15
         const val COUNTDOWN_MEMORIAL = "memorial"
         const val COUNTDOWN_FESTIVAL = "festival"
@@ -39,13 +40,16 @@ data class WidgetRender(
         const val COUNTDOWN_MOON_FULL = "moon_full"
         const val COUNTDOWN_EVENT = "event"
         val DEFAULT_STYLE = WidgetStyle(
-            background = "glass",
+            background = BACKGROUND_GLASS,
             opacity = 0.6f,
             textColor = "system",
             textSize = "large",
             isEventLineVisible = true,
         )
         val TEXT_SCALES = mapOf("normal" to 1f, "large" to 1.15f, "xlarge" to 1.3f)
+
+        fun fillAlpha(background: String, opacity: Float): Float =
+            if (background == BACKGROUND_GLASS) 0.75f + opacity * 0.25f else opacity
     }
 }
 
@@ -56,7 +60,9 @@ data class WidgetRenderStyle(
     val textScale: Float,
     val isEventLineVisible: Boolean,
     val isQuoteLine: Boolean,
-)
+) {
+    val fillAlpha: Float get() = WidgetRender.fillAlpha(background, opacity)
+}
 
 data class WidgetDayRender(
     val weekday: String,

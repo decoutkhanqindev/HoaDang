@@ -59,7 +59,6 @@
     <string name="instrument_sound_bell_temple">Chuông chùa</string>
     <string name="instrument_sound_bell_temple_note">Trầm, ngân dài</string>
     <string name="instrument_sound_khanh">Khánh</string>
-    <string name="instrument_preview">Nghe thử %1$s</string>
     <string name="instrument_volume">Âm lượng pháp khí</string>
     <string name="instrument_mute">Tắt tiếng</string>
     <string name="instrument_mute_note">Chỉ còn rung và hình; không đổi âm lượng của máy</string>

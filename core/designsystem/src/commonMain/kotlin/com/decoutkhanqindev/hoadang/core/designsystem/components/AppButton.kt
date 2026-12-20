@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
@@ -113,7 +115,7 @@ fun AppSecondaryButton(
         text = text,
         onClick = onClick,
         surface = Modifier
-            .appGlass(RoundedCornerShape16dp, fill = PaperFCF8EEAlpha78, blurRadius = 10.dp)
+            .appGlass(RoundedCornerShape16dp, fill = PaperFCF8EEAlpha78, blurRadius = 10.dp, borderColor = Color.Transparent)
             .border(1.5.dp, GoldC09423Alpha60, RoundedCornerShape16dp),
         modifier = modifier,
         icon = icon,
@@ -180,9 +182,11 @@ fun AppTextButton(
     trailingIcon: DrawableResource? = null,
     isEnabled: Boolean = true,
     hasHalo: Boolean = false,
+    style: TextStyle = BodyMediumBold,
 ) {
     Row(
         modifier = modifier
+            .touchOutset(horizontal = 8.dp)
             .heightIn(min = 48.dp)
             .dimmed(!isEnabled)
             .then(if (isEnabled) Modifier.onClick(action = onClick) else Modifier)
@@ -208,7 +212,7 @@ fun AppTextButton(
             color = color,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            style = if (hasHalo) BodyMediumBold.withHalo() else BodyMediumBold,
+            style = if (hasHalo) style.withHalo() else style,
         )
 
         if (trailingIcon != null) {

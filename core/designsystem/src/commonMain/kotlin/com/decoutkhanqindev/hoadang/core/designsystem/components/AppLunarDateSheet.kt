@@ -5,30 +5,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.HapticToken
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.AppPressIndication
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.dimmed
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_done
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_convert
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_convert
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.lunar_sheet_leap_month
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -83,7 +78,6 @@ private fun AppLunarDateSheetContent(
     onLeapMonthChange: (Boolean) -> Unit,
 ) {
     val c = LocalAppColors.current
-    val haptic = LocalHaptic.current
     val hasError = errorText != null
 
     AppRejectHapticEffect(hasError = hasError)
@@ -101,29 +95,15 @@ private fun AppLunarDateSheetContent(
     )
 
     if (isLeapMonth != null) {
-        AppRow(
+        AppSwitchRow(
             title = stringResource(Res.string.lunar_sheet_leap_month),
-            modifier = Modifier
-                .padding(top = 12.dp)
-                .toggleable(
-                    value = isLeapMonth,
-                    interactionSource = null,
-                    indication = AppPressIndication,
-                    enabled = isLeapEnabled,
-                    role = Role.Switch,
-                ) { isOn ->
-                    haptic(HapticToken.TOGGLE)
-                    onLeapMonthChange(isOn)
-                },
+            isChecked = isLeapMonth,
+            onCheckedChange = onLeapMonthChange,
+            modifier = Modifier.padding(top = 12.dp),
             subtitle = leapNote,
-            titleColor = if (isLeapEnabled) c.textPrimary else c.textMuted,
+            isEnabled = isLeapEnabled,
             hasDivider = false,
-        ) {
-            AppSwitch(
-                isChecked = isLeapMonth,
-                modifier = Modifier.dimmed(!isLeapEnabled, alpha = 0.45f),
-            )
-        }
+        )
     }
 
     Row(
@@ -140,10 +120,10 @@ private fun AppLunarDateSheetContent(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(if (hasError) Res.drawable.ic_info else Res.drawable.ic_hd_convert),
+            painter = painterResource(if (hasError) Res.drawable.ic_info else Res.drawable.hd_convert),
             contentDescription = null,
             modifier = Modifier.size(20.dp),
-            tint = if (hasError) c.statusDanger else c.primaryMain,
+            tint = if (hasError) c.statusDanger else Color.Unspecified,
         )
         Text(
             text = errorText ?: resultText,

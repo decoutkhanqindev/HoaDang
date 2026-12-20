@@ -24,7 +24,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
@@ -49,6 +48,7 @@ fun AppFoldRow(
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    hasDivider: Boolean = true,
     contentColor: Color = LocalAppColors.current.textPrimary,
     mutedColor: Color = LocalAppColors.current.textMuted,
 ) {
@@ -73,7 +73,7 @@ fun AppFoldRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 50.dp)
-            .bottomDivider()
+            .bottomDivider(isVisible = hasDivider)
             .onClick(action = onToggle)
             .semantics {
                 role = Role.Button

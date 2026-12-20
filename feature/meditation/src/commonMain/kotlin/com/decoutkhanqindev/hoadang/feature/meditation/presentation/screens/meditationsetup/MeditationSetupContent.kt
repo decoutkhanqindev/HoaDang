@@ -46,7 +46,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppValueRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bell_ringing
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_down
@@ -128,7 +130,7 @@ fun MeditationSetupContent(
                 onClick = { onIntent(MeditationSetupIntent.StartMeditation) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                    .padding(start = 16.dp, end = 16.dp, bottom = 36.dp),
                 icon = DesignRes.drawable.ic_play,
             )
         }
@@ -163,7 +165,7 @@ private fun DurationCard(
             isBurning = false,
             hasSmoke = false,
         )
-        Column(modifier = Modifier.padding(start = 17.dp, top = 22.dp, end = 17.dp, bottom = 17.dp)) {
+        Column(modifier = Modifier.padding(start = 17.dp, top = 30.dp, end = 17.dp, bottom = 17.dp)) {
             BasicText(
                 text = stringResource(Res.string.meditation_duration_label),
                 color = { c.goldText },
@@ -171,7 +173,7 @@ private fun DurationCard(
             )
             Row(
                 modifier = Modifier
-                    .padding(top = 6.dp)
+                    .padding(top = 1.dp)
                     .onClick(action = onOpen)
                     .semantics(mergeDescendants = true) {
                         role = Role.Button
@@ -183,7 +185,9 @@ private fun DurationCard(
                     text = durationMinutes.toString(),
                     color = { c.primaryDeep },
                     style = Number92,
-                    modifier = Modifier.alignByBaseline(),
+                    modifier = Modifier
+                        .alignByBaseline()
+                        .lineBox(Number92.lineHeight),
                 )
                 BasicText(
                     text = stringResource(Res.string.meditation_minutes_unit),
@@ -201,7 +205,9 @@ private fun DurationCard(
                 )
             }
             FlowRow(
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier
+                    .padding(top = 20.dp)
+                    .touchOutset(vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 QUICK_DURATIONS.forEach { minutes ->

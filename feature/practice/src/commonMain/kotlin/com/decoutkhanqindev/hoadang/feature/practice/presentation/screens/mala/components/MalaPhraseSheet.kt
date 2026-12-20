@@ -5,10 +5,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppOptionRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppRadioRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextField
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleMediumSemiBold
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaIntent
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaPhrase
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.state.MalaPhraseState
@@ -42,20 +44,23 @@ fun MalaPhraseSheet(
             onAction = { onIntent(MalaIntent.Phrase.ConfirmPhrase) },
             isActionEnabled = phrase.canConfirm,
         )
-        Column(modifier = Modifier.padding(bottom = 20.dp)) {
+        Column(modifier = Modifier.padding(top = 6.dp, bottom = 20.dp)) {
             phrase.options.forEach { option ->
-                AppOptionRow(
+                AppRadioRow(
                     label = option.text,
                     subtitle = option.note,
                     isSelected = option.id == phrase.draftId,
                     onClick = { onIntent(MalaIntent.Phrase.SelectPhrase(option.id)) },
+                    labelStyle = TitleMediumSemiBold,
+                    selectedLabelStyle = TitleMedium,
                 )
             }
-            AppOptionRow(
+            AppRadioRow(
                 label = stringResource(Res.string.mala_phrase_custom),
                 subtitle = stringResource(Res.string.mala_phrase_custom_note),
                 isSelected = phrase.draftId == MalaPhrase.CUSTOM,
                 onClick = { onIntent(MalaIntent.Phrase.SelectPhrase(MalaPhrase.CUSTOM)) },
+                hasDivider = phrase.draftId != MalaPhrase.CUSTOM,
             )
             if (phrase.draftId == MalaPhrase.CUSTOM) {
                 AppTextField(
@@ -66,11 +71,12 @@ fun MalaPhraseSheet(
                     modifier = Modifier.padding(vertical = 8.dp),
                 )
             }
-            AppOptionRow(
+            AppRadioRow(
                 label = stringResource(Res.string.mala_phrase_none),
                 subtitle = stringResource(Res.string.mala_phrase_none_note),
                 isSelected = phrase.draftId == MalaPhrase.NONE,
                 onClick = { onIntent(MalaIntent.Phrase.SelectPhrase(MalaPhrase.NONE)) },
+                hasDivider = false,
             )
         }
     }

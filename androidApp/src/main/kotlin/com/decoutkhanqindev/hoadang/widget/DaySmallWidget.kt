@@ -42,6 +42,13 @@ class DaySmallWidget : GlanceAppWidget() {
                 val size = LocalSize.current
                 val unit = minOf(size.width, size.height).value
                 val stripText = ColorProvider(R.color.widget_strip_text)
+                val weekday = day.weekday.uppercase()
+                val monthYear = context.getString(R.string.widget_month_year, day.month, day.year)
+                val lunarDay = context.getString(R.string.widget_lunar_short, day.lunarDayMonth)
+                val stripSize = (size.width.value - 32f) /
+                    (weekday.length * WidgetText.CAPITAL_WIDTH + monthYear.length * WidgetText.LETTER_WIDTH)
+                val dateWidth = WidgetText.LETTER_WIDTH * unit * (lunarDay.length * 0.09f + day.yearCanChi.length * 0.085f)
+                val text = WidgetText(context, style.textScale, maxScale = (size.width.value - 26f) / dateWidth)
                 Column(modifier = GlanceModifier.fillMaxSize()) {
                     Row(
                         modifier = GlanceModifier
@@ -52,14 +59,14 @@ class DaySmallWidget : GlanceAppWidget() {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = day.weekday.uppercase(),
-                            style = numberStyle(stripText, unit * 0.085f, style.textScale),
+                            text = weekday,
+                            style = text.style(stripText, unit * 0.085f, maxSize = stripSize),
                             maxLines = 1,
                         )
                         Spacer(modifier = GlanceModifier.defaultWeight())
                         Text(
-                            text = context.getString(R.string.widget_month_year, day.month, day.year),
-                            style = numberStyle(stripText, unit * 0.085f, style.textScale),
+                            text = monthYear,
+                            style = text.style(stripText, unit * 0.085f, maxSize = stripSize),
                             maxLines = 1,
                         )
                     }
@@ -70,19 +77,19 @@ class DaySmallWidget : GlanceAppWidget() {
                     ) {
                         Text(
                             text = day.solarDay,
-                            style = numberStyle(palette.primary, unit * 0.46f, 1f),
+                            style = text.fixed(palette.primary, unit * 0.46f),
                             maxLines = 1,
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
-                                text = context.getString(R.string.widget_lunar_short, day.lunarDayMonth),
-                                style = textStyle(palette.accent, unit * 0.09f, style.textScale, isBold = true),
+                                text = lunarDay,
+                                style = text.style(palette.accent, unit * 0.09f, isBold = true),
                                 maxLines = 1,
                             )
                             Text(
                                 text = day.yearCanChi,
                                 modifier = GlanceModifier.padding(start = 6.dp),
-                                style = textStyle(palette.muted, unit * 0.085f, style.textScale),
+                                style = text.style(palette.muted, unit * 0.085f),
                                 maxLines = 1,
                             )
                         }

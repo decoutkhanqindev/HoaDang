@@ -8,6 +8,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -94,336 +95,402 @@ data class AppTypography(
     val eyebrow: TextStyle,
 )
 
+private val TextLineHeightStyle = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.None,
+)
+
+private val NumberLineHeightStyle = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.Both,
+    mode = LineHeightStyle.Mode.Tight,
+)
+
 fun appTypography(fonts: AppFonts): AppTypography = AppTypography(
     displayLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 38.sp,
         lineHeight = 48.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     displayMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 30.sp,
         lineHeight = 39.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     headlineLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 26.sp,
         lineHeight = 34.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     headlineMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 29.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     headlineSmall = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 21.sp,
         lineHeight = 27.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     titleLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 19.sp,
         lineHeight = 25.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     titleMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     titleMediumSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     readingLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 20.sp,
         lineHeight = 34.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     readingMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 19.sp,
         lineHeight = 32.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     readingSmall = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 26.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyXLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 18.sp,
         lineHeight = 26.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyXLargeBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 18.sp,
         lineHeight = 26.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyXLargeMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 18.sp,
         lineHeight = 26.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyLargeBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyLargeMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyLargeSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 16.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyMediumBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 15.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyMediumMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 15.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodyMediumSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 15.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodySmall = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         lineHeight = 20.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodySmallBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp,
         lineHeight = 20.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodySmallMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         lineHeight = 20.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     bodySmallSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 20.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelLarge = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 13.sp,
         lineHeight = 18.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelLargeBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 13.sp,
         lineHeight = 18.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelLargeMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 13.sp,
         lineHeight = 18.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelLargeSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
         lineHeight = 18.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelMediumBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelMediumMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelMediumSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelSmall = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Normal,
         fontSize = 11.sp,
         lineHeight = 14.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelSmallBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 11.sp,
         lineHeight = 14.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelSmallMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         lineHeight = 14.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     labelSmallSemiBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.SemiBold,
         fontSize = 11.sp,
         lineHeight = 14.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     captionBold = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 10.sp,
         lineHeight = 13.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     captionMedium = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Medium,
         fontSize = 10.sp,
         lineHeight = 13.sp,
+        lineHeightStyle = TextLineHeightStyle,
     ),
     number150 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 150.sp,
         lineHeight = 132.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number100 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 100.sp,
         lineHeight = 95.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number92 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 92.sp,
         lineHeight = 90.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number80 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 80.sp,
         lineHeight = 76.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number72 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 72.sp,
         lineHeight = 72.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number60 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 60.sp,
         lineHeight = 58.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number44 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 44.sp,
         lineHeight = 42.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number30 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 30.sp,
         lineHeight = 30.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number26 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 26.sp,
         lineHeight = 28.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number23 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 23.sp,
         lineHeight = 24.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number20 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
         lineHeight = 22.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number16 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 16.sp,
         lineHeight = 18.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number14 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     number12 = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
         lineHeight = 14.sp,
+        lineHeightStyle = NumberLineHeightStyle,
     ),
     eyebrow = TextStyle(
         fontFamily = fonts.lora,
         fontWeight = FontWeight.Bold,
         fontSize = 12.sp,
         lineHeight = 16.sp,
+        lineHeightStyle = TextLineHeightStyle,
         letterSpacing = 0.08.em,
     ),
 )
@@ -706,6 +773,10 @@ val Eyebrow: TextStyle
     @Composable
     @ReadOnlyComposable
     get() = LocalAppTypography.current.eyebrow
+
+@Composable
+@ReadOnlyComposable
+fun isLargeText(): Boolean = LocalDensity.current.fontScale > 1.3f
 
 @Composable
 @ReadOnlyComposable

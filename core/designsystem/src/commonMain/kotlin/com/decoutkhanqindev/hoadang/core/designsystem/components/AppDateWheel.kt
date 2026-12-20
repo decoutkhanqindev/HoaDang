@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -38,6 +38,7 @@ import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.wheel_invalid
@@ -98,9 +99,9 @@ private fun AppWheelLane(
         initialFirstVisibleItemIndex = if (column.isLooping) count * 200 + column.selectedIndex else column.selectedIndex,
     )
     val centered by remember(state) { derivedStateOf { state.centeredIndex() } }
-    val centerStyle = BodyXLargeBold
-    val nearStyle = BodyLargeMedium
-    val farStyle = BodySmallMedium
+    val centerStyle = BodyXLargeBold.merge(lineHeight = BodyXLargeBold.fontSize * 1.15f)
+    val nearStyle = BodyLargeMedium.merge(lineHeight = BodyLargeMedium.fontSize * 1.15f)
+    val farStyle = BodySmallMedium.merge(lineHeight = BodySmallMedium.fontSize * 1.15f)
     val centerColor = if (column.isInvalid) c.statusDanger else c.textPrimary
     val sideColor = c.textMuted
     val invalidText = stringResource(Res.string.wheel_invalid)
@@ -162,6 +163,11 @@ private fun AppWheelLane(
     ) {
         items(count = total, key = { it }, contentType = { 0 }) { index ->
             val distance = abs(index - centered)
+            val style = when (distance) {
+                0 -> centerStyle
+                1 -> nearStyle
+                else -> farStyle
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -170,22 +176,20 @@ private fun AppWheelLane(
                     .onClick { scope.launch { state.animateScrollToItem(index) } },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
+                BasicText(
                     text = column.items[index % count],
-                    modifier = Modifier.graphicsLayer {
-                        scaleY = when (distance) {
-                            0 -> 1f
-                            1 -> 0.92f
-                            else -> 0.8f
+                    modifier = Modifier
+                        .graphicsLayer {
+                            scaleY = when (distance) {
+                                0 -> 1f
+                                1 -> 0.92f
+                                else -> 0.8f
+                            }
                         }
-                    },
-                    color = if (distance == 0) centerColor else sideColor,
+                        .scaleToFit(),
+                    color = { if (distance == 0) centerColor else sideColor },
                     maxLines = 1,
-                    style = when (distance) {
-                        0 -> centerStyle
-                        1 -> nearStyle
-                        else -> farStyle
-                    },
+                    style = style,
                 )
             }
         }

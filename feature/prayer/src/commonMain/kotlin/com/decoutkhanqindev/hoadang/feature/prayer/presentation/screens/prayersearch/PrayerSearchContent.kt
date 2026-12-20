@@ -169,7 +169,7 @@ private fun Results(
         BasicText(
             text = stringResource(Res.string.prayer_search_count, results.size),
             modifier = Modifier
-                .padding(start = 20.dp, top = 14.dp, end = 20.dp, bottom = 12.dp)
+                .padding(start = 20.dp, top = 17.dp, end = 20.dp, bottom = 10.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
             color = { c.textMuted },
             style = BodySmall,
@@ -208,14 +208,14 @@ private fun EmptyResults(
 
     AppGlass(
         modifier = Modifier
-            .padding(start = 16.dp, top = 14.dp, end = 16.dp)
+            .padding(start = 16.dp, top = 46.dp, end = 16.dp)
             .fillMaxWidth(),
         shape = RoundedCornerShape24dp,
     ) {
         AppEmptyState(
             title = stringResource(Res.string.prayer_search_empty_title),
             text = stringResource(Res.string.prayer_search_empty_text),
-            modifier = Modifier.padding(horizontal = 23.dp, vertical = 23.dp),
+            modifier = Modifier.padding(start = 23.dp, top = 29.dp, end = 23.dp, bottom = 18.dp),
             art = {
                 Spacer(
                     modifier = Modifier

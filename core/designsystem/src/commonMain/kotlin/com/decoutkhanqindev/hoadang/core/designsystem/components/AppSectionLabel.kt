@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
@@ -17,12 +18,13 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 fun AppSectionLabel(
     text: String,
     modifier: Modifier = Modifier,
+    startPadding: Dp = 4.dp,
 ) {
     val c = LocalAppColors.current
     Text(
         text = text.uppercase(),
         modifier = modifier
-            .padding(start = 4.dp, end = 4.dp, bottom = 8.dp)
+            .padding(start = startPadding, end = 4.dp, bottom = 8.dp)
             .semantics { heading() },
         color = c.goldText,
         style = Eyebrow.withHalo(),

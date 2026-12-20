@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_high
@@ -31,11 +32,14 @@ fun AppSliderRow(
     step: Int = 1,
     startIcon: DrawableResource? = null,
     endIcon: DrawableResource? = null,
+    hasDivider: Boolean = false,
 ) {
     val c = LocalAppColors.current
 
     Column(
-        modifier = modifier.padding(vertical = 10.dp),
+        modifier = modifier
+            .bottomDivider(hasDivider)
+            .padding(vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(text = title, color = c.textPrimary, style = BodyMediumSemiBold)

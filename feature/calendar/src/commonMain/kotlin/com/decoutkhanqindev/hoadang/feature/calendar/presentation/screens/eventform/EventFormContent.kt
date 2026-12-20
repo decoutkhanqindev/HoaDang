@@ -119,7 +119,7 @@ fun EventFormContent(
                     .imePadding()
                     .padding(start = 16.dp, top = 68.dp, end = 16.dp, bottom = 24.dp)
                     .windowInsetsPadding(WindowInsets.navigationBars),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 AppTextField(
                     label = stringResource(Res.string.event_form_name),
@@ -153,7 +153,7 @@ fun EventFormContent(
                         title = stringResource(Res.string.event_form_yearly),
                         isChecked = fields.isYearly,
                         onCheckedChange = { onIntent(EventFormIntent.Field.ToggleYearly(it)) },
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                        modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
                         subtitle = stringResource(Res.string.event_form_yearly_note),
                         icon = DesignRes.drawable.ic_repeat,
                         hasDivider = false,
@@ -170,7 +170,7 @@ fun EventFormContent(
                     text = stringResource(if (state.isEditing) Res.string.deceased_form_save_edit else Res.string.event_form_save_add),
                     onClick = { onIntent(EventFormIntent.Form.ConfirmSave) },
                     modifier = Modifier
-                        .padding(top = 6.dp)
+                        .padding(top = 10.dp)
                         .fillMaxWidth(),
                     isLoading = state.isSaving,
                 )
@@ -191,6 +191,7 @@ fun EventFormContent(
             AppTextButton(
                 text = stringResource(Res.string.deceased_form_save),
                 onClick = { onIntent(EventFormIntent.Form.ConfirmSave) },
+                modifier = Modifier.padding(end = 12.dp),
                 isEnabled = !state.isSaving && !state.isLoading,
             )
         }

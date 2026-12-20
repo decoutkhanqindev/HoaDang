@@ -11,7 +11,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Text
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -28,7 +29,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
@@ -54,6 +54,7 @@ fun AppTopBar(
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val c = LocalAppColors.current
+    val titleStyle = (if (isLarge) HeadlineLarge else HeadlineSmall).withHalo()
     val motionLevel = LocalMotionLevel.current
     val glassAlpha = animateFloatAsState(
         targetValue = if (isScrolled) 1f else 0f,
@@ -94,7 +95,7 @@ fun AppTopBar(
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .padding(start = if (onNavigateBack != null) 4.dp else 18.dp, end = 4.dp),
+                .padding(start = if (onNavigateBack != null) 4.dp else 14.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onNavigateBack != null) {
@@ -106,16 +107,18 @@ fun AppTopBar(
                 )
             }
 
-            Text(
+            BasicText(
                 text = title,
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 4.dp)
                     .semantics { heading() },
-                color = contentColor,
+                color = { contentColor },
+                softWrap = false,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                style = (if (isLarge) HeadlineLarge else HeadlineSmall).withHalo(),
+                autoSize = TextAutoSize.StepBased(minFontSize = titleStyle.fontSize * 0.7f, maxFontSize = titleStyle.fontSize),
+                style = titleStyle,
             )
 
             actions()

@@ -10,14 +10,14 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -44,14 +43,14 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number23
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number26
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
@@ -103,8 +102,7 @@ fun HolidaysContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f),
-            contentPadding = PaddingValues(start = 16.dp, top = statusBar + 58.dp, end = 16.dp, bottom = navigationBar + 24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = statusBar + 63.dp, end = 16.dp, bottom = navigationBar + 24.dp),
         ) {
             when {
                 state.isLoading -> item(key = "loading", contentType = "loading") {
@@ -125,33 +123,38 @@ fun HolidaysContent(
                             text = stringResource(Res.string.calendar_holidays_upcoming),
                             color = { c.textPrimary },
                             style = TitleLarge.withHalo(),
-                            modifier = Modifier.padding(top = 8.dp),
+                            modifier = Modifier.padding(top = 13.dp, bottom = 9.dp),
                         )
                     }
                     state.groups.forEach { group ->
-                        item(key = group.key, contentType = "month") {
-                            AppSectionLabel(
-                                text = stringResource(Res.string.calendar_holidays_month, group.month, group.year),
-                                modifier = Modifier.padding(start = 4.dp, top = 8.dp),
-                            )
-                        }
-                        items(items = group.rows, key = { it.key }, contentType = { "row" }) { row ->
-                            HolidayRow(row = row, colors = c, onIntent = onIntent)
+                        item(key = group.key, contentType = "group") {
+                            Column {
+                                AppSectionLabel(text = stringResource(Res.string.calendar_holidays_month, group.month, group.year))
+                                AppGlass(
+                                    modifier = Modifier
+                                        .padding(bottom = 16.dp)
+                                        .fillMaxWidth(),
+                                    shape = RoundedCornerShape20dp,
+                                ) {
+                                    HolidayRows(rows = group.rows, onIntent = onIntent)
+                                }
+                            }
                         }
                     }
                     if (state.pastRows.isNotEmpty()) {
-                        item(key = "past", contentType = "fold") {
-                            AppFoldRow(
-                                title = stringResource(Res.string.calendar_holidays_past, state.currentYear),
-                                subtitle = stringResource(Res.string.calendar_holidays_past_count, state.pastRows.size),
-                                isExpanded = state.isPastExpanded,
-                                onToggle = { onIntent(HolidaysIntent.TogglePastHolidays(!state.isPastExpanded)) },
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                        }
-                        if (state.isPastExpanded) {
-                            items(items = state.pastRows, key = { "past_${it.key}" }, contentType = { "row" }) { row ->
-                                HolidayRow(row = row, colors = c, onIntent = onIntent)
+                        item(key = "past", contentType = "past") {
+                            AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
+                                Column {
+                                    AppFoldRow(
+                                        title = stringResource(Res.string.calendar_holidays_past, state.currentYear),
+                                        subtitle = stringResource(Res.string.calendar_holidays_past_count, state.pastRows.size),
+                                        isExpanded = state.isPastExpanded,
+                                        onToggle = { onIntent(HolidaysIntent.TogglePastHolidays(!state.isPastExpanded)) },
+                                        modifier = Modifier.padding(horizontal = 15.dp, vertical = 1.dp),
+                                        hasDivider = state.isPastExpanded,
+                                    )
+                                    if (state.isPastExpanded) HolidayRows(rows = state.pastRows, onIntent = onIntent)
+                                }
                             }
                         }
                     }
@@ -173,15 +176,14 @@ private fun SourceNote(state: HolidaysState) {
     val missing = state.yearsWithoutDayOffData.joinToString(", ")
 
     Row(
-        modifier = Modifier.padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Image(
             painter = painterResource(DesignRes.drawable.ic_info),
             contentDescription = null,
             modifier = Modifier
-                .padding(top = 2.dp)
-                .size(16.dp),
+                .padding(top = 1.dp)
+                .size(18.dp),
             colorFilter = ColorFilter.tint(c.textMuted),
         )
         Column {
@@ -202,63 +204,74 @@ private fun SourceNote(state: HolidaysState) {
 }
 
 @Composable
-private fun HolidayRow(
-    row: HolidayRowUiModel,
-    colors: AppColors,
+private fun HolidayRows(
+    rows: List<HolidayRowUiModel>,
     onIntent: (HolidaysIntent) -> Unit,
 ) {
-    val c = colors
+    Column(modifier = Modifier.padding(horizontal = 15.dp, vertical = 1.dp)) {
+        rows.forEachIndexed { index, row ->
+            HolidayRow(row = row, hasDivider = index < rows.lastIndex, onIntent = onIntent)
+        }
+    }
+}
+
+@Composable
+private fun HolidayRow(
+    row: HolidayRowUiModel,
+    hasDivider: Boolean,
+    onIntent: (HolidaysIntent) -> Unit,
+) {
+    val c = LocalAppColors.current
     val titleColor = if (row.isPast) c.textMuted else c.textPrimary
     val occasionId = row.occasionId
 
-    AppGlass(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .bottomDivider(isVisible = hasDivider)
             .then(
                 if (occasionId != null) {
                     Modifier
-                        .onClick(shape = RoundedCornerShape20dp) { onIntent(HolidaysIntent.NavigateToFestival(occasionId)) }
+                        .onClick { onIntent(HolidaysIntent.NavigateToFestival(occasionId)) }
                         .semantics(mergeDescendants = true) { role = Role.Button }
                 } else {
                     Modifier
                 },
-            ),
-        shape = RoundedCornerShape20dp,
+            )
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            modifier = Modifier.padding(start = 12.dp, top = 10.dp, end = 12.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Column(
+            modifier = Modifier.widthIn(min = 44.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                modifier = Modifier.width(44.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                BasicText(text = row.weekdayShort, color = { c.textMuted }, style = LabelMediumBold)
-                BasicText(
-                    text = row.day.toString(),
-                    color = { if (row.isPast) c.textMuted else c.primaryDeep },
-                    style = Number23.copy(textAlign = TextAlign.Center),
-                )
-            }
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                BasicText(text = row.title, color = { titleColor }, style = BodyLargeBold)
-                BasicText(text = rowSubtitle(row), color = { c.textMuted }, style = BodySmall)
-            }
-            if (row.isDayOff) {
-                AppBadge(text = stringResource(Res.string.calendar_holidays_day_off), tint = AppGlassTint.RED)
-            }
-            if (occasionId != null) {
-                Image(
-                    painter = painterResource(DesignRes.drawable.ic_caret_right),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    colorFilter = ColorFilter.tint(c.textMuted),
-                )
-            }
+            BasicText(
+                text = row.weekdayShort,
+                color = { if (row.isSunday && !row.isPast) c.accentRed else c.textMuted },
+                style = LabelSmallBold,
+            )
+            BasicText(
+                text = row.day.toString(),
+                color = { if (row.isPast) c.textMuted else c.primaryDeep },
+                style = Number26,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            BasicText(text = row.title, color = { titleColor }, style = BodyLargeBold)
+            BasicText(text = rowSubtitle(row), color = { c.textMuted }, style = BodySmall)
+        }
+        if (row.isDayOff) {
+            AppBadge(text = stringResource(Res.string.calendar_holidays_day_off), tint = AppGlassTint.RED, height = 26.dp)
+        }
+        if (occasionId != null) {
+            Image(
+                painter = painterResource(DesignRes.drawable.ic_caret_right),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+                colorFilter = ColorFilter.tint(c.textFaint),
+            )
         }
     }
 }

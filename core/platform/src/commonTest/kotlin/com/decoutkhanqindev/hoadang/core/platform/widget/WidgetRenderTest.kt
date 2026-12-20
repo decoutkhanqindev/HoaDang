@@ -56,6 +56,19 @@ class WidgetRenderTest {
     }
 
     @Test
+    fun `glass background keeps paper readable at every opacity`() {
+        assertEquals(0.9f, WidgetRender.fillAlpha(WidgetRender.BACKGROUND_GLASS, 0.6f), 0.001f)
+        assertEquals(0.75f, WidgetRender.fillAlpha(WidgetRender.BACKGROUND_GLASS, 0f), 0.001f)
+        assertEquals(1f, WidgetRender.fillAlpha(WidgetRender.BACKGROUND_GLASS, 1f), 0.001f)
+    }
+
+    @Test
+    fun `other backgrounds use opacity as is`() {
+        assertEquals(0.6f, WidgetRender.fillAlpha("white", 0.6f), 0.001f)
+        assertEquals(0.6f, WidgetRender.fillAlpha("dark", 0.6f), 0.001f)
+    }
+
+    @Test
     fun `textScale large is 1_15`() {
         val style = WidgetStyle("glass", 0.6f, "system", "large", true)
         val snapshot = snapshot(LocalDate(2026, 12, 8), styles = mapOf(WidgetRender.TYPE_DAY_WIDE to style))

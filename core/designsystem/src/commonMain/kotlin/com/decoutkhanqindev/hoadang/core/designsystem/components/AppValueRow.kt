@@ -22,6 +22,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_clock
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.isLargeText
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import kotlin.math.roundToInt
@@ -38,22 +39,23 @@ fun AppValueRow(
     hasDivider: Boolean = true,
 ) {
     val c = LocalAppColors.current
+    val isStacked = value != null && isLargeText()
 
     AppRow(
         title = title,
         modifier = modifier
             .onClick(action = onClick)
             .semantics { role = Role.Button },
-        subtitle = subtitle,
+        subtitle = if (isStacked) listOfNotNull(subtitle, value).joinToString("\n") else subtitle,
         icon = icon,
         colorIcon = colorIcon,
         hasDivider = hasDivider,
     ) {
-        if (value != null) {
+        if (value != null && !isStacked) {
             Text(
                 text = value,
                 modifier = Modifier.layout { measurable, constraints ->
-                    val maxWidth = if (constraints.hasBoundedWidth) (constraints.maxWidth * 0.45f).roundToInt() else constraints.maxWidth
+                    val maxWidth = if (constraints.hasBoundedWidth) (constraints.maxWidth * 0.5f).roundToInt() else constraints.maxWidth
                     val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = maxWidth))
                     layout(placeable.width, placeable.height) { placeable.place(0, 0) }
                 },
@@ -75,7 +77,7 @@ fun AppValueRow(
 @Composable
 private fun AppValueRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppValueRow(title = "Giờ nhắc", icon = Res.drawable.ic_clock, value = "18:00", onClick = {})
             AppValueRow(title = "Giao diện", subtitle = "Sáng, tối hoặc theo máy", value = "Theo máy", onClick = {})
             AppValueRow(title = "Sao lưu", onClick = {}, hasDivider = false)

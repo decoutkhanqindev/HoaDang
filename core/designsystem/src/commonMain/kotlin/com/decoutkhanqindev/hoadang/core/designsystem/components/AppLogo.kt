@@ -1,7 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -19,7 +18,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_app_mark
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Brown3C3014Alpha22
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldC09423Alpha25
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24Percent
 import org.jetbrains.compose.resources.painterResource
 
@@ -41,8 +39,7 @@ fun AppLogo(
                     offset = DpOffset(0.dp, maxOf(1.dp, size * 0.06f)),
                 ),
             )
-            .clip(RoundedCornerShape24Percent)
-            .border(1.dp, GoldC09423Alpha25, RoundedCornerShape24Percent),
+            .clip(RoundedCornerShape24Percent),
     )
 }
 

@@ -2,9 +2,10 @@ package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala.
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSliderRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -68,23 +70,33 @@ fun MalaSettingsSheet(
             actionLabel = stringResource(Res.string.mala_done),
             onAction = { onIntent(MalaIntent.Settings.DismissSettingsSheet) },
         )
-        Column(
-            modifier = Modifier.padding(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            AppSectionLabel(text = stringResource(Res.string.mala_beads_per_round))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.padding(bottom = 20.dp)) {
+            AppSectionLabel(
+                text = stringResource(Res.string.mala_beads_per_round),
+                modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+                startPadding = 0.dp,
+            )
+            FlowRow(
+                modifier = Modifier.touchOutset(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 MalaViewModel.BEADS_PER_ROUND_OPTIONS.forEach { beads ->
                     AppChip(
                         text = beads.toString(),
                         isSelected = beads == state.beadsPerRound,
                         onClick = { onIntent(MalaIntent.Settings.SelectBeadsPerRound(beads)) },
+                        modifier = Modifier.widthIn(min = 64.dp),
                     )
                 }
             }
-            BasicText(text = stringResource(Res.string.mala_beads_per_round_note), color = { c.textMuted }, style = LabelLarge)
+            BasicText(
+                text = stringResource(Res.string.mala_beads_per_round_note),
+                modifier = Modifier.padding(top = 8.dp, bottom = 14.dp),
+                color = { c.textMuted },
+                style = LabelLarge,
+            )
             AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+                Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                     AppSwitchRow(
                         title = stringResource(Res.string.mala_bead_haptic),
                         subtitle = stringResource(Res.string.mala_bead_haptic_note),
@@ -114,6 +126,7 @@ fun MalaSettingsSheet(
                         step = 5,
                         startIcon = DesignRes.drawable.ic_speaker_low,
                         endIcon = DesignRes.drawable.ic_speaker_high,
+                        hasDivider = true,
                     )
                     AppSwitchRow(
                         title = stringResource(Res.string.mala_keep_screen_on),

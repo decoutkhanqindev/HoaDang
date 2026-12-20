@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlassPick
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_close
@@ -74,6 +75,7 @@ private fun TocSheetContent(
     )
     Column(
         modifier = Modifier
+            .padding(top = 10.dp)
             .heightIn(max = 420.dp)
             .verticalScroll(rememberScrollState()),
     ) {
@@ -101,20 +103,21 @@ private fun TocRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 52.dp)
+            .heightIn(min = 53.dp)
+            .bottomDivider(!isCurrent)
             .then(if (isCurrent) Modifier.appGlassPick(RoundedCornerShape14dp, isTinted = true) else Modifier)
             .onClick(shape = RoundedCornerShape14dp, action = onClick)
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 selected = isCurrent
             }
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BasicText(
             text = number.toString(),
-            modifier = Modifier.widthIn(min = 22.dp),
+            modifier = Modifier.widthIn(min = 12.dp),
             color = { tint },
             style = Number20,
         )

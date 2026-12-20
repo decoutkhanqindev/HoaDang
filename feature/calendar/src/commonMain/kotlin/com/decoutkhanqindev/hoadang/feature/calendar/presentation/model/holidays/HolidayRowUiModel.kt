@@ -5,6 +5,7 @@ import com.decoutkhanqindev.hoadang.core.common.weekdayShort
 import com.decoutkhanqindev.hoadang.core.domain.calendar.solarTermName
 import com.decoutkhanqindev.hoadang.core.domain.model.HolidayItem
 import com.decoutkhanqindev.hoadang.core.domain.model.OccasionDateRule
+import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.number
 
@@ -26,6 +27,7 @@ data class HolidayRowUiModel(
     val isPast: Boolean,
 ) {
     val key: String get() = "${occasionId ?: title}_$date"
+    val isSunday: Boolean get() = date.dayOfWeek == DayOfWeek.SUNDAY
 }
 
 data class HolidayGroupUiModel(

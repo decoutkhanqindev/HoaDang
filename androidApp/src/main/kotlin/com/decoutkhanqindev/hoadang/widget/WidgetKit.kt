@@ -12,7 +12,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
+import androidx.core.util.TypedValueCompat
 import androidx.glance.GlanceModifier
+import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -22,6 +24,7 @@ import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.text.FontFamily
@@ -32,6 +35,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.decoutkhanqindev.hoadang.MainActivity
 import com.decoutkhanqindev.hoadang.R
+import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
 import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRenderStyle
 import com.decoutkhanqindev.hoadang.shared.widget.WidgetView
@@ -49,7 +53,6 @@ data class WidgetPalette(
         const val TEXT_LIGHT = "light"
         const val TEXT_DARK = "dark"
         const val BACKGROUND_TRANSPARENT = "transparent"
-        const val BACKGROUND_GLASS = "glass"
         const val BACKGROUND_DARK = "dark"
 
         val PAPER = WidgetPalette(
@@ -83,23 +86,26 @@ fun WidgetRenderStyle.palette(): WidgetPalette = when (textColor) {
     }
 }
 
+private val WidgetRenderStyle.hasFrame: Boolean
+    get() = background != WidgetPalette.BACKGROUND_TRANSPARENT && background != WidgetPalette.BACKGROUND_DARK
+
 fun WidgetRenderStyle.backgroundColor(context: Context): ColorProvider? {
-    val alpha = (opacity * 255).toInt()
+    val alpha = (fillAlpha * 255).toInt()
     val tone = { color: Int -> Color(ColorUtils.setAlphaComponent(context.getColor(color), alpha)) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS -> ColorProvider(tone(R.color.widget_glass))
+        WidgetRender.BACKGROUND_GLASS -> ColorProvider(tone(R.color.widget_glass))
         WidgetPalette.BACKGROUND_DARK -> ColorProvider(tone(R.color.widget_dark_background))
         else -> ColorProvider(tone(R.color.widget_paper))
     }
 }
 
 fun WidgetRenderStyle.backgroundArgb(context: Context): Int? {
-    val alpha = (opacity * 255).toInt()
+    val alpha = (fillAlpha * 255).toInt()
     val tone = { color: Int -> ColorUtils.setAlphaComponent(context.getColor(color), alpha) }
     return when (background) {
         WidgetPalette.BACKGROUND_TRANSPARENT -> null
-        WidgetPalette.BACKGROUND_GLASS -> tone(R.color.widget_glass)
+        WidgetRender.BACKGROUND_GLASS -> tone(R.color.widget_glass)
         WidgetPalette.BACKGROUND_DARK -> tone(R.color.widget_dark_background)
         else -> tone(R.color.widget_paper)
     }
@@ -145,6 +151,14 @@ fun WidgetSurface(
         } else {
             content()
         }
+        if (style?.hasFrame == true) {
+            Image(
+                provider = ImageProvider(R.drawable.widget_frame),
+                contentDescription = null,
+                modifier = GlanceModifier.fillMaxSize(),
+                contentScale = ContentScale.FillBounds,
+            )
+        }
     }
 }
 
@@ -158,21 +172,35 @@ private fun EmptyWidget() {
     }
 }
 
-fun textStyle(color: ColorProvider, size: Float, scale: Float, isBold: Boolean = false): TextStyle = TextStyle(
-    color = color,
-    fontSize = scaled(size, scale),
-    fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium,
-    fontFamily = FontFamily.Serif,
-)
+class WidgetText(private val context: Context, wantedScale: Float, maxScale: Float) {
+    val scale: Float = (wantedScale * context.resources.configuration.fontScale).coerceAtMost(maxScale).coerceAtLeast(MIN_SCALE)
 
-fun numberStyle(color: ColorProvider, size: Float, scale: Float): TextStyle = TextStyle(
-    color = color,
-    fontSize = scaled(size, scale),
-    fontWeight = FontWeight.Bold,
-    fontFamily = FontFamily.Serif,
-)
+    fun style(
+        color: ColorProvider,
+        size: Float,
+        isBold: Boolean = false,
+        maxSize: Float = Float.MAX_VALUE,
+    ): TextStyle = fixed(color, (size * scale).coerceAtMost(maxSize), isBold)
 
-private fun scaled(size: Float, scale: Float): TextUnit = (size * scale).sp
+    fun fixed(color: ColorProvider, size: Float, isBold: Boolean = true): TextStyle = TextStyle(
+        color = color,
+        fontSize = context.dpToSp(size),
+        fontWeight = if (isBold) FontWeight.Bold else FontWeight.Medium,
+        fontFamily = FontFamily.Serif,
+    )
+
+    companion object {
+        const val MIN_SCALE = 0.5f
+        const val LINE_HEIGHT = 1.36f
+        const val LETTER_WIDTH = 0.57f
+        const val CAPITAL_WIDTH = 0.7f
+    }
+}
+
+private fun Context.dpToSp(size: Float): TextUnit {
+    val metrics = resources.displayMetrics
+    return TypedValueCompat.pxToSp(TypedValueCompat.dpToPx(size, metrics), metrics).sp
+}
 
 fun errorViews(context: Context): RemoteViews = RemoteViews(context.packageName, R.layout.widget_error)
 

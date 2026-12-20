@@ -15,6 +15,7 @@
     <color name="widget_dark_background">#FF0E1522</color>
     <color name="widget_light_primary_main">#FFFFFFFF</color>
     <color name="widget_divider">#38C09423</color>
+    <color name="widget_frame">#57C09423</color>
     <color name="widget_light_line">#1AFFFFFF</color>
     <color name="widget_tear">#4D4A7550</color>
     <color name="widget_light_tear">#80FFFFFF</color>

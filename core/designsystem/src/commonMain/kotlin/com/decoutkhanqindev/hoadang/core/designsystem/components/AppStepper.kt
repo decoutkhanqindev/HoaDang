@@ -38,8 +38,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_minus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_plus
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.stepper_decrease
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.stepper_increase
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
@@ -81,7 +81,7 @@ fun AppStepper(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = value, color = c.textPrimary, style = BodyLargeBold)
+            Text(text = value, color = c.textPrimary, style = BodyXLargeBold)
             if (unit != null) {
                 Text(text = unit, color = c.textMuted, style = BodySmallMedium)
             }

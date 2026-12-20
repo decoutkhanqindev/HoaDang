@@ -59,7 +59,7 @@ fun AppAddRow(
 @Composable
 private fun AppAddRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppCheckRow(text = "Hương, hoa, đèn nến", isChecked = false, onCheckedChange = {})
             AppAddRow(text = "Thêm món", onClick = {})
         }

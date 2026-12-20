@@ -6,15 +6,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -23,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
@@ -32,7 +39,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSliderRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSlider
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
@@ -41,9 +48,11 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetHowTo
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_check
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
@@ -89,6 +98,7 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_m
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_nen
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_ngay_ngang
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_ngay_nho
+import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_phan_tram
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_rat_lon
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_sang
 import com.decoutkhanqindev.hoadang.feature.settings.resources.widget_settings_thang
@@ -121,23 +131,34 @@ fun WidgetSettingsContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
         ) {
-            AppSectionLabel(text = stringResource(Res.string.widget_settings_chon_widget_de_chinh))
-            WidgetTypeValue.entries.chunked(2).forEach { pair ->
-                Row(
-                    modifier = Modifier.padding(bottom = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    pair.forEach { type ->
-                        AppChip(
-                            text = stringResource(typeTitle(type)),
-                            isSelected = state.type == type,
-                            onClick = { onIntent(WidgetSettingsIntent.SelectWidgetType(type)) },
-                            modifier = Modifier.weight(1f),
-                        )
+            AppSectionLabel(
+                text = stringResource(Res.string.widget_settings_chon_widget_de_chinh),
+                startPadding = 0.dp,
+            )
+            Column(
+                modifier = Modifier
+                    .padding(top = 1.dp)
+                    .touchOutset(vertical = 4.dp),
+            ) {
+                WidgetTypeValue.entries.chunked(2).forEach { pair ->
+                    Row(
+                        modifier = Modifier.height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        pair.forEach { type ->
+                            AppChip(
+                                text = stringResource(typeTitle(type)),
+                                isSelected = state.type == type,
+                                onClick = { onIntent(WidgetSettingsIntent.SelectWidgetType(type)) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                            )
+                        }
                     }
                 }
             }
@@ -148,31 +169,33 @@ fun WidgetSettingsContent(
                 opacityPercent = state.opacityPercent,
                 textColor = state.textColor,
                 isIos = state.isIos,
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = 16.dp),
             )
             if (!state.isIos) {
                 SettingsSection(title = stringResource(Res.string.widget_settings_nen)) {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        modifier = Modifier
+                            .padding(top = 2.dp)
+                            .touchOutset(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         WidgetBackgroundValue.entries.forEach { background ->
                             AppChip(
                                 text = stringResource(backgroundTitle(background)),
                                 isSelected = state.background == background,
                                 onClick = { onIntent(WidgetSettingsIntent.SelectBackground(background)) },
+                                isCompact = true,
                             )
                         }
                     }
-                    AppSliderRow(
-                        title = stringResource(Res.string.widget_settings_do_mo),
-                        value = state.opacityPercent,
-                        valueRange = 0..100,
-                        onValueChange = { onIntent(WidgetSettingsIntent.ChangeOpacity(it)) },
-                        modifier = Modifier.padding(top = 8.dp),
-                        step = 5,
+                    OpacityRow(
+                        percent = state.opacityPercent,
+                        onChange = { onIntent(WidgetSettingsIntent.ChangeOpacity(it)) },
                     )
                 }
             }
             if (!state.isIos) {
-                SettingsSection(title = stringResource(Res.string.widget_settings_mau_chu)) {
+                SettingsSection(title = stringResource(Res.string.widget_settings_mau_chu), topPadding = 6.dp) {
                     AppSegmentedTabs(
                         options = WidgetTextColorValue.entries.map { stringResource(textColorTitle(it)) },
                         selectedIndex = state.textColor.ordinal,
@@ -215,14 +238,14 @@ fun WidgetSettingsContent(
                 AppGlass(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 16.dp),
+                        .padding(top = 14.dp),
                     shape = RoundedCornerShape20dp,
                 ) {
                     AppSwitchRow(
                         title = stringResource(Res.string.widget_settings_hien_dong_su_kien),
                         isChecked = state.isEventLineVisible,
                         onCheckedChange = { onIntent(WidgetSettingsIntent.ToggleEventLine(it)) },
-                        modifier = Modifier.padding(horizontal = 17.dp, vertical = 2.dp),
+                        modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
                         subtitle = stringResource(Res.string.widget_settings_gio_dip_le_mung_1_sap_toi),
                         icon = DesignRes.drawable.ic_calendar_check,
                         hasDivider = false,
@@ -233,7 +256,7 @@ fun WidgetSettingsContent(
                 text = stringResource(Res.string.widget_settings_cach_them_widget),
                 onClick = { onIntent(WidgetSettingsIntent.ShowHowTo) },
                 modifier = Modifier
-                    .padding(top = 12.dp)
+                    .padding(top = 10.dp)
                     .align(Alignment.CenterHorizontally),
                 leadingIcon = DesignRes.drawable.ic_info,
             )
@@ -265,10 +288,49 @@ fun WidgetSettingsContent(
 }
 
 @Composable
-private fun SettingsSection(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier = Modifier.padding(top = 16.dp)) {
-        AppSectionLabel(text = title)
+private fun SettingsSection(
+    title: String,
+    topPadding: Dp = 18.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(modifier = Modifier.padding(top = topPadding)) {
+        AppSectionLabel(
+            text = title,
+            modifier = Modifier.padding(bottom = 2.dp),
+            startPadding = 0.dp,
+        )
         content()
+    }
+}
+
+@Composable
+private fun OpacityRow(
+    percent: Int,
+    onChange: (Int) -> Unit,
+) {
+    val c = LocalAppColors.current
+    val title = stringResource(Res.string.widget_settings_do_mo)
+
+    Row(
+        modifier = Modifier.heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText(text = title, color = { c.textMuted }, style = BodySmall)
+        AppSlider(
+            value = percent,
+            valueRange = 0..100,
+            onValueChange = onChange,
+            contentDescription = title,
+            modifier = Modifier.weight(1f),
+            step = 5,
+        )
+        BasicText(
+            text = stringResource(Res.string.widget_settings_phan_tram, percent),
+            modifier = Modifier.widthIn(min = 36.dp),
+            color = { c.primaryDeep },
+            style = BodySmallBold,
+        )
     }
 }
 

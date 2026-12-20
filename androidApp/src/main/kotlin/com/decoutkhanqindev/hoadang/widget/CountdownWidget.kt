@@ -36,10 +36,22 @@ class CountdownWidget : GlanceAppWidget() {
                 val render = view?.render
                 val style = render?.style ?: return@WidgetSurface
                 val palette = style.palette()
-                val scale = style.textScale
                 val size = LocalSize.current
                 val unit = minOf(size.width, size.height).value
                 val countdown = render.countdown
+                val innerWidth = size.width.value - 28f
+                val numberSize = unit * if ((countdown?.daysLeft ?: 0) >= 100) 0.24f else 0.33f
+                val textFor = { titleLines: Int ->
+                    WidgetText(
+                        context = context,
+                        wantedScale = style.textScale,
+                        maxScale = (size.height.value - 28f - numberSize * WidgetText.LINE_HEIGHT) /
+                            ((titleLines * 12f + 25f) * WidgetText.LINE_HEIGHT),
+                    )
+                }
+                val oneLineText = textFor(1)
+                val titleWidth = (countdown?.title?.length ?: 0) * 12f * WidgetText.CAPITAL_WIDTH * oneLineText.scale
+                val text = if (titleWidth > innerWidth - 18f) textFor(2) else oneLineText
                 Column(
                     modifier = GlanceModifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -47,7 +59,7 @@ class CountdownWidget : GlanceAppWidget() {
                     if (countdown == null) {
                         Text(
                             text = context.getString(R.string.widget_chua_co_viec),
-                            style = textStyle(palette.muted, 13f, scale),
+                            style = text.style(palette.muted, 13f),
                         )
                         return@Column
                     }
@@ -61,27 +73,41 @@ class CountdownWidget : GlanceAppWidget() {
                         Text(
                             text = countdown.title.uppercase(),
                             modifier = GlanceModifier.padding(start = 4.dp),
-                            style = textStyle(palette.muted, 12f, scale, isBold = true),
+                            style = text.style(palette.muted, 12f, isBold = true),
                             maxLines = 2,
                         )
                     }
-                    val numberSize = unit * if (countdown.daysLeft >= 100) 0.26f else 0.33f
                     Row(modifier = GlanceModifier.padding(top = 2.dp), verticalAlignment = Alignment.Bottom) {
                         if (countdown.daysLeft == 0) {
+                            val today = context.getString(R.string.widget_hom_nay)
                             Text(
-                                text = context.getString(R.string.widget_hom_nay),
-                                style = textStyle(palette.accent, 26f, scale, isBold = true),
+                                text = today,
+                                style = text.style(
+                                    color = palette.accent,
+                                    size = 26f,
+                                    isBold = true,
+                                    maxSize = innerWidth / (today.length * WidgetText.LETTER_WIDTH),
+                                ),
+                                maxLines = 1,
                             )
                         } else {
+                            val days = countdown.daysLeft.toString()
+                            val suffix = context.getString(R.string.widget_ngay_nua)
+                            val suffixWidth = innerWidth - 8f - days.length * numberSize * WidgetText.LETTER_WIDTH
                             Text(
-                                text = countdown.daysLeft.toString(),
-                                style = numberStyle(palette.accent, numberSize, 1f),
+                                text = days,
+                                style = text.fixed(palette.accent, numberSize),
                                 maxLines = 1,
                             )
                             Text(
-                                text = context.getString(R.string.widget_ngay_nua),
+                                text = suffix,
                                 modifier = GlanceModifier.padding(start = 6.dp, bottom = (numberSize * 0.17f).dp),
-                                style = textStyle(palette.accent, 14f, scale, isBold = true),
+                                style = text.style(
+                                    color = palette.accent,
+                                    size = 14f,
+                                    isBold = true,
+                                    maxSize = suffixWidth / (suffix.length * WidgetText.LETTER_WIDTH),
+                                ),
                                 maxLines = 1,
                             )
                         }
@@ -89,7 +115,7 @@ class CountdownWidget : GlanceAppWidget() {
                     val lunar = countdown.lunarDate
                     Text(
                         text = if (lunar != null) context.getString(R.string.widget_countdown_date, lunar, countdown.solarDate) else countdown.solarDate,
-                        style = textStyle(palette.muted, 12.5f, scale),
+                        style = text.style(palette.muted, 12.5f),
                         maxLines = 2,
                     )
                 }

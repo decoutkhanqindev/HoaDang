@@ -14,6 +14,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.AppPressIndicatio
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_vibrate
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import org.jetbrains.compose.resources.DrawableResource
@@ -30,6 +31,7 @@ fun AppSwitchRow(
     isEnabled: Boolean = true,
     hasDivider: Boolean = true,
 ) {
+    val c = LocalAppColors.current
     val haptic = LocalHaptic.current
 
     AppRow(
@@ -44,21 +46,21 @@ fun AppSwitchRow(
             ) { isOn ->
                 haptic(HapticToken.TOGGLE)
                 onCheckedChange(isOn)
-            }
-            .dimmed(!isEnabled),
+            },
         subtitle = subtitle,
         icon = icon,
         colorIcon = colorIcon,
+        titleColor = if (isEnabled) c.textPrimary else c.textMuted,
         hasDivider = hasDivider,
     ) {
-        AppSwitch(isChecked = isChecked)
+        AppSwitch(isChecked = isChecked, modifier = Modifier.dimmed(!isEnabled, alpha = 0.45f))
     }
 }
 
 @Composable
 private fun AppSwitchRowSamples() {
     AppGlass(shape = RoundedCornerShape20dp) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppSwitchRow(
                 title = "Rung khi chạm",
                 subtitle = "Rung nhẹ khi bấm nút",

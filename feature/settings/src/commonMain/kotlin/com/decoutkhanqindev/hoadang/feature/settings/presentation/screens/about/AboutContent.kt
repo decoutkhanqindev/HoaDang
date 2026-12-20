@@ -74,37 +74,37 @@ fun AboutContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 72.dp, end = 16.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             AppLogo(size = 84.dp)
             BasicText(
                 text = stringResource(Res.string.about_hoa_dang),
-                modifier = Modifier.padding(top = 14.dp),
+                modifier = Modifier.padding(top = 10.dp),
                 color = { c.textPrimary },
                 style = HeadlineLarge,
             )
             BasicText(
                 text = stringResource(Res.string.about_phien_ban, state.versionName, state.versionCode),
-                modifier = Modifier.padding(top = 6.dp),
+                modifier = Modifier.padding(top = 9.dp),
                 color = { c.textMuted },
                 style = BodySmall,
             )
             BasicText(
                 text = stringResource(Res.string.about_lich_am_le_viet),
-                modifier = Modifier.padding(start = 8.dp, top = 16.dp, end = 8.dp),
+                modifier = Modifier.padding(top = 13.dp),
                 color = { c.textBody },
                 style = BodyMedium.merge(textAlign = TextAlign.Center),
             )
             AppGlass(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 56.dp),
+                    .padding(top = 64.dp),
                 shape = RoundedCornerShape20dp,
             ) {
-                Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 2.dp)) {
+                Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                     AppValueRow(
                         title = stringResource(Res.string.about_chinh_sach_quyen_rieng_tu),
                         onClick = { onIntent(AboutIntent.OpenPrivacyPolicy) },

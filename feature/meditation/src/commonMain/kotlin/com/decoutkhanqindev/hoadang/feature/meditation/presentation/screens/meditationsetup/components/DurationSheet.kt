@@ -1,10 +1,9 @@
 package com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -13,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateWheel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWheelColumn
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.MeditationSetupViewModel.Companion.DURATION_STEP
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.MeditationSetupViewModel.Companion.MAX_DURATION
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.MeditationSetupViewModel.Companion.MIN_DURATION
@@ -58,28 +58,22 @@ fun DurationSheet(
                 ),
             ),
             onSelect = { _, index -> onChange(MIN_DURATION + index * DURATION_STEP) },
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = 10.dp),
         )
-        Column(
-            modifier = Modifier.padding(top = 14.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        FlowRow(
+            modifier = Modifier
+                .padding(top = 14.dp, bottom = 24.dp)
+                .touchOutset(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            for (row in 0 until SHEET_DURATIONS.size / 4) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    for (column in 0 until 4) {
-                        val minutes = SHEET_DURATIONS[row * 4 + column]
-                        AppChip(
-                            text = minutes.toString(),
-                            isSelected = minutes == draftMinutes,
-                            onClick = { onChange(minutes) },
-                            modifier = Modifier.weight(1f),
-                            contentDescription = stringResource(Res.string.meditation_duration_value, minutes),
-                        )
-                    }
-                }
+            SHEET_DURATIONS.forEach { minutes ->
+                AppChip(
+                    text = minutes.toString(),
+                    isSelected = minutes == draftMinutes,
+                    onClick = { onChange(minutes) },
+                    modifier = Modifier.widthIn(min = 70.dp),
+                    contentDescription = stringResource(Res.string.meditation_duration_value, minutes),
+                )
             }
         }
     }

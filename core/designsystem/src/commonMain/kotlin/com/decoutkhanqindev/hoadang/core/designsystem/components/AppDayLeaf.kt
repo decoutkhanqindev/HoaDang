@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.topDivider
@@ -56,7 +56,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BlackAlpha30
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallSemiBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF0BEAlpha35
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.GoldFFF1B0
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
@@ -110,7 +109,7 @@ fun AppDayLeaf(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 10.dp, top = 2.dp, end = 16.dp),
+                .padding(top = 2.dp, end = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -123,7 +122,13 @@ fun AppDayLeaf(
                 AppSeal(size = 96.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(text = sealLabel, color = c.accentRedDeep, maxLines = 1, style = LabelSmallBold)
-                        Text(text = lunarDay, color = c.accentRedDeep, maxLines = 1, style = Number44)
+                        Text(
+                            text = lunarDay,
+                            modifier = Modifier.lineBox(Number44.lineHeight),
+                            color = c.accentRedDeep,
+                            maxLines = 1,
+                            style = Number44,
+                        )
                         Text(text = lunarMonth, color = c.accentRedDeep, maxLines = 1, style = LabelLargeBold)
                     }
                 }
@@ -147,7 +152,7 @@ fun AppDayLeaf(
                     .padding(top = 8.dp)
                     .fillMaxWidth()
                     .topDivider()
-                    .padding(start = 4.dp, top = 2.dp, end = 4.dp),
+                    .padding(start = 9.5.dp, top = 2.dp, end = 9.5.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 itemVerticalAlignment = Alignment.CenterVertically,
                 content = actions,
@@ -268,7 +273,7 @@ private fun AppDayLeafSolarDay(
 
     Box(
         modifier = Modifier
-            .size(width = 150.dp, height = 132.dp)
+            .size(width = 170.dp, height = 132.dp)
             .then(
                 if (onClick != null) {
                     Modifier
@@ -286,7 +291,9 @@ private fun AppDayLeafSolarDay(
         Text(
             text = solarDay,
             modifier = Modifier
+                .padding(horizontal = 6.dp)
                 .scaleToFit()
+                .lineBox(Number150.lineHeight)
                 .clearAndSetSemantics {},
             color = LocalAppColors.current.primaryDeep,
             maxLines = 1,
@@ -311,9 +318,9 @@ private fun AppDayLeafFactsRow(
         modifier = modifier.fillMaxWidth(),
         content = {
             Column(modifier = Modifier.clearAndSetSemantics {}) {
-                AppDayLeafFact(label = stringResource(Res.string.day_leaf_day), value = dayCanChi)
-                AppDayLeafFact(label = stringResource(Res.string.day_leaf_month), value = monthCanChi)
-                AppDayLeafFact(label = stringResource(Res.string.day_leaf_solar_term), value = solarTerm)
+                AppFact(label = stringResource(Res.string.day_leaf_day), value = dayCanChi, valueStyle = BodyLargeSemiBold)
+                AppFact(label = stringResource(Res.string.day_leaf_month), value = monthCanChi, valueStyle = BodyLargeSemiBold)
+                AppFact(label = stringResource(Res.string.day_leaf_solar_term), value = solarTerm, valueStyle = BodyLargeSemiBold)
             }
             if (goodHourIndexes != null) {
                 Column(
@@ -359,25 +366,6 @@ private fun AppDayLeafFactsRow(
                 dial.place((width - dial.width) / 2, placeable.height + gap)
             }
         }
-    }
-}
-
-@Composable
-private fun AppDayLeafFact(
-    label: String,
-    value: String,
-) {
-    val c = LocalAppColors.current
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .bottomDivider()
-            .padding(vertical = 7.dp),
-        verticalArrangement = Arrangement.spacedBy(1.dp),
-    ) {
-        Text(text = label, color = c.goldText, style = Eyebrow)
-        Text(text = value, color = c.textPrimary, style = BodyLargeSemiBold)
     }
 }
 

@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,8 +34,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
@@ -164,15 +163,16 @@ private fun AppBottomBarItemContent(
         label = "IconSize",
     )
 
+    val labelStyle = if (isSelected) LabelLargeBold else LabelLarge
+
     Layout(
         content = {
             Image(painter = painterResource(item.icon), contentDescription = null)
             BasicText(
                 text = item.label,
-                style = if (isSelected) LabelLargeBold else LabelLarge,
-                maxLines = 1,
+                modifier = Modifier.lineToFit(lineHeight = labelStyle.lineHeight, maxHeight = 23.dp),
+                style = labelStyle,
                 color = { textColor },
-                autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 13.sp),
             )
         },
         modifier = Modifier.padding(horizontal = 2.dp),

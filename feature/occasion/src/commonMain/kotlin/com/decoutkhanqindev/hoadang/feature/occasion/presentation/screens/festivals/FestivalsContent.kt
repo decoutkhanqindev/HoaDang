@@ -48,6 +48,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
@@ -56,8 +57,9 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_tray
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_magnifying_glass
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
@@ -68,10 +70,12 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.withHalo
 import com.decoutkhanqindev.hoadang.core.ui.LocalBottomBarInset
+import com.decoutkhanqindev.hoadang.feature.occasion.presentation.components.occasionDateText
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalHighlightUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.model.festival.FestivalRowUiModel
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsIntent
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsState
+import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_highlight_line
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.Res as OccasionRes
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_row_days_left
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.occasion_empty_festivals
@@ -182,7 +186,7 @@ private fun SectionTitle(text: String) {
     val c = LocalAppColors.current
     BasicText(
         text = text,
-        modifier = Modifier.padding(top = 20.dp, bottom = 10.dp),
+        modifier = Modifier.padding(start = 2.dp, top = 13.dp, bottom = 10.dp),
         color = { c.textPrimary },
         style = TitleLarge.withHalo(),
     )
@@ -218,13 +222,18 @@ private fun UpcomingHighlightCard(
         else -> stringResource(OccasionRes.string.occasion_highlight_chip, highlight.daysLeft)
     }
 
+    val eyebrow = stringResource(OccasionRes.string.occasion_highlight_line, chipText, highlight.weekdayName, highlight.dayMonth)
+
     AppGlass(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
         tint = AppGlassTint.RED,
     ) {
-        Column(modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier = Modifier.padding(17.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 AppSeal(size = 76.dp, tint = AppGlassTint.RED) {
                     Column(
                         modifier = Modifier.padding(horizontal = 4.dp),
@@ -232,6 +241,7 @@ private fun UpcomingHighlightCard(
                     ) {
                         BasicText(
                             text = highlight.lunarDay.toString(),
+                            modifier = Modifier.lineBox(Number44.lineHeight),
                             color = { c.accentRedDeep },
                             style = Number44,
                         )
@@ -242,28 +252,25 @@ private fun UpcomingHighlightCard(
                         )
                     }
                 }
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
                     BasicText(
-                        text = chipText.uppercase(),
+                        text = eyebrow.uppercase(),
                         color = { c.accentRedDeep },
-                        style = LabelMediumSemiBold,
+                        style = Eyebrow,
                     )
                     BasicText(text = highlight.name, color = { c.textPrimary }, style = HeadlineSmall)
                     BasicText(
                         text = highlight.summary,
                         color = { c.textMuted },
                         style = BodySmall,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
             Row(
                 modifier = Modifier.padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 highlight.prayerId?.let {
                     AppPrimaryButton(
@@ -295,7 +302,7 @@ private fun YearRows(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 15.dp, vertical = 1.dp)) {
             rows.forEachIndexed { index, row ->
                 YearRowItem(
                     row = row,
@@ -314,11 +321,16 @@ private fun YearRowItem(
     hasDivider: Boolean,
 ) {
     val c = LocalAppColors.current
-    val text = stringResource(
-        OccasionRes.string.occasion_row_days_left,
-        row.lunarDateText ?: row.solarTermName ?: "",
-        daysLeft(row.daysLeft),
-    )
+    val dateText = occasionDateText(
+        lunarDate = row.lunarDateText,
+        solarTermName = row.solarTermName,
+        solarDayMonth = "${row.day}/${row.month}",
+    ).orEmpty()
+    val text = if (row.isPast) {
+        stringResource(OccasionRes.string.occasion_row_past, dateText)
+    } else {
+        stringResource(OccasionRes.string.occasion_row_days_left, dateText, daysLeft(row.daysLeft))
+    }
     val description = "${row.name}, ${row.weekdayShort} ${row.day}/${row.month}, $text"
 
     Row(
@@ -350,15 +362,14 @@ private fun YearRowItem(
             BasicText(
                 text = "th ${row.month}",
                 color = { if (row.isPast) c.textFaint else c.textMuted },
-                style = LabelSmallBold,
+                style = LabelSmall,
             )
         }
-        Spacer(modifier = Modifier.width(14.dp))
+        Spacer(modifier = Modifier.width(12.dp))
         Column(
             modifier = Modifier
                 .weight(1f)
                 .padding(vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             BasicText(
                 text = row.name,
@@ -366,14 +377,13 @@ private fun YearRowItem(
                 style = BodyLargeBold,
             )
             BasicText(
-                text = if (row.isPast) stringResource(OccasionRes.string.occasion_row_past, text) else text,
+                text = text,
                 color = { c.textMuted },
                 style = BodySmall,
             )
         }
         Spacer(
             modifier = Modifier
-                .padding(end = 10.dp)
                 .size(18.dp)
                 .drawIcon(painterResource(DesignRes.drawable.ic_caret_right)) { c.textFaint },
         )
@@ -490,7 +500,7 @@ private fun previewFestivalsState(name: String = "Mùng 1 tháng 11"): Festivals
                 weekdayShort = "T4",
                 day = 23,
                 month = 12,
-                lunarDateText = "15 tháng 11 âm",
+                lunarDateText = "15 tháng 11",
                 solarTermName = null,
                 daysLeft = 15,
                 isPast = false,
@@ -502,7 +512,7 @@ private fun previewFestivalsState(name: String = "Mùng 1 tháng 11"): Festivals
                 weekdayShort = "T7",
                 day = 30,
                 month = 1,
-                lunarDateText = "23 tháng Chạp âm",
+                lunarDateText = "23 tháng Chạp",
                 solarTermName = null,
                 daysLeft = 53,
                 isPast = false,

@@ -22,9 +22,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyXLargeMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha95
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade6E9468Alpha92
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
@@ -43,6 +46,7 @@ fun AppMiniLeaf(
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
+    val stripStyle = Number14.merge(letterSpacing = 0.08.em)
 
     Column(
         modifier = modifier
@@ -60,27 +64,37 @@ fun AppMiniLeaf(
                     val strip = Brush.verticalGradient(0f to Jade6E9468Alpha92, 1f to Jade4A7550Alpha95)
                     onDrawBehind { drawRect(strip) }
                 }
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 12.dp)
+                .scaleToFit(isWidthFilled = true),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BasicText(text = weekday, color = { c.inkOnPrimary }, maxLines = 1, style = Number14)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            BasicText(text = weekday, color = { c.inkOnPrimary }, maxLines = 1, style = stripStyle)
+            Row(
+                modifier = Modifier.padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
                 AppMiniLeafHole()
                 AppMiniLeafHole()
             }
-            BasicText(text = monthYear, color = { c.inkOnPrimary }, maxLines = 1, style = Number14)
+            BasicText(text = monthYear, color = { c.inkOnPrimary }, maxLines = 1, style = stripStyle)
         }
         Column(
-            modifier = Modifier.padding(start = 12.dp, top = 6.dp, end = 12.dp, bottom = 14.dp),
+            modifier = Modifier.padding(start = 12.dp, top = 7.dp, end = 12.dp, bottom = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BasicText(text = solarDay, color = { c.primaryDeep }, maxLines = 1, style = Number100)
-            BasicText(text = lunarDate, color = { c.accentRedDeep }, maxLines = 1, style = DisplayMedium)
+            BasicText(
+                text = solarDay,
+                modifier = Modifier.lineBox(Number100.lineHeight),
+                color = { c.primaryDeep },
+                maxLines = 1,
+                style = Number100,
+            )
+            BasicText(text = lunarDate, color = { c.accentRedDeep }, maxLines = 1, style = HeadlineLarge)
             BasicText(
                 text = lunarYear,
                 color = { c.textMuted },
-                style = BodyXLargeMedium.copy(textAlign = TextAlign.Center),
+                style = BodyLargeMedium.copy(textAlign = TextAlign.Center),
             )
         }
     }

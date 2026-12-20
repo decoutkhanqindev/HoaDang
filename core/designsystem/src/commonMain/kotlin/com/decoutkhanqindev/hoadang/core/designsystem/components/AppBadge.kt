@@ -9,10 +9,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape10dp
 
@@ -21,6 +24,7 @@ fun AppBadge(
     text: String,
     modifier: Modifier = Modifier,
     tint: AppGlassTint? = null,
+    height: Dp = 30.dp,
 ) {
     val c = LocalAppColors.current
     val textColor = when (tint) {
@@ -31,12 +35,18 @@ fun AppBadge(
 
     Box(
         modifier = modifier
-            .heightIn(min = 30.dp)
+            .heightIn(min = height)
             .appGlass(RoundedCornerShape10dp, tint = tint, blurRadius = 8.dp, hasShadow = false)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = if (height < 30.dp) 10.dp else 12.dp, vertical = 2.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text = text, color = textColor, maxLines = 1, style = BodySmallBold)
+        Text(
+            text = text,
+            color = textColor,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            style = if (height < 30.dp) LabelLargeBold else BodySmallBold,
+        )
     }
 }
 

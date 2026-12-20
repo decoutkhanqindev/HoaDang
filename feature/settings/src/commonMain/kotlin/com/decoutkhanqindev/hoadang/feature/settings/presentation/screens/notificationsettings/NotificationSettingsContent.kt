@@ -62,11 +62,13 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_sun_horizon
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.isLargeText
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.notification.NotificationSheetValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.NotificationSettingsViewModel.Companion.TIME_STEP_MINUTES
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.components.WindowRangeSheet
@@ -129,8 +131,8 @@ fun NotificationSettingsContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
@@ -245,7 +247,7 @@ private fun NotificationGroup(
     Column {
         AppSectionLabel(text = label)
         AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
-            Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp), content = content)
+            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp), content = content)
         }
     }
 }
@@ -253,6 +255,14 @@ private fun NotificationGroup(
 @Composable
 private fun PermissionCard(onClick: () -> Unit) {
     val c = LocalAppColors.current
+    val isStacked = isLargeText()
+    val openButton: @Composable () -> Unit = {
+        AppTextButton(
+            text = stringResource(Res.string.notification_settings_mo_cai_dat),
+            onClick = onClick,
+            style = BodySmallBold,
+        )
+    }
 
     AppGlass(
         modifier = Modifier.fillMaxWidth(),
@@ -260,7 +270,7 @@ private fun PermissionCard(onClick: () -> Unit) {
         tint = AppGlassTint.RED,
     ) {
         Row(
-            modifier = Modifier.padding(start = 14.dp, top = 6.dp, end = 6.dp, bottom = 6.dp),
+            modifier = Modifier.padding(start = 14.dp, top = 6.dp, end = 15.dp, bottom = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -280,8 +290,9 @@ private fun PermissionCard(onClick: () -> Unit) {
                     color = { c.textBody },
                     style = BodySmall,
                 )
+                if (isStacked) openButton()
             }
-            AppTextButton(text = stringResource(Res.string.notification_settings_mo_cai_dat), onClick = onClick)
+            if (!isStacked) openButton()
         }
     }
 }

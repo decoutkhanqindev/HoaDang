@@ -11,6 +11,7 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
@@ -47,21 +48,34 @@ class MonthWidget : GlanceAppWidget() {
                 val month = render?.month ?: return@WidgetSurface
                 val style = render.style
                 val palette = style.palette()
-                val scale = style.textScale
+                val size = LocalSize.current
+                val weeks = month.cells.size / 7
+                val title = context.getString(R.string.widget_month_title, month.month, month.year)
+                val lunarLine = context.getString(R.string.widget_month_lunar, month.lunarMonths, month.yearCanChi)
+                val text = WidgetText(
+                    context = context,
+                    wantedScale = style.textScale,
+                    maxScale = minOf(
+                        (size.height.value - 36f - weeks) / ((28f + 26f * weeks) * WidgetText.LINE_HEIGHT),
+                        (size.width.value - 20f) / 7f / (2f * 16f * WidgetText.LETTER_WIDTH + 4f),
+                    ),
+                )
+                val titleScale = (size.width.value - 40f) /
+                    (title.length * 16f * WidgetText.CAPITAL_WIDTH + lunarLine.length * 11f * WidgetText.LETTER_WIDTH)
                 Column(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 12.dp)) {
                     Row(
                         modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 6.dp),
                         verticalAlignment = Alignment.Bottom,
                     ) {
                         Text(
-                            text = context.getString(R.string.widget_month_title, month.month, month.year),
-                            style = numberStyle(palette.primary, 16f, scale),
+                            text = title,
+                            style = text.style(palette.primary, 16f, maxSize = 16f * titleScale),
                             maxLines = 1,
                         )
                         Spacer(modifier = GlanceModifier.defaultWeight())
                         Text(
-                            text = context.getString(R.string.widget_month_lunar, month.lunarMonths, month.yearCanChi),
-                            style = textStyle(palette.muted, 11f, scale),
+                            text = lunarLine,
+                            style = text.style(palette.muted, 11f, maxSize = 11f * titleScale),
                             maxLines = 1,
                         )
                     }
@@ -70,7 +84,7 @@ class MonthWidget : GlanceAppWidget() {
                             Text(
                                 text = label,
                                 modifier = GlanceModifier.defaultWeight(),
-                                style = numberStyle(if (index == 6) palette.accent else palette.muted, 12f, scale)
+                                style = text.style(if (index == 6) palette.accent else palette.muted, 12f, isBold = true)
                                     .copy(textAlign = TextAlign.Center),
                                 maxLines = 1,
                             )
@@ -81,7 +95,7 @@ class MonthWidget : GlanceAppWidget() {
                             Spacer(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(palette.line))
                             Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
                                 week.forEachIndexed { index, cell ->
-                                    MonthCell(cell = cell, isSunday = index == 6, scale = scale, palette = palette)
+                                    MonthCell(cell = cell, isSunday = index == 6, text = text, palette = palette)
                                 }
                             }
                         }
@@ -97,7 +111,7 @@ class MonthWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale: Float, palette: WidgetPalette) {
+private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, text: WidgetText, palette: WidgetPalette) {
     val base = GlanceModifier.defaultWeight().fillMaxHeight()
     val colors = if (cell.isToday) WidgetPalette.PAPER else palette
     val numberColor = when {
@@ -111,7 +125,7 @@ private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale:
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(text = cell.solarDay, style = numberStyle(numberColor, 16f, scale), maxLines = 1)
+            Text(text = cell.solarDay, style = text.style(numberColor, 16f, isBold = true), maxLines = 1)
             if (cell.isInMonth && cell.isMoonDay) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
@@ -125,12 +139,12 @@ private fun RowScope.MonthCell(cell: WidgetCellRender, isSunday: Boolean, scale:
                     Text(
                         text = cell.lunarDay,
                         modifier = GlanceModifier.padding(start = 2.dp),
-                        style = textStyle(colors.primaryMain, 10f, scale),
+                        style = text.style(colors.primaryMain, 10f, isBold = true),
                         maxLines = 1,
                     )
                 }
             } else {
-                Text(text = cell.lunarDay, style = textStyle(colors.muted, 10f, scale), maxLines = 1)
+                Text(text = cell.lunarDay, style = text.style(colors.muted, 10f), maxLines = 1)
             }
         }
         if (cell.isInMonth && cell.hasAnniversary) {

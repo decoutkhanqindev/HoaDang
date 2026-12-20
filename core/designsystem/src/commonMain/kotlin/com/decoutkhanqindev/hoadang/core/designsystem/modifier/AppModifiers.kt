@@ -43,7 +43,11 @@ import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
@@ -133,9 +137,18 @@ fun Modifier.drawIcon(painter: Painter, tint: () -> Color): Modifier = drawBehin
     with(painter) { draw(size = size, colorFilter = ColorFilter.tint(tint())) }
 }
 
-fun Modifier.scaleToFit(isWidthFixed: Boolean = false, isStartAligned: Boolean = false): Modifier = layout { measurable, constraints ->
+fun Modifier.scaleToFit(
+    isWidthFixed: Boolean = false,
+    isWidthFilled: Boolean = false,
+    isStartAligned: Boolean = false,
+): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(
-        if (isWidthFixed && constraints.hasBoundedWidth) Constraints.fixedWidth(constraints.maxWidth) else Constraints(),
+        when {
+            !constraints.hasBoundedWidth -> Constraints()
+            isWidthFixed -> Constraints.fixedWidth(constraints.maxWidth)
+            isWidthFilled -> Constraints(minWidth = constraints.maxWidth)
+            else -> Constraints()
+        },
     )
     val width = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
     val height = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
@@ -151,6 +164,29 @@ fun Modifier.scaleToFit(isWidthFixed: Boolean = false, isStartAligned: Boolean =
             scaleY = scale
             if (isStartAligned) transformOrigin = TransformOrigin(0f, 0.5f)
         }
+    }
+}
+
+fun Modifier.lineToFit(lineHeight: TextUnit, maxHeight: Dp): Modifier = layout { measurable, constraints ->
+    val height = minOf(lineHeight.roundToPx(), maxHeight.roundToPx())
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = height))
+    layout(placeable.width, minOf(placeable.height, height)) { placeable.place(0, 0) }
+}.scaleToFit()
+
+fun Modifier.touchOutset(horizontal: Dp = 0.dp, vertical: Dp = 0.dp): Modifier = layout { measurable, constraints ->
+    val outsetX = horizontal.roundToPx()
+    val outsetY = vertical.roundToPx()
+    val placeable = measurable.measure(constraints.offset(horizontal = outsetX * 2, vertical = outsetY * 2))
+    layout((placeable.width - outsetX * 2).coerceAtLeast(0), (placeable.height - outsetY * 2).coerceAtLeast(0)) {
+        placeable.place(-outsetX, -outsetY)
+    }
+}
+
+fun Modifier.lineBox(lineHeight: TextUnit): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    val height = constraints.constrainHeight(lineHeight.roundToPx())
+    layout(placeable.width, height) {
+        placeable.place(0, (height - placeable.height) / 2)
     }
 }
 

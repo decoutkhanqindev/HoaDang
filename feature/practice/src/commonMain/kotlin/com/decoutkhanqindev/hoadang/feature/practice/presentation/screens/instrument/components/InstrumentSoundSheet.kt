@@ -1,20 +1,23 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppIconButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppOptionRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSliderRow
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSoundOption
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSoundOptionRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
-import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_play
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_high
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_low
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_speaker_slash
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.instrument.InstrumentValue
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentIntent
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentState
@@ -23,7 +26,6 @@ import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_done
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_mute
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_mute_note
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_pick_sound
-import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_preview
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_silent_mode
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_sound_bell_family
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_sound_bell_family_note
@@ -73,49 +75,53 @@ fun InstrumentSoundSheet(
             ),
             selectedIndex = sound.sheetInstrument.ordinal,
             onSelect = { onIntent(InstrumentIntent.Sound.SelectSheetInstrument(InstrumentValue.entries[it])) },
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(top = 6.dp),
         )
-        Column(modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp)) {
-            sound.sheetInstrument.soundIds.forEach { soundId ->
-                val name = stringResource(soundName(soundId))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AppOptionRow(
-                        label = name,
-                        subtitle = soundNote(soundId)?.let { stringResource(it) },
-                        isSelected = soundId == sound.selectedSoundId,
-                        onClick = { onIntent(InstrumentIntent.Sound.SelectSound(soundId)) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    AppIconButton(
-                        icon = DesignRes.drawable.ic_play,
-                        contentDescription = stringResource(Res.string.instrument_preview, name),
-                        onClick = { onIntent(InstrumentIntent.Sound.PreviewSound(soundId)) },
-                    )
-                }
+        Column(modifier = Modifier.padding(top = 8.dp, bottom = 12.dp)) {
+            val soundIds = sound.sheetInstrument.soundIds
+            soundIds.forEachIndexed { index, soundId ->
+                AppSoundOptionRow(
+                    option = AppSoundOption(
+                        id = soundId,
+                        name = stringResource(soundName(soundId)),
+                        description = soundNote(soundId)?.let { stringResource(it) },
+                    ),
+                    isSelected = soundId == sound.selectedSoundId,
+                    hasDivider = index < soundIds.lastIndex,
+                    onSelect = { onIntent(InstrumentIntent.Sound.SelectSound(soundId)) },
+                    onPreview = { onIntent(InstrumentIntent.Sound.PreviewSound(soundId)) },
+                )
             }
         }
-        Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
-            AppSliderRow(
-                title = stringResource(Res.string.instrument_volume),
-                value = (sound.volume * 100).roundToInt(),
-                valueRange = 0..100,
-                onValueChange = { onIntent(InstrumentIntent.Sound.ChangeVolume(it / 100f)) },
-                step = 5,
-            )
-            AppSwitchRow(
-                title = stringResource(Res.string.instrument_mute),
-                subtitle = stringResource(Res.string.instrument_mute_note),
-                isChecked = sound.isMuted,
-                onCheckedChange = { onIntent(InstrumentIntent.Sound.ToggleMute(it)) },
-                hasDivider = state.isIos,
-            )
-            if (state.isIos) {
-                AppSwitchRow(
-                    title = stringResource(Res.string.instrument_silent_mode),
-                    isChecked = sound.isPlayInSilentMode,
-                    onCheckedChange = { onIntent(InstrumentIntent.Sound.TogglePlayInSilentMode(it)) },
-                    hasDivider = false,
+        AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
+            Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
+                AppSliderRow(
+                    title = stringResource(Res.string.instrument_volume),
+                    value = (sound.volume * 100).roundToInt(),
+                    valueRange = 0..100,
+                    onValueChange = { onIntent(InstrumentIntent.Sound.ChangeVolume(it / 100f)) },
+                    step = 5,
+                    startIcon = DesignRes.drawable.ic_speaker_low,
+                    endIcon = DesignRes.drawable.ic_speaker_high,
+                    hasDivider = true,
                 )
+                AppSwitchRow(
+                    title = stringResource(Res.string.instrument_mute),
+                    subtitle = stringResource(Res.string.instrument_mute_note),
+                    isChecked = sound.isMuted,
+                    onCheckedChange = { onIntent(InstrumentIntent.Sound.ToggleMute(it)) },
+                    icon = DesignRes.drawable.ic_speaker_slash,
+                    hasDivider = state.isIos,
+                )
+                if (state.isIos) {
+                    AppSwitchRow(
+                        title = stringResource(Res.string.instrument_silent_mode),
+                        isChecked = sound.isPlayInSilentMode,
+                        onCheckedChange = { onIntent(InstrumentIntent.Sound.TogglePlayInSilentMode(it)) },
+                        icon = DesignRes.drawable.ic_speaker_high,
+                        hasDivider = false,
+                    )
+                }
             }
         }
     }

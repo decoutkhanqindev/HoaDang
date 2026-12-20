@@ -45,7 +45,7 @@ private fun AppReaderMoreSheetContent(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
             AppValueRow(
                 title = shareLabel,
                 onClick = onShare,

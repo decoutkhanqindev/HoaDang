@@ -173,6 +173,7 @@
     <string name="widget_settings_trang">Trắng</string>
     <string name="widget_settings_toi">Tối</string>
     <string name="widget_settings_do_mo">Độ mờ</string>
+    <string name="widget_settings_phan_tram">%1$d%</string>
     <string name="widget_settings_mau_chu">MÀU CHỮ</string>
     <string name="widget_settings_sang">Sáng</string>
     <string name="widget_settings_theo_may">Theo máy</string>

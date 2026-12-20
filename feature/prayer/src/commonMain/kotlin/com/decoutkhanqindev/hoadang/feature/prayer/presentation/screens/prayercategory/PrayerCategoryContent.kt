@@ -41,6 +41,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToas
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
@@ -80,7 +81,7 @@ fun PrayerCategoryContent(
                 .fillMaxSize()
                 .verticalScroll(scrollState)
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 16.dp, top = 62.dp, end = 16.dp, bottom = 24.dp)
+                .padding(start = 16.dp, top = 59.dp, end = 16.dp, bottom = 24.dp)
                 .windowInsetsPadding(WindowInsets.navigationBars),
         ) {
             when {
@@ -95,7 +96,7 @@ fun PrayerCategoryContent(
                 else -> {
                     BasicText(
                         text = stringResource(Res.string.prayer_category_hint, state.items.size),
-                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 10.dp),
+                        modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 11.dp),
                         color = { c.textMuted },
                         style = BodySmall,
                     )
@@ -103,7 +104,7 @@ fun PrayerCategoryContent(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape20dp,
                     ) {
-                        Column(modifier = Modifier.padding(start = 17.dp, top = 3.dp, end = 5.dp, bottom = 3.dp)) {
+                        Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                             state.items.forEachIndexed { index, item ->
                                 PrayerRow(
                                     item = item,
@@ -178,6 +179,7 @@ private fun PrayerRow(
                 item.title,
             ),
             onToggle = onToggleFavorite,
+            modifier = Modifier.touchOutset(horizontal = 14.dp),
         )
     }
 }

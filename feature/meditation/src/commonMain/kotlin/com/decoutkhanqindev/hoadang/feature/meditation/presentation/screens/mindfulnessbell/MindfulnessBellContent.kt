@@ -65,6 +65,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToas
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.AppPressIndication
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_bell
@@ -147,8 +148,8 @@ fun MindfulnessBellContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .windowInsetsPadding(WindowInsets.systemBars)
                 .verticalScroll(scrollState)
+                .windowInsetsPadding(WindowInsets.systemBars)
                 .padding(start = 16.dp, top = 64.dp, end = 16.dp, bottom = 24.dp),
         ) {
             EnableCard(
@@ -169,14 +170,14 @@ fun MindfulnessBellContent(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Column {
-                    AppSectionLabel(text = stringResource(Res.string.mindfulness_interval_label))
+                    AppSectionLabel(text = stringResource(Res.string.mindfulness_interval_label), startPadding = 0.dp)
                     IntervalChips(
                         intervalMinutes = state.intervalMinutes,
                         onSelect = { onIntent(MindfulnessBellIntent.SelectInterval(it)) },
                     )
                 }
                 Column {
-                    AppSectionLabel(text = stringResource(Res.string.mindfulness_window_label))
+                    AppSectionLabel(text = stringResource(Res.string.mindfulness_window_label), startPadding = 0.dp)
                     WindowFields(
                         windowStart = state.windowStart,
                         windowEnd = state.windowEnd,
@@ -184,7 +185,7 @@ fun MindfulnessBellContent(
                     )
                 }
                 Column {
-                    AppSectionLabel(text = stringResource(Res.string.mindfulness_days_label))
+                    AppSectionLabel(text = stringResource(Res.string.mindfulness_days_label), startPadding = 0.dp)
                     DayChips(
                         days = state.days,
                         onToggle = { onIntent(MindfulnessBellIntent.ToggleDay(it)) },
@@ -402,7 +403,12 @@ private fun WindowFields(
     windowEnd: LocalTime,
     onOpen: (MindfulnessSheetValue) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(
+        modifier = Modifier
+            .touchOutset(vertical = 4.dp)
+            .padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
         AppSelectField(
             label = stringResource(Res.string.mindfulness_from),
             value = timeShort(windowStart),
@@ -427,13 +433,13 @@ private fun DayChips(
 ) {
     val haptic = LocalHaptic.current
 
-    Row {
+    Row(modifier = Modifier.touchOutset(horizontal = 3.dp)) {
         DayOfWeek.entries.forEach { day ->
             val isSelected = day in days
             Box(
                 modifier = Modifier
-                    .weight(1f)
-                    .heightIn(min = 48.dp)
+                    .weight(1f, fill = false)
+                    .sizeIn(minWidth = 46.dp, minHeight = 48.dp)
                     .toggleable(
                         value = isSelected,
                         interactionSource = null,

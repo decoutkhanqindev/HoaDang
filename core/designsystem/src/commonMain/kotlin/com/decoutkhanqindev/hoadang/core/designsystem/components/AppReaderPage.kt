@@ -32,9 +32,12 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -79,6 +82,7 @@ fun AppReaderPage(
     progressLabel: String,
     listState: LazyListState,
     modifier: Modifier = Modifier,
+    hasInnerFrame: Boolean = false,
     header: (@Composable () -> Unit)? = null,
 ) {
     val c = LocalAppColors.current
@@ -178,7 +182,17 @@ fun AppReaderPage(
             .drawWithCache {
                 val outline = shape.createOutline(size, layoutDirection, this)
                 val paper = Brush.verticalGradient(0f to paperTop, 1f to paperBottom)
-                onDrawBehind { drawOutline(outline, paper) }
+                val inset = 7.5.dp.toPx()
+                val frameOffset = Offset(inset, inset)
+                val frameSize = Size(size.width - inset * 2, size.height + inset * 2)
+                val frameRadius = CornerRadius(15.dp.toPx())
+                val frameStroke = Stroke(1.dp.toPx())
+                onDrawBehind {
+                    drawOutline(outline, paper)
+                    if (hasInnerFrame) {
+                        clipRect { drawRoundRect(paperBorder, frameOffset, frameSize, frameRadius, frameStroke) }
+                    }
+                }
             }
             .border(1.dp, paperBorder, shape),
     ) {

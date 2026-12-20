@@ -32,9 +32,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.isSpecified
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_hours
@@ -100,6 +102,7 @@ fun AppWidgetDaySmall(
     textScale: Float = 1f,
 ) {
     val c = LocalAppColors.current
+    val stripStyle = Number14.merge(letterSpacing = 0.08.em)
 
     Column(modifier = modifier.clearAndSetSemantics {}) {
         Row(
@@ -110,12 +113,19 @@ fun AppWidgetDaySmall(
                     val strip = Brush.verticalGradient(listOf(Jade6E9468Alpha92, Jade4A7550Alpha95))
                     onDrawBehind { drawRect(strip) }
                 }
-                .padding(horizontal = 12.dp),
+                .padding(horizontal = 12.dp)
+                .scaleToFit(isWidthFilled = true),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            FaceText(text = weekday, color = c.inkOnPrimary, style = Number14, scale = textScale, modifier = Modifier.weight(1f))
-            FaceText(text = monthYear, color = c.inkOnPrimary, style = Number14, scale = textScale)
+            FaceText(text = weekday, color = c.inkOnPrimary, style = stripStyle, scale = textScale)
+            FaceText(
+                text = monthYear,
+                color = c.inkOnPrimary,
+                style = stripStyle,
+                scale = textScale,
+                modifier = Modifier.padding(start = 12.dp),
+            )
         }
         Column(
             modifier = Modifier
@@ -126,7 +136,9 @@ fun AppWidgetDaySmall(
         ) {
             FaceText(text = solarDay, color = colors.primaryDeep, style = Number72, scale = textScale)
             Row(
-                modifier = Modifier.scaleToFit(),
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .scaleToFit(),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -161,11 +173,11 @@ fun AppWidgetDayWide(
                 modifier = Modifier
                     .width(104.dp)
                     .fillMaxHeight()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = 8.dp, vertical = 8.dp)
                     .scaleToFit(isWidthFixed = true),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                FaceText(text = weekday, color = colors.primary, style = Number14, scale = textScale)
+                FaceText(text = weekday, color = colors.primary, style = Number14.merge(letterSpacing = 0.08.em), scale = textScale)
                 FaceText(text = solarDay, color = colors.primaryDeep, style = Number80, scale = textScale)
                 FaceText(text = monthAndYear, color = colors.muted, style = LabelLargeSemiBold, scale = textScale)
             }
@@ -189,7 +201,7 @@ fun AppWidgetDayWide(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .padding(horizontal = 14.dp)
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
                     .scaleToFit(isWidthFixed = true),
             ) {
                 FaceText(text = lunarDate, color = colors.accent, style = HeadlineSmall, scale = textScale)
@@ -435,7 +447,7 @@ private fun FaceText(
     val scaled = style.scaled(scale)
     BasicText(
         text = text,
-        modifier = modifier,
+        modifier = if (maxLines == 1) modifier.lineBox(scaled.lineHeight) else modifier,
         color = { color },
         style = scaled.merge(TextStyle(textAlign = textAlign)),
         overflow = if (maxLines > 1) TextOverflow.Ellipsis else TextOverflow.Clip,

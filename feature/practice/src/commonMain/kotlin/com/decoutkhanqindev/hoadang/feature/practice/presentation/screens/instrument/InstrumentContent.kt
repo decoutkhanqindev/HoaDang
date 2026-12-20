@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -37,6 +38,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSlider
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallBold
@@ -121,7 +123,9 @@ fun InstrumentContent(
                     text = count(state.todayCount),
                     color = { c.primaryDeep },
                     style = Number80.withHalo(),
-                    modifier = Modifier.alignByBaseline(),
+                    modifier = Modifier
+                        .alignByBaseline()
+                        .lineBox(Number80.lineHeight),
                 )
                 BasicText(
                     text = stringResource(Res.string.instrument_goal_suffix, count(state.goal)),
@@ -134,13 +138,14 @@ fun InstrumentContent(
                 text = stringResource(Res.string.instrument_all_time, count(state.allTimeCount)),
                 color = { c.textMuted },
                 style = BodySmallMedium.withHalo().copy(textAlign = TextAlign.Center),
+                modifier = Modifier.offset(y = (-3).dp),
             )
             InstrumentRing(
                 state = state,
                 label = stringResource(titleOf(state.instrument)),
                 motion = motion,
                 onStrike = onStrike,
-                modifier = Modifier.padding(top = 10.dp),
+                modifier = Modifier.padding(top = 11.dp),
             )
             BasicText(
                 text = stringResource(hintOf(state)),
@@ -152,7 +157,7 @@ fun InstrumentContent(
                 options = InstrumentValue.entries.map { stringResource(tabName(it)) },
                 selectedIndex = state.instrument.ordinal,
                 onSelect = { onIntent(InstrumentIntent.Strike.SelectInstrument(InstrumentValue.entries[it])) },
-                modifier = Modifier.padding(top = 20.dp, bottom = 30.dp),
+                modifier = Modifier.padding(top = 21.dp, bottom = 30.dp),
             )
             if (state.isGoalReached) {
                 GoalCard(state = state, onIntent = onIntent)

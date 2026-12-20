@@ -2,7 +2,7 @@
 
 ## Điểm dừng mới nhất (20/12/2026, máy nhà)
 
-Revamp UI v2 (R0–R6 và rà soát cuối) đã xong và gộp vào `main`. Phần gói 012 bên dưới là lịch sử, "chưa push" ở đó không còn đúng. Việc kế tiếp:
+Revamp UI v2 (R0–R6 và rà soát cuối) đã xong và gộp vào `main`. Phần gói 012 bên dưới là lịch sử, "chưa push" ở đó không còn đúng. Đã so từng màn với bản vẽ, kể cả cỡ chữ 200% (`build-log.md` dòng "so từng màn với bản vẽ"). Việc kế tiếp:
 
 1. Kiểm trên máy thật: rung, chạm hai ngón; 9.10 trên máy Android 12 (API 31–32).
 2. Cần từ máy văn phòng: thư mục bản vẽ `x-spiritual-v2` (gói 012 không có); biên dịch widget Swift.

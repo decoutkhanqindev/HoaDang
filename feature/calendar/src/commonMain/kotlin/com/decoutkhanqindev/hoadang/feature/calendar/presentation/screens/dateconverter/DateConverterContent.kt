@@ -1,15 +1,19 @@
 package com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -20,30 +24,39 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.common.lunarMonthName
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateWheel
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFact
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlassTint
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPrimaryButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSecondaryButton
-import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSegmentedTabs
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextButton
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWheelColumn
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_portrait
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_plus
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_info
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeSemiBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Eyebrow
+import org.jetbrains.compose.resources.painterResource
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res as DesignRes
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMedium
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineLarge
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape14dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.MonthGridUiModel
@@ -102,8 +115,7 @@ fun DateConverterContent(
                 .verticalScroll(scrollState)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(start = 16.dp, top = 58.dp, end = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(start = 16.dp, top = 62.dp, end = 16.dp, bottom = 24.dp),
         ) {
             AppSegmentedTabs(
                 options = listOf(stringResource(Res.string.calendar_converter_solar_tab), stringResource(Res.string.calendar_converter_lunar_tab)),
@@ -116,6 +128,7 @@ fun DateConverterContent(
                     )
                 },
             )
+            Spacer(modifier = Modifier.height(8.dp))
             if (isSolar) {
                 state.solarInput?.let { SolarInputCard(date = it, onIntent = onIntent) }
             } else {
@@ -126,21 +139,26 @@ fun DateConverterContent(
                     onIntent = onIntent,
                 )
             }
+            Spacer(modifier = Modifier.height(20.dp))
             when {
                 state.error != null -> ErrorCard(error = state.error, onIntent = onIntent)
                 state.result != null -> ResultCard(result = state.result, isSolar = isSolar)
             }
+            Spacer(modifier = Modifier.height(18.dp))
             AppPrimaryButton(
                 text = stringResource(Res.string.calendar_converter_create_memorial),
                 onClick = { onIntent(DateConverterIntent.NavigateToDeceasedForm) },
-                isEnabled = state.canCreate,
                 modifier = Modifier.fillMaxWidth(),
+                colorIcon = DesignRes.drawable.hd_portrait,
+                isEnabled = state.canCreate,
             )
+            Spacer(modifier = Modifier.height(10.dp))
             AppSecondaryButton(
                 text = stringResource(Res.string.calendar_converter_create_event),
                 onClick = { onIntent(DateConverterIntent.NavigateToEventForm) },
-                isEnabled = state.canCreate,
                 modifier = Modifier.fillMaxWidth(),
+                icon = DesignRes.drawable.ic_calendar_plus,
+                isEnabled = state.canCreate,
             )
         }
         AppTopBar(
@@ -163,19 +181,19 @@ private fun SolarInputCard(
                     items = (1..31).map { it.toString() },
                     selectedIndex = date.day - 1,
                     label = stringResource(Res.string.calendar_converter_day),
-                    width = 60.dp,
+                    width = 72.dp,
                 ),
                 AppWheelColumn(
                     items = (1..12).map { stringResource(Res.string.calendar_picker_month, it) },
                     selectedIndex = date.month.number - 1,
                     label = stringResource(Res.string.calendar_picker_month_label),
-                    width = 112.dp,
+                    width = 106.dp,
                 ),
                 AppWheelColumn(
                     items = remember { (MonthGridUiModel.FIRST_YEAR..MonthGridUiModel.LAST_YEAR).map { it.toString() } },
                     selectedIndex = date.year - MonthGridUiModel.FIRST_YEAR,
                     label = stringResource(Res.string.calendar_picker_year_label),
-                    width = 84.dp,
+                    width = 112.dp,
                 ),
             ),
             onSelect = { column, index ->
@@ -202,20 +220,20 @@ private fun LunarInputCard(
                     items = (1..30).map { it.toString() },
                     selectedIndex = input.day - 1,
                     label = stringResource(Res.string.calendar_converter_day),
-                    width = 56.dp,
+                    width = 44.dp,
                     isInvalid = hasError,
                 ),
                 AppWheelColumn(
                     items = (1..12).map { lunarMonthName(it, false) },
                     selectedIndex = input.month - 1,
                     label = stringResource(Res.string.calendar_picker_month_label),
-                    width = 110.dp,
+                    width = 106.dp,
                 ),
                 AppWheelColumn(
                     items = yearLabels,
                     selectedIndex = input.year - MonthGridUiModel.FIRST_YEAR,
                     label = stringResource(Res.string.calendar_picker_year_label),
-                    width = 132.dp,
+                    width = 140.dp,
                 ),
             ),
             onSelect = { column, index ->
@@ -225,6 +243,12 @@ private fun LunarInputCard(
                 onIntent(DateConverterIntent.ChangeLunarDate(day, month, year))
             },
         )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(10.dp)
+                .bottomDivider(),
+        )
         AppSwitchRow(
             title = stringResource(Res.string.calendar_converter_leap),
             subtitle = input.yearLeapMonth?.let { stringResource(Res.string.calendar_converter_leap_month, input.yearCanChi, it) }
@@ -233,7 +257,6 @@ private fun LunarInputCard(
             onCheckedChange = { onIntent(DateConverterIntent.ToggleLeapMonth(it)) },
             isEnabled = input.canToggleLeapMonth,
             hasDivider = false,
-            modifier = Modifier.padding(horizontal = 16.dp),
         )
     }
 }
@@ -243,12 +266,21 @@ private fun InputCard(
     label: String,
     content: @Composable () -> Unit,
 ) {
+    val c = LocalAppColors.current
+
     AppGlass(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
     ) {
-        Column(modifier = Modifier.padding(top = 14.dp, bottom = 6.dp)) {
-            AppSectionLabel(text = label, modifier = Modifier.padding(horizontal = 16.dp))
+        Column(modifier = Modifier.padding(horizontal = 15.dp, vertical = 15.dp)) {
+            BasicText(
+                text = label.uppercase(),
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+                    .semantics { heading() },
+                color = { c.goldText },
+                style = Eyebrow,
+            )
             content()
         }
     }
@@ -264,23 +296,22 @@ private fun ResultCard(
     AppGlass(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape20dp,
-        tint = AppGlassTint.PRIMARY,
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            AppSectionLabel(
-                text = stringResource(if (isSolar) Res.string.calendar_converter_lunar_result else Res.string.calendar_converter_solar_result),
+        Column(modifier = Modifier.padding(17.dp)) {
+            BasicText(
+                text = stringResource(if (isSolar) Res.string.calendar_converter_lunar_result else Res.string.calendar_converter_solar_result)
+                    .uppercase(),
+                color = { c.goldText },
+                style = Eyebrow,
             )
             BasicText(
                 text = if (isSolar) {
-                    result.lunarDateText.replaceFirstChar { it.uppercase() }
+                    result.lunarDateText
                 } else {
                     stringResource(Res.string.calendar_converter_solar_title, result.solar.day, result.solar.month.number, result.solar.year)
                 },
-                color = { c.primaryDeep },
-                style = HeadlineLarge,
+                color = { if (isSolar) c.accentRedDeep else c.primaryDeep },
+                style = DisplayMedium,
             )
             BasicText(
                 text = if (isSolar) {
@@ -289,28 +320,15 @@ private fun ResultCard(
                     stringResource(Res.string.calendar_converter_solar_line, result.weekdayName, result.lunarDayName, result.lunarMonthName)
                 },
                 color = { c.textBody },
-                style = BodyMedium,
+                style = BodyLargeSemiBold,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CanChiBox(label = stringResource(Res.string.calendar_converter_day_can_chi), value = result.dayCanChi, modifier = Modifier.weight(1f))
-                CanChiBox(label = stringResource(Res.string.calendar_converter_month_can_chi), value = result.monthCanChi, modifier = Modifier.weight(1f))
+            Row(
+                modifier = Modifier.padding(top = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                AppFact(label = stringResource(Res.string.calendar_converter_day_can_chi), value = result.dayCanChi, modifier = Modifier.weight(1f))
+                AppFact(label = stringResource(Res.string.calendar_converter_month_can_chi), value = result.monthCanChi, modifier = Modifier.weight(1f))
             }
-        }
-    }
-}
-
-@Composable
-private fun CanChiBox(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
-    val c = LocalAppColors.current
-
-    AppGlass(modifier = modifier, shape = RoundedCornerShape14dp, isBlurred = false) {
-        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-            BasicText(text = label, color = { c.textMuted }, style = LabelMediumBold)
-            BasicText(text = value, color = { c.textPrimary }, style = BodyLargeBold)
         }
     }
 }
@@ -328,22 +346,39 @@ private fun ErrorCard(
         tint = AppGlassTint.RED,
     ) {
         Column(
-            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(
+                start = 17.dp,
+                top = 17.dp,
+                end = 17.dp,
+                bottom = if (error is ConvertErrorUiModel.DateNotExisting) 12.dp else 17.dp,
+            ),
         ) {
-            when (error) {
-                is ConvertErrorUiModel.DateNotExisting -> {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Image(
+                    painter = painterResource(DesignRes.drawable.ic_info),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                    colorFilter = ColorFilter.tint(c.accentRedDeep),
+                )
+                Column(modifier = Modifier.weight(1f)) {
                     BasicText(
-                        text = stringResource(
-                            Res.string.calendar_converter_error_length,
-                            error.monthName.replaceFirstChar { it.uppercase() },
-                            error.yearCanChi,
-                            error.monthLength,
-                        ),
+                        text = when (error) {
+                            is ConvertErrorUiModel.DateNotExisting -> stringResource(
+                                Res.string.calendar_converter_error_length,
+                                error.monthName.replaceFirstChar { it.uppercase() },
+                                error.yearCanChi,
+                                error.monthLength,
+                            )
+                            is ConvertErrorUiModel.LeapMonthNotInYear -> stringResource(
+                                Res.string.calendar_converter_error_leap,
+                                error.yearCanChi,
+                                error.month,
+                            )
+                        },
                         color = { c.accentRedDeep },
-                        style = BodyMediumBold,
+                        style = BodyLargeBold,
                     )
-                    if (error.isLastMonthOfYear && error.lastDaySolar != null) {
+                    if (error is ConvertErrorUiModel.DateNotExisting && error.isLastMonthOfYear && error.lastDaySolar != null) {
                         BasicText(
                             text = stringResource(
                                 Res.string.calendar_converter_error_tet,
@@ -351,20 +386,19 @@ private fun ErrorCard(
                                 error.lastDayWeekdayName,
                                 solarDate(error.lastDaySolar),
                             ),
+                            modifier = Modifier.padding(top = 4.dp),
                             color = { c.textBody },
                             style = BodyMedium,
                         )
                     }
+                }
+            }
+            if (error is ConvertErrorUiModel.DateNotExisting) {
                     AppTextButton(
                         text = stringResource(Res.string.calendar_converter_pick_last_day, error.monthLength, error.monthName),
                         onClick = { onIntent(DateConverterIntent.SelectLastDayOfMonth) },
+                        trailingIcon = DesignRes.drawable.ic_caret_right,
                     )
-                }
-                is ConvertErrorUiModel.LeapMonthNotInYear -> BasicText(
-                    text = stringResource(Res.string.calendar_converter_error_leap, error.yearCanChi, error.month),
-                    color = { c.accentRedDeep },
-                    style = BodyMediumBold,
-                )
             }
         }
     }

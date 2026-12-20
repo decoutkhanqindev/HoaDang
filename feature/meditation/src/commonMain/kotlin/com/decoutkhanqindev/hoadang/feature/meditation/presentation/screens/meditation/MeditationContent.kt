@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -158,7 +159,8 @@ private fun ColumnScope.SessionBody(
     Box(
         modifier = Modifier
             .weight(1f)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .offset(y = (-20).dp),
         contentAlignment = Alignment.BottomCenter,
     ) {
         AppIncense(
@@ -188,7 +190,7 @@ private fun ColumnScope.SessionBody(
     AppTextButton(
         text = stringResource(Res.string.meditation_end),
         onClick = { onIntent(MeditationIntent.ShowEndConfirm) },
-        modifier = Modifier.padding(top = 8.dp, bottom = 20.dp),
+        modifier = Modifier.padding(top = 6.dp),
         hasHalo = true,
     )
 }
@@ -203,6 +205,7 @@ private fun PauseButton(
 
     AppRoundButtonFace(
         icon = if (isPaused) DesignRes.drawable.ic_play else DesignRes.drawable.ic_pause,
+        size = 80.dp,
         modifier = modifier
             .onClick(action = onClick)
             .semantics {

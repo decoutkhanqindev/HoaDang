@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -72,6 +73,8 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.appBlurSource
 import com.decoutkhanqindev.hoadang.core.designsystem.components.rememberAppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.topDivider
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_calendar_blank
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_dots_three_vertical
@@ -88,7 +91,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.LightAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.ReaderDarkAppColors
-import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape18dp
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape16dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.TitleLarge
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
@@ -313,6 +316,7 @@ private fun PrayerPage(
         progressLabel = "",
         listState = listState,
         modifier = Modifier.graphicsLayer { alpha = fade.value },
+        hasInnerFrame = true,
         header = {
             Column(modifier = Modifier.fillMaxWidth()) {
                 if (resume != null) {
@@ -320,7 +324,9 @@ private fun PrayerPage(
                         line = resumeLine,
                         onReadFromStart = { onIntent(PrayerIntent.Reader.ReadFromStart) },
                         onContinue = { onIntent(PrayerIntent.Reader.ContinueReading) },
-                        modifier = Modifier.padding(bottom = 18.dp),
+                        modifier = Modifier
+                            .padding(bottom = 16.dp)
+                            .touchOutset(horizontal = 4.dp),
                     )
                 }
                 BasicText(
@@ -345,6 +351,7 @@ private fun PrayerPage(
                     modifier = Modifier
                         .padding(top = 12.dp)
                         .fillMaxWidth()
+                        .topDivider()
                         .bottomDivider(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -356,7 +363,7 @@ private fun PrayerPage(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .padding(start = 8.dp, top = 8.dp, bottom = 8.dp),
+                            .padding(start = 8.dp, top = 11.dp, bottom = 11.dp),
                     ) {
                         BasicText(text = dateLineStyled, color = { bodyColor }, style = BodySmall)
                         BasicText(text = lunarLine, color = { bodyColor }, style = BodySmall)
@@ -376,15 +383,15 @@ private fun PrayerPage(
                     CompositionLocalProvider(LocalAppColors provides devoteeCardColors) {
                         AppGlass(
                             modifier = Modifier
-                                .padding(top = 12.dp)
+                                .padding(top = 10.dp)
                                 .fillMaxWidth(),
-                            shape = RoundedCornerShape18dp,
+                            shape = RoundedCornerShape16dp,
                             tint = AppGlassTint.PRIMARY,
                             isBlurred = background != AppReaderBackground.DARK,
                         ) {
                             Row(
-                                modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 8.dp, bottom = 4.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                modifier = Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
+                                horizontalArrangement = Arrangement.spacedBy(9.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Spacer(
@@ -407,6 +414,7 @@ private fun PrayerPage(
                         }
                     }
                 }
+                Spacer(modifier = Modifier.height(4.dp))
                 if (header.whenToUse.isNotBlank()) PrayerFold(
                     title = whenToUseLabel,
                     isExpanded = isWhenExpanded,
@@ -452,7 +460,7 @@ private fun PrayerPage(
                 BasicText(
                     text = bodyLabel,
                     modifier = Modifier
-                        .padding(top = 18.dp, bottom = 10.dp)
+                        .padding(top = 12.dp, bottom = 10.dp)
                         .fillMaxWidth()
                         .semantics { heading() },
                     color = { deepColor },

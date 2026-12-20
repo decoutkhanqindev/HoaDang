@@ -40,7 +40,7 @@ fun AppReaderResumeCard(
         shape = RoundedCornerShape18dp,
         tint = AppGlassTint.PRIMARY,
     ) {
-        Column(modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 14.dp, bottom = 12.dp)) {
+        Column(modifier = Modifier.padding(start = 16.dp, top = 14.dp, end = 14.dp, bottom = 15.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Spacer(
                     modifier = Modifier
@@ -57,7 +57,7 @@ fun AppReaderResumeCard(
             }
             Row(
                 modifier = Modifier
-                    .padding(top = 8.dp)
+                    .padding(top = 12.dp)
                     .fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically,

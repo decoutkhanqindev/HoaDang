@@ -4,17 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.decoutkhanqindev.hoadang.core.common.count
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTextField
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.InstrumentViewModel
@@ -51,21 +52,25 @@ fun InstrumentGoalSheet(
             isActionEnabled = isValid,
         )
         FlowRow(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier
+                .padding(top = 10.dp)
+                .touchOutset(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             InstrumentViewModel.GOAL_PRESETS.forEach { preset ->
                 AppChip(
-                    text = count(preset),
+                    text = preset.toString(),
                     isSelected = !goal.isCustom && goal.selected == preset,
                     onClick = { onIntent(InstrumentIntent.Goal.SelectGoal(preset)) },
+                    modifier = Modifier.widthIn(min = 54.dp),
+                    horizontalPadding = 10.dp,
                 )
             }
             AppChip(
                 text = stringResource(Res.string.instrument_goal_custom),
                 isSelected = goal.isCustom,
                 onClick = { onIntent(InstrumentIntent.Goal.SelectCustomGoal) },
+                horizontalPadding = 8.dp,
             )
         }
         if (goal.isCustom) {
@@ -74,14 +79,14 @@ fun InstrumentGoalSheet(
                 value = goal.customText,
                 onValueChange = { onIntent(InstrumentIntent.Goal.ChangeCustomGoal(it)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp),
+                modifier = Modifier.padding(top = 12.dp),
             )
         }
         BasicText(
             text = stringResource(Res.string.instrument_goal_note),
             color = { c.textMuted },
             style = BodySmall,
-            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 20.dp),
+            modifier = Modifier.padding(top = 15.dp, bottom = 20.dp),
         )
     }
 }

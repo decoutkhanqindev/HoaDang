@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +49,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.shimmerLoading
+import com.decoutkhanqindev.hoadang.core.designsystem.modifier.touchOutset
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_bookmark_simple
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_caret_right
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
@@ -130,7 +133,7 @@ fun SutrasContent(
                     )
                     BasicText(
                         text = stringResource(Res.string.sutras_offline),
-                        modifier = Modifier.padding(start = 4.dp, top = 18.dp, end = 4.dp),
+                        modifier = Modifier.padding(top = 18.dp),
                         color = { c.textMuted },
                         style = BodySmall,
                     )
@@ -152,7 +155,7 @@ private fun SectionTitle(text: String) {
     BasicText(
         text = text,
         modifier = Modifier
-            .padding(start = 4.dp, top = 22.dp, end = 4.dp, bottom = 10.dp)
+            .padding(top = 18.dp, bottom = 10.dp)
             .semantics { heading() },
         color = { c.textPrimary },
         style = TitleLarge.withHalo(),
@@ -197,7 +200,9 @@ private fun FavoriteChips(
     onClick: (SutraChipUiModel) -> Unit,
 ) {
     FlowRow(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .touchOutset(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         favorites.forEach { favorite ->
@@ -213,12 +218,17 @@ private fun CategoryGrid(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         categories.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                modifier = Modifier.height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 pair.forEach { category ->
                     CategoryCard(
                         category = category,
                         onClick = { onClick(category) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight(),
                     )
                 }
                 if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
@@ -238,7 +248,7 @@ private fun CategoryCard(
 
     Column(
         modifier = modifier
-            .heightIn(min = 124.dp)
+            .heightIn(min = 117.dp)
             .appGlass(RoundedCornerShape18dp)
             .onClick(shape = RoundedCornerShape18dp, action = onClick)
             .semantics(mergeDescendants = true) {
@@ -252,14 +262,14 @@ private fun CategoryCard(
             painter = painterResource(sutraCategoryIcon(category.iconKey)),
             contentDescription = null,
             modifier = Modifier
-                .padding(bottom = 14.dp)
+                .padding(bottom = 7.dp)
                 .size(28.dp),
         )
         BasicText(
             text = category.name,
             color = { c.textPrimary },
             style = TitleLarge,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         BasicText(text = countText, color = { c.textMuted }, style = LabelLarge)
