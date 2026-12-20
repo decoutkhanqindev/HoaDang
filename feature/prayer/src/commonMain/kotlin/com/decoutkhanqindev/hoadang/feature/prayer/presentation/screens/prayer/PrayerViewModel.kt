@@ -92,6 +92,7 @@ class PrayerViewModel(
     private val prayerId = args.prayerId
     private val deceasedId = args.deceasedId
     private val source = args.source
+    private var settingsJob: Job? = null
     private var loadJob: Job? = null
     private var fillJob: Job? = null
     private var saveJob: Job? = null
@@ -174,7 +175,7 @@ class PrayerViewModel(
     }
 
     private fun loadSettings() {
-        viewModelScope.launch {
+        settingsJob = viewModelScope.launch {
             suspendRunCatching { observeReaderSettingsUseCase().first() }
                 .onSuccess { settings -> if (!hasChangedSettings) updateReader { withSettings(settings) } }
                 .onFailure { e -> log(tag).w(e) { "Reader settings could not be read" } }
@@ -222,6 +223,7 @@ class PrayerViewModel(
                 .orEmpty()
             updateState { copy(header = prayer.toHeaderUiModel(categoryName, contentVersion)) }
             if (!hasOpened) open()
+            settingsJob?.join()
             observeDevoteeInfoUseCase().collectCatching(
                 block = { info ->
                     devotee = info

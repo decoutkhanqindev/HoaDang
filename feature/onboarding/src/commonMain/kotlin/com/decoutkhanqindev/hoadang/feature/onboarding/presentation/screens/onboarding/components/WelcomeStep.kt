@@ -61,17 +61,19 @@ fun WelcomeStep(
                 .fillMaxWidth()
                 .height(300.dp)
                 .padding(top = 24.dp),
-            contentAlignment = Alignment.Center,
+            contentAlignment = Alignment.TopCenter,
         ) {
             AppGlass(
                 modifier = Modifier
-                    .size(width = 190.dp, height = 200.dp)
+                    .align(Alignment.BottomCenter)
+                    .size(width = 210.dp, height = 240.dp)
                     .rotate(8f),
                 shape = RoundedCornerShape20dp,
             ) {}
             AppGlass(
                 modifier = Modifier
-                    .size(width = 190.dp, height = 200.dp)
+                    .align(Alignment.BottomCenter)
+                    .size(width = 210.dp, height = 240.dp)
                     .rotate(-7f),
                 shape = RoundedCornerShape20dp,
             ) {}

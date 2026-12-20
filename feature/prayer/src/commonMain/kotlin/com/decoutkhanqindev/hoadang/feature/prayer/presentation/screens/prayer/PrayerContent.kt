@@ -380,6 +380,7 @@ private fun PrayerPage(
                                 .fillMaxWidth(),
                             shape = RoundedCornerShape18dp,
                             tint = AppGlassTint.PRIMARY,
+                            isBlurred = background != AppReaderBackground.DARK,
                         ) {
                             Row(
                                 modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 8.dp, bottom = 4.dp),

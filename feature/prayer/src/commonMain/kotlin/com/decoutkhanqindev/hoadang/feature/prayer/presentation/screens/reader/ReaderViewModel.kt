@@ -37,6 +37,7 @@ class ReaderViewModel(
     private val saveReaderSettingsUseCase: SaveReaderSettingsUseCase,
 ) : BaseViewModel<ReaderState, ReaderIntent, ReaderEffect>(ReaderState()) {
     private val type = ContentType.entries.firstOrNull { it.name.equals(contentType, ignoreCase = true) } ?: ContentType.SUTRA
+    private var settingsJob: Job? = null
     private var loadJob: Job? = null
     private var saveJob: Job? = null
     private var pendingPosition: ReadingPositionUiModel? = null
@@ -99,7 +100,7 @@ class ReaderViewModel(
     }
 
     private fun loadSettings() {
-        viewModelScope.launch {
+        settingsJob = viewModelScope.launch {
             val settings = observeReaderSettingsUseCase().first()
             if (!hasChangedSettings) updateReader { withSettings(settings) }
         }
@@ -121,6 +122,7 @@ class ReaderViewModel(
                         ?.let { ReadingPositionUiModel.of(it.partIndex, it.offset) }
                         ?.takeUnless { it.isStart }
                         ?.let { position -> parts.getOrNull(position.partIndex)?.let { ResumeUiModel(position, it.title) } }
+                    settingsJob?.join()
                     updateState {
                         copy(
                             isLoading = false,

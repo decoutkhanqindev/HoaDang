@@ -74,13 +74,7 @@ fun AppSwitch(
                     shadow = Shadow(radius = 10.dp, color = c.primaryShadow, offset = DpOffset(0.dp, 4.dp)),
                 )
                 .clip(RoundedCornerShape16dp)
-                .background(
-                    Brush.verticalGradient(
-                        0f to c.primaryGradientTop,
-                        0.52f to c.primaryMain,
-                        1f to c.primaryGradientBottom,
-                    ),
-                )
+                .background(c.primaryBrush())
                 .innerShadow(
                     shape = RoundedCornerShape16dp,
                     shadow = Shadow(radius = 1.dp, color = WhiteAlpha80, offset = DpOffset(0.dp, 1.dp)),

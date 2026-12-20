@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
@@ -53,6 +56,7 @@ fun AppDateStub(
     val c = LocalAppColors.current
     val toneColor = if (tone == AppGlassTint.RED) c.accentRed else c.primaryMain
     val weekdayColor = if (tone == AppGlassTint.RED) c.accentRedDeep else c.primaryMain
+    val weekdayStyle = LabelMediumBold.copy(letterSpacing = 0.06.em)
     val description = "$title, $subtitle"
 
     Row(
@@ -73,7 +77,15 @@ fun AppDateStub(
                 .padding(top = 8.dp, bottom = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(text = weekday, color = weekdayColor, style = LabelMediumBold.copy(letterSpacing = 0.06.em))
+            BasicText(
+                text = weekday,
+                modifier = Modifier.padding(horizontal = 5.dp),
+                color = { weekdayColor },
+                softWrap = false,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = 4.sp, maxFontSize = weekdayStyle.fontSize),
+                style = weekdayStyle,
+            )
             Text(text = day, color = toneColor, style = Number44)
             Text(text = month, color = c.textBody, style = LabelMediumSemiBold)
         }

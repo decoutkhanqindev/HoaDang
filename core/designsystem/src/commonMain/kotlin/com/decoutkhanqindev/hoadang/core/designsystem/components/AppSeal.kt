@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.tooling.preview.Preview
@@ -49,7 +50,6 @@ fun AppSeal(
     val level = LocalMotionLevel.current
     val isSmall = size < 40.dp
     val shape = if (isSmall) RoundedCornerShape9dp else RoundedCornerShape12dp
-    val innerRadius = if (isSmall) 6.dp else 8.dp
     val outerColor = if (tint == AppGlassTint.RED) c.sealRedBorder else c.sealPrimaryBorder
     val innerColor = if (tint == AppGlassTint.RED) c.sealRedInner else c.sealPrimaryInner
     val stamp = remember { Animatable(1f) }
@@ -73,13 +73,13 @@ fun AppSeal(
                 scaleY = scale
                 alpha = progress
             }
-            .appGlass(shape = shape, tint = tint, blurRadius = 10.dp, hasShadow = !isSmall)
+            .appGlass(shape = shape, tint = tint, blurRadius = 10.dp, hasShadow = !isSmall, borderColor = Color.Transparent)
             .border(2.dp, outerColor, shape)
             .drawWithCache {
-                val inset = 3.dp.toPx()
+                val inset = 5.5.dp.toPx()
                 val topLeft = Offset(inset, inset)
                 val inner = Size(this.size.width - inset * 2, this.size.height - inset * 2)
-                val radius = CornerRadius(innerRadius.toPx())
+                val radius = CornerRadius(8.dp.toPx())
                 val stroke = Stroke(1.dp.toPx())
                 onDrawBehind {
                     drawRoundRect(color = innerColor, topLeft = topLeft, size = inner, cornerRadius = radius, style = stroke)
@@ -89,7 +89,7 @@ fun AppSeal(
     ) {
         Box(
             modifier = Modifier
-                .padding(4.dp)
+                .padding(if (isSmall) 4.dp else 7.dp)
                 .scaleToFit(),
             contentAlignment = Alignment.Center,
             content = content,

@@ -4,10 +4,10 @@ Cập nhật 18/12/2026, gói handoff 011 (thay gói 007 – 010 chưa gửi) (m
 
 ## Điểm dừng mới nhất (20/12/2026, máy nhà)
 
-Nhánh `revamp-v2`: R0–R6 đã commit, từ R4 trở đi chưa push (`origin/revamp-v2` = `7d3e40f`). Việc kế tiếp:
+Nhánh `revamp-v2`: R0–R6 và rà soát cuối đã xong, đã commit và push. Việc kế tiếp:
 
-1. `/code-review` medium và `/simplify` cho R3a, R3b, R5, R6; skill `anr-audit-and-fix` cho R3a, R3b, R6.
-2. Mờ chéo khi đổi pháp khí (flow-07), chạy lại cả app trên AVD đối chiếu bản vẽ (kể cả 1.6, 9.10), cập nhật `CHANGELOG.md`.
+1. Gộp `revamp-v2` vào `main` khi Khang duyệt (`main` có 2 commit tài liệu chưa có trên nhánh này).
+2. Kiểm trên máy thật: rung, chạm hai ngón; 9.10 trên máy Android 12 (API 31–32).
 3. Cần từ máy văn phòng: thư mục bản vẽ `x-spiritual-v2` (gói 012 không có); biên dịch widget Swift.
 4. Lịch sử git đã đổi tác giả và hash (`6e2c0d5`, `1922644`, `0bb71dc` thay `ab601a4`, `9858070`, `0f219b1`): máy văn phòng lấy lại repo, không merge với bản cũ.
 

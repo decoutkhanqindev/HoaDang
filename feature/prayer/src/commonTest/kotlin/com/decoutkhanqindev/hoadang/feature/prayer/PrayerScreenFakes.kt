@@ -135,8 +135,9 @@ internal fun prayerViewModel(
     prayerId: String = FILL_PRAYER_ID,
     dateIso: String? = null,
     source: String = "category",
+    settings: FakeReaderSettingsRepository = FakeReaderSettingsRepository(),
 ): PrayerViewModel = prayerViewModelWithCalendar(
-    repository, readingStates, devotee, analytics, prayerId, dateIso, source
+    repository, readingStates, devotee, analytics, prayerId, dateIso, source, settings
 ).first
 
 internal fun prayerViewModelWithCalendar(
@@ -147,10 +148,10 @@ internal fun prayerViewModelWithCalendar(
     prayerId: String = FILL_PRAYER_ID,
     dateIso: String? = null,
     source: String = "category",
+    settings: FakeReaderSettingsRepository = FakeReaderSettingsRepository(),
 ): Pair<PrayerViewModel, FakeCalendarRepository> {
     val calendar = FakeCalendarRepository()
     val deceased = FakeDeceasedRepository()
-    val settings = FakeReaderSettingsRepository()
     return PrayerViewModel(
         args = PrayerArgs(prayerId = prayerId, dateIso = dateIso, deceasedId = null, source = source),
         getPrayersByIdsUseCase = GetPrayersByIdsUseCase(repository),

@@ -1,13 +1,18 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.components
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -17,6 +22,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.changedToDown
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -28,6 +38,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.motionSpec
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.rememberFrameClock
@@ -61,6 +72,7 @@ fun InstrumentRing(
     val c = LocalAppColors.current
     val frame = rememberFrameClock(isRunning = motion.isMoving, onFrame = motion::step)
     val latestOnStrike by rememberUpdatedState(onStrike)
+    val latestInstrument by rememberUpdatedState(state.instrument)
     val announced = state.todayCount - state.todayCount % InstrumentViewModel.ANNOUNCE_EVERY
     val dots = min(state.goal, InstrumentViewModel.MAX_DOTS)
     val lit = animateFloatAsState(
@@ -117,6 +129,13 @@ fun InstrumentRing(
                     true
                 }
             }
+            .onKeyEvent { event ->
+                val isStrikeKey = event.key == Key.Enter || event.key == Key.NumPadEnter ||
+                    event.key == Key.DirectionCenter || event.key == Key.Spacebar
+                if (isStrikeKey && event.type == KeyEventType.KeyUp) latestOnStrike()
+                isStrikeKey
+            }
+            .focusable()
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     var lastStrikeMillis = -InstrumentMotion.CHORD_MILLIS
@@ -151,11 +170,34 @@ fun InstrumentRing(
                     }
                 },
         )
-        when (state.instrument) {
+        Crossfade(
+            targetState = state.instrument,
+            modifier = Modifier.matchParentSize(),
+            animationSpec = when (LocalMotionLevel.current) {
+                MotionLevel.FULL -> tween(AppMotion.DurationMillis.Base)
+                MotionLevel.REDUCED -> tween(AppMotion.DurationMillis.Quick)
+                MotionLevel.MINIMAL -> snap()
+            },
+            label = "InstrumentFace",
+        ) { instrument ->
+            InstrumentFace(instrument = instrument, motion = motion, frame = frame, isCurrent = { instrument == latestInstrument })
+        }
+    }
+}
+
+@Composable
+private fun InstrumentFace(
+    instrument: InstrumentValue,
+    motion: InstrumentMotion,
+    frame: State<Long>,
+    isCurrent: () -> Boolean,
+) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        when (instrument) {
             InstrumentValue.MO -> WoodenFish(
                 modifier = Modifier.graphicsLayer {
                     frame.value
-                    val squash = motion.squashPercent / 100f
+                    val squash = if (isCurrent()) motion.squashPercent / 100f else 0f
                     transformOrigin = TransformOrigin(0.5f, 0.85f)
                     scaleX = 1f + squash / 2f
                     scaleY = 1f - squash
@@ -167,7 +209,7 @@ fun InstrumentRing(
                 modifier = Modifier.size(160.dp).graphicsLayer {
                     frame.value
                     transformOrigin = TransformOrigin(0.5f, 0.12f)
-                    rotationZ = motion.angleDegrees
+                    rotationZ = if (isCurrent()) motion.angleDegrees else 0f
                 },
             )
             InstrumentValue.KHANH -> Image(
@@ -176,7 +218,7 @@ fun InstrumentRing(
                 modifier = Modifier.size(160.dp).graphicsLayer {
                     frame.value
                     transformOrigin = TransformOrigin(0.5f, 0.08f)
-                    rotationZ = motion.angleDegrees
+                    rotationZ = if (isCurrent()) motion.angleDegrees else 0f
                 },
             )
         }

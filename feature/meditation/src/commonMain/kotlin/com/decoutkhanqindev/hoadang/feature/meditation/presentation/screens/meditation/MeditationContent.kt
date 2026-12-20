@@ -170,22 +170,16 @@ private fun ColumnScope.SessionBody(
             isLit = !state.isTimeUp,
         )
     }
-    if (state.isPaused) {
-        BasicText(
-            text = stringResource(Res.string.meditation_paused),
-            color = { c.textPrimary },
-            style = BodySmallSemiBold.withHalo().copy(textAlign = TextAlign.Center),
-            modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
-        )
-    } else {
-        BasicText(
-            text = state.intervalMinutes?.let { stringResource(Res.string.meditation_interval_status, it) }
-                ?: stringResource(Res.string.meditation_end_only_status),
-            color = { c.textMuted },
-            style = BodySmall.withHalo().copy(textAlign = TextAlign.Center),
-            modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
-        )
-    }
+    BasicText(
+        text = when {
+            state.isPaused -> stringResource(Res.string.meditation_paused)
+            state.intervalMinutes != null -> stringResource(Res.string.meditation_interval_status, state.intervalMinutes)
+            else -> stringResource(Res.string.meditation_end_only_status)
+        },
+        color = { if (state.isPaused) c.textPrimary else c.textMuted },
+        style = (if (state.isPaused) BodySmallSemiBold else BodySmall).withHalo().copy(textAlign = TextAlign.Center),
+        modifier = Modifier.padding(start = 24.dp, top = 4.dp, end = 24.dp),
+    )
     PauseButton(
         isPaused = state.isPaused,
         onClick = { onIntent(if (state.isPaused) MeditationIntent.ResumeMeditation else MeditationIntent.PauseMeditation) },

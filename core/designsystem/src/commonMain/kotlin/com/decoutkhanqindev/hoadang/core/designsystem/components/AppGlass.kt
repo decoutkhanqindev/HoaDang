@@ -51,6 +51,8 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
+fun AppColors.primaryBrush(): Brush = Brush.verticalGradient(0f to primaryGradientTop, 0.52f to primaryMain, 1f to primaryGradientBottom)
+
 fun AppColors.goldRimBrush(size: Size): Brush {
     val angle = 155.0 * PI / 180.0
     val dirX = sin(angle).toFloat()

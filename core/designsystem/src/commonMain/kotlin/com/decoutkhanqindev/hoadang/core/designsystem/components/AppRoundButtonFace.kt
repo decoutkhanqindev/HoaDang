@@ -12,7 +12,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -40,13 +39,7 @@ fun AppRoundButtonFace(
             .size(size)
             .dropShadow(CircleShape, Shadow(radius = 24.dp, color = Jade2F5537Alpha30, offset = DpOffset(0.dp, 10.dp)))
             .clip(CircleShape)
-            .background(
-                Brush.verticalGradient(
-                    0f to c.primaryGradientTop,
-                    0.52f to c.primaryMain,
-                    1f to c.primaryGradientBottom,
-                ),
-            )
+            .background(c.primaryBrush())
             .appGoldRim(CircleShape, 2.dp),
         contentAlignment = Alignment.Center,
     ) {

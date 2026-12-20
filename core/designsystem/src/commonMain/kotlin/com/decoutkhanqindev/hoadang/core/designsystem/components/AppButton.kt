@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.innerShadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.semantics.Role
@@ -76,13 +75,7 @@ fun AppPrimaryButton(
                 ),
             )
             .clip(RoundedCornerShape16dp)
-            .background(
-                Brush.verticalGradient(
-                    0f to c.primaryGradientTop,
-                    0.52f to c.primaryMain,
-                    1f to c.primaryGradientBottom,
-                ),
-            )
+            .background(c.primaryBrush())
             .innerShadow(
                 shape = RoundedCornerShape16dp,
                 shadow = Shadow(

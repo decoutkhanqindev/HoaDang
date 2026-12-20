@@ -40,12 +40,12 @@ Chỉ những mục thuộc màn của bản 1. Trạng thái kiểm ngày 19/12
 
 **Đã làm ở R6 (20/12/2026):** N1–N8 và đổi nền trang đọc. Chỗ làm khác hoặc rõ hơn bảng trên:
 
-- Pháp khí đánh ngay khi ngón tay chạm xuống, bắt chạm bằng `pointerInput` chứ không dùng `Modifier.onClick` (chống chạm lặp 300 ms của nó làm mất nhịp gõ dồn). Hai ngón xuống cách nhau dưới 50 ms tính một lần.
+- Pháp khí đánh ngay khi ngón tay chạm xuống, bắt chạm bằng `pointerInput` (bàn phím: Enter, phím cách, nút giữa D-pad đánh khi nhả phím) chứ không dùng `Modifier.onClick` (chống chạm lặp 300 ms của nó làm mất nhịp gõ dồn). Hai ngón xuống cách nhau dưới 50 ms tính một lần.
 - Gõ dồn: xung cộng vào con lắc đang chạy nhưng biên độ không quá 1,5 lần biên độ một cú (chuông 9°, khánh 4,5°); tua không quá 14°.
 - Vòng sóng của chuông, khánh 900 ms (`motion.ripple`), của mõ 300 ms; mức Giảm mõ lún 2 % và không có vòng sóng (motion-spec 13.5).
-- Đổi pháp khí thì chuyển động của pháp khí cũ dừng ngay. Vòng sóng chạy thay các vòng tĩnh trong bản vẽ 7.8.
+- Đổi pháp khí thì chuyển động của pháp khí cũ dừng ngay, hai pháp khí mờ chéo 250 ms (Giảm 150 ms, Tối thiểu đổi ngay). Vòng sóng chạy thay các vòng tĩnh trong bản vẽ 7.8.
 - Nhả tay khi vuốt hạt: độ lệch theo tay chuyển vào chính lò xo của tràng hạt, nên hạt đi thẳng tới nấc mới, không giật lùi.
-- Còn lại chưa làm: dùi gõ và pha giơ dùi khi tự gõ, dây võng 2 dp khi trượt (motion-spec 13.3), thân chuông rung theo tiếng, mờ chéo khi đổi pháp khí (flow-07).
+- Còn lại chưa làm: dùi gõ và pha giơ dùi khi tự gõ, dây võng 2 dp khi trượt (motion-spec 13.3), thân chuông rung theo tiếng.
 
 Không làm trong đợt này (không có màn ở bản 1, motion-spec 13.3): ngọn lửa đèn nến / đèn hoa sen, quầng sáng hắt lên vật gần, hoa sen nở bằng Lottie, lật trang kinh, hoa đăng trôi. Ghi lại để làm cùng F24 (thắp đèn tưởng niệm, P2).
 
