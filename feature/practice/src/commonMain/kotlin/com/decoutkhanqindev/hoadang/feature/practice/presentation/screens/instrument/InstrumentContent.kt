@@ -22,6 +22,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -108,6 +111,8 @@ fun InstrumentContent(
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
+    val scrollState = rememberScrollState()
+    val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
         AppPaperBackdrop()
@@ -115,7 +120,7 @@ fun InstrumentContent(
             modifier = Modifier
                 .fillMaxSize()
                 .appBlurSource(zIndex = 1f)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars)
                 .padding(start = 16.dp, top = 61.dp, end = 16.dp, bottom = 16.dp),
@@ -200,6 +205,7 @@ fun InstrumentContent(
         AppTopBar(
             title = stringResource(titleOf(state.instrument)),
             onNavigateBack = { onIntent(InstrumentIntent.NavigateBack) },
+            isScrolled = isScrolled,
         ) {
             AppIconButton(
                 icon = if (state.sound.isMuted) DesignRes.drawable.ic_speaker_slash else DesignRes.drawable.ic_speaker_high,

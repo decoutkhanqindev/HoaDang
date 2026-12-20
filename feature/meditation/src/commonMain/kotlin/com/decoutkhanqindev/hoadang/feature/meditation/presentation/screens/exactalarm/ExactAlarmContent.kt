@@ -17,6 +17,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -68,6 +71,8 @@ fun ExactAlarmContent(
 ) {
     val c = LocalAppColors.current
     val nextAt = state.nextAt?.let { timeShort(it) }
+    val scrollState = rememberScrollState()
+    val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
         AppPaperBackdrop()
@@ -80,7 +85,7 @@ fun ExactAlarmContent(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .padding(start = 16.dp, top = 68.dp, end = 16.dp, bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
@@ -128,6 +133,7 @@ fun ExactAlarmContent(
         AppTopBar(
             title = "",
             onNavigateBack = { onIntent(ExactAlarmIntent.NavigateBack) },
+            isScrolled = isScrolled,
         )
     }
 }

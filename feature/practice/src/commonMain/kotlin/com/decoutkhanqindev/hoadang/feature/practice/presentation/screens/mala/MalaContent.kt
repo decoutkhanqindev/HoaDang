@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -163,6 +164,8 @@ fun MalaContent(
     modifier: Modifier = Modifier,
 ) {
     val c = LocalAppColors.current
+    val scrollState = rememberScrollState()
+    val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
 
     Box(modifier = modifier.fillMaxSize()) {
         AppPaperBackdrop()
@@ -171,7 +174,7 @@ fun MalaContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .appBlurSource(zIndex = 1f)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .padding(top = 68.dp, bottom = 16.dp),
@@ -250,6 +253,7 @@ fun MalaContent(
         AppTopBar(
             title = stringResource(Res.string.mala_title),
             onNavigateBack = { onIntent(MalaIntent.NavigateBack) },
+            isScrolled = isScrolled,
         ) {
             AppIconButton(
                 icon = DesignRes.drawable.ic_hd_scroll,
