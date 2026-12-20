@@ -14,6 +14,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorial.state.MemorialIntent
 import com.decoutkhanqindev.hoadang.feature.calendar.resources.Res
@@ -62,7 +63,7 @@ fun MemorialScreen(
 
 private suspend fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<NavKey>, onMessage: (String) -> Unit) {
     when (effect) {
-        is MemorialEffect.Page.NavigateToPrayer -> backStack.add(
+        is MemorialEffect.Page.NavigateToPrayer -> backStack.navigateTo(
             AppDestination.PrayerDestination(
                 prayerId = effect.prayerId,
                 dateIso = effect.dateIso,
@@ -70,7 +71,7 @@ private suspend fun onPage(effect: MemorialEffect.Page, backStack: NavBackStack<
                 source = "memorial",
             ),
         )
-        is MemorialEffect.Page.NavigateToEdit -> backStack.add(AppDestination.DeceasedFormDestination(effect.deceasedId))
+        is MemorialEffect.Page.NavigateToEdit -> backStack.navigateTo(AppDestination.DeceasedFormDestination(effect.deceasedId))
         is MemorialEffect.Page.NavigateBack -> {
             if (effect.isMissing) onMessage(getString(Res.string.memorial_item_missing))
             backStack.navigateBack()

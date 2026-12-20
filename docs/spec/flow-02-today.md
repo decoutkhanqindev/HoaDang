@@ -183,11 +183,11 @@ Quy tắc "Sắp tới" (PRD 6.4, tối đa 3 thẻ, sắp theo ngày, cùng ng�
 | Phần tử | Việc làm | Phản hồi | Bật khi |
 |---|---|---|---|
 | Nút chia sẻ (thanh trên) | Mở 2.6 cho ngày đang xem | Sheet (`Enter`) | Luôn |
-| Nút cài đặt | `backStack.add(SettingsDestination)` | Đẩy màn | Luôn |
+| Nút cài đặt | `navigateTo(SettingsDestination)` | Đẩy màn | Luôn |
 | Số ngày dương (nhãn "Chọn ngày khác") | Mở 2.4 | Sheet | Luôn |
 | Vuốt ngang trên tờ lịch | Trái: ngày sau; phải: ngày trước | Xé tờ lịch: tờ cũ nhấc lên, nghiêng 4°, bay theo hướng vuốt (motion-spec mục 8); nhả chưa quá 30% bề ngang thì trả về | Luôn |
 | "‹ Hôm qua" / "Ngày mai ›" | Đổi ngày như vuốt | Như vuốt | Luôn |
-| "Chi tiết ngày" | `backStack.add(DayDetailDestination(date))` | Tờ lịch bay thành thẻ đầu của 2.5 (shared element, motion-spec mục 10) | Luôn |
+| "Chi tiết ngày" | `navigateTo(DayDetailDestination(date))` | Tờ lịch bay thành thẻ đầu của 2.5 (shared element, motion-spec mục 10) | Luôn |
 | Thẻ "Sắp tới" | Theo bảng quy tắc | Đẩy màn | Luôn |
 | Lối tắt Gõ mõ / Tụng kinh / Thiền | `InstrumentDestination` / `SutrasDestination` / `MeditationSetupDestination` | Thẻ treo đung đưa ±2° (motion-spec mục 8), đẩy màn | Luôn |
 | Nút chia sẻ câu | Mở 2.7 | Sheet | Có câu |
@@ -1041,8 +1041,8 @@ Cùng `TodayScreen`, ngày đang xem khác hôm nay. Khác 2.1:
 |---|---|---|
 | Nút ‹ | `navigateBack()` | |
 | Chia sẻ | Mở 2.6 cho ngày này (sheet của màn 2.5) | Sheet |
-| "Văn khấn …" | `backStack.add(PrayerDestination(prayerId, dateIso))` | |
-| "Tạo sự kiện ngày này" | `backStack.add(EventFormDestination(dateIso = date))` | |
+| "Văn khấn …" | `navigateTo(PrayerDestination(prayerId, dateIso))` | |
+| "Tạo sự kiện ngày này" | `navigateTo(EventFormDestination(dateIso = date))` | |
 
 <!-- auto:actions 2.5 -->
 | Phần tử | Component | Kích thước dp | Đích |

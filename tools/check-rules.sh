@@ -113,9 +113,9 @@ check "CompositingStrategy.ModulateAlpha (iOS bỏ qua alpha)" \
 check "Modifier.composed" \
   "Modifier.Node + ModifierNodeElement (skill jetpack-compose-performance mục 7)" \
   'grep -rnE "Modifier\.composed|composed[[:space:]]*\{" $SRC --include="*.kt"'
-check "backStack.remove..." \
-  "backStack.navigateBack()" \
-  'grep -rn "backStack\.remove" $SRC --include="*.kt"'
+check "backStack.add / backStack.remove..." \
+  "backStack.navigateTo() / replaceLast() / navigateBack()" \
+  'grep -rnE "[bB]ackStack\.(add|remove)" $SRC --include="*.kt"'
 check "rememberNavBackStack không có SavedStateConfiguration" \
   "rememberNavBackStack(config, start) (iOS không có serialization bằng reflection)" \
   'grep -rn "rememberNavBackStack(" $SRC --include="*.kt" | grep -vi "config"'

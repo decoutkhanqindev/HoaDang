@@ -150,7 +150,7 @@ internal fun tabStackOf(tab: MainTabValue): List<NavKey> =
 internal fun NavBackStack<NavKey>.selectTab(tab: MainTabValue) {
     if (lastOrNull() == tab.destination) return
     navigateTo(MainTabValue.TODAY.destination)
-    if (tab != MainTabValue.TODAY) add(tab.destination)
+    if (tab != MainTabValue.TODAY) navigateTo(tab.destination)
 }
 
 private fun barTabs(): List<MainTabValue> =

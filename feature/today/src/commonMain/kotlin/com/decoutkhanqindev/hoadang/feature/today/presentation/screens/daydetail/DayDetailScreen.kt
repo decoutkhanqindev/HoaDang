@@ -17,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
@@ -50,11 +51,11 @@ fun DayDetailScreen(
                 suspendRunCatching {
                     when (effect) {
                         DayDetailEffect.NavigateBack -> backStack.navigateBack()
-                        is DayDetailEffect.NavigateToPrayer -> backStack.add(
+                        is DayDetailEffect.NavigateToPrayer -> backStack.navigateTo(
                             AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "detail"),
                         )
                         is DayDetailEffect.NavigateToEventForm ->
-                            backStack.add(AppDestination.EventFormDestination(dateIso = effect.dateIso))
+                            backStack.navigateTo(AppDestination.EventFormDestination(dateIso = effect.dateIso))
                         DayDetailEffect.ShareImage -> {
                             val png = shareLayer.toPngBytes()
                                 .onFailure { e -> log(tag).w(e) { "Capture share image failed" } }

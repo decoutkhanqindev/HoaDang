@@ -13,6 +13,7 @@ import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutra.state.SutraEffect
 import com.decoutkhanqindev.hoadang.feature.sutra.resources.Res
 import com.decoutkhanqindev.hoadang.feature.sutra.resources.sutra_missing
@@ -40,7 +41,7 @@ fun SutraScreen(
             block = { effect ->
                 when (effect) {
                     is SutraEffect.NavigateToReader ->
-                        backStack.add(AppDestination.ReaderDestination(contentType = "sutra", contentId = effect.sutraId))
+                        backStack.navigateTo(AppDestination.ReaderDestination(contentType = "sutra", contentId = effect.sutraId))
                     is SutraEffect.ShareSutra -> {
                         val translator = effect.translator.takeIf { it.isNotBlank() }?.let { getString(Res.string.sutra_share_translator, it) }
                         shareManager.shareText(listOfNotNull(effect.title, effect.intro.ifBlank { null }, translator).joinToString("\n\n"))

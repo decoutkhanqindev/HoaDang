@@ -118,7 +118,7 @@ data class HolidaysState(
 | `Open.NavigateToHolidays`, `Open.NavigateToDateConverter`, `Open.NavigateToMemorials` | | Effect cùng tên |
 | `Retry` | Theo dõi lại lưới và việc của ngày | `isLoading`, `hasError` |
 
-- Effect chỉ có cụm `CalendarEffect.Open`. Screen: `NavigateToMemorials` → `onSelectTab(MainTabValue.MEMORIALS)`; các Effect khác → `backStack.add(...)` theo shared-architecture mục 2.1.
+- Effect chỉ có cụm `CalendarEffect.Open`. Screen: `NavigateToMemorials` → `onSelectTab(MainTabValue.MEMORIALS)`; các Effect khác → `navigateTo(...)` theo shared-architecture mục 2.1.
 - Vuốt ngang: Content xử lý cử chỉ (lưới đi theo tay), nhả quá 30% chiều ngang thì gửi `ShowPreviousMonth` / `ShowNextMonth`; chưa tới thì trả về.
 - Đổi tháng huỷ việc theo dõi lưới cũ (`flatMapLatest` theo `displayYear / displayMonth`), không để lưới tháng trước ghi đè lưới mới.
 
@@ -160,7 +160,7 @@ data class HolidaysState(
 ## Điều hướng
 
 - Destination: `CalendarDestination` (tab `CALENDAR`), `DateConverterDestination(direction: String = "solar")`, `HolidaysDestination` (shared-architecture mục 2.1, 2.2).
-- Mở tới bằng `backStack.add`: `DayDetailDestination(dateIso)`, `MemorialDestination(deceasedId)`, `EventFormDestination(eventId / dateIso)`, `DeceasedFormDestination(lunarDay, lunarMonth, lunarYear, isLeapMonth)`, `FestivalDestination(occasionId)`, `DateConverterDestination`, `HolidaysDestination`. Đổi sang 4.1 bằng `onSelectTab(MEMORIALS)`.
+- Mở tới bằng `navigateTo`: `DayDetailDestination(dateIso)`, `MemorialDestination(deceasedId)`, `EventFormDestination(eventId / dateIso)`, `DeceasedFormDestination(lunarDay, lunarMonth, lunarYear, isLeapMonth)`, `FestivalDestination(occasionId)`, `DateConverterDestination`, `HolidaysDestination`. Đổi sang 4.1 bằng `onSelectTab(MEMORIALS)`.
 - Widget lịch tháng (luồng 11) mở `MainDestination(initialTab = "CALENDAR")`.
 
 ## Riêng từng nền tảng

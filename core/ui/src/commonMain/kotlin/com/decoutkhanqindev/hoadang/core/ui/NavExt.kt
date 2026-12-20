@@ -18,10 +18,7 @@ fun NavBackStack<NavKey>.navigateTo(destination: NavKey, preserveState: Boolean 
                 add(destination)
             }
         } else {
-            val root = first()
-            clear()
-            add(root)
-            if (destination::class != root::class) add(destination)
+            add(destination)
         }
     } else {
         clear()

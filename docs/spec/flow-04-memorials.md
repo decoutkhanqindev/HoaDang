@@ -141,8 +141,8 @@
 | Phần tử | Việc làm | Phản hồi |
 |---|---|---|
 | "+" | Mở 4.3 | Sheet |
-| Thẻ giỗ | `backStack.add(MemorialDestination(deceasedId))` | Đẩy màn |
-| Thẻ sự kiện | `backStack.add(EventFormDestination(eventId))` (sửa) | Đẩy màn |
+| Thẻ giỗ | `navigateTo(MemorialDestination(deceasedId))` | Đẩy màn |
+| Thẻ sự kiện | `navigateTo(EventFormDestination(eventId))` (sửa) | Đẩy màn |
 | "Lịch tháng" | `onSelectTab(CALENDAR)` | Mờ chéo |
 | "Hoàn tác" trên toast | `RestoreDeceasedUseCase` / `RestorePersonalEventUseCase` | Mục hiện lại đúng chỗ |
 
@@ -996,7 +996,7 @@ Luật lưu: hai nút Lưu làm cùng việc. Lưu xong: thêm mới thì thay f
 
 | Phần tử | Việc làm | Phản hồi |
 |---|---|---|
-| Văn khấn | `backStack.add(PrayerDestination(prayerId, dateIso = nextDate, deceasedId, source = "memorial"))` (điền sẵn ngày, người đã khuất) | Đẩy màn |
+| Văn khấn | `navigateTo(PrayerDestination(prayerId, dateIso = nextDate, deceasedId, source = "memorial"))` (điền sẵn ngày, người đã khuất) | Đẩy màn |
 | Hàng sắm lễ | `ToggleOfferingItemUseCase` | Triện đỏ đóng xuống (200 ms), `haptic.toggle` |
 | Hàng nhắc | Mở 4.6 cho người này | Sheet |
 | Sửa | `DeceasedFormDestination(deceasedId)` | Đẩy màn |

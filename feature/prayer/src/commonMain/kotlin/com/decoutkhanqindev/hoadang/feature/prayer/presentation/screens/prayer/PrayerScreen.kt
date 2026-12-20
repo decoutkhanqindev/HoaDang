@@ -17,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerEffect
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerIntent
@@ -66,7 +67,7 @@ fun PrayerScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    PrayerEffect.Fill.NavigateToDevoteeInfo -> backStack.add(AppDestination.DevoteeInfoDestination)
+                    PrayerEffect.Fill.NavigateToDevoteeInfo -> backStack.navigateTo(AppDestination.DevoteeInfoDestination)
                     is PrayerEffect.More -> onMore(effect, shareManager, systemSettingsManager, appInfoManager.feedbackEmail.orEmpty(), viewModel::onIntent)
                     is PrayerEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                     is PrayerEffect.NavigateBack -> {

@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutrasearch.state.SutraSearchEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -26,8 +27,8 @@ fun SutraSearchScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is SutraSearchEffect.NavigateToSutra -> backStack.add(AppDestination.SutraDestination(effect.sutraId))
-                    is SutraSearchEffect.NavigateToCategory -> backStack.add(AppDestination.SutraListDestination(effect.categoryId))
+                    is SutraSearchEffect.NavigateToSutra -> backStack.navigateTo(AppDestination.SutraDestination(effect.sutraId))
+                    is SutraSearchEffect.NavigateToCategory -> backStack.navigateTo(AppDestination.SutraListDestination(effect.categoryId))
                     SutraSearchEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

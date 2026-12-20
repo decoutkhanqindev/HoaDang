@@ -13,6 +13,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.dateconverter.state.DateConverterEffect
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
@@ -31,7 +32,7 @@ fun DateConverterScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is DateConverterEffect.NavigateToDeceasedForm -> backStack.add(
+                    is DateConverterEffect.NavigateToDeceasedForm -> backStack.navigateTo(
                         AppDestination.DeceasedFormDestination(
                             lunarDay = effect.lunarDay,
                             lunarMonth = effect.lunarMonth,
@@ -39,7 +40,7 @@ fun DateConverterScreen(
                             isLeapMonth = effect.isLeapMonth,
                         ),
                     )
-                    is DateConverterEffect.NavigateToEventForm -> backStack.add(AppDestination.EventFormDestination(dateIso = effect.dateIso))
+                    is DateConverterEffect.NavigateToEventForm -> backStack.navigateTo(AppDestination.EventFormDestination(dateIso = effect.dateIso))
                     DateConverterEffect.NavigateBack -> backStack.navigateBack()
                     DateConverterEffect.RejectDate -> haptic(HapticToken.REJECT)
                 }

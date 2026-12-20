@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.holidays.state.HolidaysEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -26,7 +27,7 @@ fun HolidaysScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is HolidaysEffect.NavigateToFestival -> backStack.add(AppDestination.FestivalDestination(effect.occasionId))
+                    is HolidaysEffect.NavigateToFestival -> backStack.navigateTo(AppDestination.FestivalDestination(effect.occasionId))
                     HolidaysEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

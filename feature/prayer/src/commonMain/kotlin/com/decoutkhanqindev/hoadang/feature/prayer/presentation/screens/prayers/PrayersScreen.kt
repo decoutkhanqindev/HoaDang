@@ -12,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayers.state.PrayersEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -29,11 +30,11 @@ fun PrayersScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    PrayersEffect.NavigateToSearch -> backStack.add(AppDestination.PrayerSearchDestination)
+                    PrayersEffect.NavigateToSearch -> backStack.navigateTo(AppDestination.PrayerSearchDestination)
                     is PrayersEffect.NavigateToPrayer ->
-                        backStack.add(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
+                        backStack.navigateTo(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
                     is PrayersEffect.NavigateToCategory ->
-                        backStack.add(AppDestination.PrayerCategoryDestination(effect.categoryId))
+                        backStack.navigateTo(AppDestination.PrayerCategoryDestination(effect.categoryId))
                     PrayersEffect.NavigateToFestivals -> onSelectTab(MainTabValue.FESTIVALS)
                 }
             },

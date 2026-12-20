@@ -15,6 +15,7 @@ import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.state.NotificationSettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.state.NotificationSettingsIntent
 import kotlinx.coroutines.launch
@@ -51,8 +52,8 @@ fun NotificationSettingsScreen(
                         }
                     }
                     NotificationSettingsEffect.NavigateToFestivalReminders ->
-                        backStack.add(AppDestination.FestivalRemindersDestination)
-                    NotificationSettingsEffect.NavigateToMindfulnessBell -> backStack.add(AppDestination.MindfulnessBellDestination)
+                        backStack.navigateTo(AppDestination.FestivalRemindersDestination)
+                    NotificationSettingsEffect.NavigateToMindfulnessBell -> backStack.navigateTo(AppDestination.MindfulnessBellDestination)
                     NotificationSettingsEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

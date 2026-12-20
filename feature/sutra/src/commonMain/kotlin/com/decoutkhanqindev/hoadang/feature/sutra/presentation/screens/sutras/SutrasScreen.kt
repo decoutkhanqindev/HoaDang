@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutras.state.SutrasEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -26,11 +27,11 @@ fun SutrasScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    SutrasEffect.NavigateToSearch -> backStack.add(AppDestination.SutraSearchDestination)
-                    is SutrasEffect.NavigateToSutra -> backStack.add(AppDestination.SutraDestination(effect.sutraId))
-                    is SutrasEffect.NavigateToCategory -> backStack.add(AppDestination.SutraListDestination(effect.categoryId))
+                    SutrasEffect.NavigateToSearch -> backStack.navigateTo(AppDestination.SutraSearchDestination)
+                    is SutrasEffect.NavigateToSutra -> backStack.navigateTo(AppDestination.SutraDestination(effect.sutraId))
+                    is SutrasEffect.NavigateToCategory -> backStack.navigateTo(AppDestination.SutraListDestination(effect.categoryId))
                     is SutrasEffect.NavigateToReader ->
-                        backStack.add(AppDestination.ReaderDestination(contentType = "sutra", contentId = effect.sutraId))
+                        backStack.navigateTo(AppDestination.ReaderDestination(contentType = "sutra", contentId = effect.sutraId))
                     SutrasEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

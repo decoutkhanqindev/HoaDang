@@ -16,6 +16,7 @@ import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.state.FestivalEffect
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festival.state.FestivalIntent
 import com.decoutkhanqindev.hoadang.feature.occasion.resources.Res
@@ -44,7 +45,7 @@ fun FestivalScreen(
             block = { effect ->
                 when (effect) {
                     is FestivalEffect.Page -> when (effect) {
-                        is FestivalEffect.Page.NavigateToPrayer -> backStack.add(
+                        is FestivalEffect.Page.NavigateToPrayer -> backStack.navigateTo(
                             AppDestination.PrayerDestination(prayerId = effect.prayerId, dateIso = effect.dateIso, source = "festival"),
                         )
                         is FestivalEffect.Page.ShareFestival -> shareManager.shareText(

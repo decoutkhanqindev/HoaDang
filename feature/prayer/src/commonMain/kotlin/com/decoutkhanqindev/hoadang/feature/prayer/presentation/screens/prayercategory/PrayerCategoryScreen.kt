@@ -12,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayercategory.state.PrayerCategoryEffect
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -33,7 +34,7 @@ fun PrayerCategoryScreen(
             block = { effect ->
                 when (effect) {
                     is PrayerCategoryEffect.NavigateToPrayer ->
-                        backStack.add(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
+                        backStack.navigateTo(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
                     is PrayerCategoryEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                     PrayerCategoryEffect.NavigateBack -> backStack.navigateBack()
                 }

@@ -88,7 +88,8 @@ Phụ thuộc `core:designsystem`, `core:navigation`, `core:common`.
 | `BaseViewModel<S, I, E>(initialState: S) : ViewModel(), Tag` | `state: StateFlow<S>`; `effect: SharedFlow<E>` (`MutableSharedFlow(extraBufferCapacity = 1)`); `abstract fun onIntent(intent: I)`; `protected fun updateState(block: S.() -> S)`; `protected suspend fun sendEffect(effect: E)` | Port nguyên |
 | `LaunchedWithLifecycleEffect(...)` | Chạy khối suspend theo vòng đời của màn (collect effect) | Port nguyên |
 | `LocalTag`, `AppTagProvider(tag, content)` | `staticCompositionLocalOf { "App" }` | Port nguyên |
-| `NavBackStack<NavKey>.navigateTo(destination, preserveState = true)` | Có destination cùng loại trong stack: bỏ các màn phía trên nó (thay nếu khác tham số); không có: giữ root, bỏ phần còn lại, thêm destination (trừ khi trùng loại root). `preserveState = false`: xoá hết, chỉ còn destination | Port, Timber → Kermit |
+| `NavBackStack<NavKey>.navigateTo(destination, preserveState = true)` | Có destination cùng loại trong stack: bỏ các màn phía trên nó (thay nếu khác tham số); không có: chồng lên trên, giữ mọi màn bên dưới. Trùng y hệt màn trên cùng thì không làm gì, nên chạm nhanh hai lần không đẩy hai màn. `preserveState = false`: xoá hết, chỉ còn destination | Port, Timber → Kermit; khác Aodamn ở nhánh "không có" (Aodamn chỉ giữ root), sửa 20/12/2026 để mở màn cũng đi qua hàm này |
+| `NavBackStack<NavKey>.replaceLast(destination)` | Thay màn trên cùng bằng destination (form lưu xong → chi tiết, chuẩn bị thiền → thiền → xong) | Mới |
 | `NavBackStack<NavKey>.navigateBack()` | Bỏ màn trên cùng khi còn hơn 1 màn | Port, Timber → Kermit |
 
 - Text cho người dùng từ ViewModel là `StringResource` (rule MVI). Effect có chữ: `ShowMessage(message: StringResource, args: List<String> = emptyList(), action: StringResource? = null)`, khai trong `XxxEffect` của từng màn (không phải kiểu dùng chung).
@@ -113,7 +114,7 @@ Không phụ thuộc module nào của app.
 | U4 | `Unit` | `recoverCatching` | Flow ném lỗi | Phát giá trị dự phòng; huỷ thì ném lại |
 | U5 | `Unit` | `VnFormat` | Mọi dòng bảng mục 1.4, thêm 1/1/2027 (`Thứ Sáu`), ngày 10 âm (`mùng 10`), tháng 1 nhuận (`tháng Giêng nhuận`), `lunarDateText` ngày 10 âm (`10 tháng …`, không "mùng") | Đúng chuỗi |
 | U6 | `Unit` | `foldVietnamese` | `Chú Đại Bi` → `chu dai bi`; `  Văn   khấn ` → `van khan`; chữ NFD của `Ngọ` → `ngo`; `ĐƯỜNG` → `duong` | Đúng |
-| U7 | `Unit` | `navigateTo` | `[A]` + B → `[A, B]`; `[A, B, C]` + B → `[A, B]`; `[A, B(1)]` + B(2) → `[A, B(2)]`; `[A, B]` + C với `preserveState = false` → `[C]`; `[A]` + A → `[A]` | Đúng stack |
+| U7 | `Unit` | `navigateTo` | `[A]` + B → `[A, B]`; `[A, B, C]` + B → `[A, B]`; `[A, B, C]` + D → `[A, B, C, D]`; `[A, B]` + D hai lần → `[A, B, D]`; `[A, B(1)]` + B(2) → `[A, B(2)]`; `[A, B]` + C với `preserveState = false` → `[C]`; `[A]` + A → `[A]` | Đúng stack |
 | U8 | `Unit` | `navigateBack` | `[A]` → `[A]`; `[A, B]` → `[A]` | Không bao giờ rỗng |
 | U9 | `Unit` | `selectTab` (ở `shared`) | `[Today]` + CALENDAR → `[Today, Calendar]`; + MEMORIALS → `[Today, Memorials]`; + TODAY → `[Today]`; chọn lại tab đang mở → không đổi | Đúng stack |
 | U10 | `Unit` | `BaseViewModel` | `updateState` đổi state; `sendEffect` khi không có ai collect thì mất (bộ đệm 1) | Đúng hành vi Aodamn |

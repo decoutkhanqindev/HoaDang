@@ -15,6 +15,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.navigation.NavResult
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.calendar.relationLabelText
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.memorials.DeletedItemUiModel
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.memorials.state.MemorialsEffect
@@ -49,9 +50,9 @@ fun MemorialsScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    MemorialsEffect.NavigateToDeceasedForm -> backStack.add(AppDestination.DeceasedFormDestination())
-                    is MemorialsEffect.NavigateToEventForm -> backStack.add(AppDestination.EventFormDestination(eventId = effect.eventId))
-                    is MemorialsEffect.NavigateToMemorial -> backStack.add(AppDestination.MemorialDestination(effect.deceasedId))
+                    MemorialsEffect.NavigateToDeceasedForm -> backStack.navigateTo(AppDestination.DeceasedFormDestination())
+                    is MemorialsEffect.NavigateToEventForm -> backStack.navigateTo(AppDestination.EventFormDestination(eventId = effect.eventId))
+                    is MemorialsEffect.NavigateToMemorial -> backStack.navigateTo(AppDestination.MemorialDestination(effect.deceasedId))
                     MemorialsEffect.NavigateToCalendar -> onSelectTab(MainTabValue.CALENDAR)
                     is MemorialsEffect.ShowMessage -> launch {
                         var isUndone = false

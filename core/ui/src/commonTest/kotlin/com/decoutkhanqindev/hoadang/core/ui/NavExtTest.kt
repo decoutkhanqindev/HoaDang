@@ -18,7 +18,7 @@ class NavExtTest {
     }
 
     @Test
-    fun `navigateTo adds destination when stack is empty except root`() {
+    fun `navigateTo adds destination above the root`() {
         val backStack = createBackStack(DestinationA)
         backStack.navigateTo(DestinationB)
         assertEquals(listOf(DestinationA, DestinationB), backStack.toList())
@@ -32,10 +32,18 @@ class NavExtTest {
     }
 
     @Test
-    fun `navigateTo new destination keeps only root below it`() {
+    fun `navigateTo new destination goes on top and keeps every screen below it`() {
         val backStack = createBackStack(DestinationA, DestinationB, DestinationC)
         backStack.navigateTo(DestinationBWithParam(1))
-        assertEquals(listOf(DestinationA, DestinationBWithParam(1)), backStack.toList())
+        assertEquals(listOf(DestinationA, DestinationB, DestinationC, DestinationBWithParam(1)), backStack.toList())
+    }
+
+    @Test
+    fun `navigateTo same destination twice adds it once`() {
+        val backStack = createBackStack(DestinationA, DestinationB)
+        backStack.navigateTo(DestinationBWithParam(1))
+        backStack.navigateTo(DestinationBWithParam(1))
+        assertEquals(listOf(DestinationA, DestinationB, DestinationBWithParam(1)), backStack.toList())
     }
 
     @Test

@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditationsetup.state.MeditationSetupEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -26,8 +27,8 @@ fun MeditationSetupScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    MeditationSetupEffect.NavigateToPrepare -> backStack.add(AppDestination.MeditationPrepareDestination)
-                    MeditationSetupEffect.NavigateToMeditation -> backStack.add(AppDestination.MeditationDestination)
+                    MeditationSetupEffect.NavigateToPrepare -> backStack.navigateTo(AppDestination.MeditationPrepareDestination)
+                    MeditationSetupEffect.NavigateToMeditation -> backStack.navigateTo(AppDestination.MeditationDestination)
                     MeditationSetupEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

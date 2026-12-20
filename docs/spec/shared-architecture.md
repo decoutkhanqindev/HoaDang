@@ -69,7 +69,7 @@ Mọi destination là `@Serializable` trong `sealed interface AppDestination : N
 
 ### 2.2 Back stack tab (`MainNavDisplay`, ở `shared`)
 
-Theo `MainNavDisplay` của Aodamn: `Scaffold` có `AppBottomBar` ở `bottomBar`, `NavDisplay` của back stack tab ở nội dung, không ViewModel; mỗi tab là Screen đủ bộ; tab mở màn chi tiết bằng `backStack.add(dest)` vào back stack gốc (nên màn chi tiết che thanh tab, như Aodamn đẩy `IapDestination`).
+Theo `MainNavDisplay` của Aodamn: `Scaffold` có `AppBottomBar` ở `bottomBar`, `NavDisplay` của back stack tab ở nội dung, không ViewModel; mỗi tab là Screen đủ bộ; tab mở màn chi tiết bằng `navigateTo(dest)` vào back stack gốc (nên màn chi tiết che thanh tab, như Aodamn đẩy `IapDestination`).
 
 | `MainTabValue` | Destination | Mục trên thanh tab | Màn |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Theo `MainNavDisplay` của Aodamn: `Scaffold` có `AppBottomBar` ở `bottomBar
 | `PRAYERS` | `PrayersDestination` | Lễ Việt | 5.4 |
 | `PRACTICE` | `PracticeDestination` | Tu tập | 7.1 |
 
-- Đổi tab bằng `selectTab(tab)` port nguyên từ Aodamn: tab đang mở thì không làm gì; tab khác thì `navigateTo(TODAY)` rồi `add(tab.destination)`. Back stack tab luôn là `[Today]` hoặc `[Today, tab]`, nên Back ở tab khác về Hôm nay; Back ở Hôm nay thoát app (Android).
+- Đổi tab bằng `selectTab(tab)` port nguyên từ Aodamn: tab đang mở thì không làm gì; tab khác thì `navigateTo(TODAY)` rồi `navigateTo(tab.destination)`. Back stack tab luôn là `[Today]` hoặc `[Today, tab]`, nên Back ở tab khác về Hôm nay; Back ở Hôm nay thoát app (Android).
 - Nút chuyển trên cùng của Lịch (Lịch tháng / Ngày giỗ & sự kiện) và Lễ Việt (Dịp lễ / Văn khấn) gọi `selectTab` với giá trị tương ứng; thanh tab tô cùng một mục cho hai giá trị. Chạm mục "Lịch" trên thanh tab mở `CALENDAR`, "Lễ Việt" mở `FESTIVALS`.
 - Như Aodamn, rời một tab thì màn của tab đó mất state (vd tháng đang xem về tháng hiện tại khi quay lại).
 - Chọn lại tab đang mở: màn gốc cuộn lên đầu (Effect của màn), không tạo màn mới.

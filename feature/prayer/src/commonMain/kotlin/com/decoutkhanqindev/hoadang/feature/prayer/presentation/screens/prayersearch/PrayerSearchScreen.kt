@@ -11,6 +11,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayersearch.state.PrayerSearchEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -27,9 +28,9 @@ fun PrayerSearchScreen(
             block = { effect ->
                 when (effect) {
                     is PrayerSearchEffect.NavigateToPrayer ->
-                        backStack.add(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
+                        backStack.navigateTo(AppDestination.PrayerDestination(prayerId = effect.prayerId, source = effect.source))
                     is PrayerSearchEffect.NavigateToCategory ->
-                        backStack.add(AppDestination.PrayerCategoryDestination(effect.categoryId))
+                        backStack.navigateTo(AppDestination.PrayerCategoryDestination(effect.categoryId))
                     PrayerSearchEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

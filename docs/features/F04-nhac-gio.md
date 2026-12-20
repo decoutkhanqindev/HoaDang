@@ -209,8 +209,8 @@ data class PortraitCropState(
 | `Form.NavigateBack` | `hasChanges`: mở xác nhận; không: | `showDiscardConfirm` / Effect `Form.NavigateBack` |
 | `Form.ConfirmDiscard` / `Form.DismissDiscard` | Bỏ: xoá `pendingTmpPath`, `restoreFromTrash` nếu đã gỡ ảnh đã lưu | Effect `Form.NavigateBack` / đóng xác nhận |
 
-- Screen: `Photo.RequestPhotoPicker` → `PortraitManager.pickImage()` (`koinInject`, việc một lần theo rule MVI) → gửi `PhotoPickerResult`. `NavigateToPortraitCrop` → `backStack.add(PortraitCropDestination(path, deceasedId))`. `ResultEffect<PortraitCropped>` → `PortraitCropResult`.
-- Thêm mới lưu xong: `backStack.removeLast(); backStack.add(MemorialDestination(id))` (bỏ form khỏi back stack). Sửa lưu xong: `navigateBack`.
+- Screen: `Photo.RequestPhotoPicker` → `PortraitManager.pickImage()` (`koinInject`, việc một lần theo rule MVI) → gửi `PhotoPickerResult`. `NavigateToPortraitCrop` → `navigateTo(PortraitCropDestination(path, deceasedId))`. `ResultEffect<PortraitCropped>` → `PortraitCropResult`.
+- Thêm mới lưu xong: `replaceLast(MemorialDestination(id))` (bỏ form khỏi back stack). Sửa lưu xong: `navigateBack`.
 
 ### `MemorialIntent`
 

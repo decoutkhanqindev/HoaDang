@@ -22,6 +22,8 @@ import com.decoutkhanqindev.hoadang.core.platform.portrait.PortraitManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
+import com.decoutkhanqindev.hoadang.core.ui.replaceLast
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.model.deceasedform.DeceasedFormArgs
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormEffect
 import com.decoutkhanqindev.hoadang.feature.calendar.presentation.screens.deceasedform.state.DeceasedFormIntent
@@ -80,7 +82,7 @@ fun DeceasedFormScreen(
                         viewModel.onIntent(DeceasedFormIntent.Photo.PhotoPickerResult(portraitManager.pickImage()))
                     }
                     is DeceasedFormEffect.Photo.NavigateToPortraitCrop ->
-                        backStack.add(AppDestination.PortraitCropDestination(effect.sourcePath, deceasedId))
+                        backStack.navigateTo(AppDestination.PortraitCropDestination(effect.sourcePath, deceasedId))
                     DeceasedFormEffect.Photo.ShowMessage -> launch {
                         var isUndone = false
                         try {
@@ -101,8 +103,7 @@ fun DeceasedFormScreen(
                                 getString(Res.string.deceased_form_saved)
                             },
                         )
-                        backStack.navigateBack()
-                        backStack.add(AppDestination.MemorialDestination(effect.deceasedId))
+                        backStack.replaceLast(AppDestination.MemorialDestination(effect.deceasedId))
                     }
                     is DeceasedFormEffect.Form.NavigateBack -> {
                         effect.message?.let { onMessage(getString(messageText(it))) }

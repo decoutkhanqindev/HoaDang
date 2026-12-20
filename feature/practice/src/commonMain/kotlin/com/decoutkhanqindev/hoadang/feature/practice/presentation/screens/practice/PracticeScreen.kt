@@ -10,6 +10,7 @@ import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.practice.state.PracticeEffect
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -24,7 +25,7 @@ fun PracticeScreen(
     LaunchedWithLifecycleEffect {
         viewModel.effect.collectCatching(
             block = { effect ->
-                backStack.add(
+                backStack.navigateTo(
                     when (effect) {
                         PracticeEffect.NavigateToInstrument -> AppDestination.InstrumentDestination
                         PracticeEffect.NavigateToMala -> AppDestination.MalaDestination

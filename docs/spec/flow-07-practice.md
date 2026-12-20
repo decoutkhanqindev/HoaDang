@@ -107,8 +107,8 @@
 
 | Tương tác | Việc làm |
 |---|---|
-| Hàng chuỗi hạt dở | `backStack.add(MalaDestination)` (mở thẳng 7.9) |
-| Hàng bài đọc dở | `backStack.add(ReaderDestination("sutra", id))` (6.7) |
+| Hàng chuỗi hạt dở | `navigateTo(MalaDestination)` (mở thẳng 7.9) |
+| Hàng bài đọc dở | `navigateTo(ReaderDestination("sutra", id))` (6.7) |
 | Gõ mõ / Chuỗi hạt / Tủ kinh / Thiền / Chuông chánh niệm | `InstrumentDestination` / `MalaDestination` / `SutrasDestination` / `MeditationSetupDestination` / `MindfulnessBellDestination` |
 
 <!-- auto:actions 7.1 -->

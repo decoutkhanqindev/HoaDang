@@ -12,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.sutra.presentation.screens.sutralist.state.SutraListEffect
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -32,7 +33,7 @@ fun SutraListScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    is SutraListEffect.NavigateToSutra -> backStack.add(AppDestination.SutraDestination(effect.sutraId))
+                    is SutraListEffect.NavigateToSutra -> backStack.navigateTo(AppDestination.SutraDestination(effect.sutraId))
                     is SutraListEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                     SutraListEffect.NavigateBack -> backStack.navigateBack()
                 }

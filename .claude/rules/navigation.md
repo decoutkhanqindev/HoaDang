@@ -16,9 +16,10 @@ paths:
 - Màn mới = thêm destination vào `AppDestination` + `screen<XxxDestination> { dest -> XxxScreen(…) }` trong
   `AppNavDisplay` (hàm bọc `entry`, tự cấp `LocalTag` = `K::class.simpleName`).
 - `NavDisplay` phải đủ 2 decorator: saveable state holder + ViewModel store (`lifecycle-viewmodel-navigation3`).
-- Chỉ Screen đụng `backStack`; ViewModel phát Effect. Thay cả stack: `navigateTo(dest, preserveState = false)`;
-  `navigateTo(dest)` xoá mọi màn giữa root và dest nên mở màn chồng lên dùng `backStack.add`; quay lại luôn
-  `navigateBack()`. Không `backStack.remove…` (back stack rỗng làm `NavDisplay` crash).
+- Chỉ Screen đụng `backStack`; ViewModel phát Effect. Mở màn: `navigateTo(dest)` (chồng lên trên; đã có màn cùng loại
+  thì lùi về màn đó). Thay màn trên cùng: `replaceLast(dest)`. Thay cả stack: `navigateTo(dest, preserveState = false)`.
+  Quay lại luôn `navigateBack()`. Không `backStack.add` (chạm nhanh hai lần đẩy hai màn giống nhau, Back như bị nuốt),
+  không `backStack.remove…` (back stack rỗng làm `NavDisplay` crash).
 - Tab chính theo `MainNavDisplay` của Aodamn: `Scaffold` chứa thanh tab và `NavDisplay` của các tab, không ViewModel;
   mỗi tab là Screen đủ bộ. Lần đầu mở app theo `OnboardingNavDisplay` (back stack riêng).
 - Mở app từ thông báo / widget: nền tảng đổi Intent / URL / payload thành `LaunchTarget` rồi truyền vào

@@ -129,7 +129,7 @@ data class DayDetailState(
 ## Điều hướng
 
 - Destination: `TodayDestination` (tab), `DayDetailDestination(dateIso: String)`.
-- Mở tới: `PrayerDestination(prayerId, dateIso)`, `FestivalDestination`, `MemorialDestination`, `EventFormDestination(dateIso)`, `InstrumentDestination`, `SutrasDestination`, `MeditationSetupDestination`, `SettingsDestination` bằng `backStack.add` (shared-architecture mục 2).
+- Mở tới: `PrayerDestination(prayerId, dateIso)`, `FestivalDestination`, `MemorialDestination`, `EventFormDestination(dateIso)`, `InstrumentDestination`, `SutrasDestination`, `MeditationSetupDestination`, `SettingsDestination` bằng `navigateTo` (shared-architecture mục 2).
 - `LaunchTarget` từ widget ngày → tab `TODAY` (shared-architecture mục 2.3).
 
 ## Riêng từng nền tảng

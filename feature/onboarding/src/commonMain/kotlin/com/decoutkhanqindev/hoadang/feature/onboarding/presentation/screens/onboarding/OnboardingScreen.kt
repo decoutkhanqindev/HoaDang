@@ -40,7 +40,7 @@ fun OnboardingScreen(
                         val currentTop = stepBackStack.lastOrNull()
                         val expectedTop = OnboardingStepValue.entries.getOrNull(effect.step.ordinal - 1)?.destination
                         if (currentTop == expectedTop) {
-                            stepBackStack.add(effect.step.destination)
+                            stepBackStack.navigateTo(effect.step.destination)
                         }
                     }
                     OnboardingEffect.NavigateToToday -> backStack.navigateTo(AppDestination.MainDestination(), preserveState = false)

@@ -228,7 +228,7 @@
 | Ô ngoài tháng | Chuyển sang tháng đó và chọn ngày đó (quyết định 7) | Lưới trượt như vuốt |
 | ‹ / › / vuốt ngang lưới | Tháng trước / sau | Lưới đi theo tay, nhả quá 30% sang tháng (`motion.enter`) |
 | Tên tháng ("Chọn tháng năm") | Mở 3.3 | Sheet |
-| Thẻ tóm tắt | `backStack.add(DayDetailDestination(selected))` | |
+| Thẻ tóm tắt | `navigateTo(DayDetailDestination(selected))` | |
 | Thẻ giỗ / sự kiện | 4.7 / 4.8 | |
 | "Hôm nay" | Về tháng này, chọn hôm nay; đang ở hôm nay thì không đổi | Lưới trượt nếu khác tháng |
 | Icon Ngày lễ / Đổi ngày | 3.7 / 3.4 | Đẩy màn |
@@ -802,8 +802,8 @@ Cùng `CalendarScreen`, ngày chọn có việc (`ObserveDayItemsUseCase`). Khá
 | Phần tử | Việc làm | Phản hồi |
 |---|---|---|
 | Nút chuyển hướng | Đổi hướng, giữ cùng một ngày: bánh xe mới đặt ở ngày kết quả hiện tại | Kính chọn trượt; kết quả mờ chéo (`motion.quick`), `haptic.toggle` |
-| "Tạo ngày giỗ vào ngày này" | `backStack.add(DeceasedFormDestination(lunarDay, lunarMonth, lunarYear, isLeapMonth))` với ngày âm của kết quả | Đẩy màn |
-| "Tạo sự kiện" | `backStack.add(EventFormDestination(dateIso = ngày dương))` | Đẩy màn |
+| "Tạo ngày giỗ vào ngày này" | `navigateTo(DeceasedFormDestination(lunarDay, lunarMonth, lunarYear, isLeapMonth))` với ngày âm của kết quả | Đẩy màn |
+| "Tạo sự kiện" | `navigateTo(EventFormDestination(dateIso = ngày dương))` | Đẩy màn |
 | ‹ / back | Về màn trước | |
 
 <!-- auto:actions 3.4 -->
@@ -1182,7 +1182,7 @@ Cuối danh sách: `AppFoldRow` "Đã qua trong năm 2026" + "11 ngày lễ, m�
 
 | Tương tác | Việc làm |
 |---|---|
-| Dòng dịp lễ truyền thống (`occasionId != null`) | `backStack.add(FestivalDestination(occasionId))` |
+| Dòng dịp lễ truyền thống (`occasionId != null`) | `navigateTo(FestivalDestination(occasionId))` |
 | Dòng ngày nghỉ không phải dịp truyền thống (vd 30/4) | Không bấm được (không có trang) |
 | "Đã qua trong năm" | Mở / thu (`motion.base`) |
 

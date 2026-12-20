@@ -13,6 +13,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings.state.SettingsIntent
 import kotlinx.coroutines.launch
@@ -35,14 +36,14 @@ fun SettingsScreen(
                     is SettingsEffect.ShowMessage -> launch {
                         toastState.show(getString(effect.message))
                     }
-                    SettingsEffect.NavigateToDisplaySettings -> backStack.add(AppDestination.DisplaySettingsDestination)
+                    SettingsEffect.NavigateToDisplaySettings -> backStack.navigateTo(AppDestination.DisplaySettingsDestination)
                     SettingsEffect.NavigateToNotificationSettings ->
-                        backStack.add(AppDestination.NotificationSettingsDestination)
-                    SettingsEffect.NavigateToWidgetSettings -> backStack.add(AppDestination.WidgetSettingsDestination)
-                    SettingsEffect.NavigateToDevoteeInfo -> backStack.add(AppDestination.DevoteeInfoDestination)
-                    SettingsEffect.NavigateToBackup -> backStack.add(AppDestination.BackupDestination)
-                    SettingsEffect.NavigateToContentInfo -> backStack.add(AppDestination.ContentInfoDestination)
-                    SettingsEffect.NavigateToAbout -> backStack.add(AppDestination.AboutDestination)
+                        backStack.navigateTo(AppDestination.NotificationSettingsDestination)
+                    SettingsEffect.NavigateToWidgetSettings -> backStack.navigateTo(AppDestination.WidgetSettingsDestination)
+                    SettingsEffect.NavigateToDevoteeInfo -> backStack.navigateTo(AppDestination.DevoteeInfoDestination)
+                    SettingsEffect.NavigateToBackup -> backStack.navigateTo(AppDestination.BackupDestination)
+                    SettingsEffect.NavigateToContentInfo -> backStack.navigateTo(AppDestination.ContentInfoDestination)
+                    SettingsEffect.NavigateToAbout -> backStack.navigateTo(AppDestination.AboutDestination)
                     SettingsEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

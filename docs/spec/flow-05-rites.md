@@ -147,11 +147,11 @@
 
 | Phần tử | Việc làm |
 |---|---|
-| Thẻ nổi bật | `backStack.add(FestivalDestination(occasionId))` |
-| "Văn khấn" | `backStack.add(PrayerDestination(prayerIds.first(), dateIso = ngày lễ, source = "festival"))` |
+| Thẻ nổi bật | `navigateTo(FestivalDestination(occasionId))` |
+| "Văn khấn" | `navigateTo(PrayerDestination(prayerIds.first(), dateIso = ngày lễ, source = "festival"))` |
 | "Sắm lễ" | `FestivalDestination(occasionId)` |
 | Dòng ở "Cả năm" | `FestivalDestination(occasionId)` |
-| Kính lúp | `backStack.add(PrayerSearchDestination)` |
+| Kính lúp | `navigateTo(PrayerSearchDestination)` |
 | "Văn khấn" (nút chuyển) | `onSelectTab(PRAYERS)` |
 
 <!-- auto:actions 5.1 -->
@@ -1022,7 +1022,7 @@ Màn đẩy; tiêu đề là tên nhóm; dòng "8 bài · chạm tim để thêm
 |---|---|---|
 | Tim | `ToggleFavoriteUseCase(prayer, id)` | Tim nảy, toast như 5.7 |
 | "Đổi ngày" | Mở `AppDatePickerSheet` (chọn dương hoặc âm như 2.4); "Xem ngày này" điền lại lời khấn | Chỗ điền mờ chéo 150 ms |
-| "Thêm" (5.9) | `backStack.add(DevoteeInfoDestination)` (10.5); quay lại thì điền ngay | |
+| "Thêm" (5.9) | `navigateTo(DevoteeInfoDestination)` (10.5); quay lại thì điền ngay | |
 | Fold "Dùng khi nào", "Sắm lễ" | Mở / thu | `motion.base` |
 | Aa | 6.2 | Sheet |
 | Ba chấm | Sheet "Thêm": "Chia sẻ lời khấn" (chữ đã điền), "Báo sai chữ" (6.6) | Sheet |

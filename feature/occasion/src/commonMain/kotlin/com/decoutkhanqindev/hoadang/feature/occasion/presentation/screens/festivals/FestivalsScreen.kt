@@ -12,6 +12,7 @@ import com.decoutkhanqindev.hoadang.core.navigation.AppDestination
 import com.decoutkhanqindev.hoadang.core.navigation.MainTabValue
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsEffect
 import com.decoutkhanqindev.hoadang.feature.occasion.presentation.screens.festivals.state.FestivalsIntent
 import org.koin.compose.viewmodel.koinViewModel
@@ -31,9 +32,9 @@ fun FestivalsScreen(
             block = { effect ->
                 when (effect) {
                     is FestivalsEffect.NavigateToFestival ->
-                        backStack.add(AppDestination.FestivalDestination(effect.occasionId))
+                        backStack.navigateTo(AppDestination.FestivalDestination(effect.occasionId))
                     is FestivalsEffect.NavigateToPrayer ->
-                        backStack.add(
+                        backStack.navigateTo(
                             AppDestination.PrayerDestination(
                                 prayerId = effect.prayerId,
                                 dateIso = effect.dateIso,
@@ -41,7 +42,7 @@ fun FestivalsScreen(
                             ),
                         )
                     is FestivalsEffect.NavigateToPrayerSearch ->
-                        backStack.add(AppDestination.PrayerSearchDestination)
+                        backStack.navigateTo(AppDestination.PrayerSearchDestination)
                     is FestivalsEffect.NavigateToPrayers ->
                         onSelectTab(MainTabValue.PRAYERS)
                 }

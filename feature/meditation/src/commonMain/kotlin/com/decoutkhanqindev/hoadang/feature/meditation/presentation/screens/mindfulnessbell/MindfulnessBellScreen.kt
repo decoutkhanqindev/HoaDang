@@ -15,6 +15,7 @@ import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.core.ui.navigateBack
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.state.MindfulnessBellEffect
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.state.MindfulnessBellIntent
 import kotlinx.coroutines.launch
@@ -48,7 +49,7 @@ fun MindfulnessBellScreen(
                             viewModel.onIntent(MindfulnessBellIntent.OpenNotificationSettings)
                         }
                     }
-                    MindfulnessBellEffect.NavigateToExactAlarm -> backStack.add(AppDestination.ExactAlarmDestination)
+                    MindfulnessBellEffect.NavigateToExactAlarm -> backStack.navigateTo(AppDestination.ExactAlarmDestination)
                     MindfulnessBellEffect.NavigateBack -> backStack.navigateBack()
                 }
             },

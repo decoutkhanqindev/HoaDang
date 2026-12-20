@@ -24,6 +24,7 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.settings.SystemSettingsManager
 import com.decoutkhanqindev.hoadang.core.platform.share.ShareManager
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
+import com.decoutkhanqindev.hoadang.core.ui.navigateTo
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.ShareKindValue
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayEffect
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.today.state.TodayIntent
@@ -97,8 +98,8 @@ fun TodayScreen(
                             is TodayEffect.ShowMessage -> launch { toastState.show(getString(effect.message)) }
                             is TodayEffect.Reminder -> onReminder(effect)
                             is TodayEffect.Day.NavigateToDayDetail ->
-                                backStack.add(AppDestination.DayDetailDestination(effect.dateIso))
-                            is TodayEffect.Upcoming -> backStack.add(effect.destination())
+                                backStack.navigateTo(AppDestination.DayDetailDestination(effect.dateIso))
+                            is TodayEffect.Upcoming -> backStack.navigateTo(effect.destination())
                         }
                     }.onFailure { e -> log(tag).e(e) { "Today effect failed: $effect" } }
                 },
