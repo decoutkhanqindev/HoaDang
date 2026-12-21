@@ -4,7 +4,7 @@ set -euo pipefail
 SEQ="${1:?Thiếu số thứ tự gói, vd: bash tools/handoff/pack.sh 002 M3}"
 MILESTONE="${2:?Thiếu mốc lúc gửi, vd: M3}"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
-DESIGN_DIR="${DESIGN_DIR:-$HOME/reskin/figma-reskin/x-spiritual}"
+DESIGN_DIR="${DESIGN_DIR:-$HOME/reskin/figma-reskin/x-spiritual-v2}"
 PIPELINE_DIR="${PIPELINE_DIR:-$HOME/reskin/.claude/skills/app-reskin/scripts}"
 PIPELINE_FILES="build_handoff.py flow_map.py contrast_audit.py"
 RESKIN_ENV="${RESKIN_ENV:-$HOME/reskin/env.sh}"
@@ -24,9 +24,9 @@ fi
 rsync -a --exclude 'build/' --exclude '.gradle/' --exclude '.kotlin/' --exclude '.idea/' \
   --exclude 'local.properties' --exclude '*.iml' --exclude '.DS_Store' "$REPO/" "$WORK/HoaDang/"
 if [ -d "$DESIGN_DIR" ]; then
-  rsync -a --exclude '__pycache__/' --exclude '.DS_Store' "$DESIGN_DIR/" "$WORK/design-source/x-spiritual/"
+  rsync -a --exclude '__pycache__/' --exclude '.DS_Store' "$DESIGN_DIR/" "$WORK/design-source/x-spiritual-v2/"
 else
-  echo "Không thấy nguồn bản vẽ ở $DESIGN_DIR, gói không có design-source/x-spiritual" >&2
+  echo "Không thấy nguồn bản vẽ ở $DESIGN_DIR, gói không có design-source/x-spiritual-v2" >&2
 fi
 for f in $PIPELINE_FILES; do
   if [ -f "$PIPELINE_DIR/$f" ]; then
@@ -36,7 +36,7 @@ for f in $PIPELINE_FILES; do
   fi
 done
 if [ -f "$WORK/design-source/pipeline/build_handoff.py" ]; then
-  perl -pi -e 's|\(mẫu: figma-reskin/[^/)]+/app\.json\)|(mẫu: figma-reskin/x-spiritual/app.json)|' "$WORK/design-source/pipeline/build_handoff.py"
+  perl -pi -e 's|\(mẫu: figma-reskin/[^/)]+/app\.json\)|(mẫu: figma-reskin/x-spiritual-v2/app.json)|' "$WORK/design-source/pipeline/build_handoff.py"
 fi
 if [ -f "$RESKIN_ENV" ]; then
   HOME_DIR="$HOME" perl -pe 's/\Q$ENV{HOME_DIR}\E\//\$HOME\//g' "$RESKIN_ENV" > "$WORK/design-source/env.sh"

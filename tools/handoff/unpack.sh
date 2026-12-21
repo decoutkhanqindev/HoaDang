@@ -3,7 +3,7 @@ set -euo pipefail
 
 ZIP="${1:?Thiếu đường dẫn tệp zip, vd: bash unpack.sh ~/Downloads/hoadang-handoff-001-20261128-1700-M2.zip}"
 REPO_DIR="${REPO_DIR:-$HOME/Documents/HoaDang}"
-DESIGN_DIR="${DESIGN_DIR:-$HOME/reskin/figma-reskin/x-spiritual}"
+DESIGN_DIR="${DESIGN_DIR:-$HOME/reskin/figma-reskin/x-spiritual-v2}"
 PIPELINE_DIR="${PIPELINE_DIR:-$HOME/reskin/.claude/skills/app-reskin/scripts}"
 RESKIN_ENV="${RESKIN_ENV:-$HOME/reskin/env.sh}"
 CONTEXT_DIR="${CONTEXT_DIR:-$HOME/Documents/hoadang-context}"
@@ -45,7 +45,7 @@ place_if_absent() {
 }
 
 replace "$ROOT/HoaDang" "$REPO_DIR"
-replace "$ROOT/design-source/x-spiritual" "$DESIGN_DIR"
+replace "$ROOT/design-source/x-spiritual-v2" "$DESIGN_DIR"
 replace "$ROOT/context" "$CONTEXT_DIR"
 for f in "$ROOT/design-source/pipeline/"*; do
   [ -f "$f" ] && place_if_absent "$f" "$PIPELINE_DIR/$(basename "$f")"

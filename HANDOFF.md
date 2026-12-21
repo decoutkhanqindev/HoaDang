@@ -9,7 +9,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | Trong zip | Đặt ở máy nhận | Nội dung |
 |---|---|---|
 | `HoaDang/` | `~/Documents/HoaDang` | Repo: code, `docs/` (PRD, tech-design, spec, bản vẽ, user flow), `plans/`, `tools/`, `.claude/rules/`, `CLAUDE.md`, `CHANGELOG.md`, `.git` |
-| `design-source/x-spiritual/` | `~/reskin/figma-reskin/x-spiritual` | Nguồn bản vẽ: sinh ảnh màn, `flow.json`, phần "(tự trích)" của spec, canvas. Có cả `_preview/` (ảnh render từng module) và `_backup/` (bản vẽ cũ) |
+| `design-source/x-spiritual-v2/` | `~/reskin/figma-reskin/x-spiritual-v2` | Nguồn bản vẽ v2 (từ 19/12/2026; bản 14 ở `x-spiritual` không đi theo gói): sinh ảnh màn, `flow.json`, phần "(tự trích)" của spec, canvas. Có cả `_preview/` (ảnh render từng module) và `_backup/` (bản vẽ cũ) |
 | `design-source/pipeline/` | `~/reskin/.claude/skills/app-reskin/scripts/` | 3 script của pipeline bản vẽ: `build_handoff.py`, `flow_map.py`, `contrast_audit.py`. Chỉ đặt khi máy nhận chưa có tệp cùng tên |
 | `design-source/env.sh` | `~/reskin/env.sh` | Biến môi trường của pipeline (`CHROME`, `SSL_CERT_FILE`), đường dẫn ghi theo `$HOME`. Chỉ đặt khi máy nhận chưa có |
 | `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, brief Kiro và cấu hình agent `hands`, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas/` là canvas dựng sẵn từ bản vẽ mới nhất (bản ghi ở `CANVAS_LINK.txt`) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
@@ -83,11 +83,11 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 
 ## 6. Bản vẽ và canvas
 
-- Code bản vẽ ở `design-source/x-spiritual` (`lib.py`, `screens_*.py`, `app.json`) là nguồn duy nhất. Canvas trên claude.ai, ảnh `docs/design/screens/`, `docs/design/flow.json` và phần "(tự trích)" của spec đều sinh từ code này; canvas chỉ là bản xem.
-- Link canvas đang dùng ghi ở `CANVAS_LINK.txt`: bản 9 của tài khoản văn phòng, riêng tư. Tài khoản khác chỉ mở được khi Khang chia sẻ link; muốn sửa thì phải được cấp quyền sửa.
+- Code bản vẽ ở `design-source/x-spiritual-v2` (`lib.py`, `screens_*.py`, `app.json`) là nguồn duy nhất. Canvas trên claude.ai, ảnh `docs/design/screens/`, `docs/design/flow.json` và phần "(tự trích)" của spec đều sinh từ code này; canvas chỉ là bản xem.
+- Link canvas ghi ở `CANVAS_LINK.txt` là canvas bản 14 (09/12/2026), trước revamp v2, không còn khớp app. Bản v2 chưa có canvas: Khang chọn xem ảnh PNG (19/12/2026); ảnh màn ở `docs/design/screens/`, ảnh so sánh ở `x-spiritual-v2/_review/`. Tài khoản khác chỉ mở được khi Khang chia sẻ link; muốn sửa thì phải được cấp quyền sửa.
 - Tài khoản mới cần canvas để xem hoặc chỉnh thì dựng canvas riêng:
   1. `Artifact` quickstart `intent: "design"`, tạo từ type Design.
-  2. Publish với `root` = thư mục canvas, `file_path` = `project/canvas.json`, `files` = mọi `*.dc.html`. Thư mục canvas lấy bản dựng sẵn `~/Documents/hoadang-context/canvas/`, hoặc dựng lại bằng `python3 ~/reskin/figma-reskin/x-spiritual/gen.py <thư mục>`.
+  2. Publish với `root` = thư mục canvas, `file_path` = `project/canvas.json`, `files` = mọi `*.dc.html`. Thư mục canvas lấy bản dựng sẵn `~/Documents/hoadang-context/canvas/`, hoặc dựng lại bằng `python3 ~/reskin/figma-reskin/x-spiritual-v2/gen.py <thư mục>`.
   3. Thêm link mới vào `CANVAS_LINK.txt` (ghi tài khoản, ngày, bản), giữ dòng link cũ.
 - Sửa bản vẽ: sửa code rồi chạy lại chuỗi `preview.py` → `build_handoff.py` → chép `flow.json` và ảnh màn vào `docs/design/` → `flow_map.py` → `spec_build.py` → `gen.py` → publish lại canvas. Lệnh đủ ở `docs/spec/README.md` mục "Công cụ".
 - Không sửa tay trên canvas rồi để đó: chỉnh trên canvas (tay hoặc Claude Design) không tự về code, và zip không mang artifact theo. Lỡ sửa trên canvas thì chép thay đổi vào code trước khi zip, ghi vào `build-log.md`.
