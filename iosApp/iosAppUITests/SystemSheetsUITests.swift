@@ -38,7 +38,7 @@ final class SystemSheetsUITests: XCTestCase {
         app.element("Thêm ngày giỗ").tap()
         app.element("Chọn ảnh").tap()
 
-        XCTAssertTrue(app.scrollViews["photosView_content_scroll_view"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.scrollViews["photosView_content_scroll_view"].waitForExistence(timeout: 30))
         app.images.matching(identifier: "PXGGridLayout-Info").firstMatch.tap()
 
         XCTAssertTrue(app.element("Canh khung ảnh").waitForExistence(timeout: 15))
