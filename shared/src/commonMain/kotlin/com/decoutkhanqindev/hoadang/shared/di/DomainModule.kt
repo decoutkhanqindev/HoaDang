@@ -96,7 +96,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.widget.SaveWidgetSetting
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-val domainModule = module {
+internal val domainModule = module {
     factoryOf(::ExportBackupUseCase)
     factoryOf(::ImportBackupUseCase)
     factoryOf(::ReadBackupSummaryUseCase)

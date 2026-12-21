@@ -7,7 +7,7 @@ import com.decoutkhanqindev.hoadang.core.platform.screen.SystemBarsManager
 import org.koin.dsl.module
 import kotlin.time.Clock
 
-val commonModule = module {
+internal val commonModule = module {
     single<Clock> { Clock.System }
     single<Analytics> {
         val dataStoreManager = get<DataStoreManager>()
