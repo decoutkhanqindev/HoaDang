@@ -15,6 +15,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 - Chạm nhanh hai lần vào một mục chỉ mở một màn; trước đây mở hai màn giống nhau nên phải Back hai lần. Chi tiết: `plans/build-log.md` dòng "Mở màn bằng `navigateTo`".
 - Gõ mõ, Chuỗi hạt và màn báo thức chính xác có dải kính ở thanh trên khi cuộn như các màn khác.
+- Build được bản release: `androidApp` khai thiếu `lifecycle-runtime-compose`. Lệnh kiểm trong `CLAUDE.md` nay compile cả bản release. Chi tiết: `plans/build-log.md` dòng "Build bản release".
 
 ### Revamp giao diện v2 "sen giấy" (R0–R6, gộp từ nhánh `revamp-v2`)
 

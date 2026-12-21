@@ -187,7 +187,7 @@ Theo tech-design mục 2–3 và rule `dependencies.md`:
   - `hoadang.android.application`: cho `androidApp`.
 - `shared` xuất framework iOS (`baseName = "Shared"`, static); chỉ `shared` xuất framework (rule `dependencies.md`).
 - Room 3 cần KSP cho `kspAndroid`, `kspIosArm64`, `kspIosSimulatorArm64` ở `core:database`.
-- Lệnh kiểm theo `CLAUDE.md`: `:androidApp:compileDebugKotlin`, `:shared:compileKotlinIosSimulatorArm64`, `bash tools/check-rules.sh`.
+- Lệnh kiểm theo `CLAUDE.md`: `:androidApp:compileDebugKotlin`, `:androidApp:compileReleaseKotlin`, `:shared:compileKotlinIosSimulatorArm64`, `bash tools/check-rules.sh`.
 
 ## 7. Rủi ro và spike
 

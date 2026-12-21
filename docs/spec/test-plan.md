@@ -144,7 +144,7 @@ Sau khi chạy:
 
 1. Claude gộp `FINDINGS`, soát chéo (bỏ ca báo sai, ghi lý do), quyết chỗ cần sửa.
 2. Giao Kiro sửa bằng brief cụ thể (skill `kiro-hands`), review diff theo checklist của skill.
-3. Chạy lại: `./gradlew :androidApp:compileDebugKotlin`, `./gradlew :shared:compileKotlinIosSimulatorArm64` (cần Mac có Xcode; đang tạm hoãn, mục 4), `bash tools/check-rules.sh` ra 0 vi phạm, test của module đã sửa (`:<module>:allTests`; phần iOS trên Mac), preview của màn đã đụng.
+3. Chạy lại: `./gradlew :androidApp:compileDebugKotlin :androidApp:compileReleaseKotlin`, `./gradlew :shared:compileKotlinIosSimulatorArm64` (cần Mac có Xcode; đang tạm hoãn, mục 4), `bash tools/check-rules.sh` ra 0 vi phạm, test của module đã sửa (`:<module>:allTests`; phần iOS trên Mac), preview của màn đã đụng.
 4. Báo cáo bàn giao ghi đã chạy review nào, vì sao, kết quả từng bước (CLAUDE.md: "báo cáo ghi đã chạy bước nào và vì sao"); commit theo quy ước commit của `CLAUDE.md` dự án.
 
 ## 10. Android và iOS: rà parity toàn app

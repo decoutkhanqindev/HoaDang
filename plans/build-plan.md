@@ -302,7 +302,7 @@ Số là số bước trong bảng "Kế hoạch dựng" của spec đó. Spec d
 ### Mỗi luồng và mỗi mốc
 
 - Hết một luồng: lượt máy ảo gom ca `Máy ảo · drive` của luồng (test-plan mục 7), thêm `Máy ảo · class` nếu có (migration, sao lưu); `test-report.md` ghi ca đã chạy, ca chờ máy thật, ca iOS chưa chạy (test-plan mục 8).
-- Hết một mốc: `:androidApp:assembleDebug`, test Android của mọi module đã đụng, `check-rules.sh` 0 vi phạm; báo Khang đạt gì, còn gì (máy thật, iOS, nội dung), quyết định đã tự chốt.
+- Hết một mốc: `:androidApp:assembleDebug`, `:androidApp:compileReleaseKotlin`, test Android của mọi module đã đụng, `check-rules.sh` 0 vi phạm; báo Khang đạt gì, còn gì (máy thật, iOS, nội dung), quyết định đã tự chốt.
 
 | Mốc | Ca chính |
 |---|---|

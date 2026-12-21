@@ -23,7 +23,8 @@ báo lại.
 
 ## Commands
 
-- Verify nhanh Android: `./gradlew :androidApp:compileDebugKotlin`
+- Verify nhanh Android: `./gradlew :androidApp:compileDebugKotlin :androidApp:compileReleaseKotlin` (bản release không có
+  thư viện do công cụ debug kéo theo, thiếu khai dependency chỉ lộ ở đó)
 - Verify nhanh iOS: `./gradlew :shared:compileKotlinIosSimulatorArm64`
 - Test một module: `./gradlew :<module>:allTests`; chạy riêng một class khi đang sửa
 - Kiểm rule: `bash tools/check-rules.sh` (phải ra 0 vi phạm)
