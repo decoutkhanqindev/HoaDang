@@ -89,7 +89,7 @@ nạp phần liên quan tới file đang sửa.
 - PRD là nguồn yêu cầu, tech-design là nguồn kiến trúc. Hai chỗ mâu thuẫn nhau, hoặc mâu thuẫn với rule → hỏi user.
 - UI làm theo design khi đã có design; số đo lấy từ design, không tự chế state / hiệu ứng ngoài design.
 - Nhận yêu cầu sửa design (màu, font, component, bố cục, hiệu ứng): sửa đồng bộ trong cùng lượt mọi nơi liên quan,
-  không để lệch nhau (Khang chốt 30/11/2026): code app; nguồn bản vẽ `~/reskin/figma-reskin/x-spiritual`; chạy lại
+  không để lệch nhau (Khang chốt 30/11/2026): code app; nguồn bản vẽ `~/reskin/figma-reskin/x-spiritual-v2` (bản 14 ở `x-spiritual` chỉ để so); chạy lại
   pipeline để sinh ảnh màn, `flow.json`, user flow, phần "(tự trích)" của spec (`docs/spec/README.md` mục "Công cụ");
   spec / motion-spec viết tay; dựng và publish lại canvas, cập nhật `CANVAS_LINK.txt` (`HANDOFF.md` mục 6).
 - Kết quả trung gian (plan, mock, danh sách màn) để trong `plans/`.

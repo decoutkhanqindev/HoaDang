@@ -12,13 +12,13 @@ Cách đọc:
 
 ## Bản vẽ
 
-- Canvas Design (94 màn, mỗi luồng một hàng, đánh số như bảng dưới; style guide có bộ icon riêng và icon app; hàng "Giao diện tối (mẫu)" 8 màn): [x-spiritual · Lịch bloc xanh đỏ](https://claude.ai/artifact/HGA1j49kXZuyk3MiKETakj). Link riêng tư, người khác mở được khi Khang chia sẻ từ menu Share.
+- Canvas Design bản 14 (trước revamp v2, không còn khớp app): [x-spiritual · Lịch bloc xanh đỏ](https://claude.ai/artifact/HGA1j49kXZuyk3MiKETakj). Bản v2 chưa có canvas (Khang chọn xem ảnh PNG, 19/12/2026): xem ảnh màn và sơ đồ luồng bên dưới.
 - Sơ đồ từng luồng có ảnh màn: [`user-flow/flow-01.png`](user-flow/flow-01.png) tới [`flow-12.png`](user-flow/flow-12.png); các luồng và lối đi giữa chúng: [`user-flow/flow-overview.png`](user-flow/flow-overview.png).
 - Ảnh từng màn: [`screens/`](screens/), tên `<luồng>.<màn>_<Tên>.png` (vd `07.07_Mala.png`).
 - Điều hướng cho máy đọc: [`flow.json`](flow.json) (`screens[].actions`: nút → màn đích, kể cả cạnh tự chuyển, cử chỉ).
 - Chuyển động, tương tác, rung, chuyển động vật lý: [`motion-spec.md`](motion-spec.md).
 - Icon riêng và tài nguyên hình cho Android + iOS (danh sách, nơi dùng, tệp xuất sẵn, script kiểm đủ cặp): [`assets.md`](assets.md).
-- Nguồn thiết kế (sửa ở đây rồi sinh lại ảnh và canvas): `~/reskin/figma-reskin/x-spiritual/` (`lib.py`, `screens_*.py`, `app.json`).
+- Nguồn thiết kế (sửa ở đây rồi sinh lại ảnh): `~/reskin/figma-reskin/x-spiritual-v2/` (`lib.py`, `screens_*.py`, `app.json`), bản v2 từ 19/12/2026; bản 14 ở `x-spiritual/` chỉ để so.
 
 ## 0. Sitemap
 

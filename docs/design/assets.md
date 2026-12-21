@@ -9,7 +9,7 @@ Ngày 28/11/2026 (bản 14). Bản v2 "sen giấy dó" (19/12/2026) thay icon ap
 - Ảnh raster (nếu có) trong app cũng nằm ở `composeResources`, chia thư mục theo mật độ `drawable-mdpi` … `drawable-xxxhdpi`; Compose Multiplatform chọn ảnh theo mật độ màn hình của máy trên cả hai nền tảng (mdpi 1x, hdpi 1,5x, xhdpi 2x, xxhdpi 3x, xxxhdpi 4x) ([Kotlin](https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html)). Bản 1 không có ảnh raster nào trong app; mọi icon, hoa sen, đèn hoa sen đều là vector.
 - Phần chỉ một nền tảng đọc được (icon app, màn chờ, icon thông báo, widget) xuất riêng vào `android/` và `ios/`, và vẫn đi theo cặp trong manifest.
 - Kiểm đủ cặp: `python3 docs/design/assets/check_assets.py`. Kết quả lần xuất ngày 28/11/2026: 30 tài nguyên, 23 tệp dùng chung, 34 tệp Android, 11 tệp iOS, không thiếu, không sai kích thước.
-- Xuất lại: `python3 export_assets.py <thư mục assets>` trong `~/reskin/figma-reskin/x-spiritual/` (nguồn icon ở `icons_hd.py`, icon app ở `lib.app_icon_layers`).
+- Xuất lại: `python3 export_assets.py <thư mục assets>` trong `~/reskin/figma-reskin/x-spiritual-v2/` (nguồn icon ở `icons_hd.py`, icon app ở `lib.app_icon_layers`).
 
 Vì sao không xuất ảnh PNG mdpi…xxxhdpi và @1x/@2x/@3x cho từng icon: Android khuyên dùng vector cho icon vì một tệp vector dùng được cho mọi mật độ ([Android, Support different pixel densities](https://developer.android.com/training/multiscreen/screendensities)); Apple khuyên dùng PDF hoặc SVG cho "flat icons, interface icons" ([Apple HIG, Images](https://developer.apple.com/design/human-interface-guidelines/images)). Ảnh raster chỉ xuất ở chỗ nền tảng bắt buộc: icon store, icon app iOS, ảnh xem trước widget trên Android 11.
 
