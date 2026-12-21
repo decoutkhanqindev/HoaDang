@@ -18,6 +18,10 @@
 
 9 tệp chưa commit của gói đã commit 21/12/2026 (Khang bảo): sửa build release (thêm dependency `lifecycle-runtime-compose` cho `androidApp`) và ghi chuyển máy 014, cùng mục này. Chưa push. `git status` chỉ còn hai tệp riêng máy văn phòng.
 
+## iOS bản v2 trên simulator (21/12/2026, máy văn phòng)
+
+Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy, chuyển động mõ, chuông, khánh, chuỗi hạt, nhang, đổi nền trang đọc đạt; widget 11.3 (trừ màn hình khoá) đạt sau khi sửa cắt chữ ở widget "Ngày nhỏ"; XCUITest 5/5 (ca chọn ảnh nâng thời gian chờ). Chi tiết: `build-log.md` dòng "iOS v2 trên simulator". Cùng ngày gọn header `Shared.h` theo 5 mục interop của phiên "Tìm hiểu iOS trên KMP" (dòng "Interop iOS: gọn header"); gỡ comment học tập trong `shared/build.gradle.kts` (Khang đồng ý). Đã commit, chưa push. Chờ Khang: chuông lắc khoảng 7–9 giây theo motion-spec hay dừng sau khoảng 2 giây theo `revamp-v2/motion.md` mục 4.
+
 ## Điểm dừng mới nhất (20/12/2026, máy nhà, gói 014)
 
 Gói 014 (máy nhà → máy văn phòng) thay gói 013 (cùng ngày, đóng trước khi sửa lỗi build release). Revamp UI v2 (R0–R6, rà soát cuối, so từng màn với bản vẽ ở 100% và 200%) đã xong, gộp vào `main`. `HEAD` = `origin/main` = `382bbf5`. Chưa commit, đi theo gói: phần sửa build release (`androidApp/build.gradle.kts` và lệnh kiểm trong tài liệu, `build-log.md` dòng "Build bản release") và ghi chuyển máy 014; commit khi Khang bảo. Không còn việc nào làm dở. Mục "Gói handoff 012" bên dưới là lịch sử, "chưa push" ở đó không còn đúng.
