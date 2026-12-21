@@ -51,7 +51,7 @@ Không làm trong đợt này (không có màn ở bản 1, motion-spec 13.3): n
 
 ## 4. Kiểm
 
-- Mức Đầy đủ trên AVD: gõ mõ 5 lần mỗi giây và lần hạt liên tục không giật; chuông lắc dừng hẳn sau khoảng 2 giây (vòng khung hình dừng, motion-spec 12).
+- Mức Đầy đủ trên AVD: gõ mõ 5 lần mỗi giây và lần hạt liên tục không giật; chuông, khánh lắc tắt dần theo `pendulum.bell` (ζ = 0,05, motion-spec mục 13) và dừng hẳn khi biên độ dưới 0,3°: chuông 6° khoảng 9,5 giây, khánh 3° khoảng 7 giây; sau đó vòng khung hình dừng (motion-spec 12). Khang chốt giữ theo motion-spec ngày 21/12/2026.
 - Bật "Xoá hiệu ứng động" (Android) / Reduce Motion (iOS): N1–N7 theo cột "Mức Giảm".
 - Rung `haptic.threshold` chỉ thử được trên máy thật (ghi "chưa kiểm trên máy" nếu chỉ có AVD).
 - Mỗi hoạt ảnh mới chạy skill `jetpack-compose-performance`: giá trị đổi theo khung hình đọc trong `graphicsLayer` / `drawBehind`, không đọc trong composition.

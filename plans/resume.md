@@ -20,7 +20,7 @@
 
 ## iOS bản v2 trên simulator (21/12/2026, máy văn phòng)
 
-Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy, chuyển động mõ, chuông, khánh, chuỗi hạt, nhang, đổi nền trang đọc đạt; widget 11.3 (trừ màn hình khoá) đạt sau khi sửa cắt chữ ở widget "Ngày nhỏ"; XCUITest 5/5 (ca chọn ảnh nâng thời gian chờ). Chi tiết: `build-log.md` dòng "iOS v2 trên simulator". Cùng ngày gọn header `Shared.h` theo 5 mục interop của phiên "Tìm hiểu iOS trên KMP" (dòng "Interop iOS: gọn header"); gỡ comment học tập trong `shared/build.gradle.kts` (Khang đồng ý). Đã commit, chưa push. Chờ Khang: chuông lắc khoảng 7–9 giây theo motion-spec hay dừng sau khoảng 2 giây theo `revamp-v2/motion.md` mục 4.
+Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy, chuyển động mõ, chuông, khánh, chuỗi hạt, nhang, đổi nền trang đọc đạt; widget 11.3 (trừ màn hình khoá) đạt sau khi sửa cắt chữ ở widget "Ngày nhỏ"; XCUITest 5/5 (ca chọn ảnh nâng thời gian chờ). Chi tiết: `build-log.md` dòng "iOS v2 trên simulator". Cùng ngày gọn header `Shared.h` theo 5 mục interop của phiên "Tìm hiểu iOS trên KMP" (dòng "Interop iOS: gọn header"); gỡ comment học tập trong `shared/build.gradle.kts` (Khang đồng ý). Đã commit, chưa push. Chuông, khánh lắc tắt dần theo motion-spec (khoảng 9,5 và 7 giây): Khang chốt giữ, đã sửa câu "dừng sau khoảng 2 giây" ở `revamp-v2/motion.md` mục 4.
 
 ## Điểm dừng mới nhất (20/12/2026, máy nhà, gói 014)
 
