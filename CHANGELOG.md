@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 20/12/2026
 
+### Chuyển máy 014 (máy nhà → máy văn phòng, thay gói 013)
+
+- Như gói 013, thêm phần sửa lỗi build release (chưa commit, đi theo gói). Cách nhận: `plans/resume.md` mục "Điểm dừng mới nhất"; `HANDOFF.md` mục 8 dòng 014.
+
 ### Chuyển máy 013 (máy nhà → máy văn phòng)
 
 - Gói 013 mang revamp UI v2 đã xong về máy văn phòng. Từ gói 012 (`1922644`) có 15 commit, đã push hết (`f76e059`). Việc cần máy Mac và cách nhận: `plans/resume.md` mục "Điểm dừng mới nhất"; cách đóng gói: `HANDOFF.md` mục 8 dòng 013; ghi chú phiên: `context/notes/may-nha-2026-12-19-20.md`.

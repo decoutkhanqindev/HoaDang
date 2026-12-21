@@ -1,15 +1,33 @@
 # Điểm dừng (resume)
 
-## Điểm dừng mới nhất (20/12/2026, máy nhà, gói 013)
+## Nhận gói 014 ở máy văn phòng (21/12/2026)
 
-Gói 013 (máy nhà → máy văn phòng) thay gói 012. Revamp UI v2 (R0–R6, rà soát cuối, so từng màn với bản vẽ ở 100% và 200%) đã xong, gộp vào `main`. Gói đóng ở `f76e059`, mọi code đã push. Ba tệp ghi chuyển máy 013 (`plans/resume.md`, `HANDOFF.md`, `CHANGELOG.md`) commit và push sau khi đóng gói (`docs: record handoff 013`), nên trong gói chúng còn là thay đổi chưa commit. Không còn việc nào làm dở. Mục "Gói handoff 012" bên dưới là lịch sử, "chưa push" ở đó không còn đúng.
+Đã nhận xong, repo ở máy văn phòng là repo của gói (`HEAD` = `origin/main` = `382bbf5`). Bước 1 – 4 của mục dưới đã làm; việc kế tiếp là mục "Việc kế tiếp" bên dưới, trừ hai phần đã xong ở đây (test iOS, biên dịch widget Swift).
+
+- `unpack.sh`: MANIFEST khớp. Bản cũ giữ ở `~/Documents/HoaDang.bak-20261221-093544` (lịch sử cũ mang email công ty, nhánh `a-cleanup`, `revamp-v2` tới `9858070`, hai worktree; không push, không merge), `~/reskin/figma-reskin/x-spiritual.bak-20261221-093544` (chỉ khác bản trong gói ở hai thư mục do `build_handoff.py` sinh ra), `~/Documents/hoadang-context.bak-20261221-093544`. Giữ 3 script pipeline và `env.sh` của máy văn phòng; bản trong gói là bản chạy được trên Windows (`tempfile`, `$HOME`), cùng logic. `x-spiritual-v2` ở máy văn phòng không bị đụng.
+- `git config user.email` của repo đặt theo email tác giả commit cuối (bước 2); `user.name` vẫn là `khang-dev`, máy nhà ký "Minh Khang".
+- `git fetch`: `origin/main` vẫn là `382bbf5`, máy nhà không push gì sau lúc đóng gói, nên giữ 9 tệp chưa commit của gói (bước 3).
+- Tệp riêng máy văn phòng chép lại từ bản cũ, không commit: `gradle.properties` (`org.gradle.tooling.parallel=true`), `gradle/gradle-daemon-jvm.properties`. `local.properties` do `unpack.sh` tạo, giống bản cũ.
+
+| Lệnh (máy văn phòng, macOS, Xcode) | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :androidApp:compileReleaseKotlin :shared:compileKotlinIosSimulatorArm64 allTests --continue` | Đạt (10 phút). Test host 1003, test iOS 942, 0 fail, 0 bỏ qua. Lần đầu chạy test iOS từ khi revamp v2 |
+| `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
+| `xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug -destination "platform=iOS Simulator,name=iPhone 18 Pro Max" build` | Đạt. Widget Swift `HoaDangWidget.appex` biên dịch được (lần đầu từ R4) và nằm trong app. 1 cảnh báo link: một tệp ICU trong `Shared.framework` dựng cho iOS simulator 18.5, app nhắm 17.0 |
+| Chạy app v2 trên simulator, XCUITest | Chưa chạy |
+
+9 tệp chưa commit của gói đã commit 21/12/2026 (Khang bảo): sửa build release (thêm dependency `lifecycle-runtime-compose` cho `androidApp`) và ghi chuyển máy 014, cùng mục này. Chưa push. `git status` chỉ còn hai tệp riêng máy văn phòng.
+
+## Điểm dừng mới nhất (20/12/2026, máy nhà, gói 014)
+
+Gói 014 (máy nhà → máy văn phòng) thay gói 013 (cùng ngày, đóng trước khi sửa lỗi build release). Revamp UI v2 (R0–R6, rà soát cuối, so từng màn với bản vẽ ở 100% và 200%) đã xong, gộp vào `main`. `HEAD` = `origin/main` = `382bbf5`. Chưa commit, đi theo gói: phần sửa build release (`androidApp/build.gradle.kts` và lệnh kiểm trong tài liệu, `build-log.md` dòng "Build bản release") và ghi chuyển máy 014; commit khi Khang bảo. Không còn việc nào làm dở. Mục "Gói handoff 012" bên dưới là lịch sử, "chưa push" ở đó không còn đúng.
 
 Khi nhận ở máy văn phòng:
 
 1. Dùng repo trong gói, không merge với bản cũ: lịch sử git đã đổi tác giả và hash (`6e2c0d5`, `1922644`, `0bb71dc` thay `ab601a4`, `9858070`, `0f219b1`). `unpack.sh` đổi tên bản cũ thành `*.bak-<ngày giờ>`. Không push nhánh từ bản cũ.
 2. Trước khi commit, đặt email tác giả cho riêng repo này: `git config user.email "$(git log -1 --format=%ae)"`. Email mặc định của máy văn phòng là email công ty, đã phải viết lại lịch sử một lần vì chỗ này.
-3. Lấy các commit sau gói: `git restore CHANGELOG.md HANDOFF.md plans/resume.md`, rồi `git pull --ff-only`.
-4. Chạy lệnh ở mục "Kiểm lần cuối (máy nhà, 20/12/2026, trước khi đóng gói 013)".
+3. Không cần `git pull`: gói có đủ. Chỉ khi phần chưa commit đã được push từ máy nhà sau lúc đóng gói thì bỏ bản trong gói (`git restore .`) rồi `git pull --ff-only`.
+4. Chạy lệnh ở mục "Kiểm lần cuối (máy nhà, 20/12/2026, trước khi đóng gói 014)".
 
 Việc kế tiếp:
 
@@ -163,19 +181,19 @@ Làm trước, khi nhận gói 011 ở máy nhà:
 - ~~Commit hai việc 01/12/2026~~: đã commit ở máy nhà 01/12/2026.
 - Cài bản lọc trong `context/` (HANDOFF mục 5; Khang dặn hỏi trước): `user-global-CLAUDE.md` (máy nhà chỉ có phần "Tra cứu Internet"), 10 memory, skill `android-emulator`, `just-test` (chưa có), `kiro-hands` và agent Kiro `hands` (đã có, khác bản gói).
 
-## Kiểm lần cuối (máy nhà, 20/12/2026, trước khi đóng gói 013)
+## Kiểm lần cuối (máy nhà, 20/12/2026, trước khi đóng gói 014)
 
-Chạy trên `f76e059`, Windows, không có Xcode.
+Chạy trên `382bbf5` cộng phần sửa build release, Windows, không có Xcode.
 
 | Lệnh | Kết quả |
 |---|---|
-| `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 testAndroidHostTest --continue` | Đạt. 20 module có test: test host 1003, 0 fail |
+| `./gradlew :androidApp:assembleDebug :androidApp:assembleRelease :shared:compileKotlinIosSimulatorArm64 testAndroidHostTest --continue` | Đạt. 20 module có test: test host 1003, 0 fail |
 | `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
 | AVD `hoadang` (Android 37.0) | Các màn của luồng 1–11 ở 100% và 200%, chạm đúp mở màn, Back nhiều màn: đạt, không crash |
 | Review | `/code-review` medium, `/simplify`, skill perf, ANR theo từng mốc: `build-log.md` các dòng "Revamp v2 …", "Mở màn bằng `navigateTo`" |
 | Test iOS, XCUITest, widget Swift, app trên iPhone | Chưa chạy từ khi revamp v2: cần máy Mac |
 
-Khi nhận ở máy văn phòng: `git status` chỉ có ba tệp ghi chuyển máy 013, hết sau khi `git restore` và `git pull`. Chạy `./gradlew :androidApp:assembleDebug :shared:compileKotlinIosSimulatorArm64 allTests --continue`, rồi build app iOS bằng `xcodebuild` (kèm widget).
+Khi nhận ở máy văn phòng: `git status` chỉ có 9 tệp của phần sửa build release và ghi chuyển máy 014. Chạy `./gradlew :androidApp:assembleDebug :androidApp:compileReleaseKotlin :shared:compileKotlinIosSimulatorArm64 allTests --continue`, rồi build app iOS bằng `xcodebuild` (kèm widget).
 
 ## Kiểm lần cuối (máy văn phòng, 18/12/2026, trước khi đóng gói 011)
 
