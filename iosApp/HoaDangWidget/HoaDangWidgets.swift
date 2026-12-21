@@ -37,12 +37,20 @@ struct DaySmallView: View {
     var body: some View {
         GeometryReader { geometry in
             let height = geometry.size.height
+            let weekday = day.weekday.uppercased()
+            let monthYear = "\(day.month) · \(String(day.year))"
+            let stripSize = min(
+                height * 0.085 * scale,
+                (geometry.size.width - 32) / (Double(weekday.count) * 0.7 + Double(monthYear.count) * 0.57)
+            )
             VStack(spacing: 0) {
                 HStack {
-                    Text(day.weekday.uppercased()).number(height * 0.085, scale: scale, tracking: 0.08)
+                    Text(weekday).number(stripSize, scale: 1, tracking: 0.08)
                     Spacer()
-                    Text("\(day.month) · \(String(day.year))").number(height * 0.085, scale: scale, tracking: 0.06)
+                    Text(monthYear).number(stripSize, scale: 1, tracking: 0.06)
                 }
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .foregroundColor(palette.onPrimary)
                 .padding(.horizontal, 12)
                 .frame(height: height * 0.2)
