@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Kinh Kim Cang, Kinh Di Giáo
+
+- Tủ kinh có thêm Kinh Kim Cang (32 phần, năm chân ngôn, Tam hồi hướng) và Kinh Di Giáo, bản âm Hán Việt cùng nguồn Unlicense với các bài đã có. Kinh Dược Sư, Địa Tạng, Báo Hiếu chưa có bản tiếng Việt được phép dùng lại nên chưa đưa vào. Nguồn và cách làm: `docs/research/nguon-kinh-chu-2026-12.md` mục "Lượt 3".
+
 ### Dấu sen in chìm trên widget
 
 - 4 widget màn hình chính (Android, iPhone) và mặt widget xem trước trong app có dấu sen một màu in chìm ở góc dưới phải, sau nội dung, để widget không lẫn với widget của app khác: xanh men ngọc mờ 8% trên nền giấy, trắng mờ 10% trên nền tối và trong suốt. Bản vẽ, ảnh màn 1.6, 11.1–11.3 và spec flow-11 (quyết định 21) cập nhật theo.

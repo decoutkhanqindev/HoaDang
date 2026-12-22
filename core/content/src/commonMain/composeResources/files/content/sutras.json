@@ -120,6 +120,204 @@
     "reviewedBy": "Chưa duyệt"
   },
   {
+    "id": "kinh_kim_cang",
+    "code": "K06",
+    "title": "Kinh Kim Cang",
+    "categoryId": "kinh",
+    "minutes": 49,
+    "intro": "Kinh hệ Bát Nhã, dạy không chấp vào tướng. Bản âm Hán Việt chia 32 phần, cuối kinh có năm chân ngôn và Tam hồi hướng.",
+    "parts": [
+      {
+        "title": "Khai kinh kệ",
+        "text": "Vô thượng thậm thâm vi diệu pháp\nBá thiên vạn kiếp nan tao ngộ\nNgã kim kiến văn đắc thọ trì\nNguyện giải Như Lai chân thiệt nghĩa",
+        "role": "intro"
+      },
+      {
+        "title": "Pháp Hội Nhân Do",
+        "text": "Như thị ngã văn: Nhất thời Phật tại Xá vệ quốc, Kỳ thọ Cấp Cô Độc viên dữ đại Tỳ kheo chúng thiên nhị bách ngũ thập nhân câu.\nNhĩ thời Thế Tôn thực thời, trước y trì bát, nhập Xá vệ đại thành khất thực.\nƯ kỳ thành trung thứ đệ khất dĩ, hoàn chí bản xứ. Phạn thực ngật, thu y bát, tẩy túc dĩ, phu tòa nhi tọa."
+      },
+      {
+        "title": "Thiện Hiện Khải Thỉnh",
+        "text": "Thời trưởng lão Tu bồ đề tại đại chúng trung, tức tùng tòa khởi, thiên đản hữu kiên, hữu tất trước địa, hiệp chưởng cung kính nhi bạch Phật ngôn:\nHi hữu Thế Tôn! Như Lai thiện hộ niệm chư Bồ tát, thiện phó chúc chư Bồ tát.\nThế Tôn! Thiện nam tử, thiện nữ nhân, phát A nậu đa la tam miệu tam bồ đề tâm, vân hà ưng trụ, vân hà hàng phục kỳ tâm?\nPhật ngôn: Thiện tai, thiện tai! Tu bồ đề,\nnhư nhữ sở thuyết, Như Lai thiện hộ niệm chư Bồ tát, thiện phó chúc chư Bồ tát,\nnhữ kim đế thính, đương vị nhữ thuyết. Thiện nam tử, thiện nữ nhân phát A nậu đa la tam miệu tam bồ đề tâm, ưng như thị trụ, như thị hàng phục kỳ tâm.\nDuy nhiên, Thế Tôn! Nguyện nhạo dục văn."
+      },
+      {
+        "title": "Đại Thừa Chánh Tông",
+        "text": "Phật cáo Tu bồ đề: Chư Bồ tát ma ha tát ưng như thị hàng phục kỳ tâm.\nSở hữu nhất thiết chúng sanh chi loại, nhược noãn sanh, nhược thai sanh, nhược thấp sanh, nhược hóa sanh, nhược hữu sắc, nhược vô sắc, nhược hữu tưởng, nhược vô tưởng, nhược phi hữu tưởng phi vô tưởng, ngã giai linh nhập Vô dư Niết bàn nhi diệt độ chi.\nNhư thị diệt độ vô lượng, vô số, vô biên chúng sanh, thực vô chúng sanh đắc diệt độ giả.\nHà dĩ cố? Tu bồ đề, nhược Bồ tát hữu ngã tướng, nhân tướng, chúng sanh tướng, thọ giả tướng tức phi Bồ tát."
+      },
+      {
+        "title": "Diệu Hạnh Vô Trụ",
+        "text": "Phục thứ Tu bồ đề, Bồ tát ư pháp ưng vô sở trụ hành ư bố thí, sở vị bất trụ sắc bố thí, bất trụ thanh hương vị xúc pháp bố thí.\nTu bồ đề, Bồ tát ưng như thị bố thí, bất trụ ư tướng. Hà dĩ cố? Nhược Bồ tát bất trụ tướng bố thí, kỳ phước đức bất khả tư lương.\nTu bồ đề, ư ý vân hà? Đông phương hư không khả tư lương phủ? Phất dã Thế Tôn!\nTu bồ đề, Nam Tây Bắc phương tứ duy thượng hạ hư không, khả tư lương phủ? Phất dã Thế Tôn!\nTu bồ đề, Bồ tát vô trụ tướng bố thí, phước đức diệc phục như thị bất khả tư lương. Tu bồ đề, Bồ tát đản ưng như sở giáo trụ."
+      },
+      {
+        "title": "Như Lý Thật Kiến",
+        "text": "Tu bồ đề, ư ý vân hà? Khả dĩ thân tướng kiến Như Lai phủ?\nPhất dã Thế Tôn! Bất khả dĩ thân tướng đắc kiến Như Lai. Hà dĩ cố? Như Lai sở thuyết thân tướng tức phi thân tướng.\nPhật cáo Tu bồ đề: Phàm sở hữu tướng giai thị hư vọng. Nhược kiến chư tướng phi tướng tắc kiến Như Lai."
+      },
+      {
+        "title": "Chánh Tín Hi Hữu",
+        "text": "Tu bồ đề bạch Phật ngôn: Thế Tôn! Phả hữu chúng sanh, đắc văn như thị ngôn thuyết, chương cú, sanh thật tín phủ?\nPhật cáo Tu bồ đề: Mạc tác thị thuyết. Như Lai diệt hậu, hậu ngũ bách tuế, hữu trì giới tu phước giả, ư thử chương cú năng sanh tín tâm, dĩ thử vi thật,\nđương tri thị nhân bất ư nhất Phật, nhị Phật, tam tứ ngũ Phật nhi chủng thiện căn, dĩ ư vô lượng thiên vạn Phật sở, chủng chư thiện căn. Văn thị chương cú, nãi chí nhất niệm sanh tịnh tín giả,\nTu bồ đề, Như Lai tất tri, tất kiến thị chư chúng sanh đắc như thị vô lượng phước đức.\nHà dĩ cố? Thị chư chúng sanh vô phục ngã tướng, nhân tướng, chúng sanh tướng, thọ giả tướng, vô pháp tướng diệc vô phi pháp tướng.\nHà dĩ cố? Thị chư chúng sanh, nhược tâm thủ tướng tắc vi trước ngã, nhân, chúng sanh, thọ giả. Nhược thủ pháp tướng tức trước ngã, nhân, chúng sanh, thọ giả.\nHà dĩ cố? Nhược thủ phi pháp tướng tức trước ngã, nhân, chúng sanh, thọ giả. Thị cố bất ưng thủ pháp, bất ưng thủ phi pháp.\nDĩ thị nghĩa cố, Như Lai thường thuyết: Nhữ đẳng Tỳ kheo tri ngã thuyết pháp như phiệt dụ giả, pháp thượng ưng xả, hà huống phi pháp."
+      },
+      {
+        "title": "Vô Đắc Vô Thuyết",
+        "text": "Tu bồ đề, ư ý vân hà? Như Lai đắc A nậu đa la tam miệu tam bồ đề da? Như Lai hữu sở thuyết pháp da?\nTu bồ đề ngôn: Như ngã giải Phật sở thuyết nghĩa, vô hữu định pháp, danh A nậu đa la tam miệu tam bồ đề, diệc vô hữu định pháp Như Lai khả thuyết.\nHà dĩ cố? Như Lai sở thuyết pháp, giai bất khả thủ, bất khả thuyết, phi pháp, phi phi pháp.\nSở dĩ giả hà? Nhất thiết Hiền Thánh giai dĩ vô vi pháp nhi hữu sai biệt."
+      },
+      {
+        "title": "Y Pháp Xuất Sanh",
+        "text": "Tu bồ đề, ư ý vân hà? Nhược nhân mãn tam thiên đại thiên thế giới thất bảo, dĩ dụng bố thí, thị nhân sở đắc phước đức, ninh vi đa phủ?\nTu bồ đề ngôn: Thậm đa, Thế Tôn! Hà dĩ cố? Thị phước đức tức phi phước đức tánh, thị cố Như Lai thuyết phước đức đa.\nNhược phục hữu nhân ư thử kinh trung thọ trì nãi chí tứ cú kệ đẳng, vị tha nhân thuyết, kỳ phước thắng bỉ.\nHà dĩ cố? Tu bồ đề, nhất thiết chư Phật cập chư Phật A nậu đa la tam miệu tam bồ đề pháp, giai tùng thử kinh xuất.\nTu bồ đề, sở vị Phật pháp giả tức phi Phật pháp."
+      },
+      {
+        "title": "Nhất Tướng Vô Tướng",
+        "text": "Tu bồ đề, ư ý vân hà? Tu đà hoàn năng tác thị niệm ngã đắc Tu đà hoàn quả phủ?\nTu bồ đề ngôn: Phất dã Thế Tôn! Hà dĩ cố? Tu đà hoàn danh vi Nhập lưu nhi vô sở nhập, bất nhập sắc, thanh, hương, vị, xúc, pháp, thị danh Tu đà hoàn.\nTu bồ đề, ư ý vân hà? Tư đà hàm năng tác thị niệm ngã đắc Tư đà hàm quả phủ?\nTu bồ đề ngôn: Phất dã Thế Tôn! Hà dĩ cố? Tư đà hàm danh Nhất vãng lai nhi thật vô vãng lai, thị danh Tư đà hàm.\nTu bồ đề, ư ý vân hà? A na hàm năng tác thị niệm ngã đắc A na hàm quả phủ?\nTu bồ đề ngôn: Phất dã Thế Tôn! Hà dĩ cố? A na hàm danh vi Bất lai, nhi thật vô bất lai, thị cố danh A na hàm.\nTu bồ đề, ư ý vân hà? A la hán năng tác thị niệm ngã đắc A la hán đạo phủ?\nTu bồ đề ngôn: Phất dã Thế Tôn! Hà dĩ cố? Thật vô hữu pháp danh A la hán. Thế Tôn! Nhược A la hán tác thị niệm: ngã đắc A la hán đạo, tức vi trước ngã, nhân, chúng sanh, thọ giả.\nThế Tôn! Phật thuyết ngã đắc Vô tránh tam muội, nhân trung tối vi đệ nhất, thị đệ nhất ly dục A la hán. Thế Tôn! Ngã bất tác thị niệm ngã thị ly dục A la hán.\nThế Tôn! Ngã nhược tác thị niệm: ngã đắc A la hán đạo, Thế Tôn tắc bất thuyết Tu bồ đề thị nhạo A lan na hạnh giả. Dĩ Tu bồ đề thật vô sở hành, nhi danh Tu bồ đề thị nhạo A lan na hạnh."
+      },
+      {
+        "title": "Trang Nghiêm Tịnh Độ",
+        "text": "Phật cáo Tu bồ đề: Ư ý vân hà? Như Lai tích tại Nhiên Đăng Phật sở ư pháp hữu sở đắc phủ?\nPhất dã Thế Tôn! Như Lai tại Nhiên Đăng Phật sở, ư pháp thật vô sở đắc.\nTu bồ đề, ư ý vân hà? Bồ tát trang nghiêm Phật độ phủ? Phất dã Thế Tôn!\nHà dĩ cố? Trang nghiêm Phật độ giả, tức phi trang nghiêm, thị danh trang nghiêm.\nThị cố Tu bồ đề, chư Bồ tát ma ha tát ưng như thị sanh thanh tịnh tâm, bất ưng trụ sắc sanh tâm, bất ưng trụ thanh, hương, vị, xúc, pháp sanh tâm, ưng vô sở trụ nhi sanh kỳ tâm.\nTu bồ đề, thí như hữu nhân, thân như Tu di sơn vương, ư ý vân hà? Thị thân vi đại phủ?\nTu bồ đề ngôn: Thậm đại, Thế Tôn! Hà dĩ cố? Phật thuyết phi thân, thị danh đại thân."
+      },
+      {
+        "title": "Vô Vi Phước Thắng",
+        "text": "Tu bồ đề, như Hằng hà trung sở hữu sa số, như thị sa đẳng Hằng hà. Ư ý vân hà? Thị chư Hằng hà sa, ninh vi đa phủ?\nTu bồ đề ngôn: Thậm đa, Thế Tôn! Đản chư Hằng hà, thượng đa vô số, hà huống kỳ sa.\nTu bồ đề, ngã kim thật ngôn cáo nhữ, nhược hữu thiện nam tử, thiện nữ nhân, dĩ thất bảo mãn nhĩ sở Hằng hà sa số tam thiên đại thiên thế giới, dĩ dụng bố thí, đắc phước đa phủ?\nTu bồ đề ngôn: Thậm đa, Thế Tôn!\nPhật cáo Tu bồ đề: Nhược thiện nam tử, thiện nữ nhân ư thử kinh trung, nãi chí thọ trì tứ cú kệ đẳng, vị tha nhân thuyết, nhi thử phước đức thắng tiền phước đức."
+      },
+      {
+        "title": "Tôn Trọng Chánh Giáo",
+        "text": "Phục thứ Tu bồ đề! Tùy thuyết thị kinh nãi chí tứ cú kệ đẳng, đương tri thử xứ, nhất thiết thế gian thiên nhân a tu la giai ưng cúng dường như Phật tháp miếu, hà huống hữu nhân tận năng thọ trì, độc tụng. Tu bồ đề! Đương tri thị nhân thành tựu tối thượng đệ nhất hi hữu chi pháp. Nhược thị kinh điển sở tại chi xứ tức vi hữu Phật, nhược tôn trọng đệ tử."
+      },
+      {
+        "title": "Như Pháp Thọ Trì",
+        "text": "Nhĩ thời Tu bồ đề bạch Phật ngôn: Thế Tôn! Đương hà danh thử kinh, ngã đẳng vân hà phụng trì?\nPhật cáo Tu bồ đề: Thị kinh danh vi Kim Cang Bát nhã Ba la mật, dĩ thị danh tự nhữ đương phụng trì. Sở dĩ giả hà? Tu bồ đề! Phật thuyết Bát nhã ba la mật tức phi Bát nhã ba la mật, thị danh Bát nhã ba la mật.\nTu bồ đề, ư ý vân hà? Như Lai hữu sở thuyết pháp phủ? Tu bồ đề bạch Phật ngôn: Thế Tôn! Như Lai vô sở thuyết.\nTu bồ đề, ư ý vân hà? Tam thiên đại thiên thế giới, sở hữu vi trần, thị vi đa phủ? Tu bồ đề ngôn: Thậm đa, Thế Tôn! Tu bồ đề! Chư vi trần, Như Lai thuyết phi vi trần thị danh vi trần. Như Lai thuyết thế giới phi thế giới thị danh thế giới.\nTu bồ đề, ư ý vân hà? Khả dĩ tam thập nhị tướng kiến Như Lai phủ? Phất dã Thế Tôn! Bất khả dĩ tam thập nhị tướng đắc kiến Như Lai. Hà dĩ cố? Như Lai thuyết tam thập nhị tướng, tức thị phi tướng, thị danh tam thập nhị tướng.\nTu bồ đề, nhược hữu thiện nam tử, thiện nữ nhân, dĩ Hằng hà sa đẳng thân mạng bố thí, nhược phục hữu nhân ư thử kinh trung nãi chí thọ trì tứ cú kệ đẳng, vị tha nhân thuyết, kỳ phước thậm đa."
+      },
+      {
+        "title": "Ly Tướng Tịch Diệt",
+        "text": "Nhĩ thời Tu bồ đề văn thuyết thị kinh, thâm giải nghĩa thú, thế lệ bi khấp, nhi bạch Phật ngôn:\nHi hữu Thế Tôn! Phật thuyết như thị thậm thâm kinh điển, ngã tùng tích lai sở đắc tuệ nhãn, vị tằng đắc văn như thị chi kinh.\nThế Tôn! Nhược phục hữu nhân đắc văn thị kinh, tín tâm thanh tịnh tắc sanh Thật tướng, đương tri thị nhân thành tựu đệ nhất hi hữu công đức. Thế Tôn! Thị thật tướng giả tức thị phi tướng, thị cố Như Lai thuyết danh thật tướng.\nThế Tôn! Ngã kim đắc văn như thị kinh điển, tín giải thọ trì, bất túc vi nan. Nhược đương lai thế, hậu ngũ bách tuế, kỳ hữu chúng sanh đắc văn thị kinh, tín giải thọ trì, thị nhân tắc vi đệ nhất hi hữu.\nHà dĩ cố? Thử nhân vô ngã tướng, nhân tướng, chúng sanh tướng, thọ giả tướng.\nSở dĩ giả hà? Ngã tướng tức thị phi tướng, nhân tướng, chúng sanh tướng, thọ giả tướng tức thị phi tướng.\nHà dĩ cố? Ly nhất thiết chư tướng tức danh chư Phật.\nPhật cáo Tu bồ đề: Như thị, như thị! Nhược phục hữu nhân đắc văn thị kinh bất kinh, bất bố, bất úy, đương tri thị nhân, thậm vi hi hữu! Hà dĩ cố?\nTu bồ đề! Như Lai thuyết đệ nhất ba la mật, tức phi đệ nhất ba la mật, thị danh đệ nhất ba la mật.\nTu bồ đề! Nhẫn nhục ba la mật, Như Lai thuyết phi nhẫn nhục ba la mật thị danh nhẫn nhục ba la mật. Hà dĩ cố?\nTu bồ đề! Như ngã tích vi Ca lợi vương cát tiệt thân thể, ngã ư nhĩ thời vô ngã tướng, vô nhân tướng, vô chúng sanh tướng, vô thọ giả tướng. Hà dĩ cố?\nNgã ư vãng tích tiết tiết chi giải thời, nhược hữu ngã tướng, nhân tướng, chúng sanh tướng, thọ giả tướng, ưng sanh sân hận.\nTu bồ đề! Hựu niệm quá khứ, ư ngũ bách thế tác nhẫn nhục tiên nhân, ư nhĩ sở thế vô ngã tướng, vô nhân tướng, vô chúng sanh tướng, vô thọ giả tướng.\nThị cố, Tu bồ đề! Bồ tát ưng ly nhất thiết tướng phát A nậu đa la tam miệu tam bồ đề tâm, bất ưng trụ sắc sanh tâm, bất ưng trụ thanh hương vị xúc pháp sanh tâm, ưng sanh vô sở trụ tâm.\nNhược tâm hữu trụ, tắc vi phi trụ. Thị cố Phật thuyết Bồ tát tâm bất ưng trụ sắc bố thí.\nTu bồ đề! Bồ tát vị lợi ích nhất thiết chúng sanh, ưng như thị bố thí. Như Lai thuyết nhất thiết chư tướng tức thị phi tướng hựu thuyết nhất thiết chúng sanh tức phi chúng sanh.\nTu bồ đề! Như Lai thị chân ngữ giả, thật ngữ giả, như ngữ giả, bất cuống ngữ giả, bất dị ngữ giả.\nTu bồ đề! Như Lai sở đắc pháp, thử pháp vô thật vô hư.\nTu bồ đề! Nhược Bồ tát tâm trụ ư pháp nhi hành bố thí như nhân nhập ám tắc vô sở kiến.\nNhược Bồ tát tâm bất trụ pháp nhi hành bố thí như nhân hữu mục, nhật quang minh chiếu, kiến chủng chủng sắc.\nTu bồ đề! Đương lai chi thế, nhược hữu thiện nam tử, thiện nữ nhân năng ư thử kinh thọ trì độc tụng tức vi Như Lai dĩ Phật trí tuệ, tất tri thị nhân, tất kiến thị nhân giai đắc thành tựu vô lượng vô biên công đức."
+      },
+      {
+        "title": "Trì Kinh Công Đức",
+        "text": "Tu bồ đề! Nhược hữu thiện nam tử thiện nữ nhân, sơ nhật phần, dĩ Hằng hà sa đẳng thân bố thí, trung nhật phần phục dĩ Hằng hà sa đẳng thân bố thí, hậu nhật phần diệc dĩ Hằng hà sa đẳng thân bố thí. Như thị vô lượng bách thiên vạn ức kiếp dĩ thân bố thí. Nhược phục hữu nhân văn thử kinh điển, tín tâm bất nghịch, kỳ phước thắng bỉ, hà huống thư tả, thọ trì độc tụng vị nhân giải thuyết.\nTu bồ đề! Dĩ yếu ngôn chi, thị kinh hữu bất khả tư nghị, bất khả xứng lượng, vô biên công đức,\nNhư Lai vị phát Đại thừa giả thuyết, vị phát Tối thượng thừa giả thuyết.\nNhược hữu nhân năng thọ trì độc tụng, quảng vị nhân thuyết, Như Lai tất tri thị nhân, tất kiến thị nhân, giai thành tựu bất khả lượng, bất khả xứng, vô hữu biên, bất khả tư nghị công đức. Như thị nhân đẳng tắc vi hà đảm Như Lai A nậu đa la tam miệu tam bồ đề.\nHà dĩ cố? Tu bồ đề! Nhược nhạo tiểu pháp giả, trước ngã kiến, nhân kiến, chúng sanh kiến, thọ giả kiến, tức ư thử kinh bất năng thính thọ độc tụng, vị nhân giải thuyết.\nTu bồ đề! Tại tại xứ xứ, nhược hữu thử kinh, nhất thiết thế gian thiên, nhân, a tu la sở ưng cúng dường. Đương tri thử xứ tắc vi thị tháp, giai ưng cung kính tác lễ vi nhiễu, dĩ chư hoa hương nhi tán kỳ xứ."
+      },
+      {
+        "title": "Năng Tịnh Nghiệp Chướng",
+        "text": "Phục thứ Tu bồ đề! thiện nam tử, thiện nữ nhân thọ trì, độc tụng thử kinh, nhược vi nhân khinh tiện, thị nhân tiên thế tội nghiệp, ưng đọa ác đạo, dĩ kim thế nhân khinh tiện cố, tiên thế tội nghiệp tắc vi tiêu diệt, đương đắc A nậu đa la tam miệu tam bồ đề.\nTu bồ đề! Ngã niệm quá khứ vô lượng a tăng kỳ kiếp, ư Nhiên Đăng Phật tiền đắc trị bát bách tứ thiên vạn ức na do tha chư Phật, tất giai cúng dường thừa sự vô không quá giả.\nNhược phục hữu nhân ư hậu mạt thế năng thọ trì độc tụng thử kinh, sở đắc công đức, ư ngã sở cúng dường chư Phật công đức, bách phần bất cập nhất, thiên vạn ức phần, nãi chí toán số thí dụ sở bất năng cập.\nTu bồ đề! Nhược thiện nam tử, thiện nữ nhân, ư hậu mạt thế, hữu thọ trì độc tụng thử kinh, sở đắc công đức, ngã nhược cụ thuyết giả, hoặc hữu nhân văn tâm tắc cuồng loạn hồ nghi bất tín.\nTu bồ đề! Đương tri thị kinh nghĩa bất khả tư nghị, quả báo diệc bất khả tư nghị."
+      },
+      {
+        "title": "Cứu Kính Vô Ngã",
+        "text": "Nhĩ thời Tu bồ đề bạch Phật ngôn: Thế Tôn! Thiện nam tử, thiện nữ nhân phát A nậu đa la tam miệu tam bồ đề tâm, vân hà ưng trụ, vân hà hàng phục kỳ tâm?\nPhật cáo Tu bồ đề: Thiện nam tử, thiện nữ nhân phát A nậu đa la tam miệu tam bồ đề tâm giả, đương sanh như thị tâm,\nngã ưng diệt độ nhất thiết chúng sanh, diệt độ nhất thiết chúng sanh dĩ nhi vô hữu nhất chúng sanh thật diệt độ giả.\nHà dĩ cố? Tu bồ đề! Nhược Bồ tát hữu ngã tướng, nhân tướng, chúng sanh tướng, thọ giả tướng, tức phi Bồ tát.\nSở dĩ giả hà? Tu bồ đề! Thật vô hữu pháp phát A nậu đa la tam miệu tam bồ đề tâm giả.\nTu bồ đề! Ư ý vân hà? Như Lai ư Nhiên Đăng Phật sở, hữu pháp đắc A nậu đa la tam miệu tam bồ đề phủ?\nPhất dã Thế Tôn! Như ngã giải Phật sở thuyết nghĩa, Phật ư Nhiên Đăng Phật sở, vô hữu pháp đắc A nậu đa la tam miệu tam bồ đề.\nPhật ngôn: Như thị, như thị! Tu bồ đề, thật vô hữu pháp Như Lai đắc A nậu đa la tam miệu tam bồ đề. Tu bồ đề! Nhược hữu pháp Như Lai đắc A nậu đa la tam miệu tam bồ đề giả, Nhiên Đăng Phật tắc bất dữ ngã thọ ký: Nhữ ư lai thế đương đắc tác Phật, hiệu Thích ca Mâu ni. Dĩ thật vô hữu pháp đắc A nậu đa la tam miệu tam bồ đề, thị cố Nhiên Đăng Phật dữ ngã thọ ký, tác thị ngôn: Nhữ ư lai thế, đương đắc tác Phật, hiệu Thích ca Mâu ni.\nHà dĩ cố? Như Lai giả, tức chư pháp như nghĩa.\nNhược hữu nhân ngôn: Như Lai đắc A nậu đa la tam miệu tam bồ đề. Tu bồ đề! Thật vô hữu pháp Phật đắc A nậu đa la tam miệu tam bồ đề.\nTu bồ đề! Như Lai sở đắc A nậu đa la tam miệu tam bồ đề, ư thị trung, vô thật vô hư, thị cố Như Lai thuyết: Nhất thiết pháp giai thị Phật pháp.\nTu bồ đề! Sở ngôn nhất thiết pháp giả tức phi nhất thiết pháp, thị cố danh nhất thiết pháp.\nTu bồ đề! Thí như nhân thân trường đại. Tu bồ đề ngôn: Thế Tôn! Như Lai thuyết nhân thân trường đại tắc vi phi đại thân, thị danh đại thân.\nTu bồ đề! Bồ tát diệc như thị. Nhược tác thị ngôn: Ngã đương diệt độ vô lượng chúng sanh, tức bất danh Bồ tát.\nHà dĩ cố? Tu bồ đề! Thật vô hữu pháp danh vi Bồ tát,\nthị cố Phật thuyết nhất thiết pháp vô ngã, vô nhân, vô chúng sanh, vô thọ giả.\nTu bồ đề! Nhược Bồ tát tác thị ngôn: Ngã đương trang nghiêm Phật độ, thị bất danh Bồ tát.\nHà dĩ cố? Như Lai thuyết trang nghiêm Phật độ giả, tức phi trang nghiêm, thị danh trang nghiêm.\nTu bồ đề! Nhược Bồ tát thông đạt vô ngã pháp giả, Như Lai thuyết danh chân thị Bồ tát."
+      },
+      {
+        "title": "Nhất Thể Đồng Quán",
+        "text": "Tu bồ đề, ư ý vân hà? Như Lai hữu nhục nhãn phủ? Như thị Thế Tôn! Như Lai hữu nhục nhãn.\nTu bồ đề, ư ý vân hà? Như Lai hữu thiên nhãn phủ? Như thị Thế Tôn! Như Lai hữu thiên nhãn.\nTu bồ đề, ư ý vân hà? Như Lai hữu tuệ nhãn phủ? Như thị Thế Tôn! Như Lai hữu tuệ nhãn.\nTu bồ đề, ư ý vân hà? Như Lai hữu pháp nhãn phủ? Như thị Thế Tôn! Như Lai hữu pháp nhãn.\nTu bồ đề, ư ý vân hà? Như Lai hữu Phật nhãn phủ? Như thị Thế Tôn! Như Lai hữu Phật nhãn.\nTu bồ đề, ư ý vân hà? Như Hằng hà trung sở hữu sa, Phật thuyết thị sa phủ? Như thị Thế Tôn! Như Lai thuyết thị sa.\nTu bồ đề, ư ý vân hà? Như nhất Hằng hà trung sở hữu sa, hữu như thị sa đẳng Hằng hà, thị chư Hằng hà sở hữu sa số Phật thế giới, như thị ninh vi đa phủ? Thậm đa Thế Tôn!\nPhật cáo Tu bồ đề: Nhĩ sở quốc độ trung, sở hữu chúng sanh, nhược can chủng tâm, Như Lai tất tri.\nHà dĩ cố? Như Lai thuyết chư tâm giai vi phi tâm, thị danh vi tâm.\nSở dĩ giả hà? Tu bồ đề! Quá khứ tâm bất khả đắc, hiện tại tâm bất khả đắc, vị lai tâm bất khả đắc."
+      },
+      {
+        "title": "Pháp Giới Thông Hóa",
+        "text": "Tu bồ đề, ư ý vân hà? Nhược hữu nhân mãn tam thiên đại thiên thế giới thất bảo, dĩ dụng bố thí, thị nhân dĩ thị nhân duyên đắc phước đa phủ?\nNhư thị Thế Tôn! Thử nhân dĩ thị nhân duyên đắc phước thậm đa.\nTu bồ đề! Nhược phước đức hữu thật, Như Lai bất thuyết đắc phước đức đa, dĩ phước đức vô cố, Như Lai thuyết đắc phước đức đa."
+      },
+      {
+        "title": "Ly Sắc Ly Tướng",
+        "text": "Tu bồ đề, ư ý vân hà? Phật khả dĩ cụ túc sắc thân kiến phủ?\nPhất dã Thế Tôn! Như Lai bất ưng dĩ cụ túc sắc thân kiến.\nHà dĩ cố? Như Lai thuyết cụ túc sắc thân tức phi cụ túc sắc thân, thị danh cụ túc sắc thân.\nTu bồ đề, ư ý vân hà? Như Lai khả dĩ cụ túc chư tướng kiến phủ?\nPhất dã Thế Tôn! Như Lai bất ưng dĩ cụ túc chư tướng kiến.\nHà dĩ cố? Như Lai thuyết chư tướng cụ túc tức phi cụ túc, thị danh chư tướng cụ túc."
+      },
+      {
+        "title": "Phi Thuyết Sở Thuyết",
+        "text": "Tu bồ đề! Nhữ vật vị Như lai tác thị niệm: ngã đương hữu sở thuyết pháp, mạc tác thị niệm.\nHà dĩ cố? Nhược nhân ngôn Như Lai hữu sở thuyết pháp tức vi báng Phật, bất năng giải ngã sở thuyết cố. Tu bồ đề! Thuyết pháp giả, vô pháp khả thuyết, thị danh thuyết pháp.\nNhĩ thời Tuệ Mạng Tu bồ đề bạch Phật ngôn: Thế Tôn! Phả hữu chúng sanh ư vị lai thế, văn thuyết thị pháp, sanh tín tâm phủ?\nPhật ngôn: Tu bồ đề! Bỉ phi chúng sanh, phi bất chúng sanh. Hà dĩ cố? Tu bồ đề! Chúng sanh, chúng sanh giả, Như Lai thuyết phi chúng sanh, thị danh chúng sanh."
+      },
+      {
+        "title": "Vô Pháp Khả Đắc",
+        "text": "Tu bồ đề bạch Phật ngôn: Thế Tôn! Phật đắc A nậu đa la tam miệu tam bồ đề, vi vô sở đắc da?\nPhật ngôn: Như thị, như thị! Tu bồ đề! Ngã ư A nậu đa la tam miệu tam bồ đề, nãi chí vô hữu thiểu pháp khả đắc, thị danh A nậu đa la tam miệu tam bồ đề."
+      },
+      {
+        "title": "Tịnh Tâm Hành Thiện",
+        "text": "Phục thứ Tu bồ đề! Thị pháp bình đẳng, vô hữu cao hạ, thị danh A nậu đa la tam miệu tam bồ đề.\nDĩ vô ngã, vô nhân, vô chúng sanh, vô thọ giả tu nhất thiết thiện pháp tắc đắc A nậu đa la tam miệu tam bồ đề.\nTu bồ đề! Sở ngôn thiện pháp giả, Như Lai thuyết tức phi thiện pháp, thị danh thiện pháp."
+      },
+      {
+        "title": "Phước Trí Vô Tỉ",
+        "text": "Tu bồ đề! Nhược tam thiên đại thiên thế giới trung sở hữu chư Tu di sơn vương, như thị đẳng thất bảo tụ, hữu nhân trì dụng bố thí. Nhược nhân dĩ thử Bát nhã Ba la mật kinh, nãi chí tứ cú kệ đẳng, thọ trì độc tụng, vị tha nhân thuyết, ư tiền phước đức bách phần bất cập nhất, bách thiên vạn ức phần nãi chí toán số thí dụ sở bất năng cập."
+      },
+      {
+        "title": "Hóa Vô Sở Hóa",
+        "text": "Tu bồ đề! Ư ý vân hà? Nhữ đẳng vật vị Như Lai tác thị niệm: ngã đương độ chúng sanh. Tu bồ đề! Mạc tác thị niệm.\nHà dĩ cố? Thật vô hữu chúng sanh Như Lai độ giả. Nhược hữu chúng sanh Như Lai độ giả, Như Lai tắc hữu ngã, nhân, chúng sanh, thọ giả.\nTu bồ đề! Như Lai thuyết hữu ngã giả tắc phi hữu ngã, nhi phàm phu chi nhân dĩ vi hữu ngã.\nTu bồ đề! Phàm phu giả, Như Lai thuyết tắc phi phàm phu, thị danh phàm phu."
+      },
+      {
+        "title": "Pháp Thân Phi Tướng",
+        "text": "Tu bồ đề! Ư ý vân hà? Khả dĩ tam thập nhị tướng quán Như Lai phủ?\nTu bồ đề ngôn: Như thị, như thị! Dĩ tam thập nhị tướng quán Như Lai.\nPhật ngôn: Tu bồ đề! Nhược dĩ tam thập nhị tướng quán Như Lai giả, Chuyển Luân Thánh vương tắc thị Như Lai.\nTu bồ đề bạch Phật ngôn: Thế Tôn! Như ngã giải Phật sở thuyết nghĩa, bất ưng dĩ tam thập nhị tướng quán Như Lai.\nNhĩ thời Thế Tôn nhi thuyết kệ ngôn:\nNhược dĩ sắc kiến ngã, Dĩ âm thanh cầu ngã, Thị nhân hành tà đạo, Bất năng kiến Như Lai."
+      },
+      {
+        "title": "Vô Đoạn, Vô Diệt",
+        "text": "Tu bồ đề! Nhữ nhược tác thị niệm: Như Lai bất dĩ cụ túc tướng cố đắc A nậu đa la tam miệu tam bồ đề. Tu bồ đề! Mạc tác thị niệm: Như Lai bất dĩ cụ túc tướng cố đắc A nậu đa la tam miệu tam bồ đề.\nTu bồ đề! Nhữ nhược tác thị niệm: phát A nậu đa la tam miệu tam bồ đề tâm giả, thuyết chư pháp đoạn diệt, mạc tác thị niệm.\nHà dĩ cố? Phát A nậu đa la tam miệu tam bồ đề tâm giả, ư pháp bất thuyết đoạn diệt tướng."
+      },
+      {
+        "title": "Bất Thọ, Bất Tham",
+        "text": "Tu bồ đề! Nhược Bồ tát dĩ mãn Hằng hà sa đẳng thế giới thất bảo trì dụng bố thí, nhược phục hữu nhân tri nhất thiết pháp vô ngã, đắc thành ư nhẫn. Thử Bồ tát thắng tiền Bồ tát sở đắc công đức. Hà dĩ cố? Tu bồ đề! Dĩ chư Bồ tát bất thọ phước đức cố.\nTu bồ đề bạch Phật ngôn: Thế Tôn! Vân hà Bồ tát bất thọ phước đức?\nTu bồ đề! Bồ tát sở tác phước đức bất ưng tham trước, thị cố thuyết bất thọ phước đức."
+      },
+      {
+        "title": "Uy Nghi Tịch Tĩnh",
+        "text": "Tu bồ đề! Nhược hữu nhân ngôn: Như Lai nhược lai, nhược khứ, nhược tọa, nhược ngọa, thị nhân bất giải ngã sở thuyết nghĩa. Hà dĩ cố? Như Lai giả, vô sở tùng lai diệc vô sở khứ, cố danh Như Lai."
+      },
+      {
+        "title": "Nhất Hiệp Tướng Lý",
+        "text": "Tu bồ đề! Nhược thiện nam tử, thiện nữ nhân dĩ tam thiên đại thiên thế giới toái vi vi trần, ư ý vân hà? Thị vi trần chúng ninh vi đa phủ?\nTu bồ đề ngôn: Thậm đa, Thế Tôn! Hà dĩ cố? Nhược thị vi trần chúng thật hữu giả, Phật tắc bất thuyết thị vi trần chúng.\nSở dĩ giả hà? Phật thuyết vi trần chúng tắc phi vi trần chúng, thị danh vi trần chúng.\nThế Tôn! Như Lai sở thuyết tam thiên đại thiên thế giới tắc phi thế giới, thị danh thế giới.\nHà dĩ cố? Nhược thế giới thật hữu giả, tắc thị nhất hiệp tướng. Như Lai thuyết nhất hiệp tướng tắc phi nhất hiệp tướng, thị danh nhất hiệp tướng.\nTu bồ đề! Nhất hiệp tướng giả tắc thị bất khả thuyết, đản phàm phu chi nhân tham trước kỳ sự."
+      },
+      {
+        "title": "Tri Kiến Bất Sanh",
+        "text": "Tu bồ đề! Nhược nhân ngôn: Phật thuyết ngã kiến, nhân kiến, chúng sanh kiến, thọ giả kiến, Tu bồ đề, ư ý vân hà? Thị nhân giải ngã sở thuyết nghĩa phủ?\nPhất dã Thế Tôn! Thị nhân bất giải Như Lai sở thuyết nghĩa. Hà dĩ cố? Thế Tôn thuyết ngã kiến, nhân kiến, chúng sanh kiến, thọ giả kiến tức phi ngã kiến, nhân kiến, chúng sanh kiến, thọ giả kiến thị danh ngã kiến, nhân kiến, chúng sanh kiến, thọ giả kiến.\nTu bồ đề! Phát A nậu đa la tam miệu tam bồ đề tâm giả, ư nhất thiết pháp ưng như thị tri, như thị kiến, như thị tín giải, bất sanh pháp tướng.\nTu bồ đề! Sở ngôn pháp tướng giả, Như Lai thuyết tức phi pháp tướng, thị danh pháp tướng."
+      },
+      {
+        "title": "Ứng Hóa Phi Chân",
+        "text": "Tu bồ đề! Nhược hữu nhân dĩ mãn vô lượng a tăng kỳ thế giới thất bảo, trì dụng bố thí; nhược hữu thiện nam tử, thiện nữ nhân, phát Bồ đề tâm giả, trì ư thử kinh, nãi chí tứ cú kệ đẳng, thọ trì độc tụng, vị nhân diễn thuyết, kỳ phước thắng bỉ. Vân hà vị nhân diễn thuyết? Bất thủ ư tướng, như như bất động. Hà dĩ cố?\nNhất thiết hữu vi pháp, Như mộng, huyễn, bào, ảnh, Như lộ diệc như điện, Ưng tác như thị quán.\nPhật thuyết thị kinh dĩ, trưởng lão Tu bồ đề cập chư Tỳ kheo, Tỳ kheo ni, Ưu bà tắc, Ưu bà di, nhất thiết thế gian thiên, nhân, a tu la văn Phật sở thuyết, giai đại hoan hỉ tín thọ phụng hành."
+      },
+      {
+        "title": "Bát nhã vô tận tạng chân ngôn",
+        "text": "Nạp mồ bạt dà phạt đế, bát rị nhã, Ba la mật da duệ đát điệt tha. Án, hộc rị địa rị thất rị, thú rô thú rô tri, tam mật lật tri, Phật xả duệ tá ha."
+      },
+      {
+        "title": "Kim Cang Tâm chân ngôn",
+        "text": "Án, ô luân ni, ta bà ha."
+      },
+      {
+        "title": "Bổ Khuyết chân ngôn",
+        "text": "Nam-mô hát ra đát na đa ra dạ da, khê ra khê ra, cu trụ cu trụ ma ra ma ra, hổ ra hồng, hạ hạ tô đát noa hồng. Bát mạt noa, ta bà ha."
+      },
+      {
+        "title": "Phổ Hồi Hướng chân ngôn",
+        "text": "Án, ta ma ra, ta ma ra, di ma nẳng, tát cót ra, ma ha chước ca ra hồng."
+      },
+      {
+        "title": "Bổ khuyết viên mãn chân ngôn",
+        "text": "Án, hô lô hô lô, xả duệ mục khế, tá ha."
+      },
+      {
+        "title": "Tam hồi hướng",
+        "text": "Nhất hồi hướng: chân như thiệt tế, tâm tâm khế hiệp. Nhị hồi hướng: Vô thượng Phật quả Bồ đề, niệm niệm viên mãn. Tam hồi hướng: pháp giới nhất thiết chúng sanh, đồng sanh Tịnh độ.",
+        "role": "outro"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 22/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "kinh_di_giao",
+    "code": "K07",
+    "title": "Kinh Di Giáo",
+    "categoryId": "kinh",
+    "minutes": 23,
+    "intro": "Lời dạy sau cùng của Đức Phật trước khi nhập Niết Bàn, khuyên các thầy tỳ kheo giữ giới, nhiếp tâm và tinh tấn.",
+    "parts": [
+      {
+        "title": "Khai kinh kệ",
+        "text": "Vô thượng thậm thâm vi diệu pháp\nBá thiên vạn kiếp nan tao ngộ\nNgã kim kiến văn đắc thọ trì\nNguyện giải Như Lai chân thiệt nghĩa",
+        "role": "intro"
+      },
+      {
+        "title": "Phật di giáo kinh",
+        "text": "Thích ca Mâu ni Phật, sơ chuyển pháp luân độ A nhã Kiều trần như, tối hậu thuyết pháp độ Tu bạt đà la. Sở ưng độ giả, giai dĩ độ ngật. Ư Sa la song thọ gian, tương nhập Niết bàn. Thị thời, trung dạ tịch nhiên vô thanh. Vị chư đệ tử, lược thuyết pháp yếu.\nNhữ đẳng tỳ kheo! Ư ngã diệt hậu, đương tôn trọng trân kính Ba la đề mộc xoa. Như ám ngộ minh, bần nhân đắc bảo, đương tri thử tắc thị nhữ đẳng đại sư. Nhược ngã trụ thế, vô dị thử dã.\nTrì tịnh giới giả, bất đắc phán mại mậu dịch, an trí điền trạch, súc dưỡng nhân dân, nô tỳ, súc sanh. Nhất thiết chủng thực cập chư tài bảo, giai đương viễn ly, như tỵ hỏa khanh.\nBất đắc trảm phạt thảo mộc, khẩn thổ, quật địa, hiệp hòa thang dược, chiêm tướng kiết hung, ngưỡng quan tinh tú, suy bộ doanh hư. Lịch số, toán kế, giai sở bất ưng. Tiết thân, thời thực, thanh tịnh tự hoạt. Bất đắc tham dự thế sự, thông trí sứ mạng. Chú thuật, tiên dược, kết hảo quý nhân, thân hậu tiết mạn, giai bất ưng tác.\nĐương tự đoan tâm chánh niệm cầu độ. Bất đắc bao tàng hà tỳ, hiển dị hoặc chúng. Ư tứ cúng dường, tri lượng, tri túc. Thú đắc cúng sự, bất ưng súc tích.\nThử tắc lược thuyết trì giới chi tướng. Giới thị chánh thuận giải thoát chi bổn, cố danh Ba la đề mộc xoa. Nhân y thử giới đắc sanh chư thiền định cập diệt khổ trí huệ.\nThị cố tỳ kheo đương trì tịnh giới, vật linh hủy khuyết. Nhược năng trì tịnh giới, thị tắc năng hữu thiện pháp. Nhược vô tịnh giới, chư thiện công đức giai bất đắc sanh. Thị dĩ đương tri giới vi đệ nhất an ổn công đức trụ xứ.\nNhữ đẳng tỳ kheo! Dĩ năng trụ giới, đương chế ngũ căn, vật linh phóng dật, nhập ư ngũ dục. Thí như mục ngưu chi nhân, chấp trượng thị chi, bất linh túng dật, phạm nhân miêu giá. Nhược túng ngũ căn, phi duy ngũ dục tương vô nhai bạn, bất khả chế dã,\ndiệc như ác mã bất dĩ bí chế, tương đương khiên nhân trụy ư khanh hãm. Như bị kiếp hại, khổ chỉ nhất thế. Ngũ căn tặc họa, ương cập lũy thế, vi hại thậm trọng, bất khả bất thận. Thị cố trí giả chế nhi bất tùy, trì chi như tặc, bất linh túng dật. Giả linh túng chi, giai diệc bất cửu kiến kỳ ma diệt\nThử ngũ căn giả, tâm vi kỳ chủ. Thị cố nhữ đẳng đương hảo chế tâm. Tâm chi khả úy, thậm ư độc xà, ác thú, oán tặc. Đại hỏa việt dật, vị túc dụ dã. Thí như hữu nhân, thủ chấp mật khí, động chuyển khinh táo, đản quan ư mật, bất kiến thâm khanh.\nThí như cuồng tượng vô câu, viên hầu đắc thọ, đằng dược tráo trịch, nan khả cấm chế. Đương cấp tỏa chi, vô linh phóng dật. Túng thử tâm giả, táng nhân thiện sự, chế chi nhất xứ, vô sự bất biện. Thị cố tỳ kheo đương cần tinh tấn, chiết phục nhữ tâm.\nNhữ đẳng tỳ kheo! Thọ chư ẩm thực, đương như phục dược. Ư hảo, ư ố, vật sanh tăng giảm. Thú đắc chi thân, dĩ trừ cơ khát. Như phong thái hoa, đản thủ kỳ vị, bất tổn hương sắc.\nTỳ kheo diệc nhĩ, thọ nhân cúng dường, thú tự trừ não, vô đắc đa cầu, hoại kỳ thiện tâm. Thí như trí giả, trù lượng ngưu lực sở kham đa thiểu, bất linh quá phận, dĩ kiệt kỳ lực.\nNhữ đẳng tỳ kheo! Trú tắc cần tâm tu tập thiện pháp, vô linh thất thời. Sơ dạ, hậu dạ, diệc vật hữu phế; trung dạ tụng kinh, dĩ tự tiêu tức. Vô dĩ thụy miên nhân duyên linh nhất sanh không quá, vô sở đắc dã.\nĐương niệm vô thường chi hỏa thiêu chư thế gian. Tảo cầu tự độ, vật thụy miên dã. Chư phiền não tặc thường tứ sát nhân, thậm ư oán gia. An khả thụy miên, bất tự cảnh ngộ?\nPhiền não độc xà thụy tại nhữ tâm, thí như hắc nguyên tại nhữ thất thụy. Đương dĩ trì giới chi câu, tảo bính trừ chi. Thụy xà ký xuất, nãi khả an miên. Bất xuất nhi miên, thị vô tàm nhân.\nTàm sỉ chi phục, ư chi trang nghiêm, tối vi đệ nhất. Tàm như thiết câu, năng chế nhân phi pháp. Thị cố thường đương tàm sỉ, vô đắc tạm thế. Nhược ly tàm sỉ, tắc thất chư công đức. Hữu quý chi nhân, tắc hữu thiện pháp. Nhược vô quý giả, dữ chư cầm thú, vô tương dị dã.\nNhữ đẳng tỳ kheo! Nhược hữu nhân lai tiết tiết chi giải, đương tự nhiếp tâm, vô linh sân hận; diệc đương hộ khẩu, vật xuất ác ngôn. Nhược túng nhuế tâm, tắc tự phương đạo, thất công đức lợi.\nNhẫn chi vi đức, trì giới, khổ hạnh sở bất năng cập. Năng hành nhẫn giả, nãi khả danh vi hữu lực đại nhân. Nhược kỳ bất năng hoan hỷ nhẫn thọ ác mạ chi độc như ẩm cam lộ giả, bất danh nhập đạo trí huệ nhân dã.\nSở dĩ giả hà? Sân nhuế chi hại tắc phá chư thiện pháp, hoại hảo danh văn; kim thế, hậu thế nhân bất hỷ kiến. Đương tri sân tâm thậm ư mảnh hỏa, thường đương phòng hộ, vô linh đắc nhập. Kiếp công đức tặc, vô quá sân nhuế.\nBạch y thọ dục, phi hành đạo nhân vô pháp tự chế, sân du khả thứ. Xuất gia hành đạo vô dục chi nhân, nhi hoài sân nhuế, thậm bất khả dã! Thí như thanh lãnh vân trung, tịch lịch khởi hỏa, phi sở ưng dã.\nNhữ đẳng tỳ kheo! Đương tự ma đầu, dĩ xả sức hảo, trước hoại sắc y, chấp trì ứng khí, dĩ khất tự hoạt. Tự kiến như thị, nhược khởi kiêu mạn, đương tật diệt chi. Tăng trưởng kiêu mạn, thượng phi thế tục bạch y sở nghi, hà huống xuất gia nhập đạo chi nhân, vị giải thoát cố, tự giáng kỳ thân nhi hành khất da?\nNhữ đẳng tỳ kheo! Siểm khúc chi tâm dữ đạo tương vi. Thị cố nghi ưng chất trực kỳ tâm. Đương tri siểm khúc đản vi khi cuống, nhập đạo chi nhân tắc vô thị xứ. Thị cố nhữ đẳng nghi đương đoan tâm, dĩ chất trực vi bổn.\nNhữ đẳng tỳ kheo! Đương tri đa dục chi nhân, đa cầu lợi cố, khổ não diệc đa. Thiểu dục chi nhân, vô cầu vô dục, tắc vô thử hoạn. Trực nhĩ thiểu dục, thượng nghi tu tập, hà huống thiểu dục năng sanh chư công đức?\nThiểu dục chi nhân tắc vô siểm khúc dĩ cầu nhân ý, diệc phục bất vi chư căn sở khiên. Hành thiểu dục giả, tâm tắc thản nhiên, vô sở ưu úy. Xúc sự hữu dư, thường vô bất túc. Hữu thiểu dục giả, tắc hữu Niết bàn. Thị danh thiểu dục.\nNhữ đẳng tỳ kheo! Nhược dục thoát chư khổ não, đương quán tri túc. Tri túc chi pháp, tức thị phú lạc, an ổn chi xứ. Tri túc chi nhân tuy ngọa địa thượng, du vi an lạc. Bất tri túc giả, tuy xử thiên đường, diệc bất xứng ý! Bất tri túc giả, tuy phú nhi bần. Tri túc chi nhân, tuy bần nhi phú. Bất tri túc giả, thường vi ngũ dục sở khiên, vi tri túc giả chi sở lân mẫn. Thị danh tri túc.\nNhữ đẳng tỳ kheo! Dục cầu tịch tĩnh, vô vi, an lạc, đương ly hội náo, độc xử nhàn cư. Tĩnh xử chi nhân, Đế thích, chư thiên sở cộng kính trọng. Thị cố đương xả kỷ chúng, tha chúng, không nhàn độc xử, tư diệt khổ bổn.\nNhược nhạo chúng giả, tắc thọ chúng não. Thí như đại thọ, chúng điểu tập chi, tắc hữu khô chiết chi hoạn. Thế gian phược trước, một ư chúng khổ. Thí như lão tượng nịch nê, bất năng tự xuất. Thị danh viễn ly.\nNhữ đẳng tỳ kheo! Nhược cần tinh tấn, tắc sự vô nan giả. Thị cố nhữ đẳng đương cần tinh tấn. Thí như tiểu thủy trường lưu, tắc năng xuyên thạch. Nhược hành giả chi tâm sác sác giải phế, thí như toàn hỏa, vị nhiệt nhi tức. Tuy dục đắc hỏa, hỏa nan khả đắc. Thị danh tinh tấn.\nNhữ đẵng tỳ kheo! Cầu thiện tri thức, cầu thiện hộ trợ, vô như bất vong niệm. Nhược hữu bất vong niệm giả, chư phiền não tặc tắc bất năng nhập. Thị cố nhữ đẳng thường đương nhiếp niệm tại tâm.\nNhược thất niệm giả, tắc thất chư công đức. Nhược niệm lực kiên cường, tuy nhập ngũ dục tặc trung, bất vi sở hại. Thí như trước khải nhập trận, tắc vô sở úy. Thị danh bất vong niệm.\nNhữ đẳng tỳ kheo! Nhược nhiếp tâm giả, tâm tắc tại định. Tâm tại định cố, năng tri thế gian sanh diệt pháp tướng. Thị cố nhữ đẳng thường đương tinh tấn tu tập chư định. Nhược đắc định giả, tâm tắc bất tán. Thí như tích thủy chi gia, thiện trì đê đường. Hành giả diệc nhĩ, vị trí huệ thủy cố, thiện tu thiền định, linh bất lậu thất. Thị danh vi định.\nNhữ đẳng tỳ kheo! Nhược hữu trí huệ, tắc vô tham trước, thường tự tỉnh sát, bất linh hữu thất. Thị tắc ư ngã pháp trung, năng đắc giải thoát. Nhược bất nhĩ giả, ký phi đạo nhân, hựu phi bạch y, vô sở danh dã. Thật trí huệ giả tắc thị độ lão bệnh tử hải kiên lao thuyền dã, diệc thị vô minh hắc ám đại minh đăng dã; nhất thiết bệnh giả chi lương dược dã; phạt phiền não thọ chi lợi phủ dã. Thị cố nhữ đẳng đương dĩ văn tư tu huệ nhi tự tăng ích. Nhược nhân hữu trí huệ chi chiếu, tuy thị nhục nhãn, nhi thị minh kiến nhân dã. Thị danh trí huệ.\nNhữ đẳng tỳ kheo! chủng chủng hý luận, kỳ tâm tắc loạn. Tuy phục xuất gia, du vị đắc thoát. Thị cố tỳ kheo đương cấp xả ly loạn tâm hý luận. Nhược nhữ dục đắc tịch diệt lạc giả, duy đương thiện diệt hý luận chi hoạn. Thị danh bất hý luận.\nNhữ đẳng tỳ kheo! Ư chư công đức, thường đương nhất tâm. Xả chư phóng dật, như ly oán tặc. Đại bi Thế Tôn sở thuyết lợi ích, giai dĩ cứu cánh. Nhữ đẳng đản đương cần nhi hành chi. Nhược ư sơn gian, nhược không trạch trung, nhược tại thọ hạ, nhàn xử tĩnh thất, niệm sở thọ pháp, vật linh vong thất.\nThường đương tự miễn, tinh tấn tu chi. Vô vi không tử, hậu trí hữu hối. Ngã như lương y, tri bệnh thuyết dược. Phục dữ bất phục, phi y cữu giã. Hựu như thiện đạo, đạo nhân thiện đạo. Văn chi bất hành, phi đạo quá dã.\nNhữ đẳng nhược ư khổ đẳng Tứ đế, hữu sở nghi giả, khả tật vấn chi. Vô đắc hoài nghi, bất cầu quyết dã. Nhĩ thời, Thế Tôn như thị tam xướng, nhân vô vấn giả. Sở dĩ giả hà? Chúng vô nghi cố. Thời, A nậu lâu đà quán sát chúng tâm, nhi bạch Phật ngôn:\nThế Tôn! Nguyệt khả linh nhiệt, nhật khả linh lãnh, Phật thuyết Tứ đế bất khả linh dị. Phật thuyết Khổ đế thật khổ, bất khả linh lạc. Tập chân thị nhân, cánh vô dị nhân. Khổ nhược diệt giả, tức thị nhân diệt. Nhân diệt, cố quả diệt. Diệt khổ chi đạo, thật thị chân đạo, cánh vô dư đạo. Thế Tôn! Thị chư tỳ kheo, ư Tứ đế trung, quyết định vô nghi.\nƯ thử chúng trung, sở tác vị biện giả, kiến Phật diệt độ, đương hữu bi cảm. Nhược hữu sơ nhập pháp giả, văn Phật sở thuyết, tức giai đắc độ. Thí như dạ kiến điện quang, tức đắc kiến đạo. Nhược sở tác dĩ biện, dĩ độ khổ hải giả, đản tác thị niệm: Thế Tôn diệt độ, nhất hà tật tai?\nA nậu lâu đà tuy thuyết thị ngữ, chúng trung giai tất liễu đạt Tứ thánh đế nghĩa. Thế Tôn dục linh thử chư đại chúng giai đắc kiên cố, dĩ đại bi tâm, phục vị chúng thuyết:\nNhữ đẳng tỳ kheo! Vật hoài bi não. Nhược ngã trụ thế nhất kiếp, hội diệc đương diệt. Hội nhi bất ly, chung bất khả đắc. Tự lợi, lợi tha, pháp giai cụ túc. Nhược ngã cửu trụ, cánh vô sở ích. Ưng khả độ giả, nhược thiên thượng, nhân gian, giai tất dĩ độ. Kỳ vị độ giả, giai diệc dĩ tác đắc độ nhân duyên.\nTự kim dĩ hậu, ngã chư đệ tử triển chuyển hành chi, tắc thị Như Lai Pháp thân thường tại nhi bất diệt dã. Thị cố đương tri thế giai vô thường, hội tất hữu ly. Vật hoài ưu não. Thế tướng như thị. Đương cần tinh tấn, tảo cầu giải thoát, dĩ trí huệ minh, diệt chư si ám.\nThế thật nguy tụy, vô kiên lao giả. Ngã kim đắc diệt, như trừ ác bệnh. Thử thị ưng xả chi thân, tội ác chi vật, giả danh vi thân, một tại lão, bệnh, sanh, tử đại hải. Hà hữu trí giả đắc trừ diệt chi, như sát oán tặc, nhi bất hoan hỷ?\nNhữ đẳng tỳ kheo! Thường đương nhất tâm, cần cầu xuất đạo. Nhất thiết thế gian động bất động pháp, giai thị bại hoại bất an chi tướng. Nhữ đẳng thả chỉ, vật đắc phục ngữ. Thời tương dục quá, ngã dục diệt độ. Thị ngã tối hậu chi sở giáo hối."
+      },
+      {
+        "title": "Hồi hướng",
+        "text": "Phúng kinh công đức thù thắng hạnh Vô biên thắng phước giai hồi hướng\nPhổ nguyện pháp giới chư chúng sanh Tốc vãng Vô Lượng Quang Phật sát\nNguyện tiêu tam chướng trừ phiền não Nguyện đắc trí huệ chân minh liễu\nPhổ nguyện tội chướng tất tiêu trừ Thế thế thường hành Bồ tát đạo\nNguyện sanh Tây phương Tịnh độ trung Cửu phẩm Liên hoa vi phụ mẫu\nHoa khai kiến Phật ngộ vô sanh Bất thối Bồ tát vi bạn lữ\nNguyện dĩ thử công đức Phổ cập ư nhất thiết\nNgã đẳng dữ chúng sanh Giai cộng thành Phật đạo",
+        "role": "outro"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 22/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
     "id": "chu_dai_bi",
     "code": "CH01",
     "title": "Chú Đại Bi",

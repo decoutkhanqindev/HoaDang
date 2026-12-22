@@ -41,6 +41,30 @@ Kiểm đã làm: âm đọc của mỗi chữ Hán so với các lần xuất h
 
 Còn thiếu so với PRD Phụ lục B: kinh Dược Sư (repo chưa làm xong), Địa Tạng, Báo Hiếu, các phẩm Pháp Hoa khác. Văn khấn (50 bài) và câu mỗi ngày (365 câu) chưa làm đợt này.
 
+## Lượt 3: Dược Sư, Địa Tạng, Báo Hiếu (22/12/2026)
+
+Khang bảo làm 3 bài kinh còn thiếu so với PRD Phụ lục B. Kết quả tra:
+
+| Nơi tra | Kết quả | Nguồn |
+|---|---|---|
+| Repo `phineas-pta/kinh_nhat_tung` (Unlicense) | Kinh Dược Sư mới có trang khung ghi "in construction..."; không có Địa Tạng, Báo Hiếu. Có thêm Kinh Kim Cang (khoảng 5.300 chữ có âm Hán Việt) và Kinh Di Giáo (khoảng 2.400 chữ), đủ bài | [GitHub: kinh-duoc-su.html](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-duoc-su.html), [kinh-kim-cang.html](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-kim-cang.html), [kinh-di-giao.html](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-di-giao.html) |
+| Wikisource tiếng Việt | Tìm "Dược Sư", "Địa Tạng", "Báo hiếu", "Báo ân phụ mẫu", "Lưu Ly Quang": không có bản kinh, chỉ có sách "Phật lục" kể về chư Phật, Bồ Tát | [Wikisource: Phật lục](https://vi.wikisource.org/wiki/Ph%E1%BA%ADt_l%E1%BB%A5c) |
+| Repo GitHub khác | Các repo có tên Địa Tạng, Dược Sư, Báo Hiếu đều không ghi giấy phép (không được dùng lại). Repo `pagoda-online` ghi MIT nhưng chỉ có kinh Pāli và bản tiếng Anh (CC0); bản tiếng Việt không đưa vào repo | [GitHub: pagoda-online SOURCES.md](https://github.com/vuvietnb85-web/pagoda-online/blob/main/SOURCES.md) |
+| Wikisource tiếng Trung | Có bản chữ Hán, trang gắn nhãn phạm vi công cộng (`PD-old`): Dược Sư (Huyền Trang dịch), Địa Tạng (Thật-xoa-nan-đà dịch, 3 quyển), Phật thuyết Phụ mẫu ân trọng nan báo kinh. Không có âm Hán Việt | [Wikisource: 藥師琉璃光如來本願功德經](https://zh.wikisource.org/wiki/%E8%97%A5%E5%B8%AB%E7%90%89%E7%92%83%E5%85%89%E5%A6%82%E4%BE%86%E6%9C%AC%E9%A1%98%E5%8A%9F%E5%BE%B7%E7%B6%93), [地藏菩薩本願經](https://zh.wikisource.org/wiki/%E5%9C%B0%E8%97%8F%E8%8F%A9%E8%96%A9%E6%9C%AC%E9%A1%98%E7%B6%93), [佛說父母恩重難報經](https://zh.wikisource.org/wiki/%E4%BD%9B%E8%AA%AA%E7%88%B6%E6%AF%8D%E6%81%A9%E9%87%8D%E9%9B%A3%E5%A0%B1%E7%B6%93) |
+
+Kết luận: chưa có bản tiếng Việt (âm Hán Việt hay dịch nghĩa) nào của 3 bài được phép dùng lại. Bản tụng phổ biến là bản dịch của người dịch hiện đại, còn bản quyền.
+
+## Quyết định lượt 3 (22/12/2026): Kim Cang, Di Giáo
+
+- Khang chọn thay bằng hai kinh đã có đủ trong cùng repo Unlicense: Kinh Kim Cang (K06) và Kinh Di Giáo (K07). Dược Sư, Địa Tạng, Báo Hiếu để trống tới khi có nguồn được dùng lại.
+- Cách làm như lượt 2: chỉ lấy âm Hán Việt (`<rt>` trong `<span lang="zh-Hant">`); phiên âm chân ngôn lấy ở `<span lang="vi">` của khối chân ngôn, như câu chú cuối Bát Nhã Tâm Kinh. Không lấy phần dịch nghĩa: trang Kim Cang ghi phần dịch có dùng bản dịch thuần Việt của Hoà thượng Thích Thanh Từ. Mỗi đoạn của trang nguồn là một dòng. Chỉ sửa mã "ð" (U+00F0) thành "đ"; tên chân ngôn cuối viết hoa chữ đầu.
+- Script dựng chạy lại ra đúng bài Kinh Vu Lan Bồn đang có trong app (3.406 / 3.406 ký tự) trước khi dùng cho hai bài mới. Số âm tiết khớp trang nguồn: Kim Cang 5.335 (không tính tên 5 chân ngôn), Di Giáo 2.374. Thời lượng tính theo khoảng 110 âm tiết một phút như các bài có sẵn.
+
+| Bài trong app | Tệp nguồn | Ghi chú |
+|---|---|---|
+| Kinh Kim Cang (K06) | [`texts/_chanh-kinh/kinh-kim-cang.html`](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-kim-cang.html) | Khai kinh kệ, 32 phần theo tên phần của trang nguồn, 5 chân ngôn cuối kinh (Bát nhã vô tận tạng, Kim Cang Tâm, Bổ Khuyết, Phổ Hồi Hướng, Bổ khuyết viên mãn), Tam hồi hướng: 39 phần, khoảng 49 phút |
+| Kinh Di Giáo (K07) | [`texts/_chanh-kinh/kinh-di-giao.html`](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-di-giao.html), cùng Khai kinh kệ, Hồi hướng | 44 đoạn; khoảng 23 phút |
+
 ## Câu mỗi ngày (21/12/2026)
 
 - 365 câu (`quotes.json`): 285 câu tục ngữ, 80 bài ca dao, nguồn ghi "Tục ngữ" / "Ca dao". Đây là văn học dân gian, không có tác giả, nên không cần giấy phép. Claude chọn theo trí nhớ những câu quen thuộc, mang ý tốt (hiếu thảo, biết ơn, nhân quả, học hành, lời nói, cần cù, tình làng xóm, Tết và giỗ, thời tiết và mùa vụ theo tháng âm); câu nào không chắc đúng chữ thì bỏ. Ca dao rải đều trong năm; app chọn câu theo ngày trong năm.
