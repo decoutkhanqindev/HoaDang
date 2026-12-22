@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Tiếng pháp khí thật
+
+- 9 tiếng tạm (3 mõ, ba tiếng mõ, 3 chuông, khánh, hạt gỗ) thay bằng tiếng ghi âm thật theo giấy phép CC0 từ Freesound, trong đó có mõ gỗ ở Kōya-san và chuông chùa Nhật đúc năm 1532. Cùng định dạng, độ dài và mức âm lượng như trước, dùng cho cả Android và iPhone. Nguồn, đoạn cắt: `docs/research/nguon-tieng-phap-khi-2026-12.md`.
+
 ### Lịch vạn sự đủ mục, quy tắc giỗ có nguồn
 
 - Màn Chi tiết ngày hiện thêm ngày hoàng đạo / hắc đạo kèm tên thần, trực, việc nên làm / nên tránh theo trực, sao của ngày (Nhị thập bát tú) và hai tuổi xung. Quy tắc đối chiếu 100 ngày mẫu với xemlicham, Lịch Việt, lichvannien365. Bộ sao Ngọc Hạp chưa làm.

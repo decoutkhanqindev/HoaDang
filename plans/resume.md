@@ -117,7 +117,7 @@ Làm trước, khi nhận gói 011 ở máy nhà:
   - iPhone thật (test-plan 4.3), còn: gạt im lặng, độ trễ âm thanh, VoiceOver, widget màn hình khoá (Dynamic Type đổi khi app đang chạy đã sửa 18/12/2026, `build-log.md` dòng "M-iOS Dynamic Type khi đang chạy"; nên kiểm lại trên máy thật). Đã làm trên simulator 18/12/2026: chuông khi khoá máy, chạm thông báo mở đúng màn và nút "Tắt hôm nay" (sửa crash), giảm chuyển động, cỡ chữ lớn nhất (`build-log.md` dòng "M-iOS phần còn lại trên simulator");
   - kiểm tay (XCUITest không tự động được): widget, thông báo;
   - món sắm lễ tự thêm ở trang ngày giỗ chưa thử trên iPhone (đã thử trên AVD).
-- Việc ngoài code chặn nghiệm thu (build-plan mục 8): gói nội dung đã duyệt (đang dùng gói mẫu), quy tắc giỗ và lịch vạn sự, tiếng pháp khí thật (9 tiếng tạm), tệp Lottie, nơi đặt gói cập nhật. Trước phát hành điền `AppInfoManager.PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `IosAppInfoManager.APP_STORE_ID`.
+- Việc ngoài code chặn nghiệm thu (build-plan mục 8): gói nội dung đã duyệt (đang dùng gói mẫu), quy tắc giỗ và lịch vạn sự, ~~tiếng pháp khí thật~~ (9 tiếng CC0 từ 22/12/2026, `docs/research/nguon-tieng-phap-khi-2026-12.md`), tệp Lottie, nơi đặt gói cập nhật. Trước phát hành điền `AppInfoManager.PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `IosAppInfoManager.APP_STORE_ID`.
 - Ghi chú phiên máy văn phòng 08/12 – 17/12: `context/notes/may-van-phong-2026-12-08-17.md` (bài học, lệnh Kiro). Bản vẽ không đổi từ canvas bản 14 (09/12/2026); `context/canvas/` là bản dựng mới nhất.
 
 Đã làm khi nhận gói 006 ở máy văn phòng (giữ để tra):
@@ -186,7 +186,7 @@ Làm trước, khi nhận gói 011 ở máy nhà:
 - Ai review phần Swift (build-plan mục 10 câu 9). Máy văn phòng đã có Xcode 27.2 (30/11/2026); Khang chưa muốn làm M-iOS sớm.
 - ~~Tải system image Android 11 (API 30) cho ca D11~~: Khang cho tải 17/12/2026, đã chạy 18/12/2026.
 - ~~M-iOS chờ Khang: cho thêm `NSPhotoLibraryAddUsageDescription`~~: Khang duyệt, đã làm 18/12/2026 (lưu ảnh 2.6, 2.7 chạy trên simulator). Widget iOS: bản đầu và lượt theo bản vẽ 11.3 + 2 widget màn hình khoá xong 09/12/2026 (`build-log.md` dòng "M-iOS widget", "M-iOS widget 11.3"); khung xem trước 11.1 vẽ theo 11.2 / 11.3 xong 09/12/2026 (`build-log.md` dòng "Xem trước widget 11.1 theo bản vẽ"); còn kiểm widget màn hình khoá trên máy thật. ~~Chờ Khang cho publish lại canvas~~: bản 14 đã publish 09/12/2026 sau lần đổi bản vẽ cuối, từ đó bản vẽ không đổi.
-- Tiếng pháp khí thật (PRD: thu âm hoặc mua giấy phép) thay 9 tiếng tạm (shared-platform quyết định 14). Đo độ trễ gõ mõ (P7, F09-15) cần máy Android thật tầm trung: ở nhà có máy không.
+- ~~Tiếng pháp khí thật thay 9 tiếng tạm~~: xong 22/12/2026, tiếng CC0 từ Freesound (`docs/research/nguon-tieng-phap-khi-2026-12.md`); Khang nghe thử để chốt. Đo độ trễ gõ mõ (P7, F09-15) cần máy Android thật tầm trung: ở nhà có máy không.
 - Cập nhật bảng model trong skill `kiro-hands`: model `gpt-5.6-*` không còn; máy văn phòng chạy Kiro bằng `grok-4.7` (01/12/2026).
 - Lưu ảnh trên iOS (2.6, 2.7) cần quyền thêm ảnh trong `Info.plist`: hỏi Khang ở M-iOS.
 - ~~Kiro ở máy nhà hết hạn mức tháng~~: 02/12/2026 gọi lại được (tháng mới); M7 giao Kiro `glm-5` theo build-plan mục 7.
