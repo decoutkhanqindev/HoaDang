@@ -10,6 +10,7 @@ import com.decoutkhanqindev.hoadang.core.data.mapper.toStoredId
 import com.decoutkhanqindev.hoadang.core.database.dao.ContentFtsDao
 import com.decoutkhanqindev.hoadang.core.database.entity.ContentFtsEntity
 import com.decoutkhanqindev.hoadang.core.database.ftsMatchQuery
+import com.decoutkhanqindev.hoadang.core.database.ftsTitleMatchQuery
 import com.decoutkhanqindev.hoadang.core.domain.model.ContentType
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -23,8 +24,20 @@ internal class ContentIndexer(
 
     suspend fun search(foldedQuery: String, type: ContentType): List<String> {
         val match = ftsMatchQuery(foldedQuery) ?: return emptyList()
+        val titleMatch = ftsTitleMatchQuery(foldedQuery) ?: return emptyList()
         ensureIndexed()
-        return contentFtsDao.search(match, type.toStoredId()).map { it.contentId }
+        val storedType = type.toStoredId()
+        val titleIds = contentFtsDao.search(titleMatch, storedType).map { it.contentId }.toSet()
+        val bodyIds = contentFtsDao.search(match, storedType).map { it.contentId }.filterNot { it in titleIds }
+        return libraryOrder(type).filter { it in titleIds } + bodyIds
+    }
+
+    private suspend fun libraryOrder(type: ContentType): List<String> {
+        val pack = contentPackLoader.pack()
+        return when (type) {
+            ContentType.PRAYER -> pack.prayers.map { it.id }
+            ContentType.SUTRA -> pack.sutras.map { it.id }
+        }
     }
 
     suspend fun ensureIndexed() = mutex.withLock {

@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Tìm kiếm ưu tiên tên bài
+
+- Tìm văn khấn hay kinh: bài có tên khớp đủ các chữ gõ vào đứng trước (theo thứ tự trong thư viện), sau đó mới tới bài chỉ khớp trong lời. Trước đây gõ "chú đại bi" thì Chú Đại Bi đứng thứ 3. Chi tiết: `plans/build-log.md` dòng "Tìm kiếm: tên bài lên trước".
+
 ### Văn khấn thật
 
 - Thư viện văn khấn có đủ 50 bài thật trong 8 nhóm (Mùng 1 và rằm, Tết, Tiết lễ trong năm, Giỗ, Nhà cửa và làm ăn, Gia đình, Thần linh trong nhà, Đi lễ chùa, đình, đền), mỗi bài có dùng khi nào, sắm lễ, lời khấn tự điền ngày âm, tín chủ, người mất. Lời do Hoa Đăng soạn theo khuôn văn khấn cổ truyền (Gia lễ giản yếu, Việt Nam phong tục), ghi "Chưa duyệt"; bỏ bài dâng sao giải hạn, thay bằng ban Phật tại gia. Các dịp lễ trỏ tới bài khấn tương ứng. Dàn ý, nguồn, cách kiểm: `plans/van-khan-dan-y.md`, `plans/van-khan-ban-thao.md`; build-log dòng "Văn khấn".

@@ -161,8 +161,9 @@ class RoomRepositoriesTest {
         val queries = listOf("chu dai bi", "CHÚ ĐẠI BI", "dai bi").map { it.foldVietnamese() }
 
         val results = queries.map { query -> repository.search(query).map { sutra -> sutra.id } }
-        assertTrue("chu_dai_bi" in results.first())
+        assertEquals("chu_dai_bi", results.first().first())
         results.forEach { assertEquals(results.first(), it) }
+        assertEquals("kinh_a_di_da", repository.search("a di da").first().id)
         assertTrue(repository.search("khong co bai nay").isEmpty())
         assertTrue(repository.search("").isEmpty())
         assertEquals(loader.pack().manifest.contentVersion, db.contentFtsDao().indexedVersion())
@@ -174,7 +175,7 @@ class RoomRepositoriesTest {
         val version = loader.pack().manifest.contentVersion
 
         db.contentFtsDao().replaceAll(emptyList(), contentVersion = "old")
-        assertEquals("van_khan_ram", prayers(ContentIndexer(loader, db.contentFtsDao())).search("ram").firstOrNull()?.id)
+        assertEquals("van_khan_ram", prayers(ContentIndexer(loader, db.contentFtsDao())).search("van khan ram").firstOrNull()?.id)
 
         db.contentFtsDao().replaceAll(emptyList(), contentVersion = version)
         assertTrue(prayers(ContentIndexer(loader, db.contentFtsDao())).search("ram").isEmpty())

@@ -39,4 +39,17 @@ class FtsMatchQueryTest {
     fun `punctuation only returns null`() {
         assertNull(ftsMatchQuery("---, .!"))
     }
+
+    @Test
+    fun `title query limits every term to the title column`() {
+        assertEquals(
+            "title_folded : \"chu\"* title_folded : \"dai\"* title_folded : \"bi\"*",
+            ftsTitleMatchQuery(" chu-dai  bi "),
+        )
+    }
+
+    @Test
+    fun `title query without words returns null`() {
+        assertNull(ftsTitleMatchQuery("---, .!"))
+    }
 }
