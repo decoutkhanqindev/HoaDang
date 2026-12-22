@@ -22,6 +22,10 @@
 
 Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy, chuyển động mõ, chuông, khánh, chuỗi hạt, nhang, đổi nền trang đọc đạt; widget 11.3 (trừ màn hình khoá) đạt sau khi sửa cắt chữ ở widget "Ngày nhỏ"; XCUITest 5/5 (ca chọn ảnh nâng thời gian chờ). Chi tiết: `build-log.md` dòng "iOS v2 trên simulator". Cùng ngày gọn header `Shared.h` theo 5 mục interop của phiên "Tìm hiểu iOS trên KMP" (dòng "Interop iOS: gọn header"); gỡ comment học tập trong `shared/build.gradle.kts` (Khang đồng ý). Đã commit, chưa push. Chuông, khánh lắc tắt dần theo motion-spec (khoảng 9,5 và 7 giây): Khang chốt giữ, đã sửa câu "dừng sau khoảng 2 giây" ở `revamp-v2/motion.md` mục 4.
 
+## Nội dung thật (21/12/2026, máy văn phòng)
+
+Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` đã có 9 bài kinh, chú (âm Hán Việt, Unlicense), câu niệm thật, 365 câu ca dao, tục ngữ; chưa commit, chưa xem trên máy. 22/12/2026: thêm 50 bài văn khấn thật (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu), đã ghi vào gói, chưa commit; chi tiết `plans/van-khan-dan-y.md`, build-log dòng "Văn khấn". Còn: phần tóm tắt và mẹo của các dịp lễ trong `occasions.json` vẫn là chữ mẫu; kinh Dược Sư, Địa Tạng, Báo Hiếu; sửa chữ "dâng sao" ở nguồn bản vẽ v2 rồi chạy lại pipeline. Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
+
 ## Nguồn bản vẽ v2 (21/12/2026, máy văn phòng)
 
 Nguồn bản vẽ từ nay là `~/reskin/figma-reskin/x-spiritual-v2` (Khang chốt 21/12/2026); `x-spiritual` (bản 14) chỉ để so. Gói chuyển máy kế tiếp mang `design-source/x-spiritual-v2` (đã xong mục "Việc kế tiếp" 5 bên dưới về phía script). Canvas v2 chưa có; muốn publish thì tải ảnh v2 lên canvas trước (ghi chú `CANVAS_LINK.txt`). Chi tiết: `build-log.md` dòng "Chốt nguồn bản vẽ v2".

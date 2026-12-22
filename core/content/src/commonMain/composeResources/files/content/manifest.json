@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "packVersion": 1,
-  "contentVersion": "0.1.0",
-  "publishedAt": "2026-11-29",
+  "packVersion": 2,
+  "contentVersion": "0.2.0",
+  "publishedAt": "2026-12-22",
   "minAppVersion": "1.0.0",
   "files": [
     {
       "name": "prayer_categories.json",
-      "sha256": "1224ada7820ee14150d26a224f1d29cd1ec11e8b9cf0c2f9999c9f1cc7661705"
+      "sha256": "f90ba0f56305c2dd8112ac6b52005bb00c92dc876512dfa319b79f62d6c2c96f"
     },
     {
       "name": "prayers.json",
-      "sha256": "78e7eefc740cbedaf0718c6d60f9b20e3e9d7273b85deda678fd3805f50ac00c"
+      "sha256": "8cc8648e84b70dd382a89a5fe1f0ec10b7d04343565f2b2b81a20b2c0c66c0e0"
     },
     {
       "name": "sutra_categories.json",
@@ -19,11 +19,11 @@
     },
     {
       "name": "sutras.json",
-      "sha256": "89e6b56e8bb762062b64a90e287b34151614b20e78c2c9c0827123aed5e7b856"
+      "sha256": "82601499ae7ad098f4c658db6e3fd3f50d1ddc68f4f7341d0e66b2519d6cc00b"
     },
     {
       "name": "occasions.json",
-      "sha256": "f62b79493c3c972bab67a9eb8b06847220c51f7b0c8f95ebae99cbb4871be7c4"
+      "sha256": "9330c82560331f41fc3751ee5639371e640008040ccc156d61d0d7597a219481"
     },
     {
       "name": "holidays.json",
@@ -31,7 +31,7 @@
     },
     {
       "name": "quotes.json",
-      "sha256": "399c2baa3d83212c950228ac1ec72f66c7bda96e13b59da38119654b3a86980b"
+      "sha256": "2e42e03e31887bb60ef29fba47f6e37c5ed6bcc30065baea9e72282b363f6492"
     },
     {
       "name": "almanac.json",
@@ -43,7 +43,7 @@
     },
     {
       "name": "phrases.json",
-      "sha256": "2657f08f6137b996743d44b05f93df43fed981dbf04a5cdae582e98031699873"
+      "sha256": "d4eb3398d97171de849182b90b27ca7719b7bc449d04f58f1bfa3f7779569ea3"
     }
   ]
 }

@@ -160,7 +160,9 @@ class RoomRepositoriesTest {
 
         val queries = listOf("chu dai bi", "CHÚ ĐẠI BI", "dai bi").map { it.foldVietnamese() }
 
-        queries.forEach { assertEquals(listOf("chu_dai_bi"), repository.search(it).map { sutra -> sutra.id }) }
+        val results = queries.map { query -> repository.search(query).map { sutra -> sutra.id } }
+        assertTrue("chu_dai_bi" in results.first())
+        results.forEach { assertEquals(results.first(), it) }
         assertTrue(repository.search("khong co bai nay").isEmpty())
         assertTrue(repository.search("").isEmpty())
         assertEquals(loader.pack().manifest.contentVersion, db.contentFtsDao().indexedVersion())
@@ -172,7 +174,7 @@ class RoomRepositoriesTest {
         val version = loader.pack().manifest.contentVersion
 
         db.contentFtsDao().replaceAll(emptyList(), contentVersion = "old")
-        assertEquals(listOf("van_khan_ram"), prayers(ContentIndexer(loader, db.contentFtsDao())).search("ram").map { it.id })
+        assertEquals("van_khan_ram", prayers(ContentIndexer(loader, db.contentFtsDao())).search("ram").firstOrNull()?.id)
 
         db.contentFtsDao().replaceAll(emptyList(), contentVersion = version)
         assertTrue(prayers(ContentIndexer(loader, db.contentFtsDao())).search("ram").isEmpty())
@@ -187,7 +189,13 @@ class RoomRepositoriesTest {
         readingState.toggleFavorite(ContentType.PRAYER, "missing_prayer")
 
         assertEquals(listOf("van_khan_ram"), prayers.observeFavorites().first().map { it.id })
-        assertEquals(mapOf("hang_thang" to 2, "le_tet" to 3, "gio" to 3), prayers.categories().associate { it.id to it.count })
+        assertEquals(
+            mapOf(
+                "hang_thang" to 8, "le_tet" to 10, "tiet_le" to 9, "gio" to 3,
+                "nha_cua" to 5, "gia_dinh" to 5, "than_linh" to 4, "di_le" to 6,
+            ),
+            prayers.categories().associate { it.id to it.count },
+        )
     }
 
     @Test

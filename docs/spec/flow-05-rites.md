@@ -876,6 +876,8 @@ Cùng `PrayerSearchScreen`. `AppEmptyState` trong khối kính: kính lúp 44 `P
 
 Màn đẩy; tiêu đề là tên nhóm; dòng "8 bài · chạm tim để thêm vào Yêu thích"; nhóm hàng: tên bài, dòng phụ "Sáng mùng 1 · 3 phút" (`whenToUse` ngắn + `minutes`), tim bên phải (đỏ khi yêu thích, `Text/Faint` khi không). Chạm hàng → `PrayerDestination(prayerId)`; chạm tim → `ToggleFavoriteUseCase`, tim nảy (phóng 1,2 → 1, 200 ms), `haptic.toggle`, toast "Đã thêm vào Yêu thích" / "Đã bỏ khỏi Yêu thích".
 
+Dữ liệu thật (gói nội dung `0.2.0`, Khang chốt 22/12/2026): hàng cuối nhóm "Mùng 1 và rằm" là "Văn khấn ban Phật tại gia" (dòng phụ "Mùng 1 và rằm, ở ban Phật · 3 phút"), thay cho "Văn khấn dâng sao giải hạn" của bản vẽ, vì văn bản 033/CV-HĐTS của Giáo hội Phật giáo Việt Nam nói dâng sao không phải nghi lễ Phật giáo (`plans/van-khan-dan-y.md` mục 6). Các khối tự trích bên dưới còn chữ cũ tới lần sửa nguồn bản vẽ và chạy lại pipeline.
+
 <!-- auto:layout 5.7 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
 - **TopBar** `0,28 · 360×56`

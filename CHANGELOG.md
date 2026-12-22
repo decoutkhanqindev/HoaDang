@@ -5,6 +5,18 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 22/12/2026
+
+### Văn khấn thật
+
+- Thư viện văn khấn có đủ 50 bài thật trong 8 nhóm (Mùng 1 và rằm, Tết, Tiết lễ trong năm, Giỗ, Nhà cửa và làm ăn, Gia đình, Thần linh trong nhà, Đi lễ chùa, đình, đền), mỗi bài có dùng khi nào, sắm lễ, lời khấn tự điền ngày âm, tín chủ, người mất. Lời do Hoa Đăng soạn theo khuôn văn khấn cổ truyền (Gia lễ giản yếu, Việt Nam phong tục), ghi "Chưa duyệt"; bỏ bài dâng sao giải hạn, thay bằng ban Phật tại gia. Các dịp lễ trỏ tới bài khấn tương ứng. Dàn ý, nguồn, cách kiểm: `plans/van-khan-dan-y.md`, `plans/van-khan-ban-thao.md`; build-log dòng "Văn khấn".
+
+## 21/12/2026
+
+### Nội dung thật đầu tiên
+
+- Tủ kinh có 9 bài thật (âm Hán Việt): Bát Nhã Tâm Kinh, Kinh A Di Đà (đủ khai kinh, Vãng Sanh, hồi hướng), Phẩm Phổ Môn, Kinh Vu Lan Bồn, Hồng Danh Bảo Sám, Chú Đại Bi, Chú Vãng Sanh, Thập Chú, Chú Lăng Nghiêm; chuỗi hạt có câu niệm thật; câu mỗi ngày đủ 365 câu ca dao, tục ngữ. Nguồn và cách chọn: `docs/research/nguon-kinh-chu-2026-12.md`.
+
 ## 20/12/2026
 
 ### Chuyển máy 014 (máy nhà → máy văn phòng, thay gói 013)

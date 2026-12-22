@@ -1,44 +1,2192 @@
 [
   {
     "id": "q001",
-    "text": "Câu mẫu 1",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Uống nước nhớ nguồn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
   },
   {
     "id": "q002",
-    "text": "Câu mẫu 2",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Ăn quả nhớ kẻ trồng cây.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
   },
   {
     "id": "q003",
-    "text": "Câu mẫu 3",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Có công mài sắt, có ngày nên kim.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
   },
   {
     "id": "q004",
-    "text": "Câu mẫu 4",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Đi một ngày đàng, học một sàng khôn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
   },
   {
     "id": "q005",
-    "text": "Câu mẫu 5",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Công cha như núi Thái Sơn\nNghĩa mẹ như nước trong nguồn chảy ra\nMột lòng thờ mẹ kính cha\nCho tròn chữ hiếu mới là đạo con",
+    "source": "Ca dao",
+    "kind": "ca_dao"
   },
   {
     "id": "q006",
-    "text": "Câu mẫu 6",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Lá lành đùm lá rách.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
   },
   {
     "id": "q007",
-    "text": "Câu mẫu 7",
-    "source": "Gói mẫu cho dev, chưa duyệt",
-    "kind": "sample"
+    "text": "Gần mực thì đen, gần đèn thì sáng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q008",
+    "text": "Tốt gỗ hơn tốt nước sơn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q009",
+    "text": "Một cây làm chẳng nên non\nBa cây chụm lại nên hòn núi cao",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q010",
+    "text": "Cái nết đánh chết cái đẹp.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q011",
+    "text": "Thương người như thể thương thân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q012",
+    "text": "Một miếng khi đói bằng một gói khi no.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q013",
+    "text": "Học thầy không tày học bạn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q014",
+    "text": "Lời nói chẳng mất tiền mua\nLựa lời mà nói cho vừa lòng nhau",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q015",
+    "text": "Không thầy đố mày làm nên.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q016",
+    "text": "Tiên học lễ, hậu học văn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q017",
+    "text": "Có chí thì nên.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q018",
+    "text": "Bầu ơi thương lấy bí cùng\nTuy rằng khác giống nhưng chung một giàn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q019",
+    "text": "Chớ thấy sóng cả mà ngã tay chèo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q020",
+    "text": "Kiến tha lâu cũng đầy tổ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q021",
+    "text": "Nước chảy đá mòn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q022",
+    "text": "Một con ngựa đau, cả tàu bỏ cỏ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q023",
+    "text": "Nhiễu điều phủ lấy giá gương\nNgười trong một nước phải thương nhau cùng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q024",
+    "text": "Bán anh em xa, mua láng giềng gần.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q025",
+    "text": "Chị ngã em nâng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q026",
+    "text": "Máu chảy ruột mềm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q027",
+    "text": "Con người có tổ có tông\nNhư cây có cội như sông có nguồn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q028",
+    "text": "Môi hở răng lạnh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q029",
+    "text": "Con có cha như nhà có nóc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q030",
+    "text": "Con hơn cha là nhà có phúc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q031",
+    "text": "Cây ngay không sợ chết đứng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q032",
+    "text": "Uốn cây từ thuở còn non\nDạy con từ thuở con còn bi bô",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q033",
+    "text": "Đói cho sạch, rách cho thơm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q034",
+    "text": "Giấy rách phải giữ lấy lề.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q035",
+    "text": "Ăn có nhai, nói có nghĩ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q036",
+    "text": "Ngọc kia chẳng giũa chẳng mài\nCũng thành vô dụng cũng hoài ngọc đi",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q037",
+    "text": "Một điều nhịn, chín điều lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q038",
+    "text": "Dĩ hòa vi quý.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q039",
+    "text": "Ở hiền gặp lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q040",
+    "text": "Gieo gió gặt bão.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q041",
+    "text": "Ở hiền thì lại gặp lành\nNhững người nhân đức trời dành phúc cho",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q042",
+    "text": "Ác giả ác báo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q043",
+    "text": "Tích tiểu thành đại.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q044",
+    "text": "Năng nhặt chặt bị.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q045",
+    "text": "Tay làm hàm nhai, tay quai miệng trễ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q046",
+    "text": "Tu đâu cho bằng tu nhà\nThờ cha kính mẹ mới là chân tu",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q047",
+    "text": "Thua keo này, bày keo khác.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q048",
+    "text": "Sai một li, đi một dặm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q049",
+    "text": "Cẩn tắc vô áy náy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q050",
+    "text": "Lên non mới biết non cao\nNuôi con mới biết công lao mẫu từ",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q051",
+    "text": "Dục tốc bất đạt.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q052",
+    "text": "Ăn trông nồi, ngồi trông hướng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q053",
+    "text": "Học ăn, học nói, học gói, học mở.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q054",
+    "text": "Kính lão đắc thọ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q055",
+    "text": "Có làm thì mới có ăn\nKhông dưng ai dễ mang phần đến cho",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q056",
+    "text": "Kính trên nhường dưới.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q057",
+    "text": "Muốn biết phải hỏi, muốn giỏi phải học.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q058",
+    "text": "Có đi mới đến, có học mới hay.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q059",
+    "text": "Nước lã mà vã nên hồ\nTay không mà nổi cơ đồ mới ngoan",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q060",
+    "text": "Cái khó ló cái khôn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q061",
+    "text": "Trăm hay không bằng tay quen.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q062",
+    "text": "Trăm nghe không bằng một thấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q063",
+    "text": "Sông có khúc, người có lúc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q064",
+    "text": "Ăn quả nhớ kẻ trồng cây\nĂn khoai nhớ kẻ cho dây mà trồng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q065",
+    "text": "Hết cơn bĩ cực, tới hồi thái lai.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q066",
+    "text": "Mưu sự tại nhân, thành sự tại thiên.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q067",
+    "text": "Tre già măng mọc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q068",
+    "text": "Anh em như thể tay chân\nRách lành đùm bọc dở hay đỡ đần",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q069",
+    "text": "Lá rụng về cội.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q070",
+    "text": "Chim có tổ, người có tông.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q071",
+    "text": "Cây có cội, nước có nguồn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q072",
+    "text": "Ăn chọn nơi, chơi chọn bạn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q073",
+    "text": "Khôn ngoan đối đáp người ngoài\nGà cùng một mẹ chớ hoài đá nhau",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q074",
+    "text": "Thuốc đắng dã tật, sự thật mất lòng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q075",
+    "text": "Khéo ăn thì no, khéo co thì ấm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q076",
+    "text": "Tấc đất tấc vàng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q077",
+    "text": "Không ai giàu ba họ, không ai khó ba đời.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q078",
+    "text": "Ơn cha nặng lắm ai ơi\nNghĩa mẹ bằng trời chín tháng cưu mang",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q079",
+    "text": "Có bột mới gột nên hồ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q080",
+    "text": "Hữu xạ tự nhiên hương.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q081",
+    "text": "Tối lửa tắt đèn có nhau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q082",
+    "text": "Công cha như núi ngất trời\nNghĩa mẹ như nước ở ngoài biển Đông\nNúi cao biển rộng mênh mông\nCù lao chín chữ ghi lòng con ơi",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q083",
+    "text": "Một nụ cười bằng mười thang thuốc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q084",
+    "text": "Ăn được ngủ được là tiên.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q085",
+    "text": "Phòng bệnh hơn chữa bệnh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q086",
+    "text": "Cha mẹ sinh con, trời sinh tính.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q087",
+    "text": "Mẹ già như chuối ba hương\nNhư xôi nếp một, như đường mía lau",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q088",
+    "text": "Biết thì thưa thốt, không biết thì dựa cột mà nghe.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q089",
+    "text": "Thùng rỗng kêu to.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q090",
+    "text": "Thắng không kiêu, bại không nản.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q091",
+    "text": "Gió đưa cành trúc la đà\nTiếng chuông Trấn Vũ, canh gà Thọ Xương",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q092",
+    "text": "Cười người hôm trước, hôm sau người cười.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q093",
+    "text": "Đừng thấy đỏ mà tưởng chín.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q094",
+    "text": "Tham thì thâm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q095",
+    "text": "Mất lòng trước, được lòng sau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q096",
+    "text": "Đường vô xứ Huế quanh quanh\nNon xanh nước biếc như tranh họa đồ",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q097",
+    "text": "Có qua có lại mới toại lòng nhau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q098",
+    "text": "Thuận vợ thuận chồng, tát biển Đông cũng cạn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q099",
+    "text": "Gia hòa vạn sự hưng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q100",
+    "text": "Đồng Đăng có phố Kỳ Lừa\nCó nàng Tô Thị, có chùa Tam Thanh",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q101",
+    "text": "Góp gió thành bão.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q102",
+    "text": "Muốn ăn thì lăn vào bếp.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q103",
+    "text": "Ăn chắc mặc bền.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q104",
+    "text": "Một mặt người bằng mười mặt của.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q105",
+    "text": "Rủ nhau xem cảnh Kiếm Hồ\nXem cầu Thê Húc, xem chùa Ngọc Sơn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q106",
+    "text": "Không có lửa làm sao có khói.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q107",
+    "text": "Học một biết mười.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q108",
+    "text": "Một nghề cho chín còn hơn chín nghề.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q109",
+    "text": "Dù ai đi ngược về xuôi\nNhớ ngày giỗ Tổ mùng mười tháng ba",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q110",
+    "text": "Chuông có đánh mới kêu, đèn có khêu mới tỏ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q111",
+    "text": "Tốt danh hơn lành áo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q112",
+    "text": "Hổ chết để da, người ta chết để tiếng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q113",
+    "text": "Đất lành chim đậu.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q114",
+    "text": "Cày đồng đang buổi ban trưa\nMồ hôi thánh thót như mưa ruộng cày\nAi ơi bưng bát cơm đầy\nDẻo thơm một hạt, đắng cay muôn phần",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q115",
+    "text": "Ở bầu thì tròn, ở ống thì dài.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q116",
+    "text": "Trẻ cậy cha, già cậy con.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q117",
+    "text": "Đi hỏi già, về nhà hỏi trẻ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q118",
+    "text": "Có cứng mới đứng đầu gió.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q119",
+    "text": "Ai ơi chớ bỏ ruộng hoang\nBao nhiêu tấc đất tấc vàng bấy nhiêu",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q120",
+    "text": "Chân cứng đá mềm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q121",
+    "text": "Ăn có chừng, chơi có độ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q122",
+    "text": "Gieo nhân nào gặt quả nấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q123",
+    "text": "Muốn sang thì bắc cầu kiều\nMuốn con hay chữ thì yêu lấy thầy",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q124",
+    "text": "Đời cha ăn mặn, đời con khát nước.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q125",
+    "text": "Đức năng thắng số.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q126",
+    "text": "Lạt mềm buộc chặt.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q127",
+    "text": "Biết người biết ta, trăm trận trăm thắng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q128",
+    "text": "Ai ơi giữ chí cho bền\nDù ai xoay hướng đổi nền mặc ai",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q129",
+    "text": "Nước xa không cứu được lửa gần.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q130",
+    "text": "Ăn tùy nơi, chơi tùy chốn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q131",
+    "text": "Nhà sạch thì mát, bát sạch ngon cơm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q132",
+    "text": "Trong đầm gì đẹp bằng sen\nLá xanh bông trắng lại chen nhị vàng\nNhị vàng bông trắng lá xanh\nGần bùn mà chẳng hôi tanh mùi bùn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q133",
+    "text": "Của ít lòng nhiều.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q134",
+    "text": "Của cho không bằng cách cho.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q135",
+    "text": "Thức khuya mới biết đêm dài.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q136",
+    "text": "Đường dài mới biết ngựa hay.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q137",
+    "text": "Ngó lên nuộc lạt mái nhà\nBao nhiêu nuộc lạt nhớ ông bà bấy nhiêu",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q138",
+    "text": "Lửa thử vàng, gian nan thử sức.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q139",
+    "text": "Vàng thật không sợ lửa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q140",
+    "text": "Nhập gia tùy tục.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q141",
+    "text": "Người ta đi cấy lấy công\nTôi nay đi cấy còn trông nhiều bề\nTrông trời trông đất trông mây\nTrông mưa trông nắng trông ngày trông đêm\nTrông cho chân cứng đá mềm\nTrời êm biển lặng mới yên tấm lòng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q142",
+    "text": "Nói phải củ cải cũng nghe.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q143",
+    "text": "Một câu nhịn, chín câu lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q144",
+    "text": "Uốn lưỡi bảy lần trước khi nói.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q145",
+    "text": "Lời nói gói vàng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q146",
+    "text": "Rủ nhau đi cấy đi cày\nBây giờ khó nhọc có ngày phong lưu",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q147",
+    "text": "Ăn ít ngon nhiều.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q148",
+    "text": "Ăn kỹ no lâu, cày sâu tốt lúa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q149",
+    "text": "Nhất nước, nhì phân, tam cần, tứ giống.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q150",
+    "text": "Trời nắng chóng trưa, trời mưa chóng tối.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q151",
+    "text": "Cơm cha áo mẹ chữ thầy\nGắng công mà học có ngày thành danh",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q152",
+    "text": "Mau sao thì nắng, vắng sao thì mưa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q153",
+    "text": "Nắng tốt dưa, mưa tốt lúa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q154",
+    "text": "Ráng mỡ gà, có nhà thì giữ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q155",
+    "text": "Mẹ nuôi con biển hồ lai láng\nCon nuôi mẹ tính tháng tính ngày",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q156",
+    "text": "Chớp đông nhay nháy, gà gáy thì mưa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q157",
+    "text": "Kiến đen tha trứng lên cao, thế nào cũng có mưa rào rất to.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q158",
+    "text": "Tháng bảy kiến bò, chỉ lo lại lụt.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q159",
+    "text": "Được mùa lúa, úa mùa cau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q160",
+    "text": "Chẳng thơm cũng thể hoa nhài\nDẫu không thanh lịch cũng người Tràng An",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q161",
+    "text": "Ruộng không phân như thân không của.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q162",
+    "text": "Người đẹp vì lụa, lúa tốt vì phân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q163",
+    "text": "Tre non dễ uốn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q164",
+    "text": "Con ơi muốn nên thân người\nLắng tai nghe lấy những lời mẹ cha",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q165",
+    "text": "Kính già, già để tuổi cho.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q166",
+    "text": "Hay học thì sang, hay làm thì có.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q167",
+    "text": "Cần cù bù thông minh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q168",
+    "text": "Có chí làm quan, có gan làm giàu.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q169",
+    "text": "Mồng chín tháng chín có mưa\nThì con sắm sửa cày bừa làm ăn\nMồng chín tháng chín không mưa\nThì con bán cả cày bừa đi buôn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q170",
+    "text": "Thật thà là cha quỷ quái.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q171",
+    "text": "Ăn bát cơm dẻo, nhớ nẻo đường đi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q172",
+    "text": "Ăn khoai nhớ kẻ cho dây mà trồng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q173",
+    "text": "Lúa chiêm lấp ló đầu bờ\nHễ nghe tiếng sấm phất cờ mà lên",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q174",
+    "text": "Nhân nào quả nấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q175",
+    "text": "Ăn mặn nói ngay, còn hơn ăn chay nói dối.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q176",
+    "text": "Cha mẹ hiền lành để đức cho con.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q177",
+    "text": "Phúc đức tại mẫu.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q178",
+    "text": "Trâu ơi ta bảo trâu này\nTrâu ra ngoài ruộng trâu cày với ta\nCấy cày vốn nghiệp nông gia\nTa đây trâu đấy ai mà quản công",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q179",
+    "text": "Chọn mặt gửi vàng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q180",
+    "text": "Tiền nào của nấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q181",
+    "text": "Tình làng nghĩa xóm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q182",
+    "text": "Ai ơi đã quyết thì hành\nĐã đan thì lận tròn vành mới thôi",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q183",
+    "text": "Buôn có bạn, bán có phường.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q184",
+    "text": "Phép vua thua lệ làng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q185",
+    "text": "Người làm ra của, của không làm ra người.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q186",
+    "text": "Học đi đôi với hành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q187",
+    "text": "Vàng thì thử lửa thử than\nChuông kêu thử tiếng, người ngoan thử lời",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q188",
+    "text": "Nhất nghệ tinh, nhất thân vinh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q189",
+    "text": "Trước lạ sau quen.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q190",
+    "text": "Chín bỏ làm mười.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q191",
+    "text": "Tham bát bỏ mâm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q192",
+    "text": "Cá không ăn muối cá ươn\nCon cãi cha mẹ trăm đường con hư",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q193",
+    "text": "Chậm mà chắc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q194",
+    "text": "Thất bại là mẹ thành công.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q195",
+    "text": "Siêng làm thì có, siêng học thì hay.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q196",
+    "text": "Chim khôn kêu tiếng rảnh rang\nNgười khôn nói tiếng dịu dàng dễ nghe",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q197",
+    "text": "Đồng tâm hiệp lực.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q198",
+    "text": "Ăn nên làm ra.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q199",
+    "text": "Của bền tại người.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q200",
+    "text": "Ăn cây nào rào cây ấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q201",
+    "text": "Trên đồng cạn, dưới đồng sâu\nChồng cày, vợ cấy, con trâu đi bừa",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q202",
+    "text": "Nói ngọt lọt đến xương.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q203",
+    "text": "Ăn có mời, làm có khiến.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q204",
+    "text": "Đi đến nơi, về đến chốn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q205",
+    "text": "Ai ơi chớ vội cười nhau\nNgẫm mình cho tỏ trước sau hãy cười",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q206",
+    "text": "Ăn cơm có canh, tu hành có bạn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q207",
+    "text": "Nuôi con mới biết lòng cha mẹ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q208",
+    "text": "Con dại cái mang.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q209",
+    "text": "Một chữ cũng là thầy, nửa chữ cũng là thầy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q210",
+    "text": "Đèn khoe đèn tỏ hơn trăng\nĐèn ra trước gió còn chăng hỡi đèn\nTrăng khoe trăng tỏ hơn đèn\nCớ sao trăng phải chịu luồn đám mây",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q211",
+    "text": "Trọng thầy mới được làm thầy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q212",
+    "text": "Người ta là hoa đất.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q213",
+    "text": "Người sống đống vàng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q214",
+    "text": "Cây xanh thì lá cũng xanh\nCha mẹ hiền lành để đức cho con",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q215",
+    "text": "Một lần bất tín, vạn lần bất tin.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q216",
+    "text": "Ăn vóc học hay.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q217",
+    "text": "Có học mới hay, có cày mới biết.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q218",
+    "text": "Đầu xuôi đuôi lọt.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q219",
+    "text": "Dù xây chín bậc phù đồ\nKhông bằng làm phúc cứu cho một người",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q220",
+    "text": "Ăn chậm nhai kỹ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q221",
+    "text": "Ăn lắm thì hết miếng ngon, nói lắm thì hết lời khôn hóa rồ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q222",
+    "text": "Nói có sách, mách có chứng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q223",
+    "text": "Bút sa gà chết.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q224",
+    "text": "Làm người phải đắn phải đo\nPhải cân nặng nhẹ, phải dò nông sâu",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q225",
+    "text": "Mưa dầm thấm lâu.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q226",
+    "text": "Lấy công làm lãi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q227",
+    "text": "Ở lâu mới biết lòng người.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q228",
+    "text": "Nuôi con chẳng quản chi thân\nBên ướt mẹ nằm, bên ráo con lăn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q229",
+    "text": "Ăn ngay nói thật, mọi tật mọi lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q230",
+    "text": "Văn hay chẳng luận đặt dài.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q231",
+    "text": "Dao có mài mới sắc, người có học mới khôn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q232",
+    "text": "Én bay thấp mưa ngập bờ ao, én bay cao mưa rào lại tạnh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q233",
+    "text": "Ai ơi chẳng chóng thì chầy\nCó công mài sắt có ngày nên kim",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q234",
+    "text": "Tháng tám nắng rám trái bưởi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q235",
+    "text": "Gió heo may, chuồn chuồn bay thì bão.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q236",
+    "text": "Cơn đằng đông vừa trông vừa chạy, cơn đằng nam vừa làm vừa chơi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q237",
+    "text": "Gió mùa thu mẹ ru con ngủ\nNăm canh chầy thức đủ vừa năm",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q238",
+    "text": "Ráng vàng thì nắng, ráng trắng thì mưa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q239",
+    "text": "Mống đông vồng tây, chẳng mưa dây cũng bão giật.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q240",
+    "text": "Trăng quầng thì hạn, trăng tán thì mưa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q241",
+    "text": "Nước đến chân mới nhảy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q242",
+    "text": "Tháng giêng là tháng ăn chơi\nTháng hai trồng đậu, trồng khoai, trồng cà",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q243",
+    "text": "Rút dây động rừng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q244",
+    "text": "Trèo cao ngã đau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q245",
+    "text": "Mưa thuận gió hòa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q246",
+    "text": "Kiến cánh vỡ tổ bay ra\nBão táp mưa sa gần tới",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q247",
+    "text": "Vạn sự khởi đầu nan.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q248",
+    "text": "Tai vách mạch rừng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q249",
+    "text": "Bệnh từ miệng vào, họa từ miệng ra.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q250",
+    "text": "Một cánh én không làm nên mùa xuân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q251",
+    "text": "Chuồn chuồn bay thấp thì mưa\nBay cao thì nắng, bay vừa thì râm",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q252",
+    "text": "Lá rách ít đùm lá rách nhiều.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q253",
+    "text": "Một giọt máu đào hơn ao nước lã.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q254",
+    "text": "Bà con xa không bằng láng giềng gần.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q255",
+    "text": "Đêm tháng năm chưa nằm đã sáng\nNgày tháng mười chưa cười đã tối",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q256",
+    "text": "Còn nước còn tát.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q257",
+    "text": "Cả bè hơn cây nứa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q258",
+    "text": "Nhiều tay vỗ nên kêu.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q259",
+    "text": "Chữ tín quý hơn vàng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q260",
+    "text": "Đi đâu mà vội mà vàng\nMà vấp phải đá mà quàng phải dây\nThong thả như chúng em đây\nChẳng đá nào vấp, chẳng dây nào quàng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q261",
+    "text": "Ăn cho đều, kêu cho sòng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q262",
+    "text": "Ăn ngay nói thẳng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q263",
+    "text": "Đi thưa về gửi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q264",
+    "text": "Lời chào cao hơn mâm cỗ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q265",
+    "text": "Thờ cha mẹ ở hết lòng\nẤy là chữ hiếu dạy trong luân thường",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q266",
+    "text": "Miếng trầu là đầu câu chuyện.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q267",
+    "text": "Có thờ có thiêng, có kiêng có lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q268",
+    "text": "Lòng tham không đáy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q269",
+    "text": "Đói lòng ăn hột chà là\nĐể cơm nuôi mẹ, mẹ già yếu răng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q270",
+    "text": "Tiên trách kỷ, hậu trách nhân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q271",
+    "text": "Cha mẹ nuôi con bằng trời bằng biển, con nuôi cha mẹ con kể từng ngày.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q272",
+    "text": "Một mẹ nuôi được mười con, mười con không nuôi được một mẹ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q273",
+    "text": "Sống tết chết giỗ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q274",
+    "text": "Mẹ già ở túp lều tranh\nSớm thăm tối viếng mới đành dạ con",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q275",
+    "text": "Mười rằm trăng náu, mười sáu trăng treo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q276",
+    "text": "Tháng bảy nước nhảy lên bờ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q277",
+    "text": "Tháng chín mưa rươi, tháng mười mưa cữ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q278",
+    "text": "Ai về nhắn với nậu nguồn\nMít non gửi xuống, cá chuồn gửi lên",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q279",
+    "text": "Mưa tháng bảy gãy cành trám, nắng tháng tám rám trái bòng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q280",
+    "text": "Mùa hè đang nắng, cỏ gà trắng thì mưa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q281",
+    "text": "Tháng ba mưa đám, tháng tám mưa cơn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q282",
+    "text": "Mưa tháng ba hoa đất, mưa tháng tư hư đất.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q283",
+    "text": "Bao giờ cây lúa còn bông\nThì còn ngọn cỏ ngoài đồng trâu ăn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q284",
+    "text": "Mồng ba cá đi ăn thề, mồng bốn cá về, cá vượt Vũ Môn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q285",
+    "text": "Mồng năm, mười bốn, hăm ba, đi chơi cũng lỗ nữa là đi buôn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q286",
+    "text": "Cơm tẻ là mẹ ruột.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q287",
+    "text": "Ruộng ai thì nấy đắp bờ\nDuyên ai nấy gặp đừng chờ uổng công",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q288",
+    "text": "Đói ăn rau, đau uống thuốc.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q289",
+    "text": "Khôn ngoan chẳng lọ thật thà, lường thưng tráo đấu chẳng qua đong đầy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q290",
+    "text": "Khôn ba năm, dại một giờ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q291",
+    "text": "Có kiêng có lành.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q292",
+    "text": "Lòng ta vẫn giữ như xưa\nMặc ai thay đổi sớm trưa mặc lòng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q293",
+    "text": "Của một đồng, công một nén.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q294",
+    "text": "Chọn bạn mà chơi, chọn nơi mà ở.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q295",
+    "text": "Ăn nhạt mới biết thương mèo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q296",
+    "text": "Tốt đẹp phô ra, xấu xa đậy lại.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q297",
+    "text": "Được mùa chớ phụ ngô khoai\nĐến khi thất bát lấy ai bạn cùng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q298",
+    "text": "Đóng cửa bảo nhau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q299",
+    "text": "Có cấy có trông, có trồng có ăn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q300",
+    "text": "Ba tháng trồng cây, một ngày trông quả.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q301",
+    "text": "Ta về ta tắm ao ta\nDù trong dù đục ao nhà vẫn hơn",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q302",
+    "text": "Bát mồ hôi đổi bát cơm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q303",
+    "text": "Đời trước đắp nấm, đời sau ấm mồ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q304",
+    "text": "Của làm ăn no, của cho ăn đói.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q305",
+    "text": "Đất có Thổ Công, sông có Hà Bá.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q306",
+    "text": "Tháng chạp là tháng trồng khoai\nTháng giêng trồng đậu, tháng hai trồng cà\nTháng ba cày vỡ ruộng ra\nTháng tư làm mạ, mưa sa đầy đồng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q307",
+    "text": "Giơ cao đánh khẽ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q308",
+    "text": "Có đức mặc sức mà ăn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q309",
+    "text": "Con không chê cha mẹ khó, chó không chê chủ nhà nghèo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q310",
+    "text": "Ơn trời mưa nắng phải thì\nNơi thì bừa cạn, nơi thì cày sâu\nCông lênh chẳng quản bao lâu\nNgày nay nước bạc, ngày sau cơm vàng",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q311",
+    "text": "Công sinh thành không bằng công dưỡng dục.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q312",
+    "text": "Con rồng cháu tiên.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q313",
+    "text": "Bất học vô thuật.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q314",
+    "text": "Có dại mới lên khôn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q315",
+    "text": "Muốn cho lúa nảy bông to\nCày sâu bừa kỹ, phân tro cho nhiều",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q316",
+    "text": "Có thực mới vực được đạo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q317",
+    "text": "Một người lo bằng kho người làm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q318",
+    "text": "Đông tay hơn hay làm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q319",
+    "text": "Có cha có mẹ thì hơn\nKhông cha không mẹ như đờn đứt dây",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q320",
+    "text": "Cầu được ước thấy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q321",
+    "text": "Ăn cơm mới, nói chuyện cũ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q322",
+    "text": "Mẹ tròn con vuông.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q323",
+    "text": "Đầu năm buôn muối, cuối năm buôn vôi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q324",
+    "text": "Rượu nhạt uống lắm cũng say\nNgười khôn nói lắm dẫu hay cũng nhàm",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q325",
+    "text": "Tháng giêng rét đài, tháng hai rét lộc, tháng ba rét nàng Bân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q326",
+    "text": "Nét chữ nết người.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q327",
+    "text": "Thứ nhất là tu tại gia, thứ nhì tu chợ, thứ ba tu chùa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q328",
+    "text": "Trăm năm bia đá thì mòn\nNghìn năm bia miệng vẫn còn trơ trơ",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q329",
+    "text": "Phật tại tâm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q330",
+    "text": "Một con sâu làm rầu nồi canh.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q331",
+    "text": "Mất bò mới lo làm chuồng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q332",
+    "text": "Đất có lề, quê có thói.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q333",
+    "text": "Nhà Bè nước chảy chia hai\nAi về Gia Định Đồng Nai thì về",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q334",
+    "text": "Cá chuối đắm đuối vì con.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q335",
+    "text": "Nhất canh trì, nhị canh viên, tam canh điền.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q336",
+    "text": "Làm ruộng ăn cơm nằm, chăn tằm ăn cơm đứng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q337",
+    "text": "Cấy thưa thừa thóc, cấy dày cóc được ăn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q338",
+    "text": "Đất Quảng Nam chưa mưa đà thấm\nRượu Hồng Đào chưa nhấm đà say",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q339",
+    "text": "Nhất thì nhì thục.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q340",
+    "text": "Gió bấc hiu hiu, sếu kêu thì rét.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q341",
+    "text": "Tết đến sau lưng, ông vải thì mừng, con cháu thì lo.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q342",
+    "text": "Cần Thơ gạo trắng nước trong\nAi đi đến đó lòng không muốn về",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q343",
+    "text": "Ba mươi chưa phải là Tết.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q344",
+    "text": "Ăn ở có trước có sau.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q345",
+    "text": "Uống nước nhớ người đào giếng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q346",
+    "text": "Nhất nhật vi sư, chung thân vi phụ.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q347",
+    "text": "Tháng tư đong đậu nấu chè\nĂn Tết Đoan ngọ trở về tháng năm",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q348",
+    "text": "Nhất tự vi sư, bán tự vi sư.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q349",
+    "text": "Tháng chín đôi mươi, tháng mười mồng năm.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q350",
+    "text": "Đói giỗ cha, no ba ngày Tết.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q351",
+    "text": "Thịt mỡ dưa hành câu đối đỏ\nCây nêu tràng pháo bánh chưng xanh",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q352",
+    "text": "Nhất cận thị, nhị cận giang.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q353",
+    "text": "Một nghề thì sống, đống nghề thì chết.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q354",
+    "text": "Xấu đều hơn tốt lỏi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q355",
+    "text": "Ăn ở như bát nước đầy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q356",
+    "text": "Trăng mờ còn tỏ hơn sao\nDẫu rằng núi lở còn cao hơn đồi",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q357",
+    "text": "Tháng bảy ngày rằm xá tội vong nhân.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q358",
+    "text": "Mồng một Tết cha, mồng hai Tết mẹ, mồng ba Tết thầy.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q359",
+    "text": "Một chữ nên thầy, một ngày nên nghĩa.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q360",
+    "text": "Ở hiền thì lại gặp hiền\nNgười ngay thì gặp người tiên độ trì",
+    "source": "Ca dao",
+    "kind": "ca_dao"
+  },
+  {
+    "id": "q361",
+    "text": "Cáo chết ba năm quay đầu về núi.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q362",
+    "text": "Mua danh ba vạn, bán danh ba đồng.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q363",
+    "text": "Thương nhau củ ấu cũng tròn.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q364",
+    "text": "Người có lúc vinh lúc nhục, nước có lúc đục lúc trong.",
+    "source": "Tục ngữ",
+    "kind": "tuc_ngu"
+  },
+  {
+    "id": "q365",
+    "text": "Chuông khánh còn chẳng ăn ai\nNữa là mảnh chĩnh bỏ ngoài bờ tre",
+    "source": "Ca dao",
+    "kind": "ca_dao"
   }
 ]

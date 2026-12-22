@@ -232,7 +232,7 @@ private fun previewCategoryState() = PrayerCategoryState(
         PrayerListItemUiModel("tho_cong_ram", "Văn khấn Thổ Công ngày rằm", "Ngày rằm", 2, false),
         PrayerListItemUiModel("than_tai_ram", "Văn khấn Thần Tài ngày rằm", "Ngày rằm", 2, false),
         PrayerListItemUiModel("chung_sinh", "Văn khấn cúng chúng sinh", "Mùng 2 và 16", 4, false),
-        PrayerListItemUiModel("dang_sao", "Văn khấn dâng sao giải hạn", "Tuỳ tháng", 5, false),
+        PrayerListItemUiModel("ban_phat_tai_gia", "Văn khấn ban Phật tại gia", "Mùng 1 và rằm", 3, false),
     ),
 )
 

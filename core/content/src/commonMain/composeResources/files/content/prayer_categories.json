@@ -1,17 +1,42 @@
 [
   {
     "id": "hang_thang",
-    "name": "Hằng tháng",
+    "name": "Mùng 1 và rằm",
     "iconKey": "moon"
   },
   {
     "id": "le_tet",
-    "name": "Lễ Tết",
+    "name": "Tết",
     "iconKey": "lantern"
   },
   {
+    "id": "tiet_le",
+    "name": "Tiết lễ trong năm",
+    "iconKey": "festival"
+  },
+  {
     "id": "gio",
-    "name": "Ngày giỗ",
+    "name": "Giỗ",
+    "iconKey": "portrait"
+  },
+  {
+    "id": "nha_cua",
+    "name": "Nhà cửa và làm ăn",
+    "iconKey": "house"
+  },
+  {
+    "id": "gia_dinh",
+    "name": "Gia đình",
+    "iconKey": "family"
+  },
+  {
+    "id": "than_linh",
+    "name": "Thần linh trong nhà",
     "iconKey": "incense"
+  },
+  {
+    "id": "di_le",
+    "name": "Đi lễ chùa, đình, đền",
+    "iconKey": "bell"
   }
 ]

@@ -1,30 +1,140 @@
 [
   {
+    "id": "bat_nha_tam_kinh",
+    "code": "K01",
+    "title": "Bát Nhã Tâm Kinh",
+    "categoryId": "kinh",
+    "minutes": 3,
+    "intro": "Kinh ngắn, tinh yếu của hệ Bát Nhã; bản âm Hán Việt tụng hằng ngày.",
+    "parts": [
+      {
+        "title": "Bát Nhã Tâm Kinh",
+        "text": "Quán Tự Tại Bồ tát, hành thâm Bát nhã Ba la mật đa thời,\nchiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách.\nXá lợi tử! Sắc bất dị không, không bất dị sắc, sắc tức thị không, không tức thị sắc,\nthọ, tưởng, hành, thức, diệc phục như thị.\nXá lợi tử! Thị chư pháp không tướng, bất sanh, bất diệt, bất cấu, bất tịnh, bất tăng, bất giảm.\nThị cố không trung vô sắc, vô thọ, tưởng, hành, thức,\nvô nhãn, nhĩ, tỷ, thiệt, thân, ý; vô sắc, thinh, hương, vị, xúc, pháp;\nVô nhãn giới, nãi chí vô ý thức giới,\nvô vô minh diệc, vô vô minh tận, nãi chí vô lão tử, diệc vô lão tử tận, vô khổ, tập, diệt, đạo; vô trí diệc vô đắc.\nDĩ vô sở đắc cố, Bồ đề tát đỏa y bát nhã ba la mật đa cố, tâm vô quái ngại;\nvô quái ngại cố, vô hữu khủng bố, viễn ly điên đảo mộng tưởng, cứu cánh Niết bàn.\nTam thế chư Phật, y Bát nhã ba la mật đa cố, đắc A nậu đa la tam miệu tam bồ đề.\nCố tri Bát nhã ba la mật đa, thị đại thần chú, thị đại minh chú, thị vô thượng chú, thị vô đẳng đẳng chú, năng trừ nhất thiết khổ, chân thiệt bất hư Cố thuyết Bát nhã ba la mật đa chú, tức thuyết chú viết:\nYết-đế yết-đế, ba-la yết-đế, ba-la-tăng yết-đế, bồ-đề tát bà ha."
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "kinh_a_di_da",
+    "code": "K02",
+    "title": "Kinh A Di Đà",
+    "categoryId": "kinh",
+    "minutes": 18,
+    "intro": "Kinh nói về cõi Cực Lạc của Phật A Di Đà. Nghi thức gồm khai kinh, tụng kinh, chú Vãng Sanh và hồi hướng.",
+    "parts": [
+      {
+        "title": "Khai kinh kệ",
+        "text": "Vô thượng thậm thâm vi diệu pháp\nBá thiên vạn kiếp nan tao ngộ\nNgã kim kiến văn đắc thọ trì\nNguyện giải Như Lai chân thiệt nghĩa",
+        "role": "intro"
+      },
+      {
+        "title": "Phật thuyết A Di Đà kinh",
+        "text": "Nam Mô Liên Trì Hải Hội Phật Bồ Tát.\nNhư thị ngã văn: Nhất thời Phật tại Xá vệ quốc, Kỳ thọ Cấp cô độc viên, dữ đại Tỳ kheo tăng, thiên nhị bá ngũ thập nhân câu, giai thị đại A la hán, chúng sở tri thức:\nTrưởng lão Xá lợi phất, Ma ha Mục kiền liên, Ma ha Ca diếp, Ma ha Ca chiên diên, Ma ha Câu hy la, Li bà đa, Châu lợi bàn đà dà, Nan đà, A nan đà, La hầu la, Kiều phạm ba đề, Tân đầu lô phả la đọa, Ca lưu đà di, Ma ha Kiếp tân na, Bạc câu la, A nâu lâu đà, như thị đẳng chư đại đệ tử,\ntinh chư Bồ tát ma ha tát. Văn thù Sư lợi pháp vương tử, A dật đa Bồ tát, Càng đà ha đề Bồ tát, Thường tinh tấn Bồ tát, dữ như thị đẳng, chư đại Bồ tát; cập Thích đề hoàn nhân đẳng, vô lượng chư thiên, đại chúng câu.\nNhĩ thời Phật cáo Trưởng lão Xá lợi phất: Tùng thị Tây phương quá thập vạn ức Phật độ, hữu thế giới danh viết Cực lạc kỳ độ hữu Phật hiệu A di đà, kim hiện tại thuyết pháp. Xá lợi phất! Bỉ độ hà cố danh vi Cực lạc? Kỳ quốc chúng sanh vô hữu chúng khổ, đản thọ chư lạc, cố danh Cực lạc.\nHựu Xá lợi phất! Cực lạc quốc độ, thất trùng lan thuẫn, thất trùng la võng, thất trùng hàng thọ, giai thị tứ bảo, châu tráp vi nhiễu, thị cố bỉ quốc danh vi Cực lạc.\nHựu Xá lợi phất! Cực lạc quốc độ, hữu thất bảo trì, bát công đức thủy, sung mãn kỳ trung, trì để thuần dĩ kim sa bố địa, Tứ biên giai đạo, kim ngân, lưu ly, pha lê hiệp thành; thượng hữu, lâu các, diệc dĩ kim, ngân, lưu ly, pha lê, xa cừ, xích châu, mã não nhi nghiêm sức chi.\nTrì chung liên hoa, đại như xa luân, thanh sắc thanh quang, huỳnh sắc huỳnh quang, xích sắc xích quang, bạch sắc bạch quang, vi diệu hương khiết. Xá lợi phất! Cực lạc quốc độ thành tựu như thị công đức trang nghiêm.\nHựu Xá lợi phất! Bỉ Phật quốc độ thường tác thiên nhạc, huỳnh kim vi địa, trú dạ lục thời, vũ thiên mạn đà la hoa, kỳ độ chúng sanh thường dĩ thanh đán, các dĩ y kích thạnh chúng diệu hoa cúng dường tha phương thập vạn ức Phật, tức dĩ thực thời hoàn đáo bổn quốc, phạn thực kinh hành. Xá lợi phất! Cực lạc quốc độ thành tựu như thị công đức trang nghiêm.\nPhục thứ Xá lợi phất! Bỉ quốc thường hữu chủng chủng kỳ diệu, tạp sắc chi điểu: Bạch hạc, Khổng tước, Anh vũ, Xá lợi, Ca lăng tần già, Cộng mạng chi điểu, thị chư chúng điểu, trú dạ lục thời, xuất hòa nhã âm, kỳ âm diễn xướng: ngũ căn, ngũ lực, thất bồ đề phần, bát thánh đạo phần, như thị đẳng pháp, kỳ độ chúng sanh văn thị âm dĩ, giai tất niệm Phật, niệm Pháp, niệm Tăng.\nXá lợi phất, nhữ vật vị thử điểu, thiệt thị tội báo sở sanh. Sở dĩ giả hà? Bỉ Phật quốc độ vô tam ác đạo. Xá lợi phất! Kỳ Phật quốc độ thượng vô tam ác đạo chi danh, hà huống hữu thiệt, thị chư chúng điểu, giai thị A di đà Phật dục linh pháp âm tuyên lưu biến hóa sở tác.\nXá lợi phất! Bỉ Phật quốc độ vi phong xuy động, chư bảo hàng thọ, cập bảo la võng, xuất vi diệu âm, thí như bá thiên chủng nhạc đồng thời cu tác, văn thị âm giả, tự nhiên giai sanh: niệm Phật, niệm Pháp, niệm Tăng chi tâm. Xá lợi phất! Kỳ Phật quốc độ, thành tựu, như thị công đức trang nghiêm.\nXá lợi phất! Ư nhữ ý vân hà? Bỉ Phật hà cố hiệu A di đà? Xá lợi phất! Bỉ Phật quang minh vô lượng, chiếu thập phương quốc, vô sở chướng ngại, thị cố hiệu vi A di đà. Hựu Xá lợi phất! Bỉ Phật thọ mạng, cập kỳ nhân dân, vô lượng vô biên a tăng kỳ kiếp, cố danh A di đà. Xá lợi phất! A di đà Phật thành Phật dĩ lai, ư kim thập kiếp.\nHựu Xá lợi phất! Bỉ Phật hữu vô lượng vô biên Thanh văn đệ tử, giai A la hán, phi thị toán số chi sở năng tri; chư Bồ tát chúng diệc phục như thị. Xá lợi phất! Bỉ Phật quốc độ thành tựu như thị công đức trang nghiêm.\nHựu Xá lợi phất! Cực lạc quốc độ chúng sanh sanh giả, giai thị a bệ bạt trí, kỳ trung đa hữu nhất sanh bổ xứ, kỳ số thậm đa phi thị toán số, sở năng tri chi, đản khả dĩ vô lượng vô biên a tăng kỳ thuyết.\nXá lợi phất! Chúng sanh văn giả, ưng đương phát nguyện, nguyện sanh bỉ quốc. Sở dĩ giả hà? Đắc dữ như thị chư thượng thiện nhân câu hội nhất xứ. Xá lợi phất! Bất khả dĩ thiểu thiện căn phước đức nhân duyên, đắc sanh bỉ quốc.\nXá lợi phất! Nhược hữu thiện nam tử, thiện nữ nhân, văn thuyết A di đà Phật, chấp trì danh hiệu, nhược nhất nhật, nhược nhị nhật, nhược tam nhật, nhược tứ nhật, nhược ngũ nhật, nhược lục nhật, nhược thất nhật, nhất tâm bất loạn. Kỳ nhân lâm mạng chung thời, A di đà Phật dữ chư Thánh chúng, hiện tại kỳ tiền, thị nhân chung thời, tâm bất điên đảo, tức đắc vãng sanh A di đà Phật Cực lạc quốc độ. Xá lợi phất! Ngã kiến thị lợi, cố thuyết thử ngôn, nhược hữu chúng sanh văn thị thuyết giả, ưng đương phát nguyện, sanh bỉ quốc độ.\nXá lợi phất! Như ngã kim giả, tán thán A di đà Phật bất khả tư nghị công đức chi lợi. Đông phương diệc hữu A súc bệ Phật, Tu di tướng Phật, Đại Tu di Phật, Tu di Quang Phật, Diệu Âm Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! Nam phương thế giới hữu Nhật Nguyệt Đăng Phật, Danh Văn Quang Phật, Đại Diệm Kiên Phật, Tu di Đăng Phật, Vô Lượng Tinh Tấn Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị, xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! Tây Phương thế giới hữu Vô Lượng Thọ Phật, Vô Lượng Tướng Phật, Vô Lượng Tràng Phật, Đại Quang Phật, Đại Minh Phật, Bảo Tướng Phật, Tịnh Quang Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị, xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! Bắc phương thế giới, hữu Diệm Kiên Phật, Tối Thắng Âm Phật, Nan Thơ Phật, Nhật Sanh Phật, Võng Minh Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị, xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! Hạ phương thế giới, hữu Sư Tử Phật, Danh Văn Phật, Danh Quang Phật, Đạt ma Phật, Pháp Tràng Phật, Trì Pháp Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị, xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! Thượng phương thế giới, hữu Phạm Âm Phật, Tú Vương Phật, Hương Thượng Phật, Hương Quang Phật, Đại Diệm Kiên Phật, Tạp Sắc Bảo Hoa Nghiêm Thân Phật, Ta la thọ Vương Phật, Bảo Hoa Đức Phật, Kiến Nhất Thiết Nghĩa Phật, Như Tu di Sơn Phật; như thị đẳng hằng hà sa số chư Phật, các ư kỳ quốc, xuất quảng trường thiệt tướng, biến phú tam thiên đại thiên thế giới, thuyết thành thiệt ngôn: “Nhữ đẳng chúng sanh đương tín thị, xưng tán bất khả tư nghị công đức nhất thiết chư Phật sở hộ niệm kinh”.\nXá lợi phất! “Ư nhữ ý vân hà? Hà cố danh vi: Nhất thiết chư Phật sở hộ niệm kinh”? Xá lợi phất! Nhược hữu thiện nam tử, thiện nữ nhân văn thị kinh thọ trì giả, cập văn chư Phật danh giả, thị chư thiện nam tử, thiện nữ nhân, giai vi nhất thiết chư Phật chi sở hộ niệm, giai đắc bất thối chuyển ư A nậu đa la Tam miệu tam bồ đề. Thị cố Xá lợi phất! Nhữ đẳng giai đương tín thọ ngã ngữ, cập chư Phật sở thuyết.\nXá lợi phất! Nhược hữu nhân dĩ phát nguyện, kim phát nguyện, đương phát nguyện, dục sanh A di đà Phật quốc giả, thị chư nhân đẳng giai đắc bất thối chuyển ư a nậu đa la tam miệu tam bồ đề, ư bỉ quốc độ nhược dĩ sanh, nhược kim sanh, nhược đương sanh. Thị cố Xá lợi phất! Chư thiện nam tử, thiện nữ nhân, nhược hữu tín giả, ưng đương phát nguyện sanh bỉ quốc độ.\nXá lợi phất! Như ngã kim giả, xưng tán chư Phật bất khả tư nghị công đức, bỉ chư Phật đẳng, diệc xưng tán ngã bất khả tư nghị công đức nhi tác thị ngôn: “Thích ca Mâu ni Phật năng vi thậm nan hy hữu chi sự, năng ư Ta bà quốc độ ngũ trược ác thế; kiếp trược, kiến trược, phiền não trược, chúng sanh trược, mạng trược trung đắc A nậu đa la Tam miệu tam bồ đề, vị chư chúng sanh, thuyết thị nhất thiết thế gian nan tín chi pháp.”\nXá lợi phất! Đương tri ngã ư ngũ trược ác thế, hành thử nan sự, đắc A nậu đa la Tam miệu tam bồ đề, vị nhất thiết thế gian thuyết thử nan tín chi pháp, thị vi thậm nan. Phật thuyết thử kinh dĩ, Xá lợi phất cập chư Tỳ kheo, nhất thiết thế gian, Thiên, nhân, A tu la đẳng, văn Phật sở thuyết, hoan hỷ tín thọ, tác lễ nhi khứ."
+      },
+      {
+        "title": "Vãng sanh thần chú",
+        "text": "Nam mô a di đa bà dạ, đá tha dà đa dạ, đá địa dạ tha: A di rị đô bà tỳ, A di rị đa tất đam bà tỳ, A di rị đa tì ca lan đế, A di rị đa tì ca lan đá, dà di nị, dà dà na, chỉ đa ca lệ ta bà ha.",
+        "role": "repeat"
+      },
+      {
+        "title": "Hồi hướng",
+        "text": "Phúng kinh công đức thù thắng hạnh Vô biên thắng phước giai hồi hướng\nPhổ nguyện pháp giới chư chúng sanh Tốc vãng Vô Lượng Quang Phật sát\nNguyện tiêu tam chướng trừ phiền não Nguyện đắc trí huệ chân minh liễu\nPhổ nguyện tội chướng tất tiêu trừ Thế thế thường hành Bồ tát đạo\nNguyện sanh Tây phương Tịnh độ trung Cửu phẩm Liên hoa vi phụ mẫu\nHoa khai kiến Phật ngộ vô sanh Bất thối Bồ tát vi bạn lữ\nNguyện dĩ thử công đức Phổ cập ư nhất thiết\nNgã đẳng dữ chúng sanh Giai cộng thành Phật đạo",
+        "role": "outro"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "pham_pho_mon",
+    "code": "K03",
+    "title": "Phẩm Phổ Môn",
+    "categoryId": "kinh",
+    "minutes": 11,
+    "intro": "Phẩm Quán Thế Âm Bồ Tát Phổ Môn trong kinh Pháp Hoa, nói về hạnh nguyện cứu khổ của Bồ Tát Quán Thế Âm.",
+    "parts": [
+      {
+        "title": "Khai kinh kệ",
+        "text": "Vô thượng thậm thâm vi diệu pháp\nBá thiên vạn kiếp nan tao ngộ\nNgã kim kiến văn đắc thọ trì\nNguyện giải Như Lai chân thiệt nghĩa",
+        "role": "intro"
+      },
+      {
+        "title": "Quán Thế Âm Bồ Tát Phổ Môn phẩm",
+        "text": "Nhĩ thời, Vô tận ý Bồ tát tức tùng tọa khởi, thiên đản hữu kiên, hiệp chưởng hướng Phật, nhi tác thị ngôn: Thế Tôn, Quán thế âm Bồ tát dĩ hà nhân duyên danh Quán thế âm?\nPhật cáo Vô tận ý Bồ tát: Thiện nam tử, nhược hữu vô lượng bá thiên vạn ức chúng sanh, thọ chư khổ não, văn thị Quán thế âm Bồ tát nhất tâm xưng danh, Quán thế âm Bồ tát, tức thời quán kỳ âm thanh giai đắc giải thoát.\nNhược hữu trì thị Quán thế âm Bồ tát danh giả, thiết nhập đại hỏa, hỏa bất năng thiêu; do thị Bồ tát, oai thần lực cố. Nhược vị đại thủy sở phiêu, xưng kỳ danh hiệu tức đắc thiển xứ.\nNhược hữu bá thiên vạn ức chúng sanh, vị cầu: kim ngân, lưu ly, xa cừ, mã não, san hô, hổ phách, trân châu, đẳng bảo, nhập ư đại hải; giả sử hắc phong xuy kỳ thuyền phưởng, phiêu đọa La sát quỷ quốc, kỳ trung nhược hữu nãi chí nhất nhân, xưng Quán thế âm Bồ tát danh giả, thị chư nhân đẳng giai đắc giải thoát La sát chi nạn. Dĩ thị nhân duyên, danh Quán thế âm.\nNhược phục hữu nhân, lâm đương bị hại, xưng Quán thế âm Bồ tát danh giả, bỉ sở chấp đao trượng, tầm đoạn đoạn hoại, nhi đắc giải thoát. Nhược tam thiên đại thiên quốc độ, mãn trung Dạ xoa, La sát, dục lai não nhân, văn kỳ xưng Quán thế âm Bồ tát danh giả, thị chư ác quỷ, thượng bất năng dĩ ác nhãn thị chi, huống phục gia hại. Thiết phục hữu nhân, nhược hữu tội, nhược vô tội, nữu giới già tỏa, kiểm hệ kỳ thân, xưng Quán thế âm Bồ tát danh giả, giai tất đoạn hoại tức đắc giải thoát.\nNhược tam thiên đại thiên quốc độ, mãn trung oán tặc, hữu nhất thương chủ, tương chư thương nhân, tê trì trọng bảo kinh quá hiểm lộ, kỳ trung nhất nhân, tác thị xướng ngôn: “Chư thiện nam tử, vật đắc khủng bố, nhữ đẳng ưng đương nhất tâm xưng Quán thế âm Bồ tát danh hiệu; thị Bồ tát năng dĩ vô úy thí ư chúng sanh; nhữ đẳng nhược xưng danh giả, ư thử oán tặc, đương đắc giải thoát”. Chúng thương nhân văn, câu phát thinh ngôn: “Nam mô Quán thế âm Bồ tát” xưng kỳ danh cố, tức đắc giải thoát. Vô tận ý! Quán thế âm Bồ tát ma ha tát, oai thần chi lực, nguy nguy như thị.\nNhược hữu chúng sanh đa ư dâm dục, thường niệm cung kính Quán thế âm Bồ tát tiện đắc ly dục; nhược đa sân nhuế, thường niệm cung kính Quán thế âm Bồ tát, tiện đắc ly sân; nhược đa ngu si, thường niệm cung kính Quán thế âm Bồ tát tiện đắc ly si. Vô tận ý! Quán thế âm Bồ tát, hữu như thị đẳng đại oai thần lực, đa sở nhiêu ích. Thị cố chúng sanh, thường ưng, tâm niệm.\nNhược hữu nữ nhân, thiết dục cầu nam, lễ bái cúng dường Quán thế âm Bồ tát, tiện sanh phước đức trí huệ chi nam; thiết dục cầu nữ, tiện sanh đoan chánh hữu tướng chi nữ, túc thực đức bổn, chúng nhân ái kính.\nVô tận ý! Quán thế âm Bồ tát hữu như thị lực, nhược hữu chúng sanh, cung kính lễ bái Quán thế âm Bồ tát, phước bất đường quyên, thị cố chúng sanh, giai ưng thọ trì Quán thế âm Bồ tát danh hiệu.\nVô tận ý! Nhược hữu nhân thọ trì lục thập nhị ức hằng hà sa Bồ tát danh tự, phục tận hình cúng dường ẩm thực, y phục, ngọa cụ, y dược, ư nhữ ý vân hà? Thị thiện nam tử, thiện nữ nhân công đức đa phủ?\nVô tận ý ngôn: “Thậm đa, Thế Tôn”.\nPhật ngôn: “Nhược phục hữu nhân, thọ trì Quán thế âm Bồ tát danh hiệu, nãi chí nhất thời lễ bái, cúng dường, thị nhị nhân phước, chánh đẳng vô dị! ư bá thiên vạn ức kiếp, bất khả cùng tận. Vô tận ý, thọ trì Quán thế âm Bồ tát danh hiệu, đắc như thị vô lượng vô biên phước đức chi lợi”.\nVô tận ý Bồ tát bạch Phật ngôn: Thế Tôn, Quán thế âm Bồ tát, vân hà du thử Ta bà thế giới? Vân hà nhi vị chúng sanh thuyết pháp? Phương tiện chi lực, kỳ sự vân hà?\nVô tận ý! Thị Quán thế âm Bồ tát thành tựu như thị công đức dĩ chủng chủng hình, du chư quốc độ, độ thoát chúng sanh, thị cố nhữ đẳng, ưng đương nhất tâm cúng dường Quán thế âm Bồ tát. Thị Quán thế âm Bồ tát ma ha tát, ư bố úy cấp nạn chi trung, năng thí vô úy; thị cố thử Ta bà thế giới, giai hiệu chi vi thí vô úy giả.\nVô tận ý Bồ tát bạch Phật ngôn: “Thế Tôn! Ngã kim đương cúng dường Quán thế âm Bồ tát”. Tức giải cảnh chúng bảo châu anh lạc, giá trị bá thiên lượng kim, nhi dĩ dữ chi, tác thị ngôn: “Nhân giả thọ thử pháp thí, trân bảo anh lạc”. Thời Quán thế âm Bồ tát bất khẳng thọ chi. Vô tận ý phục bạch Quán thế âm Bồ tát ngôn: “Nhân giả mẫn ngã đẳng cố, thọ thử anh lạc”.\nNhĩ thời Phật cáo Quán thế âm Bồ tát: “Đương mẫn thử Vô tận ý Bồ tát cập tứ chúng: Thiên, Long, Dạ xoa, Càn thát bà, A tu la, Ca lâu la, Khẩn na la, Ma hầu la già, Nhân, Phi nhân đẳng cố, thọ thử anh lạc”. Tức thời Quán thế âm Bồ tát, mẫn chư tứ chúng, cập ư Thiên, Long, Nhân, Phi Nhân đẳng, thọ kỳ anh lạc, phân tác nhị phần: Nhất phần phụng Thích Ca Mâu Ni Phật, nhất phần phụng Đa bảo Phật tháp.\nVô tận ý, Quán thế âm Bồ tát hữu như thị tự tại thần lực du ư Ta bà thế giới. Nhĩ thời Vô tận ý Bồ tát dĩ kệ vấn viết:\nNhĩ thời Trì Địa Bồ tát, tức tùng tòa khởi, tiền bạch Phật ngôn: “Thế Tôn, nhược hữu chúng sanh văn thị Quán thế âm Bồ tát phẩm, tự tại chi nghiệp, phổ môn thị hiện, thần thông lực giả; đương tri thị nhân công đức bất thiểu”.\nPhật thuyết thị Phổ môn phẩm thời, chúng trung bát vạn tứ thiên chúng sanh, giai phát vô đẳng đẳng A nậu đa la tam miệu tam bồ đề tâm."
+      },
+      {
+        "title": "Hồi hướng",
+        "text": "Phúng kinh công đức thù thắng hạnh Vô biên thắng phước giai hồi hướng\nPhổ nguyện pháp giới chư chúng sanh Tốc vãng Vô Lượng Quang Phật sát\nNguyện tiêu tam chướng trừ phiền não Nguyện đắc trí huệ chân minh liễu\nPhổ nguyện tội chướng tất tiêu trừ Thế thế thường hành Bồ tát đạo\nNguyện sanh Tây phương Tịnh độ trung Cửu phẩm Liên hoa vi phụ mẫu\nHoa khai kiến Phật ngộ vô sanh Bất thối Bồ tát vi bạn lữ\nNguyện dĩ thử công đức Phổ cập ư nhất thiết\nNgã đẳng dữ chúng sanh Giai cộng thành Phật đạo",
+        "role": "outro"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "kinh_vu_lan",
+    "code": "K04",
+    "title": "Kinh Vu Lan Bồn",
+    "categoryId": "kinh",
+    "minutes": 8,
+    "intro": "Kinh kể việc Tôn giả Mục Kiền Liên cứu mẹ, thường tụng vào mùa Vu Lan tháng bảy.",
+    "parts": [
+      {
+        "title": "Khai kinh kệ",
+        "text": "Vô thượng thậm thâm vi diệu pháp\nBá thiên vạn kiếp nan tao ngộ\nNgã kim kiến văn đắc thọ trì\nNguyện giải Như Lai chân thiệt nghĩa",
+        "role": "intro"
+      },
+      {
+        "title": "Phật thuyết Vu Lan Bồn kinh",
+        "text": "Văn như thị. Nhất thời Phật tại Xá Vệ quốc, Kỳ thọ Cấp Cô Độc viên. Đại Mục Kiền Liên, thỉ đắc lục thông, dục độ phụ mẫu, báo nhũ bộ chi ân; tức dĩ đạo nhãn quán thị thế gian,\nkiến kỳ vong mẫu sanh ngạ quỉ trung, bất kiến ẩm thực, bì cốt liên lập. Mục Liên bi ai, tức dĩ bát thịnh phạn, vãng hướng kỳ mẫu.\nMẫu đắc bát phạn, tiện dĩ tả thủ chưởng bát, hữu thủ bác thực, thực vị nhập khẩu, hóa thành hỏa thán, toại bất đắc thực.\nMục Liên đại khiếu, bi hào thế khấp, trì hoàn bạch Phật, cụ trần như thử.\nPhật ngôn: Nhữ mẫu tội căn thâm kết, phi nhữ nhất nhân lực sở nại hà.\nNhữ tuy hiếu thuận, thanh động thiên địa, thiên địa thần kỳ, tà ma ngoại đạo, đạo sĩ tứ thiên vương thần, diệc bất năng nại hà!\nĐương tu thập phương chúng Tăng oai thần chi lực, nãi đắc giải thoát. Ngô kim đương thuyết cứu tế chi pháp, linh nhất thiết nạn giai ly ưu khổ.\nPhật cáo Mục Liên: Thập phương chúng Tăng, thất nguyệt thập ngũ nhật, Tăng tự tứ thời, đương vị thất thế phụ mẫu, cập hiện tại phụ mẫu, ách nạn trung giả, cụ phạn bách vị, ngũ quả, cấp quán bồn khí, hương du, đính chúc, sàng phu ngọa cụ, tận thế cam mỹ dĩ trước bồn trung, cúng dường thập phương đại đức chúng tăng.\nĐương thử chi nhật, nhất thiết Thánh chúng, hoặc tại sơn gian thiền định,\nhoặc đắc tứ đạo quả, hoặc tại thọ hạ kinh hành,\nhoặc lục thông tự tại giáo hóa Thanh Văn, Duyên Giác, hoặc thập địa Bồ Tát đại nhân, quyền hiện Tỷ kheo, tại đại chúng trung,\ngiai đồng nhất tâm, thọ bát hòa la phạn, cụ thanh tịnh giới, Thánh chúng chi đạo, kỳ đức uông dương,\nkỳ hữu cúng dường thử đẳng tự tứ Tăng giả, hiện thế phụ mẫu, lục thân quyến thuộc, đắc xuất tam đồ chi khổ ứng thời giải thoát, y thực tự nhiên,\nnhược phụ mẫu hiện tại giả, phước lạc bách niên, nhược thất thế phụ mẫu sanh Thiên, tự tại hóa sanh, nhập thiên hoa quang.\nThời Phật sắc thập phương chúng tăng, giai tiên vị thí chủ gia chú nguyện,\nnguyện thất thế phụ mẫu, hành thiền định ý, nhiên hậu thọ thực.\nSơ thọ thực thời, tiên an tại Phật tiền, tháp tự trung Phật tiền, chúng tăng chú nguyện cánh, tiện tự thọ thực.\nThời Mục Liên tỳ kheo cập đại Bồ Tát chúng giai đại hoan hỉ, Mục Liên bi đề khấp thanh thích nhiên trừ diệt. thời Mục Liên mẫu tức ư thị nhật, đắc thoát nhất kiếp ngạ quỉ chi khổ.\nMục Liên phục bạch Phật ngôn: Đệ tử sở sanh mẫu, đắc mông Tam Bảo công đức chi lực, chúng tăng oai thần lực cố;\nnhược vị lai thế, nhất thiết Phật đệ tử, diệc ưng phụng Vu Lan bồn, cứu độ hiện tại phụ mẫu, nãi chí thất thế phụ mẫu, khả vị nhĩ phủ?\nPhật ngôn: Đại thiện khoái vấn! Ngã chánh dục thuyết, nhữ kim phục vấn. thiện nam tử! Nhược tỳ kheo tỳ kheo ni, quốc vương thái tử, đại thần tể tướng, tam công bách quan, vạn dân thứ nhân, hành từ hiếu giả, giai ưng tiên vị sở sanh hiện tại phụ mẫu, quá khứ thất thế phụ mẫu,\nư thất nguyệt thập ngũ nhật, Phật hoan hỉ nhật, Tăng tự tứ nhật, dĩ bách vị phạn thực,\nan Vu Lan bồn trung, thí thập phương tự tứ Tăng nguyện sử hiện tại phụ mẫu, thọ mạng bách niên vô bệnh, vô nhất thiết khổ não chi hoạn,\nnãi chí thất thế phụ mẫu ly ác quỉ khổ, sanh nhân thiên trung, phước lạc vô cực.\nThị Phật đệ tử tu hiếu thuận giả, ưng niệm niệm trung, thường ức phụ mẫu, nãi chí thất thế phụ mẫu, niên niên thất nguyệt thập ngũ nhật, thường dĩ hiếu từ, ức sở sanh phụ mẫu,\nvị tác Vu Lan bồn, thí Phật cập tăng, dĩ báo phụ mẫu trưởng dưỡng từ ái chi ân. Nhược nhất thiết Phật đệ tử, ưng thường phụng trì thị pháp.\nThời Mục Liên Tỳ Kheo, tứ bối đệ tử, hoan hỉ phụng hành."
+      },
+      {
+        "title": "Hồi hướng",
+        "text": "Phúng kinh công đức thù thắng hạnh Vô biên thắng phước giai hồi hướng\nPhổ nguyện pháp giới chư chúng sanh Tốc vãng Vô Lượng Quang Phật sát\nNguyện tiêu tam chướng trừ phiền não Nguyện đắc trí huệ chân minh liễu\nPhổ nguyện tội chướng tất tiêu trừ Thế thế thường hành Bồ tát đạo\nNguyện sanh Tây phương Tịnh độ trung Cửu phẩm Liên hoa vi phụ mẫu\nHoa khai kiến Phật ngộ vô sanh Bất thối Bồ tát vi bạn lữ\nNguyện dĩ thử công đức Phổ cập ư nhất thiết\nNgã đẳng dữ chúng sanh Giai cộng thành Phật đạo",
+        "role": "outro"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
+    "id": "sam_hong_danh",
+    "code": "K05",
+    "title": "Hồng Danh Bảo Sám",
+    "categoryId": "kinh",
+    "minutes": 8,
+    "intro": "Danh hiệu chư Phật, Bồ Tát, tụng khi sám hối.",
+    "parts": [
+      {
+        "title": "Hồng Danh Bảo Sám",
+        "text": "Nam mô Hồng Danh Hội Thượng Phật Bồ tát\nNam mô quy y Kim Cang Thượng Sư\nNam mô quy y Phật\nNam mô quy y Pháp\nNam mô quy y Tăng\nNgã kim phát tâm, bất vị tự cầu Nhân Thiên phước báo, Thanh Văn, Duyên Giác, nãi chí Quyền thừa chư vị Bồ tát, duy y tối thượng thừa, phát bồ đề tâm, nguyện dữ pháp giới chúng sanh, nhất thời đồng đắc A nậu đa la Tam miệu Tam bồ đề.\nNam mô quy y thập phương tận hư không giới nhất thiết chư Phật\nNam mô quy y thập phương tận hư không giới nhất thiết Tôn Pháp\nNam mô quy y thập phương tận hư không giới nhất thiết Hiền Thánh Tăng\nNam mô Như Lai, Ứng Cúng, Chánh Biến Tri, Minh Hạnh Túc, Thiện Thệ, Thế Gian Giải, Vô Thượng Sĩ, Điều Ngự Trượng Phu, Thiên Nhân Sư, Phật, Thế Tôn\nNam mô Pháp Giới Tạng Thân A di đà Phật\nNhư thị đẳng, nhất thiết thế giới, chư Phật Thế Tôn, thường trụ tại thế, thị chư Thế Tôn đương từ niệm ngã! Nhược ngã thử sanh, nhược ngã tiền sanh, tùng vô thỉ sanh tử dĩ lai, sở tác chúng tội, nhược tự tác, nhược giáo tha tác, kiến tác tùy hỉ.\nNhược tháp, nhược Tăng, nhược tứ phương tăng vật, nhược tự thủ, nhược giáo tha thủ, kiến thủ tùy hỉ.\nNgũ vô gián tội, nhược tự tác, nhược giáo tha tác, kiến tác tùy hỉ.\nThập bất thiện đạo, nhược tự tác, nhược giáo tha tác, kiến tác tùy hỉ.\nSở tác tội chướng, hoặc hữu phú tàng, hoặc bất phú tàng, ưng đọa địa ngục, ngạ quỉ, súc sanh, chư dư ác thú, biên địa, hạ tiện, cập Miệt lệ xa, như thị đẳng xứ, sở tác tội chướng, kim giai sám hối.\nKim chư Phật Thế Tôn, đương chứng tri ngã, đương ức niệm ngã, ngã phục ư chư Phật Thế Tôn tiền, tác như thị ngôn:\nnhược ngã thử sanh, nhược ngã dư sanh, tằng hành bố thí, hoặc thủ tịnh giới, nãi chí thí dữ súc sanh, nhất đoàn chi thực, hoặc tu tịnh hạnh, sở hữu thiện căn, thành tựu chúng sanh, sở hữu thiện căn, tu hạnh bồ đề, sở hữu thiện căn, cập vô thượng trí, sở hữu thiện căn, nhất thiết hiệp tập, giảo kế trù lượng, giai tất hồi hướng A nậu đa la tam miệu tam bồ đề\nNhư quá khứ, vị lai, hiện tại chư Phật, sở tác hồi hướng, ngã diệc như thị hồi hướng, chúng tội giai sám hối, chư phước tận tùy hỉ, cập thỉnh Phật công đức, nguyện thành vô thượng trí.\nKhứ, lai, hiện tại Phật, ư chúng sanh tối thắng, vô lượng công đức hải, ngã kim qui mạng lễ.\nSở hữu thập phương thế giới trung Tam thế nhất thiết nhân Sư tử Ngã dĩ thanh tịnh thân, ngữ, ý Nhất thiết biến lễ tận vô dư.\nPhổ Hiền hạnh nguyện oai thần lực Phổ hiện nhất thiết Như Lai tiền Nhất thân phục hiện sát trần thân Nhất nhất biến lễ sát trần Phật.\nƯ nhất trần trung trần số Phật Các xử Bồ tát chúng hội trung Vô tận pháp giới trần diệc nhiên Thâm tín chư Phật giai sung mãn.\nCác dĩ nhất thiết âm thinh hải Phổ xuất vô tận diệu ngôn từ Tận ư vị lai nhất thiết kiếp Tán Phật thậm thâm công đức hải.\nDĩ chư tối thắng diệu hoa man Kỷ nhạc đồ hương cập tán cái Như thị tối thắng trang nghiêm cụ Ngã dĩ cúng dường chư Như Lai\nTối thắng y phục, tối thắng hương Mạc hương, thiêu hương dữ đăng chúc Nhất nhất giai như Diệu cao tụ Ngã tất cúng dường chư Như Lai,\nNgã dĩ quảng đại thắng giải tâm Thâm tín nhất thiết tam thế Phật Tất dĩ Phổ Hiền hạnh nguyện lực Phổ biến cúng dường chư Như Lai\nNgã tích sở tạo chư ác nghiệp Giai do vô thỉ tham, sân, si Tùng thân ngữ ý chi sở sanh Nhất thiết ngã kim giai sám hối.\nThập phương nhất thiết chư chúng sanh Nhị thừa hữu học cập vô học Nhất thiết Như Lai dữ Bồ tát Sở hữu công đức giai tùy hỉ\nThập phương sở hữu thế gian đăng Tối sơ thành tựu Bồ đề giả Ngã kim nhất thiết giai khuyến thỉnh Chuyển ư vô thượng diệu pháp luân\nChư Phật nhược dục thị Niết bàn Ngã tất chí thành nhi khuyến thỉnh Duy nguyện cửu trụ sát trần kiếp Lợi lạc nhất thiết chư chúng sanh\nSở hữu lễ tán cúng dường phước Thỉnh Phật trụ thế chuyển pháp luân Tùy hỉ, sám hối chư thiện căn Hồi hướng chúng sanh cập Phật đạo.\nNguyện tương dĩ thử thắng công đức Hồi hướng vô thượng chân pháp giới Tánh tướng Phật, Pháp cập Tăng già Nhị đế dung thông tam muội ấn.\nNhư thị vô lượng công đức hải Ngã kim giai tất tận hồi hướng Sở hữu chúng sanh thân, khẩu, ý Kiến hoặc đàn báng ngã pháp đẳng.\nNhư thị nhất thiết chư nghiệp chướng Tất giai tiêu diệt tận vô dư Niệm niệm trí châu ư pháp giới Quảng độ chúng sanh giai bất thối.\nNãi chí hư không thế giới tận Chúng sanh cập nghiệp phiền não tận Như thị tứ pháp quảng vô biên Nguyện kim hồi hướng diệc như thị.\nNam mô Đại hạnh Phổ Hiền Bồ tát"
+      }
+    ],
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
+    "reviewedBy": "Chưa duyệt"
+  },
+  {
     "id": "chu_dai_bi",
     "code": "CH01",
     "title": "Chú Đại Bi",
     "categoryId": "chu",
-    "minutes": 8,
-    "intro": "Đoạn mẫu 48",
+    "minutes": 4,
+    "intro": "Thần chú của Bồ Tát Quán Thế Âm, tụng hằng ngày.",
     "parts": [
       {
-        "title": "Phần 1",
-        "text": "Đoạn mẫu 49",
-        "role": "intro"
-      },
-      {
-        "title": "Phần 2",
-        "text": "Đoạn mẫu 50",
+        "title": "Chú Đại Bi",
+        "text": "Nam mô Đại bi Hội thượng Phật Bồ tát.\nThiên thủ thiên nhãn vô ngại đại bi tâm đà la ni.\nNam mô hắc ra đát na đa ra dạ da. Nam mô a rị đa, bà lô kiết đế, thước bát ra da\nBồ đề tát đỏa bà da, ma ha tát đỏa bà da, ma ha ca lô ni ca da\nÁn, tát bàn ra phạt duệ, số đát na đát tỏa\nNam mô tất kiết lật đỏa, y mông a rị da, bà lô kiết đế, thất Phật ra lăng đà bà. Nam mô na ra cẩn trì hê rị\nma ha bàn đa sa mế\ntát bà a tha đậu du bằng, a thệ dựng, tát bà tát đa\nna ma bà dà, ma phạt đạt đậu\nđát điệt tha Án, a bà lô hê, lô ca đế\nca ra đế, di hê rị, ma ha Bồ đề tát đỏa, tát bà tát bà, ma ra ma ra\nma hê ma hê, rị đà dựng, cu lô cu lô kiết mông\nđộ lô độ lô, phạt xà da đế, ma ha phạt xà da đế, đà ra đà ra, địa rị ni, thất Phật ra da\ndá ra dá ra. Mạ mạ phạt ma ra, mục đế lệ\ny hê di hê, thất na thất na, a ra sâm Phật ra xá lợi, phạt sa phạt sâm, Phật ra xá da\nhô lô hô lô, ma ra, hô lô hô lô, hê rị\nta ra ta ra, tất rị tất rị, tô rô tô rô, Bồ đề dạ Bồ đề dạ, bồ đà dạ, bồ đà dạ\ndi đế rị dạ, na ra cẩn trì địa rị sắc ni na, ba dạ ma na, ta bà ha. Tất đà dạ ta bà ha\nMa ha tất đà dạ ta bà ha. Tất đà dủ nghệ thất bàn ra dạ, ta bà ha. Na ra cẩn trì, ta bà ha\nMa ra na ra, ta bà ha. Tất ra tăng a mục khê da, ta bà ha. Ta bà ma ha, a tất đà dạ, ta bà ha\nGiả kiết ra a tất đà dạ, ta bà ha. Ba đà ma yết tất đà dạ, ta bà ha\nNa ra cẩn trì bàn dà ra dạ, ta bà ha. Ma bà lợi thắng kiết ra dạ, ta bà ha\nNam mô hắc ra đát na, đa ra dạ da. Nam mô a rị da bà lô kiết đế, thước bàn ra dạ, ta bà ha\nÁn, tất điện đô, mạn đa ra, bạt đà dạ, ta bà ha.",
         "role": "repeat"
-      },
-      {
-        "title": "Phần 3",
-        "text": "Đoạn mẫu 51",
-        "role": "outro"
       }
     ],
-    "translator": "Chưa duyệt",
-    "source": "Gói mẫu cho dev, chưa duyệt",
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
     "reviewedBy": "Chưa duyệt"
   },
   {
@@ -32,69 +142,103 @@
     "code": "CH02",
     "title": "Chú Vãng Sanh",
     "categoryId": "chu",
-    "minutes": 3,
-    "intro": "Đoạn mẫu 52",
+    "minutes": 1,
+    "intro": "Thần chú cầu sinh về cõi Tịnh độ, thường tụng sau kinh A Di Đà.",
     "parts": [
       {
-        "title": "Phần 1",
-        "text": "Đoạn mẫu 53",
+        "title": "Vãng sinh tịnh độ thần chú",
+        "text": "Nam mô a di đa bà dạ, đá tha dà đa dạ, đá địa dạ tha: A di rị đô bà tỳ, A di rị đa tất đam bà tỳ, A di rị đa tì ca lan đế, A di rị đa tì ca lan đá, dà di nị, dà dà na, chỉ đa ca lệ ta bà ha.",
         "role": "repeat"
       }
     ],
-    "translator": "Chưa duyệt",
-    "source": "Gói mẫu cho dev, chưa duyệt",
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
     "reviewedBy": "Chưa duyệt"
   },
   {
-    "id": "kinh_a_di_da",
-    "code": "K01",
-    "title": "Kinh A Di Đà",
-    "categoryId": "kinh",
-    "minutes": 20,
-    "intro": "Đoạn mẫu 54",
+    "id": "thap_chu",
+    "code": "CH03",
+    "title": "Thập Chú",
+    "categoryId": "chu",
+    "minutes": 6,
+    "intro": "Mười bài chú ngắn tụng trong khóa lễ sáng, gồm chú Chuẩn Đề, Dược Sư và Vãng Sanh.",
     "parts": [
       {
-        "title": "Phần 1",
-        "text": "Đoạn mẫu 55",
-        "role": "intro"
+        "title": "Như ý bảo luân vương đà la ni",
+        "text": "Nam mô Phật đà gia Nam mô Đạt ma gia Nam mô Tăng già gia\nNam mô Quán Tự Tại Bồ Tát Ma Ha Tát Cụ Đại Bi Tâm Giả\nĐát diệt tha: Án, chước yết ra phạt để, chấn đa mạt ni, ma ha bát đằng mế, rô rô rô rô, để sắt tra, thước la, a yết rị sa dạ, hồng, phấn, toá ha\nÁn, bát đạp ma, chấn đa mạc ni, thước ra, hồng\nÁn, bát lật đà, bát đẳng mế, hồng"
       },
       {
-        "title": "Phần 2",
-        "text": "Đoạn mẫu 56"
+        "title": "Tiêu tai cát tường thần chú",
+        "text": "Nẵng mồ tam mãn đa mẫu đà nẫm. A bát ra để hạ đa xá ta nẵng nẫm\nĐát điệt tha: Án, khê khê, khê hế, khê hế, hồng hồng\nnhập phạ ra, nhập phạ ra, bát ra nhập phạ ra, bát ra nhập phạ ra, để sắc sá, để sắc sá\nsắc trí rị, sắc trí rị, ta phấn tra, ta phấn tra, phiến để ca thất rị duệ, ta phạ ha"
       },
       {
-        "title": "Phần 3",
-        "text": "Đoạn mẫu 57"
+        "title": "Công đức bảo sơn thần chú",
+        "text": "Nam mô Phật đà da, nam mô Đạt ma da, nam mô Tăng già da\nÁn tất đế, hộ rô rô, tất đô rô, chỉ rị ba, kiết rị bà, tất đạt rị, bố rô rị, ta phạ ha."
       },
       {
-        "title": "Phần 4",
-        "text": "Đoạn mẫu 58",
-        "role": "outro"
+        "title": "Chuẩn đề thần chú",
+        "text": "Nam mô tát đa nẫm, tam miệu tam bồ đà, câu chi nẫm,\nđát điệt tha: Úm chiết lệ chủ lệ Chuẩn Đề ta bà ha."
+      },
+      {
+        "title": "Thánh vô lượng thọ quyết định quang minh vương đà la ni",
+        "text": "Án, nại ma ba cát ngỏa đế, a ba ra mật đạp, a ưu rị a nạp, tô tất nể, thiệt chấp đạt, điệp tá ra tể dã, đát tháp cả đạt dã, a ra ha đế, tam dược tam bất đạt dã, đát nể dã tháp.\nÁn, tát rị ba, tang tư cát rị, bót rị thuật đạp, đạt ra mã đế, cả cả nại, tang mã ngột cả đế, ta ba ngỏa, tỷ thuật đế, mã hắt nại dã, bát rị ngỏa rị tá hắt."
+      },
+      {
+        "title": "Dược sư quán đỉnh chân ngôn",
+        "text": "Nam mô Bạc-già-phạt-đế, bệ sát xả lụ-rô, thích lưu-li, bát lạt bà, hắt ra xà giã, đát tha yết đa gia, a ra hát đế, tam miệu tam bột đà da, đát điệt tha\nÁn bệ sát thệ, bệ sát thệ, bệ sát xã, tam một yết đế tóa ha"
+      },
+      {
+        "title": "Quan Âm linh cảm chân ngôn",
+        "text": "Án ma ni bát di hồng\nma hắt nghê nha nạp, tích đô đặt ba đạt\ntích đặt ta nạp, vi đạt rị cát\ntát nhi cáng nhi tháp, bốc rị tất tháp cát nạp, bổ ra nạp\nnạp bốc rị, thưu thất ban nạp\nnại ma lô kiết thuyết ra gia, tóa ha"
+      },
+      {
+        "title": "Thất phật diệt tội chân ngôn",
+        "text": "Ly bà ly bà đế, cầu ha cầu ha đế, đà ra ni đế, ni ha ra đế, tỳ lê nễ đế, ma ha dà đế, chơn lăng càng đế, ta bà ha."
+      },
+      {
+        "title": "Vãng sinh tịnh độ thần chú",
+        "text": "Nam mô a di đa bà dạ, đá tha dà đa dạ, đá địa dạ tha: A di rị đô bà tỳ, A di rị đa tất đam bà tỳ, A di rị đa tì ca lan đế, A di rị đa tì ca lan đá, dà di nị, dà dà na, chỉ đa ca lệ ta bà ha."
+      },
+      {
+        "title": "Thiện nữ thiên chú",
+        "text": "Nam mô Phật đà da, Nam mô Đạt ma da, Nam mô Tăng già da. Nam mô thất lị ma ha đề tỷ gia\nđát nễ dã tha, Ba lị phú lâu na, giá lị, tam mạn đà, đạt xá ni, Ma ha tỳ ra ha đế, tam mạn đà, tỳ ni già đế\nMa ha ca lị dã ba nễ, ba ra ba nễ, Tát lị phạ lật tha, tam mạn đà, tu bát lê đế, phú lệ na, A lị na, đạt ma đế, ma ha tỳ cổ tất đế\nma ha di lặc đế, Lâu phả tăng kỳ đế, hê đế tỷ, tăng kỳ hê đế, Tam mạn đà, a tha a nậu đà la ni"
       }
     ],
-    "translator": "Chưa duyệt",
-    "source": "Gói mẫu cho dev, chưa duyệt",
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
     "reviewedBy": "Chưa duyệt"
   },
   {
-    "id": "bat_nha_tam_kinh",
-    "code": "K02",
-    "title": "Bát Nhã Tâm Kinh",
-    "categoryId": "kinh",
-    "minutes": 5,
-    "intro": "Đoạn mẫu 59",
+    "id": "chu_lang_nghiem",
+    "code": "CH04",
+    "title": "Chú Lăng Nghiêm",
+    "categoryId": "chu",
+    "minutes": 22,
+    "intro": "Thần chú dài trong khóa lễ sáng, chia làm năm hội.",
     "parts": [
       {
-        "title": "Phần 1",
-        "text": "Đoạn mẫu 60"
+        "title": "Đệ nhất hội",
+        "text": "Nam mô tát đa tha tô già đa da a ra ha đế tam miệu tam bồ đà tỏa.\nTát đát tha Phật đà câu tri sắc ni sam.\nNam mô tát bà bột đà bột địa, tát đa bệ tệ.\nNam mô tát đa nẩm tam miệu tam bồ đà cu tri nẩm. Ta xá ra bà ca tăng già nẩm.\nNam mô lô kê a la hán đa nẩm.\nNam mô tô lô đa ba na nẩm.\nNam mô ta yết rị đà già di nẩm.\nNam mô lô kê tam miệu già đa nẩm, tam miệu già ba ra để ba đa na nẩm.\nNam mô đề bà ly sắt nỏa.\nNam mô tất đà da tỳ địa da đà ra ly sắt nỏa. Xá ba noa yết ra ha ta ha ta ra ma tha nẩm.\nNam mô bạt ra ha ma ni.\nNam mô nhơn đà ra da.\nNam mô bà già bà đế, lô đà ra da, ô ma bát đế, ta hê dạ da.\nNam mô bà già bà đế, na ra dả noa da, bàn giá ma ha tam mộ đà ra. Nam mô tất yết rị đa da.\nNam mô bà già bà đế, ma ha ca ra da, địa rị bác lặc na già ra, tỳ đà ra ba noa ca ra da, a địa mục đế, thi ma xá na nê bà tất nê, ma đát rị già noa. Nam mô tất yết rị đa da.\nNam mô bà già bà đế, đa tha già đa cu ra da.\nNam mô bát đầu ma cu ra da.\nNam mô bạt xà ra cu ra da.\nNam mô ma ni cu ra da.\nNam mô già xà cu ra gia.\nNam mô bà già bà đế, đế rị trà du ra tây na, ba ra ha ra noa ra xà da, đa tha già đa da.\nNam mô bà già bà đế, nam mô a di đa bà da, đa tha dà đa da, a ra ha đế, tam miệu tam bồ đà da.\nNam mô bà già bà đế, a sô bệ da, đa tha già đa da, a ra ha đế, tam miệu tam bồ đà da.\nNam mô bà già bà đế, bệ sa xà da, cu lô phệ trụ rị da, bát ra bà ra xà da, đa gia thà đa da.\nNam mô bà già bà đế, tam bổ sư bí đa tát lân nại ra lặc xà da, đa tha già đa da, a ra ha đế, tam miệu tam bồ đà da.\nNam mô bà già bà đế, xá kê dã mẫu na duệ, đa tha già đa da, a ra ha đế, tam miệu tam bồ đà da.\nNam mô bà già bà đế, lặc đát na kê đô ra xà da, đa tha già đa da, a ra ha đế, tam miệu tam bồ đà da.\nĐế biều, nam mô tát yết rị đa, ế đàm bà già bà đa, tát đác tha già đô sắc ni sam, tát đác đa bác đác lam. Nam mô a bà ra thị đam, bác ra đế vương kỳ ra,\ntát ra bà bộ đa yết ra ha, ni yết ra ha yết ca ra ha ni\nbạc ra bí địa da sất đà nể,\na ca ra mật rị trụ, bát rị đát ra da nảnh yết rị,\ntát ra bà bàn đà na mục xoa ni,\ntát ra bà đột sắc tra, đột tất phạp bát na nể phạt ra ni, giả đô ra thất đế nẩm. Yết ra ha ta ha tát ra nhã xà, tỳ đa băng ta na yết rị, a sắc tra băng xá đế nẩm, na xoa sát đác ra nhã xà, ba ra tát đà na yết rị, a sắc tra nẩm, ma ha yết ra ha nhã xà, tỳ đa băng tát na yết rị,\ntát bà xá đô lô nể bà ra nhã xà, hô lam đột tất phạp nan giá na xá ni, bí sa xá tất đác ra, a kiết ni ô đà ca ra nhã xà,\na bát ra thị đa cu ra ma ha bác ra chiến trì, ma ha điệp đa, ma ha đế xà, ma ha thuế đa xà bà ra, ma ha bạt ra bàn đà ra bà tất nể a rị da đa ra,\ntỳ rị cu tri, thệ bà tỳ xà da, bạc xà ra ma lễ đễ,\ntỳ xá lô đa, bột đà dõng ca, bạt xà ra chế hắt na a giá, ma ra chế bà bác ra chất đa, bạc xà ra thiện trì,\ntỳ xá ra giá, phiến đa xá bệ đề bà bổ thị đa, tô ma lô ba, ma ha thuế đa, a rị da đa ra,\nma ha bà ra a bác ra, bạt xà ra thương yết ra chế bà, bạt xà ra cu ma rị,\ncu lam đà rị, bạt xà ra hắc tát đa giá, tỳ địa gia kiền giá na ma rị ca, khuất tô mẫu bà yết ra đa na, bệ lô giá na cu rị da, dạ ra thố sắt ni sam\ntỳ chiết lam bà ma ni giá, bạt xà ra ca na ca ba ra bà, lô xà na bạt xa ra đốn trỉ giá, thuế đa giá ca ma ra sát xa thi ba ra bà,\nế đế di đế, mẫu đà ra yết noa, ta bệ ra sám, quật phạm đô, ấn thố na mạ mạ tỏa."
       },
       {
-        "title": "Phần 2",
-        "text": "Đoạn mẫu 61"
+        "title": "Đệ nhị hội",
+        "text": "Ô hồng, rị sắt yết noa, bác lặc xá tất đa, tát đa tha già đô sắc ni sam.\nHổ hồng, đô lô ung chiêm bà na. Hổ hồng, đô lô ung tất đam bà na.\nHổ hồng, đô lô ung ba ra sắc địa da tam bác xá noa yết ra.\nHổ hồng, đô lô ung, tát bà dược xoa, hắt ra sát ta, yết ra ha nhã xà, tỳ đằng băng tát na yết ra.\nHổ hồng, đô lô ung, giả đô ra thi để nẫm, yết ra ha, ta ha tát ra nẫm, tỳ đằng băng tát na ra.\nHổ hồng, đô lô ung, ra xoa, bà già phạm tát đát tha già đô sắc ni sam,\nba ra điểm xà kiết rị, ma ha ta ha tát ra, bột thọ ta ha tát ra thất rị sa, cu tri ta ha tát nê đế lệ,\na tệ đề thị bà rị đa, tra tra anh ca ma ha bạt xà lô đà ra, đế ri bồ bà na, man trà ra,\nô hồng, ta tất đế bạc bà đô, mạ mạ ấn thố na mạ mạ tỏa."
+      },
+      {
+        "title": "Đệ tam hội",
+        "text": "Ra xà bà dạ, chủ ra bạt dạ, a kỳ ni bà dạ, ô đà ca bà dạ, tỳ xa bà dạ, xá tát đa ra bà dạ, bà ra chước yết ra bà dạ, đột sắc xoa bà dạ, a xá nể bà dạ, a ca ra mật rị trụ bà dạ, đà ra ni bộ di kiếm ba già ba đà bà dạ, ô ra ca bà đa bà dạ, lặc xà đàng trà bà dạ, na già bà dạ, tỳ điều đát bà dạ, tô ba ra noa bà dạ,\ndược xoa yết ra ha, ra xoa tư yết ra ha, tất rị đa yết ra ha, tỳ xá giá yết ra ha, bộ đa yết ra ha, cưu bàn trà yết ra ha, bổ đơn na yết ra ha, tất kiền độ yết ra ha, a bá tất ma ra yết ra ha, ô đàn ma đà yết ra ha, xa dạ yết ra ha, hê rị bà đế yết ra ha.\nXã đa ha rị nẩm, yết bà ha rị nẩm, lộ địa ra ha rị nẩm, mang ta ha rị nẩm, mê đà ha rị nẩm, ma xà ha rị nẩm, xà đa ha rị nữ, thị tỷ đa ha rị nẩm, tỳ đa ha rị nẩm, bà đa ha rị nẩm, a du giá ha ri nữ, chất đa ha ri nữ,\nđế sam tát bệ sam, tát bà yết ra ha nẩm, tỳ đà dạ xà, sân đà dạ di.\nBa rị bạt ra giả ca hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nTrà diễn ni hất rị đởm, ty đà dạ xà, sân đà dạ di, kê ra dạ di.\nMa ha bát du bác đát dạ, lô đà ra hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nNa ra dạ noa hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nĐát đỏa già lô trà tây hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nMa ha ca ra ma đát rị già noa hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nCa ba rị ca hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nXà dạ yết ra, ma độ yết ra tát bà ra tha ta đạt na hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nGiả đốt ra bà kỳ nể hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nTỳ rị dương hất rị tri, nan đà kê sa ra, dà noa bác đế, sách hê dạ hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nNa yết na xá ra bà noa hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di\na la hán hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nTỳ đa ra già hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nBạt xà ra ba nể, cu hê dạ cu hê dạ, ca địa bát đế hất rị đởm, tỳ đà dạ xà, sân đà dạ di, kê ra dạ di.\nRa thoa vỏng, bà dà phạm, ấn thố na mạ mạ tỏa."
+      },
+      {
+        "title": "Đệ tứ hội",
+        "text": "Bà già phạm, tát đát đa bác đác ra, nam mô tý đô đế, a tất đa na ra lặc ca, ba ra bà tất phổ tra, tỳ ca tát đát đa bát đế rị,\nthập Phật ra thập Phật ra, đà ra đà ra, tần đà ra tần đà ra sân đà sân đà.\nHổ hồng hổ hồng, phấn tra, phấn tra, phấn tra, phấn tra, phấn tra, ta ha, hê hê phấn,\na mâu ca da phấn, a ba ra đề ha đa phấn, ba ra ba ra đà phấn, a tố ra tỳ đà ra ba ca phấn,\ntát bà đề bệ tệ phấn, tát bà na già tệ phấn, tát bà dược xoa tệ phấn, tát bà kiền thát bà tệ phấn, tát bà bổ đơn na tệ phấn, ca tra bổ đơn na tệ phấn, tát bà đột lang chỉ đế tệ phấn, tát bà đột sáp tỷ lê hất sắc đế tệ phấn, tát bà thập bà lê tệ phấn, tát bà a bá tất ma lê tệ phấn, tát bà xá ra bà noa tệ phấn, tát bà địa đế kê tệ phấn, tát bà đát ma đà kê tệ phấn, tát bà tỳ đà da ra thệ giá lê tệ phấn,\nxà dạ yết ra ma độ yết ra, tát bà ra tha ta đà kê tệ phấn, tỳ địa dạ, giá lê tệ phấn, giả đô ra, phược kỳ nể tệ phấn, bạt xà ra cu ma rị, tỳ đà dạ ra thệ tệ phấn, ma ha ba ra đinh dương xoa tỳ rị tệ phấn, bạt xà ra thương yết ra dạ, ba ra trượng kỳ ra xà da phấn, ma ha ca ra da, ma ha mạt đát rị ca noa. Nam mô ta yết rị đa dạ phấn, tỷ sắc noa tỳ duệ phấn, bột ra ha mâu ni duệ phấn, a kỳ ni duệ phấn, ma ha yết rị duệ phấn, yết ra đàn trì duệ phấn, miệc đát rị duệ phấn, lao đát rị duệ phấn, giá văn trà duệ phấn, yết la ra đát rị duệ phấn, ca bác rị duệ phấn, a địa mục chất đa ca thi ma xá na bà tư nể duệ phấn,\ndiễn kiết chất, tát đỏa bà tỏa, mạ mạ ấn thố na mạ mạ tỏa."
+      },
+      {
+        "title": "Đệ ngũ hội",
+        "text": "Đột sắc tra chất đa, a mạt đát rị chất đa, ô xà ha ra, già bà ha ra, lô địa ra ha ra, ta bà ha ra, ma xà ha ra, xà đa ha ra, thị tỷ đa ha ra, bạc lược dạ ha ra, kiền đà ha ra, bố sử ba ha ra, phả ra ha ra, bà tỏa ha ra, bác ba chất đa, đột sắc ra chất đa, lao đà ra chất đa,\ndược xoa yết ra ha, ra sát ta yết ra ha, bế lệ đa yết ra ha, tỳ xá giá yết ra ha, bộ đa yết ra ha, cưu bàn trà yết ra ha, tất kiền đà yết ra ha, ô đát ma đà yết ra ha, xa dạ yết ra ha, a bá tất ma ra yết ra ha, trạch khê trách trà kỳ ni yết ra ha, rị Phật đế yết ra ha, xà di ca yết ra ha, xá cu ni yết ra ha, lao đà ra nan địa ca yết ra ha, a lam bà yết ra ha, kiền độ ba ni yết ra ha.\nThập phạt ra yên ca hê ca, tri đế dược ca, đát lệ đế dược ca, giả đột thác ca, ni đề thập phạt ra, tỷ sam ma thập phạt ra, bạc để ca, tỷ để ca, thất lệ sắt mật ca, ta nể bác đế ra, tát bà thập phạt ra, thất lô kiết đế, mạt đà bệ đạt lô chế kiếm, a ỷ lô kiềm, mục khê lô kiềm, yết rị đột lô kiềm, yết ra ha yết lam, yết noa du lam, đản đa du lam, hất rị dạ du lam, mạt mạ du lam, bạt rị thất bà du lam, tỷ lật sắc tra du lam, ô đà ra du lam, yết tri du lam, bạt tất đế du lam, ô lô du lam, thường già du lam, hát tất đa du lam, bạt đà du lam, ta phòng án già bác ra trượng già du lam, bộ đa tỷ đa trà, trà kỳ ni thập bà ra, đà đột lô ca, kiến đốt lô kiết tri, bà lộ đa tỳ tát bác lô, ha lăng già, du sa đát ra, ta na yết ra, tỳ sa dụ ca, a kỳ ni ô đà ca, mạt ra bệ ra kiến đa ra, a ca ra mật rị đốt đát liểm bộ ca, địa lật lặc tra, tỷ rị sắc chất ca, tát bà na cu ra, tứ dẫn già tệ, yết ra rị dược xoa, đác ra sô, mạt ra thị, phệ\nđế sam ta bệ sam, tất đát đa, bác đát ra, ma ha bạc xà lô sắc ni sam, ma ha bác lặc trượng kỳ lam,\ndạ ba đột xà, xá dụ xà na, biện đát lệ noa, tỳ đà da bàn đàm ca lô di, đế thù bàn đàm ca lô di, bát ra kỳ đà bàn đàm ca lô di, đác điệt tha.\nÁn, a na lệ, tỳ xá đề, bệ ra bạt xà ra đà rị, bàn đà bàn đà nể, bạt xà ra bàn ni phấn. Hổ hồng, đô lô ung phấn, ta bà ha."
       }
     ],
-    "translator": "Chưa duyệt",
-    "source": "Gói mẫu cho dev, chưa duyệt",
+    "translator": "Âm Hán Việt, bản tụng truyền thống",
+    "source": "Thiền môn nhật tụng của phineas-pta (github.com/phineas-pta/kinh_nhat_tung), phát hành theo Unlicense; lấy ngày 21/12/2026",
     "reviewedBy": "Chưa duyệt"
   }
 ]
