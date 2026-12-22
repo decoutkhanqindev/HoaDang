@@ -10,4 +10,5 @@ data class AppWidgetFaceColors(
     val accent: Color,
     val line: Color,
     val tear: Color,
+    val watermark: Color,
 )

@@ -7,6 +7,14 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Dấu sen in chìm trên widget
+
+- 4 widget màn hình chính (Android, iPhone) và mặt widget xem trước trong app có dấu sen một màu in chìm ở góc dưới phải, sau nội dung, để widget không lẫn với widget của app khác: xanh men ngọc mờ 8% trên nền giấy, trắng mờ 10% trên nền tối và trong suốt. Bản vẽ, ảnh màn 1.6, 11.1–11.3 và spec flow-11 (quyết định 21) cập nhật theo.
+
+### Nền khung xem trước widget (11.1)
+
+- Khung xem trước ở màn Widget đổi từ hình nền xanh tím sang gradient sơn mài nâu son ánh vàng, hợp màu app; chữ trắng của nền "Trong suốt" / "Tối" vẫn đủ tương phản. Các màn mô phỏng màn hình điện thoại giữ hình nền cũ. Spec flow-11 quyết định 22.
+
 ### Tên trên máy: Lịch Âm Hoa Đăng
 
 - Tên hiện dưới biểu tượng app trên Android và iPhone đổi từ "Hoa Đăng" thành "Lịch Âm Hoa Đăng" để tìm trên máy bằng "lịch" là ra; tên trên store giữ nguyên. Lý do: PRD mục 14.4.

@@ -13,6 +13,7 @@ struct WidgetPalette {
     let strip: [Color]
     let today: [Color]
     let todayBorder: Color
+    let watermark: Color
 
     static let paper = WidgetPalette(
         text: Color(hex: 0x2A2A1E),
@@ -25,7 +26,8 @@ struct WidgetPalette {
         line: Color(hex: 0xC09423).opacity(0.22),
         strip: [Color(hex: 0x6E9468).opacity(0.92), Color(hex: 0x4A7550).opacity(0.95)],
         today: [Color(hex: 0xECF2E2), Color(hex: 0xDEE7D0)],
-        todayBorder: Color(hex: 0xC09423).opacity(0.8)
+        todayBorder: Color(hex: 0xC09423).opacity(0.8),
+        watermark: Color(hex: 0x2F5537).opacity(0.08)
     )
 
     static let clear = WidgetPalette(
@@ -39,7 +41,8 @@ struct WidgetPalette {
         line: .white.opacity(0.1),
         strip: [.white.opacity(0.22), .white.opacity(0.14)],
         today: [.white.opacity(0.26), .white.opacity(0.16)],
-        todayBorder: .white.opacity(0.6)
+        todayBorder: .white.opacity(0.6),
+        watermark: .white.opacity(0.1)
     )
 
     static let background = Color(hex: 0xFCF8EE)
@@ -86,6 +89,7 @@ struct WidgetIcon: View {
 
 struct WidgetSurface<Content: View>: View {
     let entry: HoaDangEntry
+    var watermarkArea: Double = 1
     @ViewBuilder let content: (WidgetItem, WidgetStyle, WidgetPalette) -> Content
 
     @Environment(\.showsWidgetContainerBackground) private var isBackgroundShown
@@ -107,6 +111,17 @@ struct WidgetSurface<Content: View>: View {
                     .multilineTextAlignment(.center)
                     .padding(16)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .background {
+            GeometryReader { geometry in
+                let unit = min(geometry.size.width, geometry.size.height * watermarkArea)
+                Image("WidgetWatermark")
+                    .resizable()
+                    .renderingMode(.template)
+                    .foregroundColor(palette.watermark)
+                    .frame(width: unit * 0.67, height: unit * 0.7)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
             }
         }
         .containerBackground(WidgetPalette.background, for: .widget)

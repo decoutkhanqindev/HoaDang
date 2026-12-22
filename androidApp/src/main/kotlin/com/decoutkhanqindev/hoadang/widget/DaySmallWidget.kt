@@ -34,7 +34,7 @@ class DaySmallWidget : GlanceAppWidget() {
         val initial = AndroidEntryPoints.widgetView(WidgetRender.TYPE_DAY_SMALL)
         provideContent {
             val view by AndroidEntryPoints.widgetViews(WidgetRender.TYPE_DAY_SMALL).collectAsState(initial)
-            WidgetSurface(context = context, view = view) {
+            WidgetSurface(context = context, view = view, watermarkAreaHeight = 0.8f) {
                 val render = view?.render
                 val day = render?.day ?: return@WidgetSurface
                 val style = render.style

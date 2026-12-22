@@ -12,6 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -23,7 +26,6 @@ import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetDayWid
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetFaceColors
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppWidgetMonth
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appWidgetFaceColors
-import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_calendar
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_festival
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_full
@@ -31,6 +33,10 @@ import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_moon_new
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmallMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Ground0E1522
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Lacquer2E1E18
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Lacquer5A2E22
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Lacquer84422E
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Lacquer9A6630
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape24dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.White
@@ -79,7 +85,7 @@ fun WidgetPreview(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape24dp)
-            .appWallpaper()
+            .lacquerWallpaper()
             .border(1.dp, WhiteAlpha50, RoundedCornerShape24dp)
             .clearAndSetSemantics {}
             .padding(vertical = 22.dp),
@@ -122,7 +128,7 @@ private fun previewColors(
         else -> background == WidgetBackgroundValue.DARK || background == WidgetBackgroundValue.TRANSPARENT
     }
     return if (isLight) {
-        AppWidgetFaceColors(White, WhiteAlpha78, White, White, White, line = WhiteAlpha10, tear = WhiteAlpha50)
+        AppWidgetFaceColors(White, WhiteAlpha78, White, White, White, line = WhiteAlpha10, tear = WhiteAlpha50, watermark = WhiteAlpha10)
     } else {
         appWidgetFaceColors()
     }
@@ -241,4 +247,16 @@ private fun countdownIcon(kind: String): DrawableResource = when (kind) {
     WidgetRender.COUNTDOWN_MOON_NEW -> DesignRes.drawable.ic_hd_moon_new
     WidgetRender.COUNTDOWN_MOON_FULL -> DesignRes.drawable.ic_hd_moon_full
     else -> DesignRes.drawable.ic_hd_calendar
+}
+
+private fun Modifier.lacquerWallpaper(): Modifier = drawWithCache {
+    val wall = Brush.linearGradient(
+        0f to Lacquer2E1E18,
+        0.38f to Lacquer5A2E22,
+        0.7f to Lacquer84422E,
+        1f to Lacquer9A6630,
+        start = Offset(size.width * 0.19f, -size.height * 0.02f),
+        end = Offset(size.width * 0.81f, size.height * 1.02f),
+    )
+    onDrawBehind { drawRect(wall) }
 }

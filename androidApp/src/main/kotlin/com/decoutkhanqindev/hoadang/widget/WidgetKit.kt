@@ -6,6 +6,7 @@ import android.graphics.PorterDuff
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.widget.RemoteViews
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.TextUnit
@@ -16,6 +17,7 @@ import androidx.core.util.TypedValueCompat
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
+import androidx.glance.LocalSize
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
@@ -27,6 +29,7 @@ import androidx.glance.layout.Column
 import androidx.glance.layout.ContentScale
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.text.FontFamily
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -48,6 +51,7 @@ data class WidgetPalette(
     val accent: ColorProvider,
     val line: ColorProvider,
     val tear: ColorProvider,
+    @DrawableRes val watermark: Int,
 ) {
     companion object {
         const val TEXT_LIGHT = "light"
@@ -63,6 +67,7 @@ data class WidgetPalette(
             accent = ColorProvider(R.color.widget_accent_red_deep),
             line = ColorProvider(R.color.widget_divider),
             tear = ColorProvider(R.color.widget_tear),
+            watermark = R.drawable.widget_watermark,
         )
 
         val LIGHT = WidgetPalette(
@@ -73,6 +78,7 @@ data class WidgetPalette(
             accent = ColorProvider(R.color.widget_light_accent),
             line = ColorProvider(R.color.widget_light_line),
             tear = ColorProvider(R.color.widget_light_tear),
+            watermark = R.drawable.widget_watermark_light,
         )
     }
 }
@@ -125,6 +131,7 @@ fun launchModifier(context: Context, view: WidgetView?): GlanceModifier {
 fun WidgetSurface(
     context: Context,
     view: WidgetView?,
+    watermarkAreaHeight: Float = 1f,
     content: @Composable () -> Unit,
 ) {
     val style = view?.render?.style
@@ -146,6 +153,16 @@ fun WidgetSurface(
         modifier = modifier,
         contentAlignment = Alignment.TopStart,
     ) {
+        val size = LocalSize.current
+        val unit = minOf(size.width.value, size.height.value * watermarkAreaHeight)
+        Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
+            Image(
+                provider = ImageProvider((style?.palette() ?: WidgetPalette.PAPER).watermark),
+                contentDescription = null,
+                modifier = GlanceModifier.size((unit * 0.67f).dp, (unit * 0.7f).dp),
+                contentScale = ContentScale.FillBounds,
+            )
+        }
         if (view == null) {
             EmptyWidget()
         } else {

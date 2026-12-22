@@ -23,9 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -34,11 +37,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.graphics.painter.Painter
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.appWallpaper
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.drawIcon
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.lineBox
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.scaleToFit
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
+import com.decoutkhanqindev.hoadang.core.designsystem.resources.ill_widget_watermark
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_hours
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.ic_hd_portrait
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.weekday_short_friday
@@ -56,6 +61,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineSmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha30
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade4A7550Alpha95
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade6E9468Alpha92
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.Jade2F5537Alpha08
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLargeSemiBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelMediumBold
@@ -87,6 +93,7 @@ fun appWidgetFaceColors(): AppWidgetFaceColors {
         accent = c.accentRedDeep,
         line = c.divider,
         tear = Jade4A7550Alpha30,
+        watermark = Jade2F5537Alpha08,
     )
 }
 
@@ -103,6 +110,7 @@ fun AppWidgetDaySmall(
 ) {
     val c = LocalAppColors.current
     val stripStyle = Number14.merge(letterSpacing = 0.08.em)
+    val watermark = painterResource(Res.drawable.ill_widget_watermark)
 
     Column(modifier = modifier.clearAndSetSemantics {}) {
         Row(
@@ -131,6 +139,7 @@ fun AppWidgetDaySmall(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(0.8f)
+                .watermark(watermark, colors.watermark)
                 .scaleToFit(isWidthFixed = true),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -163,7 +172,9 @@ fun AppWidgetDayWide(
     colors: AppWidgetFaceColors = appWidgetFaceColors(),
     textScale: Float = 1f,
 ) {
-    Column(modifier = modifier.clearAndSetSemantics {}) {
+    val watermark = painterResource(Res.drawable.ill_widget_watermark)
+
+    Column(modifier = modifier.clearAndSetSemantics {}.watermark(watermark, colors.watermark)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -266,9 +277,12 @@ fun AppWidgetCountdown(
     colors: AppWidgetFaceColors = appWidgetFaceColors(),
     textScale: Float = 1f,
 ) {
+    val watermark = painterResource(Res.drawable.ill_widget_watermark)
+
     Column(
         modifier = modifier
             .clearAndSetSemantics {}
+            .watermark(watermark, colors.watermark)
             .padding(horizontal = 14.dp, vertical = 12.dp)
             .scaleToFit(isWidthFixed = true),
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -311,6 +325,7 @@ fun AppWidgetMonth(
     colors: AppWidgetFaceColors = appWidgetFaceColors(),
     textScale: Float = 1f,
 ) {
+    val watermark = painterResource(Res.drawable.ill_widget_watermark)
     val weekdays = listOf(
         stringResource(Res.string.weekday_short_monday),
         stringResource(Res.string.weekday_short_tuesday),
@@ -324,6 +339,7 @@ fun AppWidgetMonth(
     Column(
         modifier = modifier
             .clearAndSetSemantics {}
+            .watermark(watermark, colors.watermark)
             .padding(horizontal = 10.dp, vertical = 12.dp),
     ) {
         Row(
@@ -542,4 +558,15 @@ private fun previewMonthCells(): List<AppMonthGridCell> = (0 until 35).map { ind
         isDayOff = false,
         contentDescription = "",
     )
+}
+
+private fun Modifier.watermark(painter: Painter, color: Color): Modifier = drawWithCache {
+    val unit = minOf(size.width, size.height)
+    val markSize = Size(unit * 0.67f, unit * 0.7f)
+    val filter = ColorFilter.tint(color)
+    onDrawBehind {
+        translate(size.width - markSize.width, size.height - markSize.height) {
+            with(painter) { draw(markSize, colorFilter = filter) }
+        }
+    }
 }

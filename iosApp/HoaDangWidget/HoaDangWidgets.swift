@@ -16,7 +16,7 @@ struct HoaDangWidgetBundle: WidgetBundle {
 struct DaySmallWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKind.daySmall, provider: HoaDangProvider(kind: WidgetKind.daySmall)) { entry in
-            WidgetSurface(entry: entry) { item, style, palette in
+            WidgetSurface(entry: entry, watermarkArea: 0.8) { item, style, palette in
                 if let day = item.day {
                     DaySmallView(day: day, scale: style.textScale, palette: palette)
                 }
