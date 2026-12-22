@@ -7,9 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
-### Dịp lễ có tóm tắt và lưu ý thật
+### Dịp lễ có tóm tắt, lưu ý và sắm lễ thật
 
 - 9 dịp lễ (mùng 1, rằm, Tết, rằm tháng Giêng, Thanh minh, Đoan Ngọ, Vu Lan, ông Táo, giao thừa) có câu tóm tắt và 3 lưu ý thay cho chữ mẫu. Nguồn từng dịp: `plans/dip-le-noi-dung.md`.
+- Sắm lễ của từng dịp là danh sách riêng có ghi chú, thay cho 4 món chung; 7 dịp có thêm tab "Mâm chay". Bảng và nguồn: `plans/dip-le-noi-dung.md` mục "Sắm lễ".
 
 ### Tìm kiếm ưu tiên tên bài
 

@@ -10,6 +10,10 @@
     "summary": "Ngày đầu tháng âm lịch. Nhiều gia đình thắp hương, dâng lễ lên ban thờ gia tiên và thần linh trong nhà, mong một tháng bình an.",
     "offerings": [
       {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
         "text": "Hoa tươi",
         "note": null
       },
@@ -18,15 +22,44 @@
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Nước sạch, trầu cau, rượu",
         "note": null
       },
       {
-        "text": "Nước sạch",
-        "note": null
+        "text": "Mâm cỗ mặn: gà luộc, xôi",
+        "note": "Tuỳ gia đình; có thể chỉ dâng hoa quả"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
-    "vegetarianOfferings": null,
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Nước sạch, trầu cau",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, oản",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
     "prayerIds": [
       "van_khan_mung1",
       "van_khan_tho_cong_mung1",
@@ -51,6 +84,10 @@
     "summary": "Ngày trăng tròn giữa tháng âm lịch. Gia đình thắp hương tưởng nhớ tổ tiên; người theo đạo Phật thường lễ Phật ở nhà hoặc đi chùa.",
     "offerings": [
       {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
         "text": "Hoa tươi",
         "note": null
       },
@@ -59,15 +96,44 @@
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Nước sạch, trầu cau, rượu",
         "note": null
       },
       {
-        "text": "Nước sạch",
-        "note": null
+        "text": "Mâm cỗ mặn: gà luộc, xôi",
+        "note": "Tuỳ gia đình; có thể chỉ dâng hoa quả"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
-    "vegetarianOfferings": null,
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Nước sạch, trầu cau",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, oản",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
     "prayerIds": [
       "van_khan_ram",
       "van_khan_tho_cong_ram",
@@ -93,23 +159,64 @@
     "summary": "Tết lớn nhất trong năm, mở đầu năm âm lịch mới. Con cháu sum họp, cúng gia tiên sáng mùng 1, chúc Tết ông bà cha mẹ và thăm họ hàng.",
     "offerings": [
       {
-        "text": "Hoa tươi",
+        "text": "Hương, đèn nến",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Hoa tươi, mâm ngũ quả",
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Bánh chưng",
         "note": null
       },
       {
-        "text": "Nước sạch",
+        "text": "Mâm cỗ Tết: giò, chả, cá kho, dưa hành",
+        "note": "Mỗi vùng một khác, tuỳ nếp nhà"
+      },
+      {
+        "text": "Trà, rượu, nước sạch, trầu cau",
         "note": null
+      },
+      {
+        "text": "Mứt, bánh kẹo",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
-    "vegetarianOfferings": null,
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi, mâm ngũ quả",
+        "note": null
+      },
+      {
+        "text": "Bánh chưng nhân đậu xanh",
+        "note": "Không nhân thịt"
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, món rau củ, nấm",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, nước sạch, trầu cau",
+        "note": null
+      },
+      {
+        "text": "Mứt, bánh kẹo",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
     "prayerIds": [
       "van_khan_mung1_tet",
       "van_khan_tho_cong_tet",
@@ -136,23 +243,44 @@
     "summary": "Rằm tháng Giêng, ngày trăng tròn đầu tiên của năm (tiết Thượng Nguyên). Dân gian có câu “Lễ Phật quanh năm không bằng rằm tháng Giêng”; nhiều nhà cúng gia tiên và đi lễ chùa.",
     "offerings": [
       {
-        "text": "Hoa tươi",
+        "text": "Hương, đèn nến",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Hoa tươi, trái cây",
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Mâm cỗ mặn: gà luộc, xôi, canh",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, rượu, nước sạch, trầu cau",
         "note": null
       },
       {
-        "text": "Nước sạch",
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi, trái cây",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, oản, món rau củ",
+        "note": "Dâng ở ban Phật trong nhà hoặc mang lên chùa"
+      },
+      {
+        "text": "Trà, nước sạch, trầu cau",
         "note": null
       }
     ],
-    "vegetarianOfferings": null,
     "prayerIds": [
       "van_khan_nguyen_tieu"
     ],
@@ -175,20 +303,32 @@
     "summary": "Tiết Thanh minh bắt đầu khoảng đầu tháng 4 dương lịch, trời trong mát. Con cháu đi tảo mộ: phát cỏ, đắp đất, thắp hương cho người đã khuất.",
     "offerings": [
       {
+        "text": "Hương, nến",
+        "note": null
+      },
+      {
         "text": "Hoa tươi",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Trầu cau, nước sạch",
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Trái cây, bánh kẹo",
         "note": null
       },
       {
-        "text": "Nước sạch",
-        "note": null
+        "text": "Dụng cụ dọn mộ",
+        "note": "Găng tay, dao phát cỏ, túi đựng rác"
+      },
+      {
+        "text": "Mâm cơm cúng gia tiên khi về nhà",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
     "vegetarianOfferings": null,
@@ -215,20 +355,36 @@
     "summary": "Mùng 5 tháng Năm âm lịch, giữa mùa hè. Gia đình làm cỗ cúng gia tiên vào giữa trưa, ăn rượu nếp và hoa quả đầu mùa.",
     "offerings": [
       {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
         "text": "Hoa tươi",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Rượu nếp",
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Hoa quả đầu mùa: mận, đào, dưa hấu",
         "note": null
       },
       {
-        "text": "Nước sạch",
+        "text": "Trứng luộc, chè kê, bánh đa",
+        "note": "Tuỳ vùng"
+      },
+      {
+        "text": "Mâm cỗ cúng gia tiên",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, nước sạch",
         "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
     "vegetarianOfferings": null,
@@ -255,6 +411,10 @@
     "summary": "Rằm tháng Bảy, mùa Vu Lan báo hiếu của đạo Phật, cũng là tiết Trung Nguyên. Con cháu tưởng nhớ ông bà, cha mẹ; nhiều nhà cúng chay và cúng chúng sinh.",
     "offerings": [
       {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
         "text": "Hoa tươi",
         "note": null
       },
@@ -263,17 +423,29 @@
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Mâm cỗ mặn cúng gia tiên",
+        "note": "Tuỳ gia đình; nhiều nhà cúng chay mùa Vu Lan"
+      },
+      {
+        "text": "Trà, rượu, nước sạch",
         "note": null
       },
       {
-        "text": "Nước sạch",
-        "note": null
+        "text": "Lễ cúng chúng sinh: cháo trắng, gạo, muối, bánh kẹo",
+        "note": "Bày ngoài trời, riêng với bàn thờ"
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
     "vegetarianOfferings": [
       {
-        "text": "Hoa sen",
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa sen hoặc hoa tươi",
         "note": null
       },
       {
@@ -281,8 +453,16 @@
         "note": null
       },
       {
-        "text": "Xôi, chè",
+        "text": "Mâm cỗ chay: xôi, chè, món rau củ",
         "note": null
+      },
+      {
+        "text": "Trà, nước sạch",
+        "note": null
+      },
+      {
+        "text": "Lễ cúng chúng sinh: cháo trắng, gạo, muối, bánh kẹo",
+        "note": "Bày ngoài trời, riêng với bàn thờ"
       }
     ],
     "prayerIds": [
@@ -309,23 +489,56 @@
     "summary": "Ngày 23 tháng Chạp, theo tục xưa Táo Quân về trời. Gia đình dọn dẹp gian bếp, làm mâm cúng tiễn Táo Quân, mở đầu những ngày sửa soạn Tết.",
     "offerings": [
       {
-        "text": "Hoa tươi",
+        "text": "Mũ ông Công, áo, hia (giấy)",
+        "note": "Hai mũ ông, một mũ bà"
+      },
+      {
+        "text": "Cá chép",
+        "note": "Thả nơi nước sạch, hoặc dùng cá giấy"
+      },
+      {
+        "text": "Hương, hoa, đèn nến, trầu cau",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Mâm cỗ mặn: gà luộc, xôi, canh",
+        "note": "Chuyển sang mâm chay nếu nhà ăn chay"
+      },
+      {
+        "text": "Rượu, nước, hoa quả",
         "note": null
       },
       {
-        "text": "Hương",
-        "note": null
-      },
-      {
-        "text": "Nước sạch",
-        "note": null
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
-    "vegetarianOfferings": null,
+    "vegetarianOfferings": [
+      {
+        "text": "Mũ ông Công, áo, hia (giấy)",
+        "note": "Hai mũ ông, một mũ bà"
+      },
+      {
+        "text": "Cá chép",
+        "note": "Thả nơi nước sạch, hoặc dùng cá giấy"
+      },
+      {
+        "text": "Hương, hoa, đèn nến, trầu cau",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, món rau củ",
+        "note": null
+      },
+      {
+        "text": "Nước, hoa quả",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
     "prayerIds": [
       "van_khan_ong_tao"
     ],
@@ -349,23 +562,64 @@
     "summary": "Thời khắc chuyển từ năm cũ sang năm mới, nửa đêm cuối tháng Chạp. Gia đình cúng ngoài trời tiễn năm cũ, đón năm mới, rồi cúng trong nhà.",
     "offerings": [
       {
-        "text": "Hoa tươi",
+        "text": "Hương, đèn nến",
         "note": null
       },
       {
-        "text": "Trái cây",
+        "text": "Hoa tươi, mâm ngũ quả",
         "note": null
       },
       {
-        "text": "Hương",
+        "text": "Bánh chưng hoặc xôi",
         "note": null
       },
       {
-        "text": "Nước sạch",
+        "text": "Mâm cỗ mặn: gà luộc, giò",
+        "note": "Cho lễ ngoài trời; lễ trong nhà tuỳ gia đình"
+      },
+      {
+        "text": "Trà, rượu, nước sạch, trầu cau",
         "note": null
+      },
+      {
+        "text": "Mứt, bánh kẹo",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
       }
     ],
-    "vegetarianOfferings": null,
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi, mâm ngũ quả",
+        "note": null
+      },
+      {
+        "text": "Bánh chưng hoặc xôi",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, món rau củ",
+        "note": null
+      },
+      {
+        "text": "Trà, nước sạch, trầu cau",
+        "note": null
+      },
+      {
+        "text": "Mứt, bánh kẹo",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
     "prayerIds": [
       "van_khan_giao_thua",
       "van_khan_giao_thua_trong_nha"

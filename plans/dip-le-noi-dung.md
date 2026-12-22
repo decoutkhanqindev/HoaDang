@@ -1,4 +1,4 @@
-# Tóm tắt và lưu ý của 9 dịp lễ
+# Tóm tắt, lưu ý và sắm lễ của 9 dịp lễ
 
 Soạn 22/12/2026 để thay chữ mẫu ("Đoạn mẫu …") ở trường `summary` và `tips` của `occasions.json`. Chữ do Claude soạn
 mới, chỉ nêu điều có trong nguồn dưới đây hoặc lời khuyên an toàn thông thường; giọng và luật theo văn khấn
@@ -23,12 +23,38 @@ mới, chỉ nêu điều có trong nguồn dưới đây hoặc lời khuyên a
 | `ong_tao` Tết ông Công ông Táo | Ngày 23 tháng Chạp, theo tục xưa Táo Quân về trời. Gia đình dọn dẹp gian bếp, làm mâm cúng tiễn Táo Quân, mở đầu những ngày sửa soạn Tết. | Cúng vào ngày 23 tháng Chạp; giờ cúng tuỳ nếp nhà, mỗi vùng một khác. · Thả cá chép nơi nước sạch, không thả cả túi ni lông xuống nước. · Mũ áo giấy hoá sau lễ, ở chỗ an toàn. | VNPT I.12 mục 9 (23 tháng Chạp Táo quân chầu trời, mũ ông mũ bà, cá chép) |
 | `giao_thua` Giao thừa | Thời khắc chuyển từ năm cũ sang năm mới, nửa đêm cuối tháng Chạp. Gia đình cúng ngoài trời tiễn năm cũ, đón năm mới, rồi cúng trong nhà. | Cúng ngoài trời trước, sau đó cúng trong nhà. · Nhà chung cư có thể chỉ cúng trong nhà. · Đêm giao thừa thức khuya: tắt nến, để hương tàn hẳn trước khi đi ngủ. | VNPT I.12 mục 1 (nửa đêm ba mươi rạng mồng một bày hương án giữa sân cúng giao thừa, tiễn ông cũ đón ông mới) |
 
+## Sắm lễ
+
+Soạn cùng ngày để thay 4 món chung ("Hoa tươi, Trái cây, Hương, Nước sạch") ở `offerings` của mọi dịp. `offerings` là mâm mặn hoặc lễ chung; `vegetarianOfferings` là mâm chay, có thì màn 5.2 hiện tab "Mâm mặn" / "Mâm chay", không có thì để trống (Thanh minh, Đoan Ngọ). Mỗi món là một dòng đánh dấu được; chữ trong ngoặc là ghi chú dưới món. Món nào cũng khớp với phần sắm lễ của bài khấn tương ứng (`plans/van-khan-ban-thao.md`).
+
+Cơ sở:
+
+- Lễ gia tiên cốt có trầu, nước, rượu; cỗ to nhỏ tuỳ nhà, có thể chỉ bát cơm, quả trứng (VNPT [Phụng sự tổ tôn](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.4)); giỗ thường có con gà, ván xôi (VNPT [Kỵ nhật](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.11)); lễ có gà, xôi, trầu, rượu (VNPT [Giá thú](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.13), tế tơ hồng); đồ lễ cốt đèn, hương, hoa, cỗ bàn tuỳ ý (GLGY "Làm lễ").
+- Tết: bánh chưng, cá kho, giò, chả, dưa hành; Đoan Ngọ: rượu nếp, trứng luộc, kê, bánh đa, đào, mận, dưa hấu; ông Táo: hai mũ ông, một mũ bà, cá chép (VNPT I.12 mục 1, 4, 9).
+- Cúng chúng sinh: cơm nắm, cháo, khoai, kẹo (VNPT [Lễ kỳ an](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/II.5), đàn thí thực; VNPT II.10, cháo cúng); lễ Phật bằng oản, cỗ chay (VNPT II.6).
+- Ông Táo: mũ áo hia giấy, cá giấy, "chuyển sang mâm chay nếu nhà ăn chay" theo mẫu ở màn 5.2 (`docs/spec/flow-05-rites.md`).
+
+| Dịp | Mâm mặn hoặc lễ chung (`offerings`) | Mâm chay (`vegetarianOfferings`) |
+|---|---|---|
+| `mung1` | Hương, đèn nến · Hoa tươi · Trái cây · Nước sạch, trầu cau, rượu · Mâm cỗ mặn: gà luộc, xôi (tuỳ gia đình; có thể chỉ dâng hoa quả) · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa tươi · Trái cây · Nước sạch, trầu cau · Mâm cỗ chay: xôi, chè, oản (tuỳ gia đình) · Vàng mã (tuỳ gia đình, không bắt buộc) |
+| `ram` | Hương, đèn nến · Hoa tươi · Trái cây · Nước sạch, trầu cau, rượu · Mâm cỗ mặn: gà luộc, xôi (tuỳ gia đình; có thể chỉ dâng hoa quả) · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa tươi · Trái cây · Nước sạch, trầu cau · Mâm cỗ chay: xôi, chè, oản (tuỳ gia đình) · Vàng mã (tuỳ gia đình, không bắt buộc) |
+| `tet` | Hương, đèn nến · Hoa tươi, mâm ngũ quả · Bánh chưng · Mâm cỗ Tết: giò, chả, cá kho, dưa hành (mỗi vùng một khác, tuỳ nếp nhà) · Trà, rượu, nước sạch, trầu cau · Mứt, bánh kẹo · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa tươi, mâm ngũ quả · Bánh chưng nhân đậu xanh (không nhân thịt) · Mâm cỗ chay: xôi, chè, món rau củ, nấm (tuỳ gia đình) · Trà, nước sạch, trầu cau · Mứt, bánh kẹo · Vàng mã (tuỳ gia đình, không bắt buộc) |
+| `nguyen_tieu` | Hương, đèn nến · Hoa tươi, trái cây · Mâm cỗ mặn: gà luộc, xôi, canh (tuỳ gia đình) · Trà, rượu, nước sạch, trầu cau · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa tươi, trái cây · Mâm cỗ chay: xôi, chè, oản, món rau củ (dâng ở ban phật trong nhà hoặc mang lên chùa) · Trà, nước sạch, trầu cau |
+| `thanh_minh` | Hương, nến · Hoa tươi · Trầu cau, nước sạch · Trái cây, bánh kẹo · Dụng cụ dọn mộ (găng tay, dao phát cỏ, túi đựng rác) · Mâm cơm cúng gia tiên khi về nhà (tuỳ gia đình) · Vàng mã (tuỳ gia đình, không bắt buộc) | — |
+| `doan_ngo` | Hương, đèn nến · Hoa tươi · Rượu nếp · Hoa quả đầu mùa: mận, đào, dưa hấu · Trứng luộc, chè kê, bánh đa (tuỳ vùng) · Mâm cỗ cúng gia tiên (tuỳ gia đình) · Trà, nước sạch · Vàng mã (tuỳ gia đình, không bắt buộc) | — |
+| `vu_lan` | Hương, đèn nến · Hoa tươi · Trái cây · Mâm cỗ mặn cúng gia tiên (tuỳ gia đình; nhiều nhà cúng chay mùa vu lan) · Trà, rượu, nước sạch · Lễ cúng chúng sinh: cháo trắng, gạo, muối, bánh kẹo (bày ngoài trời, riêng với bàn thờ) · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa sen hoặc hoa tươi · Trái cây · Mâm cỗ chay: xôi, chè, món rau củ · Trà, nước sạch · Lễ cúng chúng sinh: cháo trắng, gạo, muối, bánh kẹo (bày ngoài trời, riêng với bàn thờ) |
+| `ong_tao` | Mũ ông Công, áo, hia (giấy) (hai mũ ông, một mũ bà) · Cá chép (thả nơi nước sạch, hoặc dùng cá giấy) · Hương, hoa, đèn nến, trầu cau · Mâm cỗ mặn: gà luộc, xôi, canh (chuyển sang mâm chay nếu nhà ăn chay) · Rượu, nước, hoa quả · Vàng mã (tuỳ gia đình, không bắt buộc) | Mũ ông Công, áo, hia (giấy) (hai mũ ông, một mũ bà) · Cá chép (thả nơi nước sạch, hoặc dùng cá giấy) · Hương, hoa, đèn nến, trầu cau · Mâm cỗ chay: xôi, chè, món rau củ · Nước, hoa quả · Vàng mã (tuỳ gia đình, không bắt buộc) |
+| `giao_thua` | Hương, đèn nến · Hoa tươi, mâm ngũ quả · Bánh chưng hoặc xôi · Mâm cỗ mặn: gà luộc, giò (cho lễ ngoài trời; lễ trong nhà tuỳ gia đình) · Trà, rượu, nước sạch, trầu cau · Mứt, bánh kẹo · Vàng mã (tuỳ gia đình, không bắt buộc) | Hương, đèn nến · Hoa tươi, mâm ngũ quả · Bánh chưng hoặc xôi · Mâm cỗ chay: xôi, chè, món rau củ · Trà, nước sạch, trầu cau · Mứt, bánh kẹo · Vàng mã (tuỳ gia đình, không bắt buộc) |
+
 ## Nguồn
 
 Đọc ngày 22/12/2026.
 
 - [Việt Nam phong tục, I.4 Phụng sự tổ tôn (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.4)
+- [Việt Nam phong tục, I.11 Kỵ nhật (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.11)
 - [Việt Nam phong tục, I.12 Tứ thời tiết lạp (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.12)
+- [Việt Nam phong tục, I.13 Giá thú (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/I.13)
+- [Việt Nam phong tục, II.5 Lễ kỳ an (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/II.5)
 - [Việt Nam phong tục, II.6 Chùa chiền (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/II.6)
 - [Việt Nam phong tục, II.10 Am chúng sinh (Wikisource)](https://vi.wikisource.org/wiki/Vi%E1%BB%87t_Nam_phong_t%E1%BB%A5c/II.10)
 - [Gia lễ giản yếu, Làm lễ (Wikisource)](https://vi.wikisource.org/wiki/Gia_l%E1%BB%85_gi%E1%BA%A3n_y%E1%BA%BFu/L%C3%A0m_l%E1%BB%85)
