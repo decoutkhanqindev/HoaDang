@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-22",
   "years": [
     {
       "year": 2026,
@@ -9,14 +9,42 @@
           "from": "2026-01-01",
           "to": "2026-01-01",
           "isDayOff": true,
-          "source": "Gói mẫu cho dev, chưa duyệt"
+          "source": "Bộ luật Lao động 2019, Điều 112"
         },
         {
-          "name": "Giải phóng miền Nam",
-          "from": "2026-04-30",
-          "to": "2026-05-01",
+          "name": "Tết Nguyên Đán",
+          "from": "2026-02-14",
+          "to": "2026-02-22",
           "isDayOff": true,
-          "source": "Gói mẫu cho dev, chưa duyệt"
+          "source": "Thông báo 9441/TB-BNV ngày 16/10/2025 của Bộ Nội vụ"
+        },
+        {
+          "name": "Giỗ Tổ Hùng Vương",
+          "from": "2026-04-26",
+          "to": "2026-04-27",
+          "isDayOff": true,
+          "source": "Bộ luật Lao động 2019, Điều 112 và khoản 3 Điều 111 (nghỉ bù thứ Hai); Công văn 3383/BNV-CVL"
+        },
+        {
+          "name": "Ngày Chiến thắng 30/4 và Quốc tế Lao động 1/5",
+          "from": "2026-04-30",
+          "to": "2026-05-03",
+          "isDayOff": true,
+          "source": "Bộ luật Lao động 2019, Điều 112; Công văn 3383/BNV-CVL (không hoán đổi)"
+        },
+        {
+          "name": "Quốc khánh 2/9",
+          "from": "2026-08-29",
+          "to": "2026-09-02",
+          "isDayOff": true,
+          "source": "Thông báo 9441/TB-BNV ngày 16/10/2025 của Bộ Nội vụ (làm bù thứ Bảy 22/8)"
+        },
+        {
+          "name": "Ngày Văn hóa Việt Nam",
+          "from": "2026-11-24",
+          "to": "2026-11-24",
+          "isDayOff": true,
+          "source": "Nghị quyết 28/2026/QH16; nghỉ 1 ngày, không hoán đổi"
         }
       ]
     },
@@ -28,14 +56,42 @@
           "from": "2027-01-01",
           "to": "2027-01-01",
           "isDayOff": true,
-          "source": "Gói mẫu cho dev, chưa duyệt"
+          "source": "Bộ luật Lao động 2019, Điều 112"
         },
         {
           "name": "Tết Nguyên Đán",
-          "from": "2027-02-05",
-          "to": "2027-02-09",
+          "from": "2027-02-04",
+          "to": "2027-02-10",
           "isDayOff": true,
-          "source": "Gói mẫu cho dev, chưa duyệt"
+          "source": "Thông báo 11483/TB-BNV ngày 09/10/2026 của Bộ Nội vụ"
+        },
+        {
+          "name": "Giỗ Tổ Hùng Vương",
+          "from": "2027-04-16",
+          "to": "2027-04-16",
+          "isDayOff": true,
+          "source": "Bộ luật Lao động 2019, Điều 112; Bộ Nội vụ chưa có thông báo riêng"
+        },
+        {
+          "name": "Ngày Chiến thắng 30/4 và Quốc tế Lao động 1/5",
+          "from": "2027-04-30",
+          "to": "2027-05-03",
+          "isDayOff": true,
+          "source": "Bộ luật Lao động 2019, Điều 112 và khoản 3 Điều 111 (1/5 trùng thứ Bảy, nghỉ bù thứ Hai 3/5); Bộ Nội vụ chưa có thông báo riêng"
+        },
+        {
+          "name": "Quốc khánh 2/9",
+          "from": "2027-09-02",
+          "to": "2027-09-05",
+          "isDayOff": true,
+          "source": "Thông báo 11483/TB-BNV ngày 09/10/2026 của Bộ Nội vụ"
+        },
+        {
+          "name": "Ngày Văn hóa Việt Nam",
+          "from": "2027-11-24",
+          "to": "2027-11-24",
+          "isDayOff": true,
+          "source": "Nghị quyết 28/2026/QH16; Bộ Nội vụ chưa có thông báo riêng"
         }
       ]
     }

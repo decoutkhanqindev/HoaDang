@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Ngày nghỉ lễ 2026–2027 thật
+
+- Lịch tháng và màn "Ngày lễ" có đủ các kỳ nghỉ lễ 2026–2027 theo lịch công chức, viên chức, gồm Ngày Văn hóa Việt Nam 24/11 mới có từ năm 2026; thay gói mẫu chỉ có 2 ngày mỗi năm. Căn cứ và ghi chú: `plans/ngay-nghi-le-2026-2027.md`.
+
 ### Dịp lễ có tóm tắt, lưu ý và sắm lễ thật
 
 - 9 dịp lễ (mùng 1, rằm, Tết, rằm tháng Giêng, Thanh minh, Đoan Ngọ, Vu Lan, ông Táo, giao thừa) có câu tóm tắt và 3 lưu ý thay cho chữ mẫu. Nguồn từng dịp: `plans/dip-le-noi-dung.md`.
