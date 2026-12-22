@@ -24,7 +24,7 @@ Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy
 
 ## Nội dung thật (21/12/2026, máy văn phòng)
 
-Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` đã có 9 bài kinh, chú (âm Hán Việt, Unlicense), câu niệm thật, 365 câu ca dao, tục ngữ; chưa commit, chưa xem trên máy. 22/12/2026: thêm 50 bài văn khấn thật (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu), đã ghi vào gói, chưa commit; chi tiết `plans/van-khan-dan-y.md`, build-log dòng "Văn khấn". Còn: phần tóm tắt và mẹo của các dịp lễ trong `occasions.json` vẫn là chữ mẫu; kinh Dược Sư, Địa Tạng, Báo Hiếu; sửa chữ "dâng sao" ở nguồn bản vẽ v2 rồi chạy lại pipeline. Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
+Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` đã có 9 bài kinh, chú (âm Hán Việt, Unlicense), câu niệm thật, 365 câu ca dao, tục ngữ; chưa commit, chưa xem trên máy. 22/12/2026: thêm 50 bài văn khấn thật (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu), đã ghi vào gói, chưa commit; chi tiết `plans/van-khan-dan-y.md`, build-log dòng "Văn khấn". Tóm tắt và lưu ý của 9 dịp lễ đã có (`plans/dip-le-noi-dung.md`). Còn: sắm lễ của các dịp (`offerings` trong `occasions.json`) vẫn là 4 món chung; kinh Dược Sư, Địa Tạng, Báo Hiếu; sửa chữ "dâng sao" ở nguồn bản vẽ v2 rồi chạy lại pipeline. Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
 
 ## Nguồn bản vẽ v2 (21/12/2026, máy văn phòng)
 

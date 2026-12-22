@@ -7,6 +7,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Dịp lễ có tóm tắt và lưu ý thật
+
+- 9 dịp lễ (mùng 1, rằm, Tết, rằm tháng Giêng, Thanh minh, Đoan Ngọ, Vu Lan, ông Táo, giao thừa) có câu tóm tắt và 3 lưu ý thay cho chữ mẫu. Nguồn từng dịp: `plans/dip-le-noi-dung.md`.
+
 ### Tìm kiếm ưu tiên tên bài
 
 - Tìm văn khấn hay kinh: bài có tên khớp đủ các chữ gõ vào đứng trước (theo thứ tự trong thư viện), sau đó mới tới bài chỉ khớp trong lời. Trước đây gõ "chú đại bi" thì Chú Đại Bi đứng thứ 3. Chi tiết: `plans/build-log.md` dòng "Tìm kiếm: tên bài lên trước".
