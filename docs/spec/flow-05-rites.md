@@ -871,12 +871,12 @@ Cùng `PrayerSearchScreen`. `AppEmptyState` trong khối kính: kính lúp 44 `P
   - tap "Văn khấn Thổ Công ngày rằm" → 5.8 Văn khấn mùng 1
   - tap "Văn khấn Thần Tài ngày rằm" → 5.8 Văn khấn mùng 1
   - tap "Văn khấn cúng chúng sinh" → 5.8 Văn khấn mùng 1
-  - tap "Văn khấn dâng sao giải hạn" → 5.8 Văn khấn mùng 1
+  - tap "Văn khấn ban Phật tại gia" → 5.8 Văn khấn mùng 1
 <!-- /auto -->
 
 Màn đẩy; tiêu đề là tên nhóm; dòng "8 bài · chạm tim để thêm vào Yêu thích"; nhóm hàng: tên bài, dòng phụ "Sáng mùng 1 · 3 phút" (`whenToUse` ngắn + `minutes`), tim bên phải (đỏ khi yêu thích, `Text/Faint` khi không). Chạm hàng → `PrayerDestination(prayerId)`; chạm tim → `ToggleFavoriteUseCase`, tim nảy (phóng 1,2 → 1, 200 ms), `haptic.toggle`, toast "Đã thêm vào Yêu thích" / "Đã bỏ khỏi Yêu thích".
 
-Dữ liệu thật (gói nội dung `0.2.0`, Khang chốt 22/12/2026): hàng cuối nhóm "Mùng 1 và rằm" là "Văn khấn ban Phật tại gia" (dòng phụ "Mùng 1 và rằm, ở ban Phật · 3 phút"), thay cho "Văn khấn dâng sao giải hạn" của bản vẽ, vì văn bản 033/CV-HĐTS của Giáo hội Phật giáo Việt Nam nói dâng sao không phải nghi lễ Phật giáo (`plans/van-khan-dan-y.md` mục 6). Các khối tự trích bên dưới còn chữ cũ tới lần sửa nguồn bản vẽ và chạy lại pipeline.
+Hàng cuối nhóm "Mùng 1 và rằm" là "Văn khấn ban Phật tại gia", thay cho "Văn khấn dâng sao giải hạn" của bản vẽ cũ, vì văn bản 033/CV-HĐTS của Giáo hội Phật giáo Việt Nam nói dâng sao không phải nghi lễ Phật giáo (`plans/van-khan-dan-y.md` mục 6; Khang chốt 22/12/2026). Nguồn bản vẽ v2 và các khối tự trích đã sửa cùng ngày. Dòng phụ thật lấy từ gói nội dung ("Mùng 1 và rằm, ở ban Phật · 3 phút").
 
 <!-- auto:layout 5.7 -->
 - "6:30" · `LabelLargeSemiBold` · `Text/Primary`
@@ -914,9 +914,9 @@ Dữ liệu thật (gói nội dung `0.2.0`, Khang chốt 22/12/2026): hàng cu�
     - "Văn khấn cúng chúng sinh" · `BodyLargeSemiBold` · `Text/Primary`
     - "Mùng 2 và 16 · 4 phút" · `BodySmall` · `Text/Muted`
     - icon `heart` 20 dp
-  - **Row** `33,548 · 294×60` · nhãn "Văn khấn dâng sao giải hạn", → 5.8 Văn khấn mùng 1
-    - "Văn khấn dâng sao giải hạn" · `BodyLargeSemiBold` · `Text/Primary`
-    - "Tuỳ tháng · 5 phút" · `BodySmall` · `Text/Muted`
+  - **Row** `33,548 · 294×60` · nhãn "Văn khấn ban Phật tại gia", → 5.8 Văn khấn mùng 1
+    - "Văn khấn ban Phật tại gia" · `BodyLargeSemiBold` · `Text/Primary`
+    - "Mùng 1 và rằm · 3 phút" · `BodySmall` · `Text/Muted`
     - icon `heart` 20 dp
 <!-- /auto -->
 
@@ -935,12 +935,12 @@ Dữ liệu thật (gói nội dung `0.2.0`, Khang chốt 22/12/2026): hàng cu�
 | `prayer_category_van_khan_than_tai_ngay_ram` | Văn khấn Thần Tài ngày rằm |
 | `prayer_category_van_khan_cung_chung_sinh` | Văn khấn cúng chúng sinh |
 | `prayer_category_mung_n_va_n_n_phut` | Mùng {n} và {n} · {n} phút (có dữ liệu) |
-| `prayer_category_van_khan_dang_sao_giai_han` | Văn khấn dâng sao giải hạn |
-| `prayer_category_tuy_thang_n_phut` | Tuỳ tháng · {n} phút (có dữ liệu) |
+| `prayer_category_van_khan_ban_phat_tai_gia` | Văn khấn ban Phật tại gia |
+| `prayer_category_mung_n_va_ram_n_phut` | Mùng {n} và rằm · {n} phút (có dữ liệu) |
 <!-- /auto -->
 
 <!-- auto:a11y 5.7 -->
-- Nhãn trình đọc màn hình: Quay lại (nút); Văn khấn mùng 1 (gia tiên) (nút); Văn khấn rằm (gia tiên) (nút); Văn khấn Thổ Công mùng 1 (nút); Văn khấn Thần Tài mùng 1 (nút); Văn khấn Thổ Công ngày rằm (nút); Văn khấn Thần Tài ngày rằm (nút); Văn khấn cúng chúng sinh (nút); Văn khấn dâng sao giải hạn (nút).
+- Nhãn trình đọc màn hình: Quay lại (nút); Văn khấn mùng 1 (gia tiên) (nút); Văn khấn rằm (gia tiên) (nút); Văn khấn Thổ Công mùng 1 (nút); Văn khấn Thần Tài mùng 1 (nút); Văn khấn Thổ Công ngày rằm (nút); Văn khấn Thần Tài ngày rằm (nút); Văn khấn cúng chúng sinh (nút); Văn khấn ban Phật tại gia (nút).
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
 

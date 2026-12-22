@@ -23,6 +23,7 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 ### Văn khấn thật
 
 - Thư viện văn khấn có đủ 50 bài thật trong 8 nhóm (Mùng 1 và rằm, Tết, Tiết lễ trong năm, Giỗ, Nhà cửa và làm ăn, Gia đình, Thần linh trong nhà, Đi lễ chùa, đình, đền), mỗi bài có dùng khi nào, sắm lễ, lời khấn tự điền ngày âm, tín chủ, người mất. Lời do Hoa Đăng soạn theo khuôn văn khấn cổ truyền (Gia lễ giản yếu, Việt Nam phong tục), ghi "Chưa duyệt"; bỏ bài dâng sao giải hạn, thay bằng ban Phật tại gia. Các dịp lễ trỏ tới bài khấn tương ứng. Dàn ý, nguồn, cách kiểm: `plans/van-khan-dan-y.md`, `plans/van-khan-ban-thao.md`; build-log dòng "Văn khấn".
+- Bản vẽ v2, ảnh màn, `flow.json`, sơ đồ luồng 5 và spec 5.7 đổi theo: hàng "Văn khấn dâng sao giải hạn" thành "Văn khấn ban Phật tại gia" (build-log dòng "Bản vẽ 5.7").
 
 ## 21/12/2026
 
