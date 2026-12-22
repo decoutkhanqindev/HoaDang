@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.designsystem.components
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,12 +15,14 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
@@ -34,6 +37,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.isSpecified
@@ -544,7 +548,7 @@ private fun previewMonthCells(): List<AppMonthGridCell> = (0 until 35).map { ind
     val day = index - 0
     val solar = if (day < 1) 30 + day else if (day > 31) day - 31 else day
     val isInMonth = day in 1..31
-    val lunar = (day + 21).let { if (it > 30) it - 30 else it }
+    val lunar = (day + 22).let { if (it > 30) it - 30 else it }
     AppMonthGridCell(
         primary = solar.toString(),
         secondary = if (isInMonth && lunar == 1) "1/11" else lunar.toString(),
@@ -558,6 +562,86 @@ private fun previewMonthCells(): List<AppMonthGridCell> = (0 until 35).map { ind
         isDayOff = false,
         contentDescription = "",
     )
+}
+
+@Preview(widthDp = 360, heightDp = 156)
+@Composable
+private fun AppWidgetDaySmallPickerPreview() {
+    WidgetPickerFrame(width = 156.dp, height = 156.dp) {
+        AppWidgetDaySmall(
+            weekday = "THỨ BA",
+            monthYear = "12 · 2026",
+            solarDay = "8",
+            lunarShort = "30/10 âm",
+            yearCanChi = "Bính Ngọ",
+            modifier = Modifier.fillMaxSize(),
+            textScale = 1.15f,
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 150)
+@Composable
+private fun AppWidgetDayWidePickerPreview() {
+    WidgetPickerFrame(width = 300.dp, height = 150.dp) {
+        AppWidgetDayWide(
+            weekday = "THỨ BA",
+            solarDay = "8",
+            monthAndYear = "tháng 12, 2026",
+            lunarDate = "30 tháng 10",
+            yearAndDay = "năm Bính Ngọ · ngày Bính Thìn",
+            goodHours = listOf("Dần", "Thìn", "Tỵ", "Thân", "Dậu", "Hợi"),
+            modifier = Modifier.fillMaxSize(),
+            textScale = 1.15f,
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 156)
+@Composable
+private fun AppWidgetCountdownPickerPreview() {
+    WidgetPickerFrame(width = 156.dp, height = 156.dp) {
+        AppWidgetCountdown(
+            icon = Res.drawable.ic_hd_portrait,
+            title = "GIỖ BÀ NỘI",
+            daysLeft = "8",
+            dateLine = "8/11 âm · Thứ Tư 16/12",
+            modifier = Modifier.fillMaxSize(),
+            textScale = 1.15f,
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 300)
+@Composable
+private fun AppWidgetMonthPickerPreview() {
+    WidgetPickerFrame(width = 300.dp, height = 300.dp) {
+        AppWidgetMonth(
+            title = "THÁNG 12 · 2026",
+            lunarLine = "10–11 âm · Bính Ngọ",
+            cells = previewMonthCells(),
+            todayIndex = 8,
+            modifier = Modifier.fillMaxSize(),
+            textScale = 1.15f,
+        )
+    }
+}
+
+@Composable
+private fun WidgetPickerFrame(width: Dp, height: Dp, content: @Composable () -> Unit) {
+    Theme {
+        val c = LocalAppColors.current
+        Box(
+            modifier = Modifier
+                .wrapContentSize(Alignment.TopStart)
+                .size(width, height)
+                .clip(RoundedCornerShape24dp)
+                .drawBehind { drawRect(c.glassOpaque, alpha = 0.9f) }
+                .border(1.dp, c.glassBorder, RoundedCornerShape24dp),
+        ) {
+            content()
+        }
+    }
 }
 
 private fun Modifier.watermark(painter: Painter, color: Color): Modifier = drawWithCache {

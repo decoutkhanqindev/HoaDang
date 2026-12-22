@@ -24,7 +24,7 @@ Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy
 
 ## Nội dung thật (21/12/2026, máy văn phòng)
 
-Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` có 9 bài kinh, chú (âm Hán Việt, Unlicense), câu niệm thật, 365 câu ca dao, tục ngữ, 50 bài văn khấn (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu; `plans/van-khan-dan-y.md`), tóm tắt, lưu ý và sắm lễ (mặn, chay) của 9 dịp lễ (`plans/dip-le-noi-dung.md`). Tìm kiếm đưa bài khớp tên lên trước. Đã commit 22/12/2026 (`9a34951`, `461769e`, `e5f9fef`; sắm lễ dịp lễ commit sau), chưa push, chưa xem trên máy; `RoomRepositoriesTest` bản cuối chưa chạy trên máy ảo vì ổ đĩa còn khoảng 2 GB. Còn: kinh Dược Sư, Địa Tạng, Báo Hiếu; sửa chữ "dâng sao" ở nguồn bản vẽ v2 rồi chạy lại pipeline. Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
+Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` có 9 bài kinh, chú (âm Hán Việt, Unlicense), câu niệm thật, 365 câu ca dao, tục ngữ, 50 bài văn khấn (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu; `plans/van-khan-dan-y.md`), tóm tắt, lưu ý và sắm lễ (mặn, chay) của 9 dịp lễ (`plans/dip-le-noi-dung.md`). Tìm kiếm đưa bài khớp tên lên trước. Ngày nghỉ lễ 2026–2027 thật (`plans/ngay-nghi-le-2026-2027.md`; năm 2028 chưa có vì chưa công bố lịch Tết, Quốc khánh). Bản vẽ v2 và spec 5.7 đã đổi "dâng sao giải hạn" thành "ban Phật tại gia". Tất cả đã commit 22/12/2026, chưa push; `RoomRepositoriesTest` bản cuối đạt 13/13 trên máy ảo `hoadang`. Còn: kinh Dược Sư, Địa Tạng, Báo Hiếu. Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
 
 ## Nguồn bản vẽ v2 (21/12/2026, máy văn phòng)
 
@@ -46,7 +46,7 @@ Việc kế tiếp:
 1. Chỉ máy Mac làm được: chạy test iOS (`allTests`); biên dịch widget Swift (sửa ở R4, chưa biên dịch lại); chạy app bản v2 trên simulator, xem chuyển động mõ, chuông, khánh, chuỗi hạt, nhang và widget 11.3.
 2. Máy thật: rung, chạm hai ngón, độ trễ gõ mõ; 9.10 trên Android 12 (API 31–32); các ca iPhone ở mục "Việc kế tiếp" bên dưới.
 3. Chưa xem trên máy ảo: 11.4 và chuông chánh niệm khi bật (cần Khang bấm cho phép thông báo), khôi phục từ một tệp sao lưu thật.
-4. Nợ biết trước: cửa sổ chọn widget chỉ hiện khung chờ (làm ở lượt rà phát hành); đổi cỡ chữ hệ thống thì widget chỉ vẽ lại ở lần cập nhật kế tiếp.
+4. Nợ biết trước: ~~cửa sổ chọn widget chỉ hiện khung chờ~~ (22/12/2026 đã có `previewImage` cho 4 widget, đã xem trên máy ảo; xem trước sinh động Android 15+ chưa làm). 22/12/2026 cũng làm (đã commit, chưa push; đã xem trên máy ảo Android và simulator iPhone): tên trên máy "Lịch Âm Hoa Đăng" (PRD 14.4), dấu sen in chìm trên widget và nền sơn mài ở khung xem trước 11.1 (flow-11 quyết định 21, 22); đổi cỡ chữ hệ thống thì widget chỉ vẽ lại ở lần cập nhật kế tiếp.
 5. Gói gửi về nhà lần sau mang thêm `~/reskin/figma-reskin/x-spiritual-v2` (nguồn bản vẽ v2): `pack.sh` chỉ đóng `x-spiritual` (bản 14), nên máy nhà chưa xuất lại được bản vẽ.
 6. Ngoài code: gói nội dung đã duyệt, tiếng thật, quy tắc giỗ và lịch vạn sự, `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `APP_STORE_ID`, nơi đặt gói cập nhật.
 

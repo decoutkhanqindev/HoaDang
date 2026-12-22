@@ -19,6 +19,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 - Tên hiện dưới biểu tượng app trên Android và iPhone đổi từ "Hoa Đăng" thành "Lịch Âm Hoa Đăng" để tìm trên máy bằng "lịch" là ra; tên trên store giữ nguyên. Lý do: PRD mục 14.4.
 
+### Ảnh xem trước widget
+
+- Bộ chọn widget Android có ảnh xem trước của cả 4 widget (kiểu mặc định nền kính), thay cho bố cục chờ. Chi tiết: `docs/spec/flow-11-widgets-notifications.md` quyết định 11; build-log dòng "Ảnh xem trước widget".
+
 ### Ngày nghỉ lễ 2026–2027 thật
 
 - Lịch tháng và màn "Ngày lễ" có đủ các kỳ nghỉ lễ 2026–2027 theo lịch công chức, viên chức, gồm Ngày Văn hóa Việt Nam 24/11 mới có từ năm 2026; thay gói mẫu chỉ có 2 ngày mỗi năm. Căn cứ và ghi chú: `plans/ngay-nghi-le-2026-2027.md`.
