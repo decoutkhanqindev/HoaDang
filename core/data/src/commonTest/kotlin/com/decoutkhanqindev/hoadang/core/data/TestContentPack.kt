@@ -55,7 +55,15 @@ object TestContentPack {
              {"id":"q2","text":"Câu mẫu 2","source":"Gói mẫu","kind":"sample"},
              {"id":"q3","text":"Câu mẫu 3","source":"Gói mẫu","kind":"sample"}]
         """,
-        "almanac.json" to """{"version":2,"goodHoursByDayChi":{"rat":["rat","ox","dragon"],"unicorn":["rat"]}}""",
+        "almanac.json" to """
+            {"version":2,"goodHoursByDayChi":{"rat":["rat","ox","dragon"],"unicorn":["rat"]},
+             "firstDeityDayChiByMonthChi":{"tiger":"rat","unknown":"cat"},
+             "deities":[{"name":"Test Deity","isAuspicious":true}],
+             "officers":[{"name":"Test Officer","goodFor":["Test"],"avoidFor":[]}],
+             "mansionStartDate":"invalid-date",
+             "mansions":[{"name":"Test Mansion","isGood":true}],
+             "clashingCansByDayCan":{"giap":["mau","canh"],"unknown":["giap"]}}
+        """.trimIndent(),
         "anniversary_rules.json" to """
             {"firstYear":1,"finalYear":3,"leapMonthRule":"same_month_regular","missingDay30Rule":"use_day_29",
              "prayerIds":{"first":"p_first","final":"p_final","regular":"p_regular","other":"p_other"}}

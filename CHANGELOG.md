@@ -7,6 +7,11 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 22/12/2026
 
+### Lịch vạn sự đủ mục, quy tắc giỗ có nguồn
+
+- Màn Chi tiết ngày hiện thêm ngày hoàng đạo / hắc đạo kèm tên thần, trực, việc nên làm / nên tránh theo trực, sao của ngày (Nhị thập bát tú) và hai tuổi xung. Quy tắc đối chiếu 100 ngày mẫu với xemlicham, Lịch Việt, lichvannien365. Bộ sao Ngọc Hạp chưa làm.
+- Quy tắc giỗ (giỗ đầu, giỗ hết, tháng nhuận, ngày 30) giữ nguyên, nay có nguồn. Chi tiết, nguồn, chỗ các nguồn khác nhau: `plans/quy-tac-gio-van-su.md`.
+
 ### Kinh Kim Cang, Kinh Di Giáo
 
 - Tủ kinh có thêm Kinh Kim Cang (32 phần, năm chân ngôn, Tam hồi hướng) và Kinh Di Giáo, bản âm Hán Việt cùng nguồn Unlicense với các bài đã có. Kinh Dược Sư, Địa Tạng, Báo Hiếu chưa có bản tiếng Việt được phép dùng lại nên chưa đưa vào. Nguồn và cách làm: `docs/research/nguon-kinh-chu-2026-12.md` mục "Lượt 3".

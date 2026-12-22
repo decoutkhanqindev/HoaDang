@@ -71,4 +71,7 @@
     <string name="day_detail_reference">Nội dung mang tính tham khảo, theo sách lịch vạn sự cổ truyền.</string>
     <string name="day_detail_prayer_mung1">Văn khấn mùng 1</string>
     <string name="day_detail_prayer_ram">Văn khấn rằm</string>
+    <string name="day_detail_auspicious_day">Ngày hoàng đạo · %1$s</string>
+    <string name="day_detail_inauspicious_day">Ngày hắc đạo · %1$s</string>
+    <string name="day_detail_officer">Trực %1$s</string>
 </resources>

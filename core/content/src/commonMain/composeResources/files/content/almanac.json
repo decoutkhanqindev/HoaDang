@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "goodHoursByDayChi": {
     "rat": [
       "rat",
@@ -96,6 +96,385 @@
       "goat",
       "dog",
       "pig"
+    ]
+  },
+  "firstDeityDayChiByMonthChi": {
+    "tiger": "rat",
+    "monkey": "rat",
+    "cat": "tiger",
+    "rooster": "tiger",
+    "dragon": "dragon",
+    "dog": "dragon",
+    "snake": "horse",
+    "pig": "horse",
+    "horse": "monkey",
+    "rat": "monkey",
+    "goat": "dog",
+    "ox": "dog"
+  },
+  "deities": [
+    {
+      "name": "Thanh Long",
+      "isAuspicious": true
+    },
+    {
+      "name": "Minh Đường",
+      "isAuspicious": true
+    },
+    {
+      "name": "Thiên Hình",
+      "isAuspicious": false
+    },
+    {
+      "name": "Chu Tước",
+      "isAuspicious": false
+    },
+    {
+      "name": "Kim Quỹ",
+      "isAuspicious": true
+    },
+    {
+      "name": "Thiên Đức",
+      "isAuspicious": true
+    },
+    {
+      "name": "Bạch Hổ",
+      "isAuspicious": false
+    },
+    {
+      "name": "Ngọc Đường",
+      "isAuspicious": true
+    },
+    {
+      "name": "Thiên Lao",
+      "isAuspicious": false
+    },
+    {
+      "name": "Huyền Vũ",
+      "isAuspicious": false
+    },
+    {
+      "name": "Tư Mệnh",
+      "isAuspicious": true
+    },
+    {
+      "name": "Câu Trận",
+      "isAuspicious": false
+    }
+  ],
+  "officers": [
+    {
+      "name": "Kiến",
+      "goodFor": [
+        "Khai trương",
+        "Nhậm chức",
+        "Xuất hành",
+        "Trồng cây"
+      ],
+      "avoidFor": [
+        "Động thổ",
+        "An táng",
+        "Đào giếng"
+      ]
+    },
+    {
+      "name": "Trừ",
+      "goodFor": [
+        "Cúng giải hạn",
+        "Chữa bệnh",
+        "Dọn dẹp nhà cửa",
+        "Cắt tóc"
+      ],
+      "avoidFor": [
+        "Xuất tiền của",
+        "Hội họp"
+      ]
+    },
+    {
+      "name": "Mãn",
+      "goodFor": [
+        "Xuất hành",
+        "Mở hàng",
+        "Nhập kho",
+        "Sửa chữa nhà"
+      ],
+      "avoidFor": [
+        "Nhậm chức",
+        "Kiện tụng",
+        "Bắt đầu uống thuốc"
+      ]
+    },
+    {
+      "name": "Bình",
+      "goodFor": [
+        "Sửa bếp",
+        "Gác đòn dông",
+        "Làm chuồng trại"
+      ],
+      "avoidFor": [
+        "Khai trương",
+        "Cưới hỏi",
+        "Động thổ",
+        "Khơi mương"
+      ]
+    },
+    {
+      "name": "Định",
+      "goodFor": [
+        "Giao dịch",
+        "Buôn bán",
+        "Nhập học",
+        "Dạm ngõ"
+      ],
+      "avoidFor": [
+        "Kiện tụng",
+        "Đi xa"
+      ]
+    },
+    {
+      "name": "Chấp",
+      "goodFor": [
+        "Xây đắp",
+        "Sửa nhà",
+        "Lập giao kèo"
+      ],
+      "avoidFor": [
+        "Xuất vốn",
+        "Mở kho",
+        "Dời nhà"
+      ]
+    },
+    {
+      "name": "Phá",
+      "goodFor": [
+        "Dỡ nhà cũ",
+        "Phá bỏ đồ hỏng"
+      ],
+      "avoidFor": [
+        "Khai trương",
+        "Cưới hỏi",
+        "Hội họp"
+      ]
+    },
+    {
+      "name": "Nguy",
+      "goodFor": [
+        "Cúng lễ",
+        "May mặc"
+      ],
+      "avoidFor": [
+        "Đi xa",
+        "Cưới hỏi",
+        "Khai trương"
+      ]
+    },
+    {
+      "name": "Thành",
+      "goodFor": [
+        "Khai trương",
+        "Cưới hỏi",
+        "Nhập học",
+        "Ký kết"
+      ],
+      "avoidFor": [
+        "Kiện tụng",
+        "An táng"
+      ]
+    },
+    {
+      "name": "Thu",
+      "goodFor": [
+        "Thu hoạch",
+        "Nhập kho",
+        "Thu nợ"
+      ],
+      "avoidFor": [
+        "Đi xa",
+        "An táng",
+        "Cưới hỏi"
+      ]
+    },
+    {
+      "name": "Khai",
+      "goodFor": [
+        "Động thổ",
+        "Làm nhà",
+        "Đào giếng",
+        "Xuất hành"
+      ],
+      "avoidFor": [
+        "An táng"
+      ]
+    },
+    {
+      "name": "Bế",
+      "goodFor": [
+        "Đắp tường",
+        "Làm cửa",
+        "Chữa bệnh"
+      ],
+      "avoidFor": [
+        "Nhậm chức",
+        "Chữa bệnh mắt",
+        "Đào giếng"
+      ]
+    }
+  ],
+  "mansionStartDate": "2026-11-12",
+  "mansions": [
+    {
+      "name": "Giác Mộc Giao",
+      "isGood": true
+    },
+    {
+      "name": "Cang Kim Long",
+      "isGood": false
+    },
+    {
+      "name": "Đê Thổ Lạc",
+      "isGood": false
+    },
+    {
+      "name": "Phòng Nhật Thố",
+      "isGood": true
+    },
+    {
+      "name": "Tâm Nguyệt Hồ",
+      "isGood": false
+    },
+    {
+      "name": "Vĩ Hỏa Hổ",
+      "isGood": true
+    },
+    {
+      "name": "Cơ Thủy Báo",
+      "isGood": true
+    },
+    {
+      "name": "Đẩu Mộc Giải",
+      "isGood": true
+    },
+    {
+      "name": "Ngưu Kim Ngưu",
+      "isGood": false
+    },
+    {
+      "name": "Nữ Thổ Bức",
+      "isGood": false
+    },
+    {
+      "name": "Hư Nhật Thử",
+      "isGood": false
+    },
+    {
+      "name": "Nguy Nguyệt Yến",
+      "isGood": false
+    },
+    {
+      "name": "Thất Hỏa Trư",
+      "isGood": true
+    },
+    {
+      "name": "Bích Thủy Du",
+      "isGood": true
+    },
+    {
+      "name": "Khuê Mộc Lang",
+      "isGood": false
+    },
+    {
+      "name": "Lâu Kim Cẩu",
+      "isGood": true
+    },
+    {
+      "name": "Vị Thổ Trĩ",
+      "isGood": true
+    },
+    {
+      "name": "Mão Nhật Kê",
+      "isGood": false
+    },
+    {
+      "name": "Tất Nguyệt Ô",
+      "isGood": true
+    },
+    {
+      "name": "Chủy Hỏa Hầu",
+      "isGood": false
+    },
+    {
+      "name": "Sâm Thủy Viên",
+      "isGood": true
+    },
+    {
+      "name": "Tỉnh Mộc Hãn",
+      "isGood": true
+    },
+    {
+      "name": "Quỷ Kim Dương",
+      "isGood": false
+    },
+    {
+      "name": "Liễu Thổ Chướng",
+      "isGood": false
+    },
+    {
+      "name": "Tinh Nhật Mã",
+      "isGood": false
+    },
+    {
+      "name": "Trương Nguyệt Lộc",
+      "isGood": true
+    },
+    {
+      "name": "Dực Hỏa Xà",
+      "isGood": false
+    },
+    {
+      "name": "Chẩn Thủy Dẫn",
+      "isGood": true
+    }
+  ],
+  "clashingCansByDayCan": {
+    "giap": [
+      "mau",
+      "canh"
+    ],
+    "at": [
+      "ky",
+      "tan"
+    ],
+    "binh": [
+      "canh",
+      "nham"
+    ],
+    "dinh": [
+      "tan",
+      "quy"
+    ],
+    "mau": [
+      "nham",
+      "giap"
+    ],
+    "ky": [
+      "quy",
+      "at"
+    ],
+    "canh": [
+      "giap",
+      "binh"
+    ],
+    "tan": [
+      "at",
+      "dinh"
+    ],
+    "nham": [
+      "binh",
+      "mau"
+    ],
+    "quy": [
+      "dinh",
+      "ky"
     ]
   }
 }

@@ -5,8 +5,12 @@ import com.decoutkhanqindev.hoadang.core.domain.calendar.Almanac
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.calendar.CalendarDay
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Can
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
+import com.decoutkhanqindev.hoadang.core.domain.calendar.DayDeity
+import com.decoutkhanqindev.hoadang.core.domain.calendar.DayOfficer
 import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarCalendar
+import com.decoutkhanqindev.hoadang.core.domain.calendar.LunarMansion
 import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryRules
 import com.decoutkhanqindev.hoadang.core.domain.model.AppShellSettings
@@ -47,6 +51,7 @@ import kotlinx.datetime.plus
 class FakeCalendarRepository : CalendarRepository {
     var isFailing = false
     var lunarMonthGridDelay: Long = 0
+    var almanacRules = ALMANAC_RULES
     private var lunarMonthGridDeferred: kotlinx.coroutines.CompletableDeferred<LunarMonthGrid>? = null
 
     override suspend fun day(date: LocalDate): CalendarDay {
@@ -56,7 +61,7 @@ class FakeCalendarRepository : CalendarRepository {
 
     override suspend fun month(year: Int, month: Int): List<CalendarDay> = LunarCalendar.monthDays(year, month)
 
-    override suspend fun almanac(date: LocalDate): AlmanacDay = Almanac.evaluate(day(date), ALMANAC_RULES)
+    override suspend fun almanac(date: LocalDate): AlmanacDay = Almanac.evaluate(day(date), almanacRules)
 
     override suspend fun lunarMonthGrid(date: LocalDate): LunarMonthGrid {
         if (lunarMonthGridDelay > 0) {
@@ -74,8 +79,87 @@ class FakeCalendarRepository : CalendarRepository {
 
     companion object {
         val ALMANAC_RULES = AlmanacRules(
-            version = 1,
+            version = 2,
             goodHoursByDayChi = Chi.entries.associateWith { listOf(Chi.TIGER, Chi.DRAGON, Chi.SNAKE) },
+            firstDeityDayChiByMonthChi = mapOf(
+                Chi.TIGER to Chi.RAT, Chi.MONKEY to Chi.RAT,
+                Chi.CAT to Chi.TIGER, Chi.ROOSTER to Chi.TIGER,
+                Chi.DRAGON to Chi.DRAGON, Chi.DOG to Chi.DRAGON,
+                Chi.SNAKE to Chi.HORSE, Chi.PIG to Chi.HORSE,
+                Chi.HORSE to Chi.MONKEY, Chi.RAT to Chi.MONKEY,
+                Chi.GOAT to Chi.DOG, Chi.OX to Chi.DOG,
+            ),
+            deities = listOf(
+                DayDeity("Thanh Long", true),
+                DayDeity("Minh Đường", true),
+                DayDeity("Thiên Hình", false),
+                DayDeity("Chu Tước", false),
+                DayDeity("Kim Quỹ", true),
+                DayDeity("Thiên Đức", true),
+                DayDeity("Bạch Hổ", false),
+                DayDeity("Ngọc Đường", true),
+                DayDeity("Thiên Lao", false),
+                DayDeity("Huyền Vũ", false),
+                DayDeity("Tư Mệnh", true),
+                DayDeity("Câu Trận", false),
+            ),
+            officers = listOf(
+                DayOfficer("Kiến", listOf("Khai trương"), emptyList()),
+                DayOfficer("Trừ", listOf("Cúng giải hạn"), emptyList()),
+                DayOfficer("Mãn", listOf("Xuất hành"), emptyList()),
+                DayOfficer("Bình", listOf("Sửa bếp"), emptyList()),
+                DayOfficer("Định", listOf("Giao dịch", "Buôn bán"), listOf("Kiện tụng")),
+                DayOfficer("Chấp", listOf("Xây đắp"), emptyList()),
+                DayOfficer("Phá", listOf("Dỡ nhà cũ"), emptyList()),
+                DayOfficer("Nguy", listOf("Cúng lễ"), emptyList()),
+                DayOfficer("Thành", listOf("Khai trương"), emptyList()),
+                DayOfficer("Thu", listOf("Thu hoạch"), emptyList()),
+                DayOfficer("Khai", listOf("Động thổ"), emptyList()),
+                DayOfficer("Bế", listOf("Đắp tường"), emptyList()),
+            ),
+            mansionStartDate = LocalDate(2026, 11, 12),
+            mansions = listOf(
+                LunarMansion("Giác Mộc Giao", true),
+                LunarMansion("Cang Kim Long", false),
+                LunarMansion("Đê Thổ Lạc", false),
+                LunarMansion("Phòng Nhật Thố", true),
+                LunarMansion("Tâm Nguyệt Hồ", false),
+                LunarMansion("Vĩ Hỏa Hổ", true),
+                LunarMansion("Cơ Thủy Báo", true),
+                LunarMansion("Đẩu Mộc Giải", true),
+                LunarMansion("Ngưu Kim Ngưu", false),
+                LunarMansion("Nữ Thổ Bức", false),
+                LunarMansion("Hư Nhật Thử", false),
+                LunarMansion("Nguy Nguyệt Yến", false),
+                LunarMansion("Thất Hỏa Trư", true),
+                LunarMansion("Bích Thủy Du", true),
+                LunarMansion("Khuê Mộc Lang", false),
+                LunarMansion("Lâu Kim Cẩu", true),
+                LunarMansion("Vị Thổ Trĩ", true),
+                LunarMansion("Mão Nhật Kê", false),
+                LunarMansion("Tất Nguyệt Ô", true),
+                LunarMansion("Chủy Hỏa Hầu", false),
+                LunarMansion("Sâm Thủy Viên", true),
+                LunarMansion("Tỉnh Mộc Hãn", true),
+                LunarMansion("Quỷ Kim Dương", false),
+                LunarMansion("Liễu Thổ Chướng", false),
+                LunarMansion("Tinh Nhật Mã", false),
+                LunarMansion("Trương Nguyệt Lộc", true),
+                LunarMansion("Dực Hỏa Xà", false),
+                LunarMansion("Chẩn Thủy Dẫn", true),
+            ),
+            clashingCansByDayCan = mapOf(
+                Can.GIAP to listOf(Can.MAU, Can.CANH),
+                Can.AT to listOf(Can.KY, Can.TAN),
+                Can.BINH to listOf(Can.CANH, Can.NHAM),
+                Can.DINH to listOf(Can.TAN, Can.QUY),
+                Can.MAU to listOf(Can.NHAM, Can.GIAP),
+                Can.KY to listOf(Can.QUY, Can.AT),
+                Can.CANH to listOf(Can.GIAP, Can.BINH),
+                Can.TAN to listOf(Can.AT, Can.DINH),
+                Can.NHAM to listOf(Can.BINH, Can.MAU),
+                Can.QUY to listOf(Can.DINH, Can.KY),
+            ),
         )
     }
 }

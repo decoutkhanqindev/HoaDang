@@ -81,32 +81,38 @@ Hàm nội bộ (port từ bản tham chiếu `~/reskin/figma-reskin/x-spiritual
 data class AlmanacRules(
     val version: Int,
     val goodHoursByDayChi: Map<Chi, List<Chi>>,
-    val dayDeities: List<DayDeityRule>,
-    val trucBySolarTerm: List<TrucRule>,
-    val stars: List<StarRule>,
+    val firstDeityDayChiByMonthChi: Map<Chi, Chi> = emptyMap(),
+    val deities: List<DayDeity> = emptyList(),
+    val officers: List<DayOfficer> = emptyList(),
+    val mansionStartDate: LocalDate? = null,
+    val mansions: List<LunarMansion> = emptyList(),
+    val clashingCansByDayCan: Map<Can, List<Can>> = emptyMap(),
 )
 
 data class AlmanacDay(
     val goodHours: List<Chi>,
-    val deity: DayDeity?,
-    val isAuspicious: Boolean?,
-    val truc: Truc?,
-    val goodStars: List<String>,
-    val badStars: List<String>,
-    val goodFor: List<String>,
-    val avoidFor: List<String>,
-    val clashingAges: List<CanChi>,
+    val deity: DayDeity? = null,
+    val officer: DayOfficer? = null,
+    val mansion: LunarMansion? = null,
+    val clashingAges: List<CanChi> = emptyList(),
 )
+
+data class DayDeity(val name: String, val isAuspicious: Boolean)
+data class DayOfficer(val name: String, val goodFor: List<String>, val avoidFor: List<String>)
+data class LunarMansion(val name: String, val isGood: Boolean)
 
 object Almanac {
     fun evaluate(day: CalendarDay, rules: AlmanacRules): AlmanacDay
 }
 ```
 
-- `AlmanacRules` do `core:content` đọc từ `almanac.json` trong gói nội dung, `core:data` đổi DTO sang model này (rule `data.md`: model JSON chỉ ở `core:content`).
-- `goodHoursByDayChi`: 12 khoá. Bản 1 dùng bảng truyền thống (Tý, Ngọ: Tý Sửu Mão Ngọ Thân Dậu; Sửu, Mùi: Dần Mão Tỵ Thân Tuất Hợi; Dần, Thân: Tý Sửu Thìn Tỵ Mùi Tuất; Mão, Dậu: Tý Dần Mão Ngọ Mùi Dậu; Thìn, Tuất: Dần Thìn Tỵ Thân Dậu Hợi; Tỵ, Hợi: Sửu Thìn Ngọ Mùi Tuất Hợi), như bảng `GHD` của bản tham chiếu; đội nội dung chốt lại (PRD mục 9.4).
-- Bản M2b chỉ hiện thực giờ hoàng đạo (mục 8 quyết định 6).
-- Ngày hoàng đạo / hắc đạo, trực, sao, việc nên / kiêng, tuổi xung: **chờ đội nội dung chốt quy tắc** (PRD mục 9.4, user-flow "Quyết định khi vẽ UI" dòng 2.5). Bản vẽ 2.5 dùng chữ mẫu. Khi chưa có quy tắc, `AlmanacDay` trả `null` / danh sách rỗng và màn ẩn khối tương ứng (flow-02, màn 2.5).
+- `AlmanacRules` do `core:content` đọc từ `almanac.json` trong gói nội dung, `core:data` đổi DTO sang model này (rule `data.md`: model JSON chỉ ở `core:content`). Quy tắc, nguồn và đối chiếu 100 ngày mẫu: `plans/quy-tac-gio-van-su.md` (Khang duyệt 22/12/2026).
+- `goodHoursByDayChi`: 12 khoá, bảng truyền thống (Tý, Ngọ: Tý Sửu Mão Ngọ Thân Dậu; Sửu, Mùi: Dần Mão Tỵ Thân Tuất Hợi; Dần, Thân: Tý Sửu Thìn Tỵ Mùi Tuất; Mão, Dậu: Tý Dần Mão Ngọ Mùi Dậu; Thìn, Tuất: Dần Thìn Tỵ Thân Dậu Hợi; Tỵ, Hợi: Sửu Thìn Ngọ Mùi Tuất Hợi).
+- Thần trực ngày (`deity`): `deities` là 12 thần theo thứ tự từ Thanh Long; thần của ngày = `deities[(chi ngày − firstDeityDayChiByMonthChi[chi tháng âm]) mod 12]`. Chi tháng lấy từ `monthCanChi` (tháng nhuận dùng tháng chính cùng số).
+- Trực (`officer`): `officers` là 12 trực từ Kiến; trực của ngày = `officers[(chi ngày − chi tháng tiết khí) mod 12]`, chi tháng tiết khí suy từ `solarTerm` của ngày (Lập xuân, Vũ thủy là tháng Dần…), nên ngày giao tiết lặp trực hôm trước.
+- Sao (`mansion`): Nhị thập bát tú, `mansions[(số ngày từ mansionStartDate) mod 28]`; `mansionStartDate` là một ngày sao Giác.
+- Tuổi xung (`clashingAges`): chi xung chi ngày (cách 6), can lấy từ `clashingCansByDayCan[can ngày]` theo thứ tự của dữ liệu.
+- Quy tắc thiếu hoặc sai độ dài (thần, trực khác 12; sao khác 28; thiếu khoá) thì trường đó `null` / rỗng, màn ẩn khối tương ứng (flow-02, màn 2.5). Bộ sao Ngọc Hạp chưa làm.
 
 ## 5. Định dạng hiển thị
 
@@ -137,7 +143,7 @@ Bắt buộc theo rule: so mọi ngày 1900–2100 với fixture.
 | C10 | `Unit` | `solarTermStarts(y)` 1900–2100 | 24 tiết, đúng thứ tự, mỗi tiết cách tiết trước 14–16 ngày |
 | C11 | `Unit` | Can chi năm | 1900 Canh Tý, 1984 Giáp Tý, 2026 Bính Ngọ, 2100 Canh Thân |
 | C12 | `Unit` | `hourChi` biên giờ | 22:59 Hợi, 23:00 Tý, 00:59 Tý, 01:00 Sửu |
-| C13 | `Unit` | `Almanac.evaluate` giờ hoàng đạo | 12 chi ngày ra đúng 6 giờ theo bảng; 08/12/2026 (Thìn) → Dần, Thìn, Tỵ, Thân, Dậu, Hợi |
+| C13 | `Unit` | `Almanac.evaluate` | 12 chi ngày ra đúng 6 giờ theo bảng; 08/12/2026 (Thìn) → Dần, Thìn, Tỵ, Thân, Dậu, Hợi. 40 ngày mẫu ở `plans/quy-tac-gio-van-su.md` mục 2.1 ra đúng thần, hoàng đạo / hắc đạo, trực, sao, tuổi xung |
 | C14 | `Unit` | `Almanac.evaluate` khi quy tắc thiếu | Trả trống, không ném lỗi |
 | C15 | `Unit` | `monthDays` | 28–31 phần tử, ngày liên tục, khớp `dayOf` từng ngày |
 | C16 | `Unit` | Hiệu năng (đo, không chặn build) | `monthDays` 12 tháng liên tiếp dưới 50 ms trên JVM |
@@ -160,6 +166,6 @@ Tháng lệch (Khang chọn "thuật toán + ngoại lệ" 28/11/2026): app tín
 | 3 | Tiết khí tính lúc nào trong ngày | Lúc 24:00 giờ Việt Nam (như hàm `getSolarTerm(jd + 1)` của tác giả) | Khớp bản tham chiếu và bản vẽ (08/12/2026 là Đại tuyết) |
 | 4 | Ngày ngay trước sóc khi ước lượng số kỳ trăng lệch một | `toLunar` lùi thêm một kỳ sóc; bản tham chiếu và JS gốc trả "ngày 0" của tháng sau ở 4 ngày 1800–2199 (2 ngày trong khoảng: 07/05/2054, 09/04/2062) | Ngày 0 không tồn tại; sau khi sửa, hai ngày đó là ngày 30 của tháng trước, khớp fixture. Có test riêng (M2b, 28/11/2026) |
 | 5 | Test đọc fixture CSV thế nào trên cả Android và iOS | Gradle sinh `LunarMonthsCsv.kt` (hằng `LUNAR_MONTHS_CSV`) từ `commonTest/resources/lunar-months-1900-2100.csv` lúc build | `commonTest` không có API đọc resource chung cho JVM và Kotlin/Native; không thêm thư viện |
-| 6 | `AlmanacDay`, `AlmanacRules` bản đầu | Chỉ có giờ hoàng đạo (`goodHours`, `goodHoursByDayChi`); các trường ngày hoàng đạo / hắc đạo, trực, sao, nên / kiêng, tuổi xung thêm khi đội nội dung chốt quy tắc | Mục 4: chưa có kiểu quy tắc để khai, không tự chế |
+| 6 | `AlmanacDay`, `AlmanacRules` bản đầu | Bản M2b chỉ có giờ hoàng đạo. Bản 2 (22/12/2026) thêm thần trực ngày, trực, Nhị thập bát tú, nên / tránh theo trực, tuổi xung; các trường mới có mặc định để gói cũ vẫn đọc được | Quy tắc chốt ở `plans/quy-tac-gio-van-su.md`, Khang duyệt 22/12/2026 |
 | 7 | C16 "đo, không chặn build" | Lấy lần nhanh nhất trong 5 lần sau 3 lượt khởi động, chỉ fail khi quá 50 ms; đo được dưới 1 ms trên JVM nên không chập chờn | Phải có ngưỡng thì test mới bắt được lỗi hiệu năng |
 | 8 | Tên trường độ dài tháng, khung giờ Tý | `LunarMonth.lengthDays` (rule `conventions.md`: đơn vị trong tên); `chiHourRange(RAT)` = "23–1 giờ" theo mẫu "3–5 giờ" | Chưa có bản vẽ ghi khung giờ Tý; đổi nếu bản vẽ khác |

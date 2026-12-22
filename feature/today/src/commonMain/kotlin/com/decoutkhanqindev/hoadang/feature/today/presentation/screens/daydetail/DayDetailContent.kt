@@ -93,6 +93,7 @@ import com.decoutkhanqindev.hoadang.feature.today.presentation.model.today.dayLe
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailIntent
 import com.decoutkhanqindev.hoadang.feature.today.presentation.screens.daydetail.state.DayDetailState
 import com.decoutkhanqindev.hoadang.feature.today.resources.Res
+import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_auspicious_day
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_avoid_for
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_bad_stars
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_clashing_ages
@@ -102,7 +103,9 @@ import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_day
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_good_for
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_good_hours
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_good_stars
+import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_inauspicious_day
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_month
+import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_officer
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_period_afternoon
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_period_evening
 import com.decoutkhanqindev.hoadang.feature.today.resources.day_detail_period_morning
@@ -326,14 +329,24 @@ private fun HeaderCard(
             style = HeadlineLarge,
         )
         BasicText(text = header.lunarFull, color = { c.accentRedDeep }, style = TitleLarge)
-        if (header.badges.isNotEmpty()) {
+        if (header.deityName != null || header.officerName != null) {
             FlowRow(
                 modifier = Modifier.padding(top = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                header.badges.forEachIndexed { badgeIndex, badge ->
-                    AppBadge(text = badge, tint = if (badgeIndex == 0) AppGlassTint.PRIMARY else null)
+                header.deityName?.let { deityName ->
+                    AppBadge(
+                        text = stringResource(
+                            if (header.isAuspiciousDay) Res.string.day_detail_auspicious_day
+                            else Res.string.day_detail_inauspicious_day,
+                            deityName,
+                        ),
+                        tint = if (header.isAuspiciousDay) AppGlassTint.PRIMARY else AppGlassTint.RED,
+                    )
+                }
+                header.officerName?.let { officerName ->
+                    AppBadge(text = stringResource(Res.string.day_detail_officer, officerName), tint = null)
                 }
             }
         }
@@ -610,7 +623,9 @@ private fun previewState(isToday: Boolean = true, isFull: Boolean = true): DayDe
         monthCanChi = "Kỷ Hợi",
         yearCanChi = "Bính Ngọ",
         solarTerm = "Đại tuyết",
-        badges = if (isFull) listOf("Ngày hoàng đạo · Tư Mệnh", "Trực Định") else emptyList(),
+        deityName = if (isFull) "Tư Mệnh" else null,
+        isAuspiciousDay = true,
+        officerName = if (isFull) "Định" else null,
     ),
     goodHours = listOf(
         HourUiModel(2, "Dần", "3–5 giờ"),
@@ -621,11 +636,11 @@ private fun previewState(isToday: Boolean = true, isFull: Boolean = true): DayDe
         HourUiModel(11, "Hợi", "21–23 giờ"),
     ),
     currentHour = if (isToday) CurrentHourUiModel(3, "Mão", "5–7 giờ", DayPeriodValue.MORNING) else null,
-    goodFor = if (isFull) listOf("Cầu an, lễ chùa", "Ký kết, giao dịch", "Nhập học, khai bút") else emptyList(),
+    goodFor = if (isFull) listOf("Giao dịch", "Buôn bán", "Nhập học", "Dạm ngõ") else emptyList(),
     avoidFor = if (isFull) listOf("Kiện tụng", "Đi xa") else emptyList(),
-    goodStars = if (isFull) listOf("Thiên hỷ", "Sinh khí", "Phúc sinh") else emptyList(),
-    badStars = if (isFull) listOf("Thiên cương", "Hoang vu") else emptyList(),
-    clashingAges = if (isFull) listOf("Nhâm Tuất", "Canh Tuất") else emptyList(),
+    goodStars = emptyList(),
+    badStars = if (isFull) listOf("Dực Hỏa Xà") else emptyList(),
+    clashingAges = if (isFull) listOf("Canh Tuất", "Nhâm Tuất") else emptyList(),
     prayerShortcut = if (isFull) null else PrayerShortcutUiModel("van_khan_ram", isFullMoon = true),
 )
 

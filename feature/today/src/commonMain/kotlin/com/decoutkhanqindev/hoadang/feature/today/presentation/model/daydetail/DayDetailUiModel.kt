@@ -22,7 +22,9 @@ data class DayDetailHeaderUiModel(
     val monthCanChi: String,
     val yearCanChi: String,
     val solarTerm: String,
-    val badges: List<String>,
+    val deityName: String?,
+    val isAuspiciousDay: Boolean,
+    val officerName: String?,
 )
 
 data class HourUiModel(
@@ -56,11 +58,19 @@ fun DayInfo.toDayDetailHeader(isToday: Boolean): DayDetailHeaderUiModel = DayDet
     monthCanChi = canChiName(day.monthCanChi),
     yearCanChi = canChiName(day.yearCanChi),
     solarTerm = solarTermName(day.solarTerm),
-    badges = emptyList(),
+    deityName = almanac.deity?.name,
+    isAuspiciousDay = almanac.deity?.isAuspicious == true,
+    officerName = almanac.officer?.name,
 )
 
 fun AlmanacDay.toHourUiModels(): List<HourUiModel> =
     goodHours.sortedBy { it.ordinal }.map { HourUiModel(index = it.ordinal, name = chiName(it), range = chiHourRange(it)) }
+
+fun AlmanacDay.goodStarNames(): List<String> = listOfNotNull(mansion?.takeIf { it.isGood }?.name)
+
+fun AlmanacDay.badStarNames(): List<String> = listOfNotNull(mansion?.takeUnless { it.isGood }?.name)
+
+fun AlmanacDay.clashingAgeNames(): List<String> = clashingAges.map(::canChiName)
 
 fun Chi.toCurrentHourUiModel(): CurrentHourUiModel {
     val startHour = (ordinal * 2 + 23) % 24

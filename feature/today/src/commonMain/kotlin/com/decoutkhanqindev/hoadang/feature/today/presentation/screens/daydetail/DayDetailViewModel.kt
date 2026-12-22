@@ -8,6 +8,9 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayU
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.PrayerShortcutUiModel
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.badStarNames
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.clashingAgeNames
+import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.goodStarNames
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toCurrentHourUiModel
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toDayDetailHeader
 import com.decoutkhanqindev.hoadang.feature.today.presentation.model.daydetail.toHourUiModels
@@ -114,6 +117,11 @@ class DayDetailViewModel(
                             goodHours = info.almanac.toHourUiModels(),
                             currentHour = currentHour?.toCurrentHourUiModel(),
                             prayerShortcut = prayerId?.let { PrayerShortcutUiModel(it, isFullMoon = lunarDay == 15) },
+                            goodFor = info.almanac.officer?.goodFor.orEmpty(),
+                            avoidFor = info.almanac.officer?.avoidFor.orEmpty(),
+                            goodStars = info.almanac.goodStarNames(),
+                            badStars = info.almanac.badStarNames(),
+                            clashingAges = info.almanac.clashingAgeNames(),
                         )
                     }
                 }

@@ -86,6 +86,18 @@ class BundledContentPackTest {
         val expectedChi = setOf("rat", "ox", "tiger", "cat", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig")
         assertEquals(expectedChi, pack.almanac.goodHoursByDayChi.keys, "goodHoursByDayChi should have all 12 chi")
 
+        assertEquals(2, pack.almanac.version, "almanac version should be 2")
+        assertEquals(12, pack.almanac.deities.size, "deities should have 12 items")
+        assertEquals(6, pack.almanac.deities.count { it.isAuspicious }, "deities should have 6 auspicious")
+        assertEquals(12, pack.almanac.firstDeityDayChiByMonthChi.size, "firstDeityDayChiByMonthChi should have 12 keys")
+        assertEquals(12, pack.almanac.officers.size, "officers should have 12 items")
+        assertTrue(pack.almanac.officers.all { it.goodFor.isNotEmpty() }, "each officer should have non-empty goodFor")
+        assertEquals(28, pack.almanac.mansions.size, "mansions should have 28 items")
+        assertEquals(14, pack.almanac.mansions.count { it.isGood }, "mansions should have 14 good")
+        assertTrue(pack.almanac.mansionStartDate != null, "mansionStartDate should not be null")
+        assertEquals(10, pack.almanac.clashingCansByDayCan.size, "clashingCansByDayCan should have 10 keys")
+        assertTrue(pack.almanac.clashingCansByDayCan.values.all { it.size == 2 }, "each clashingCans entry should have 2 values")
+
         val prayerIdSet = pack.prayers.map { it.id }.toSet()
         assertEquals(pack.prayers.size, prayerIdSet.size, "Prayer IDs should be unique")
 

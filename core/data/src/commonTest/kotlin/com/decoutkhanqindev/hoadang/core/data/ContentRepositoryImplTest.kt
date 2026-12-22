@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.core.data
 
+import com.decoutkhanqindev.hoadang.core.domain.calendar.Can
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.data.repository.ContentRepositoryImpl
 import com.decoutkhanqindev.hoadang.core.domain.model.AnniversaryKind
@@ -74,6 +75,15 @@ class ContentRepositoryImplTest {
 
         assertEquals(2, rules.version)
         assertEquals(mapOf(Chi.RAT to listOf(Chi.RAT, Chi.OX, Chi.DRAGON)), rules.goodHoursByDayChi)
+        assertEquals(mapOf(Chi.TIGER to Chi.RAT), rules.firstDeityDayChiByMonthChi)
+        assertEquals(1, rules.deities.size)
+        assertEquals("Test Deity", rules.deities.first().name)
+        assertTrue(rules.deities.first().isAuspicious)
+        assertEquals(1, rules.officers.size)
+        assertEquals("Test Officer", rules.officers.first().name)
+        assertNull(rules.mansionStartDate)
+        assertEquals(1, rules.mansions.size)
+        assertEquals(mapOf(Can.GIAP to listOf(Can.MAU, Can.CANH)), rules.clashingCansByDayCan)
     }
 
     @Test

@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.today
 
+import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Chi
 import com.decoutkhanqindev.hoadang.core.domain.usecase.calendar.GetCalendarDayUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.prayer.GetMoonDayPrayerUseCase
@@ -44,6 +45,7 @@ class DayDetailViewModelTest {
     private fun detailTest(
         dateIso: String,
         now: String = "2026-12-08T05:30",
+        almanacRules: AlmanacRules = FakeCalendarRepository.ALMANAC_RULES,
         block: suspend TestScope.(DayDetailViewModel, FakeAnalytics) -> Unit,
     ) = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
@@ -51,7 +53,10 @@ class DayDetailViewModelTest {
             val analytics = FakeAnalytics()
             val viewModel = DayDetailViewModel(
                 dateIso = dateIso,
-                getCalendarDayUseCase = GetCalendarDayUseCase(FakeCalendarRepository(), FakeContentRepository()),
+                getCalendarDayUseCase = GetCalendarDayUseCase(
+                    FakeCalendarRepository().apply { this.almanacRules = almanacRules },
+                    FakeContentRepository(),
+                ),
                 getMoonDayPrayerUseCase = GetMoonDayPrayerUseCase(FakeOccasionRepository()),
                 analytics = analytics,
                 clock = FixedClock(LocalDateTime.parse(now).toInstant(TimeZone.UTC)),
@@ -76,7 +81,10 @@ class DayDetailViewModelTest {
 
     @Test
     fun `F01-10 an ordinary day keeps the day and good hours and leaves the missing rules empty`() =
-        detailTest("2026-12-08") { viewModel, _ ->
+        detailTest(
+            "2026-12-08",
+            almanacRules = AlmanacRules(version = 1, goodHoursByDayChi = FakeCalendarRepository.ALMANAC_RULES.goodHoursByDayChi),
+        ) { viewModel, _ ->
             val state = viewModel.state.value
 
             assertFalse(state.isLoading)
@@ -89,7 +97,23 @@ class DayDetailViewModelTest {
             )
             assertTrue(state.goodFor.isEmpty() && state.avoidFor.isEmpty() && state.clashingAges.isEmpty())
             assertTrue(state.goodStars.isEmpty() && state.badStars.isEmpty())
-            assertTrue(state.header?.badges.orEmpty().isEmpty())
+            assertNull(state.header?.deityName)
+            assertNull(state.header?.officerName)
+        }
+
+    @Test
+    fun `F01 8 December 2026 shows Tu Menh truc Dinh sao Duc and the clashing ages`() =
+        detailTest("2026-12-08") { viewModel, _ ->
+            val state = viewModel.state.value
+
+            assertEquals("Tư Mệnh", state.header?.deityName)
+            assertEquals(true, state.header?.isAuspiciousDay)
+            assertEquals("Định", state.header?.officerName)
+            assertEquals(listOf("Giao dịch", "Buôn bán"), state.goodFor)
+            assertEquals(listOf("Kiện tụng"), state.avoidFor)
+            assertTrue(state.goodStars.isEmpty())
+            assertEquals(listOf("Dực Hỏa Xà"), state.badStars)
+            assertEquals(listOf("Canh Tuất", "Nhâm Tuất"), state.clashingAges)
         }
 
     @Test
