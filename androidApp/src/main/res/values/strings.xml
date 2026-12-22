@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hoa Đăng</string>
+    <string name="app_name">Lịch Âm Hoa Đăng</string>
     <string name="widget_day_small_name">Ngày nhỏ</string>
     <string name="widget_day_small_description">Ngày dương, ngày âm và năm can chi</string>
     <string name="widget_day_wide_name">Ngày ngang</string>

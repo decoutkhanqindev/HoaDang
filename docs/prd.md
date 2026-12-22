@@ -891,12 +891,15 @@ Người viết đặt tên ở vai chuyên gia ASO, theo yêu cầu của Khang
 | Trường | Nội dung | Độ dài |
 |---|---|---|
 | Tên thương hiệu | Hoa Đăng | |
+| Tên trên máy (nhãn dưới icon, Android `app_name`, iOS `CFBundleDisplayName`) | Lịch Âm Hoa Đăng (Khang yêu cầu, chốt 22/12/2026) | 16 ký tự; màn hình chính có thể cắt thành "Lịch Âm Hoa…" |
 | Google Play: tên app | Hoa Đăng: Lịch Âm & Văn Khấn | 28/30 ký tự |
 | Google Play: mô tả ngắn | Lịch âm vạn niên, nhắc ngày giỗ, văn khấn, gõ mõ, tụng kinh. Không cần mạng | 75/80 ký tự |
 | App Store: tên | Hoa Đăng: Lịch Âm & Văn Khấn | 28/30 ký tự |
 | App Store: phụ đề | Ngày giỗ, gõ mõ, tụng kinh | 26/30 ký tự |
 | App Store: từ khoá | `vạn niên,chú đại bi,thiền,rằm,mùng 1,cúng,phật,chuỗi hạt,tết,vu lan,niệm` | 95/100 byte |
 | Package gợi ý | `com.decoutkhanqindev.hoadang` (đổi ở `CLAUDE.md` khi Khang duyệt) | |
+
+Vì sao tên trên máy là "Lịch Âm Hoa Đăng" (22/12/2026): người dùng không nhớ tên thương hiệu mà tìm app trên máy bằng chữ "lịch"; đặt từ khoá lớn nhất "lịch âm" lên đầu để nhìn màn hình chính hay tìm trên máy đều thấy, giữ "Hoa Đăng" ở cuối để gõ tên thương hiệu vẫn ra. Thử trên máy ảo Android 17 (launcher Pixel): gõ "hoa" ra app đứng đầu; gõ "lich" không dấu không khớp "Lịch" (launcher phân biệt dấu), gõ có dấu chưa thử được qua adb. Tên trên store giữ như bảng trên.
 
 Vì sao chọn "Hoa Đăng":
 
