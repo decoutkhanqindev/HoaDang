@@ -1,5 +1,8 @@
 package com.decoutkhanqindev.hoadang.widget
 
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.PorterDuff
@@ -7,6 +10,7 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.TextUnit
@@ -19,6 +23,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
@@ -42,6 +47,7 @@ import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
 import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRenderStyle
 import com.decoutkhanqindev.hoadang.shared.widget.WidgetView
+import kotlin.reflect.KClass
 
 data class WidgetPalette(
     val text: ColorProvider,
@@ -220,6 +226,27 @@ private fun Context.dpToSp(size: Float): TextUnit {
 }
 
 fun errorViews(context: Context): RemoteViews = RemoteViews(context.packageName, R.layout.widget_error)
+
+@RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+suspend fun publishWidgetPreviews(context: Context): Boolean {
+    val day = AndroidEntryPoints.widgetPreview(WidgetRender.TYPE_DAY_SMALL) ?: return false
+    val receivers = mutableListOf<KClass<out GlanceAppWidgetReceiver>>(
+        DaySmallWidgetReceiver::class,
+        DayWideWidgetReceiver::class,
+        MonthWidgetReceiver::class,
+    )
+    if (day.render.countdown != null) {
+        receivers += CountdownWidgetReceiver::class
+    } else {
+        AppWidgetManager.getInstance(context).removeWidgetPreview(
+            ComponentName(context, CountdownWidgetReceiver::class.java),
+            AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
+        )
+    }
+    val manager = GlanceAppWidgetManager(context)
+    return receivers.map { manager.setWidgetPreviews(it) }
+        .all { it == GlanceAppWidgetManager.SET_WIDGET_PREVIEWS_RESULT_SUCCESS }
+}
 
 abstract class TrackedWidgetReceiver(private val type: String) : GlanceAppWidgetReceiver() {
     override fun onEnabled(context: Context) {

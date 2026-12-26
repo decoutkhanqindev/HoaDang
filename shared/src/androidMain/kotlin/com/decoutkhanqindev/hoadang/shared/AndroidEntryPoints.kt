@@ -5,6 +5,7 @@ import android.content.Intent
 import android.view.View
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
+import com.decoutkhanqindev.hoadang.core.domain.model.WidgetSnapshot
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.BellScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.ReminderScheduler
 import com.decoutkhanqindev.hoadang.core.domain.scheduler.WidgetUpdater
@@ -40,6 +41,9 @@ import org.koin.mp.KoinPlatform
 
 object AndroidEntryPoints {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Volatile
+    private var previewedSnapshot: WidgetSnapshot? = null
 
     private inline fun <reified T : Any> get(): T = KoinPlatform.getKoin().get()
 
@@ -137,6 +141,26 @@ object AndroidEntryPoints {
             }
         }
     }
+
+    fun refreshWidgets() {
+        scope.launch { get<WidgetUpdater>().refresh() }
+    }
+
+    fun publishWidgetPreviews(publish: suspend () -> Boolean) {
+        scope.launch {
+            suspendRunCatching {
+                val snapshot = get<AndroidWidgetManager>().snapshot()
+                if (snapshot != null && snapshot != previewedSnapshot && publish()) {
+                    previewedSnapshot = snapshot
+                }
+            }
+                .onFailure { throwable -> log(TAG).w(throwable) { "Publish widget previews failed" } }
+        }
+    }
+
+    suspend fun widgetPreview(type: String): WidgetView? = get<AndroidWidgetManager>().snapshot()
+        ?.let { it.copy(settings = it.settings.copy(styles = emptyMap())) }
+        ?.toWidgetView(type)
 
     suspend fun widgetView(type: String): WidgetView? = get<AndroidWidgetManager>().snapshot()?.toWidgetView(type)
 

@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
@@ -13,6 +14,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
 import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.PreviewSizeMode
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
@@ -32,81 +34,93 @@ import androidx.glance.layout.size
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import com.decoutkhanqindev.hoadang.R
-import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetCellRender
 import com.decoutkhanqindev.hoadang.core.platform.widget.WidgetRender
+import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
+import com.decoutkhanqindev.hoadang.shared.widget.WidgetView
 
 class MonthWidget : GlanceAppWidget() {
     override val sizeMode: SizeMode = SizeMode.Exact
+    override val previewSizeMode: PreviewSizeMode = SizeMode.Responsive(setOf(DpSize(250.dp, 250.dp), DpSize(300.dp, 300.dp)))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val initial = AndroidEntryPoints.widgetView(WidgetRender.TYPE_MONTH)
         provideContent {
             val view by AndroidEntryPoints.widgetViews(WidgetRender.TYPE_MONTH).collectAsState(initial)
-            WidgetSurface(context = context, view = view) {
-                val render = view?.render
-                val month = render?.month ?: return@WidgetSurface
-                val style = render.style
-                val palette = style.palette()
-                val size = LocalSize.current
-                val weeks = month.cells.size / 7
-                val title = context.getString(R.string.widget_month_title, month.month, month.year)
-                val lunarLine = context.getString(R.string.widget_month_lunar, month.lunarMonths, month.yearCanChi)
-                val text = WidgetText(
-                    context = context,
-                    wantedScale = style.textScale,
-                    maxScale = minOf(
-                        (size.height.value - 36f - weeks) / ((28f + 26f * weeks) * WidgetText.LINE_HEIGHT),
-                        (size.width.value - 20f) / 7f / (2f * 16f * WidgetText.LETTER_WIDTH + 4f),
-                    ),
+            MonthFace(context = context, view = view)
+        }
+    }
+
+    override suspend fun providePreview(context: Context, widgetCategory: Int) {
+        val view = AndroidEntryPoints.widgetPreview(WidgetRender.TYPE_MONTH)
+        provideContent { MonthFace(context = context, view = view) }
+    }
+
+    override fun onCompositionError(context: Context, glanceId: GlanceId, appWidgetId: Int, throwable: Throwable) {
+        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, errorViews(context))
+    }
+}
+
+@Composable
+private fun MonthFace(context: Context, view: WidgetView?) {
+    WidgetSurface(context = context, view = view) {
+        val render = view?.render
+        val month = render?.month ?: return@WidgetSurface
+        val style = render.style
+        val palette = style.palette()
+        val size = LocalSize.current
+        val weeks = month.cells.size / 7
+        val title = context.getString(R.string.widget_month_title, month.month, month.year)
+        val lunarLine = context.getString(R.string.widget_month_lunar, month.lunarMonths, month.yearCanChi)
+        val text = WidgetText(
+            context = context,
+            wantedScale = style.textScale,
+            maxScale = minOf(
+                (size.height.value - 36f - weeks) / ((28f + 26f * weeks) * WidgetText.LINE_HEIGHT),
+                (size.width.value - 20f) / 7f / (2f * 16f * WidgetText.LETTER_WIDTH + 4f),
+            ),
+        )
+        val titleScale = (size.width.value - 40f) /
+            (title.length * 16f * WidgetText.CAPITAL_WIDTH + lunarLine.length * 11f * WidgetText.LETTER_WIDTH)
+        Column(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 12.dp)) {
+            Row(
+                modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                Text(
+                    text = title,
+                    style = text.style(palette.primary, 16f, isBold = true, maxSize = 16f * titleScale),
+                    maxLines = 1,
                 )
-                val titleScale = (size.width.value - 40f) /
-                    (title.length * 16f * WidgetText.CAPITAL_WIDTH + lunarLine.length * 11f * WidgetText.LETTER_WIDTH)
-                Column(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 12.dp)) {
-                    Row(
-                        modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 6.dp),
-                        verticalAlignment = Alignment.Bottom,
-                    ) {
-                        Text(
-                            text = title,
-                            style = text.style(palette.primary, 16f, isBold = true, maxSize = 16f * titleScale),
-                            maxLines = 1,
-                        )
-                        Spacer(modifier = GlanceModifier.defaultWeight())
-                        Text(
-                            text = lunarLine,
-                            style = text.style(palette.muted, 11f, maxSize = 11f * titleScale),
-                            maxLines = 1,
-                        )
-                    }
-                    Row(modifier = GlanceModifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
-                        context.getString(R.string.widget_weekdays).split(" ").forEachIndexed { index, label ->
-                            Text(
-                                text = label,
-                                modifier = GlanceModifier.defaultWeight(),
-                                style = text.style(if (index == 6) palette.accent else palette.muted, 12f, isBold = true)
-                                    .copy(textAlign = TextAlign.Center),
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                    month.cells.chunked(7).forEach { week ->
-                        Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
-                            Spacer(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(palette.line))
-                            Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
-                                week.forEachIndexed { index, cell ->
-                                    MonthCell(cell = cell, isSunday = index == 6, text = text, palette = palette)
-                                }
-                            }
+                Spacer(modifier = GlanceModifier.defaultWeight())
+                Text(
+                    text = lunarLine,
+                    style = text.style(palette.muted, 11f, maxSize = 11f * titleScale),
+                    maxLines = 1,
+                )
+            }
+            Row(modifier = GlanceModifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
+                context.getString(R.string.widget_weekdays).split(" ").forEachIndexed { index, label ->
+                    Text(
+                        text = label,
+                        modifier = GlanceModifier.defaultWeight(),
+                        style = text.style(if (index == 6) palette.accent else palette.muted, 12f, isBold = true)
+                            .copy(textAlign = TextAlign.Center),
+                        maxLines = 1,
+                    )
+                }
+            }
+            month.cells.chunked(7).forEach { week ->
+                Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
+                    Spacer(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(palette.line))
+                    Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
+                        week.forEachIndexed { index, cell ->
+                            MonthCell(cell = cell, isSunday = index == 6, text = text, palette = palette)
                         }
                     }
                 }
             }
         }
-    }
-
-    override fun onCompositionError(context: Context, glanceId: GlanceId, appWidgetId: Int, throwable: Throwable) {
-        AppWidgetManager.getInstance(context).updateAppWidget(appWidgetId, errorViews(context))
     }
 }
 

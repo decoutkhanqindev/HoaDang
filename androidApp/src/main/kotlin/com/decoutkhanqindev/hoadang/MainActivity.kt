@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -22,6 +23,7 @@ import com.decoutkhanqindev.hoadang.core.platform.ImagePickRequester
 import com.decoutkhanqindev.hoadang.core.platform.NotificationPermissionRequester
 import com.decoutkhanqindev.hoadang.shared.AndroidEntryPoints
 import com.decoutkhanqindev.hoadang.shared.App
+import com.decoutkhanqindev.hoadang.widget.publishWidgetPreviews
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
@@ -114,6 +116,13 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         AndroidEntryPoints.onActivityResumed()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            AndroidEntryPoints.publishWidgetPreviews { publishWidgetPreviews(applicationContext) }
+        }
     }
 
     override fun onDestroy() {
