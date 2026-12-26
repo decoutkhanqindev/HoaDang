@@ -2,7 +2,7 @@
 
 | Mục | Nội dung |
 |---|---|
-| PRD | docs/prd.md, F10; mục 9.2 (duyệt nội dung 2 lớp); Phụ lục B |
+| PRD | docs/prd.md, F10; mục 9.2 (biên tập và kiểm nội dung); Phụ lục B |
 | Bản | 1 |
 | Module | `feature:sutra` (đọc ở `ReaderScreen`, F08) |
 | Design | [`spec/flow-08-sutras.md`](../spec/flow-08-sutras.md) (8.1–8.4) |
@@ -96,7 +96,7 @@ Không có chỗ khác nhau ngoài chia sẻ chữ (Sharesheet / `UIActivityView
 
 ## Tiêu chí chấp nhận
 
-1. 100% bài đã qua duyệt 2 lớp: mọi bài trong gói có `reviewedBy` và nguồn bản dịch (PRD F10, mục 9.2).
+1. 100% bài có nguồn bản dịch được phép dùng và đã đối chiếu với nguồn; bản 1 không có người duyệt, `reviewedBy` để trống thì hiện "Chưa duyệt" (PRD F10, mục 9.2).
 2. Mở bài bất kỳ không cần mạng (PRD F10).
 3. Tìm "chu dai bi" ra "Chú Đại Bi" đầu danh sách; tìm có dấu, không dấu, hoa thường cho cùng kết quả.
 4. Mở lại bài đọc dở về đúng đoạn (F08).
@@ -125,4 +125,4 @@ Không có chỗ khác nhau ngoài chia sẻ chữ (Sharesheet / `UIActivityView
 
 ## Câu hỏi mở
 
-- Danh sách bài bản đầu (Phụ lục B), người dịch, người duyệt: đội nội dung cung cấp và duyệt 2 lớp (PRD 9.2); chưa có thì dùng tệp mẫu đánh dấu rõ.
+- Danh sách bài bản đầu (Phụ lục B), người dịch, người duyệt: bản 1 có 11 bài, nguồn ở `docs/research/nguon-kinh-chu-2026-12.md`; Dược Sư, Địa Tạng, Báo Hiếu chưa có nguồn được dùng lại.

@@ -5,6 +5,35 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 26/12/2026
+
+### Chuẩn bị bản 1.0.0
+
+- Phiên bản 1.0.0 trên Android và iPhone. Bản release Android bật R8 (thu gọn code, tài nguyên): tệp cài từ 70,7 MB (bản debug) còn 15,5 MB. `androidApp/proguard-rules.pro` giữ hai lớp WorkManager tạo bằng reflection; thiếu nó app tắt ngay khi mở.
+- iPhone có privacy manifest (`iosApp/iosApp/PrivacyInfo.xcprivacy`): không theo dõi, không thu thập dữ liệu; khai lý do dùng thời gian tệp, dung lượng đĩa, giờ khởi động máy.
+
+### Sửa màn chào lần đầu
+
+- Dải xanh của tờ lịch không còn phủ kín cả tờ và che số ngày. Lỗi có từ 20/12/2026.
+
+### Widget Android
+
+- Bộ chọn widget trên Android 15 trở lên hiện bản xem trước với dữ liệu hôm nay; máy cũ hơn vẫn dùng ảnh.
+- Đổi cỡ chữ hệ thống thì widget vẽ lại ngay, chữ không tràn.
+
+### Chuyển động
+
+- Thỉnh chuông: thân chuông rung nhẹ rồi tắt dần. Chuỗi hạt: dây võng nhẹ lúc trượt. Dùi gõ mõ bỏ vì bản vẽ không có (`docs/design/revamp-v2/motion.md` mục 3).
+
+### Trình đọc màn hình, chữ
+
+- iPhone: VoiceOver không còn đọc lặp nhãn ở ô tìm kinh, thẻ danh mục kinh, bài khấn yêu thích, thẻ ngày, thời lượng thiền.
+- Màn thỉnh chuông, gõ khánh ghi đúng tên pháp khí thay vì "Chạm vào mõ để gõ".
+
+### Tài liệu
+
+- PRD bỏ duyệt nội dung 2 lớp, ghi bản 1 dùng gói nội dung đóng sẵn. Tra lại Dược Sư, Địa Tạng, Báo Hiếu: vẫn chưa có bản được phép dùng lại (`docs/research/nguon-kinh-chu-2026-12.md` lượt 4).
+
 ## 25/12/2026
 
 ### Màn đọc với kinh nhiều phần

@@ -76,3 +76,9 @@ Kết luận: chưa có bản tiếng Việt (âm Hán Việt hay dịch nghĩa)
 - Nguồn phạm vi công cộng duy nhất tìm được: "Gia lễ giản yếu" (1932) của Dương Bá Trạc, chương "Văn tế và văn khấn" ([Wikisource](https://vi.wikisource.org/wiki/Gia_l%E1%BB%85_gi%E1%BA%A3n_y%E1%BA%BFu/V%C4%83n_t%E1%BA%BF_v%C3%A0_v%C4%83n_kh%E1%BA%A5n)); tác giả mất năm 1944, trang ghi thuộc phạm vi công cộng ([Wikisource: Gia lễ giản yếu](https://vi.wikisource.org/wiki/Gia_l%E1%BB%85_gi%E1%BA%A3n_y%E1%BA%BFu)). Sách chỉ có 5 bài mẫu (lễ tang, giỗ, tiết lệ, thánh thần thờ trong nhà) kèm quy tắc đổi chữ theo lễ, văn phong và chính tả năm 1932 ("dỗ", "gập"); chương "Lễ tết" khuyên bỏ các tiết Đoan ngọ, Thượng nguyên, Trung nguyên, Trung thu.
 - Repo GitHub về văn khấn: không ghi giấy phép, hoặc là trang quảng cáo chép lại từ nơi khác.
 - Chờ Khang quyết cách làm 50 bài theo bản vẽ 5.4 (8 nhóm).
+
+## Lượt 4: tra lại Dược Sư, Địa Tạng, Báo Hiếu (26/12/2026)
+
+- Repo `phineas-pta/kinh_nhat_tung` vẫn chưa có bài Dược Sư: tệp chỉ có tiêu đề và link tham chiếu ([GitHub: kinh-duoc-su.html](https://github.com/phineas-pta/kinh_nhat_tung/blob/main/texts/_chanh-kinh/kinh-duoc-su.html)).
+- Không tìm thấy bản tiếng Việt nào ghi giấy phép dùng lại hoặc phạm vi công cộng cho 3 kinh.
+- Kết luận như lượt 3: không thêm 3 kinh vào bản 1.

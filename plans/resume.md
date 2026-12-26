@@ -1,5 +1,13 @@
 # Điểm dừng (resume)
 
+## Bản 1 còn gì (26/12/2026, máy văn phòng)
+
+Code bản 1 xong phần không cần Khang (`build-log.md` dòng "Hoàn thiện bản 1"). Còn lại:
+
+- Khang làm: ký bản phát hành (Android, iOS), `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `APP_STORE_ID`, link biểu mẫu báo sai chữ, khai báo trên hai store, nghe thử 9 tiếng pháp khí, máy thật, beta.
+- Để sau bản 1: nơi đặt gói nội dung cập nhật; kinh Dược Sư, Địa Tạng, Báo Hiếu; sao Ngọc Hạp.
+- Đã commit 26/12/2026 (Khang bảo). Chưa push được từ máy văn phòng (403: tài khoản GitHub ở máy này không có quyền ghi vào repo). Xem `git status -sb` để biết đã push chưa.
+
 ## Nhận gói 014 ở máy văn phòng (21/12/2026)
 
 Đã nhận xong, repo ở máy văn phòng là repo của gói (`HEAD` = `origin/main` = `382bbf5`). Bước 1 – 4 của mục dưới đã làm; việc kế tiếp là mục "Việc kế tiếp" bên dưới, trừ hai phần đã xong ở đây (test iOS, biên dịch widget Swift).

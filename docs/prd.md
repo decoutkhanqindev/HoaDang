@@ -411,7 +411,7 @@ Thứ tự khối 2 và 3 đổi theo lựa chọn ở bước 3 của mục 6.3
 
 **Tiêu chí chấp nhận:**
 
-- 100% bài đã qua duyệt 2 lớp (mục 9.2).
+- 100% bài có nguồn được phép dùng và đã đối chiếu với nguồn (mục 9.2).
 - Mở bài bất kỳ không cần mạng.
 
 **Bằng chứng:** "chú đại bi" được tìm đều quanh năm ([Google Trends](https://trends.google.com/trends/explore?date=today%205-y&geo=VN&q=ch%C3%BA%20%C4%91%E1%BA%A1i%20bi,kinh%20%C4%91%E1%BB%8Ba%20t%E1%BA%A1ng,kinh%20a%20di%20%C4%91%C3%A0,kinh%20ph%E1%BB%95%20m%C3%B4n,l%E1%BB%8Bch%20%C3%A2m&hl=vi); NC 4.4). Người dùng bắt lỗi thiếu chữ rất sát (NC 4.3).
@@ -632,15 +632,18 @@ Các tính năng nhỏ làm UX tốt hơn, lấy từ app đối thủ trong dee
 | Ngày nghỉ lễ | Theo từng năm | Cập nhật mỗi năm theo văn bản chính thức |
 | Âm thanh pháp khí | 3 mõ, 3 chuông, 1 khánh | Thu âm riêng hoặc mua giấy phép |
 
-### 9.2 Quy trình biên tập và duyệt
+### 9.2 Quy trình biên tập và kiểm
 
-1. Biên tập viên soạn bài, ghi nguồn.
-2. Lớp duyệt 1: chính tả, đối chiếu với nguồn.
-3. Lớp duyệt 2: người am hiểu Phật học hoặc phong tục duyệt nội dung.
-4. Nhập vào kho nội dung có phiên bản. Mỗi bài ghi nguồn, người duyệt, ngày duyệt.
-5. Kiểm trên app (hiển thị, chỗ điền tự động, tìm kiếm), rồi phát hành.
+Bản 1 không có lớp người duyệt nội dung (Khang bỏ ngày 21/12/2026).
+
+1. Chọn nguồn được phép dùng lại (mục 9.5), ghi nguồn ở `docs/research/`; văn khấn soạn theo khuôn cổ truyền có dẫn nguồn.
+2. Đối chiếu từng chữ với nguồn và soát chính tả. Không tự viết, tự sửa lời kinh, chú; không có nguồn được phép dùng thì không đưa vào app.
+3. Nhập vào gói nội dung có phiên bản. Bài chưa có người duyệt thì trang bài kinh ghi "Chưa duyệt".
+4. Kiểm trên app (hiển thị, chỗ điền tự động, tìm kiếm), rồi phát hành.
 
 ### 9.3 Cập nhật nội dung từ xa
+
+Bản 1 dùng gói đóng sẵn trong app; phần tải gói từ xa làm khi có nơi đặt gói (tech-design mục 18 việc 8). Tới lúc đó sửa nội dung bằng bản app mới.
 
 - Nội dung chia thành gói có phiên bản. Khi có mạng, app tải phần thay đổi; tải lỗi thì giữ bản cũ.
 - Rút lại được một bài sai mà không cần ra bản app mới.
@@ -882,7 +885,7 @@ Trường từ khoá của App Store tính theo byte chứ không theo ký tự;
 - Google Play: mục Data safety; khai báo `USE_EXACT_ALARM`; target API 36.
 - App Store: App Privacy; privacy manifest; ghi chú cho người duyệt giải thích lý do phát nền (từ bản 2).
 - Chính sách quyền riêng tư đăng trên web.
-- Nội dung bản 1 đã duyệt đủ 2 lớp.
+- Nội dung bản 1 đã đối chiếu nguồn theo mục 9.2.
 
 ### 14.4 Tên app và từ khoá (chốt 28/11/2026)
 
@@ -959,7 +962,7 @@ Phương án dự phòng (cùng đuôi "Lịch Âm & Văn Khấn"; tìm sơ bộ
 ### 15.3 Tiêu chí ra bản 1
 
 - 0 lỗi ngày âm trong bộ test 1900–2100.
-- 100% nội dung bản 1 đã duyệt 2 lớp và có giấy phép.
+- 100% nội dung bản 1 đã đối chiếu nguồn và được phép dùng lại (mục 9.2, 9.5).
 - ≥ 99% lời nhắc tới đúng ngày; ≥ 95% chuông kêu lệch không quá 1 phút.
 - Widget đổi ngày trong vòng 5 phút sau 0:00 trên mọi máy trong ma trận.
 - Beta trên Google Play (thử nghiệm kín) và TestFlight ít nhất 2 tuần, có người dùng lớn tuổi tham gia; crash-free ≥ 99,9% trong beta.
@@ -970,7 +973,7 @@ Phương án dự phòng (cùng đuôi "Lịch Âm & Văn Khấn"; tìm sơ bộ
 | Rủi ro | Ảnh hưởng | Giảm thiểu |
 |---|---|---|
 | Âm lịch hoặc lịch vạn sự sai | Mất uy tín ngay; app tổng hợp mới đã bị chê vì lịch sai (NC 5.3) | Thuật toán có nguồn, test 1900–2100, quy tắc lịch vạn sự có sách tham chiếu |
-| Văn khấn, kinh sai chữ | Review xấu từ người dùng rất kỹ tính (NC 4.3) | Duyệt 2 lớp; nút báo sai chữ; sửa từ xa trong 72 giờ |
+| Văn khấn, kinh sai chữ | Review xấu từ người dùng rất kỹ tính (NC 4.3) | Đối chiếu với nguồn (mục 9.2); nút báo sai chữ; sửa bằng bản app mới, hoặc từ xa trong 72 giờ khi có nơi đặt gói |
 | Nhắc và chuông không kêu do hãng máy hạn chế chạy nền | Mất niềm tin vào tính năng lõi | Ma trận máy, test 7 ngày, hướng dẫn người dùng trong app khi phát hiện nhắc bị trễ |
 | Ngân sách 64 thông báo trên iOS | Nhắc bị rơi khi người dùng bật nhiều loại | Bộ lập lịch có ưu tiên (mục 8.2) |
 | Google Play không duyệt `USE_EXACT_ALARM` | Chuông thiền cần người dùng cấp quyền thủ công | Phương án `SCHEDULE_EXACT_ALARM`, chỉ xin khi người dùng bật chuông |

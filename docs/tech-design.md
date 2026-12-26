@@ -446,7 +446,7 @@ Việc 1–6, 9, 12 chốt ngày 28/11/2026: Khang uỷ quyền Claude chọn ph
 | 5 | Có dùng `internal` không (Aodamn cấm `internal`) | **Đã chốt:** cho phép `internal` với class cài đặt trong module (RepositoryImpl, DAO, entity), vì nhiều module thì `internal` mới có tác dụng; composable và giá trị theme vẫn chỉ `private` / public (rule `conventions.md`) |
 | 6 | `USE_EXACT_ALARM` hay `SCHEDULE_EXACT_ALARM` | **Đã chốt:** `USE_EXACT_ALARM`; dự phòng `SCHEDULE_EXACT_ALARM` + màn 9.10 nếu Google Play không duyệt. Cách khai cụ thể chốt ở spike báo thức chính xác (`plans/build-plan.md` M4) |
 | 7 | SDK analytics và báo crash | Chưa thêm ở bản 1 |
-| 8 | Nơi host gói nội dung cập nhật | Chốt trước F02 (ngày nghỉ lễ) |
+| 8 | Nơi host gói nội dung cập nhật | **Để sau bản 1 (26/12/2026):** chưa có nơi đặt gói, `checkForUpdate` trả "không có bản mới", app dùng gói đóng sẵn `0.2.0` (đã có ngày nghỉ lễ 2026, 2027). Trước Tết 2028 cần gói mới hoặc bản app mới |
 | 9 | Package (`com.decoutkhanqindev.<app>`) | **Đã chốt:** `com.decoutkhanqindev.hoadang` (tên app "Hoa Đăng", PRD mục 14.4) |
 | 10 | Thêm thư viện Haze cho kính mờ đa nền tảng | Đã duyệt ngày 28/11/2026: Haze 2.1.0 (Apache-2.0), module `haze` + `haze-blur` (mục 2, mục 13.2) |
 | 11 | Thêm Compottie (Lottie đa nền tảng) | Đã chốt 28/11/2026 (Khang): thêm ở bản 1. Compottie 2.3.3 (MIT), module `compottie-lite`, đã ghi vào `gradle/libs.versions.toml` (mục 2, mục 13.5) |
