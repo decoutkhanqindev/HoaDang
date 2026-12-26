@@ -414,9 +414,13 @@ private fun MalaString(
                 val rippleStart = 40.dp.toPx()
                 val rippleSpread = 30.dp.toPx()
                 val ripple = Stroke(1.5.dp.toPx())
-                fun point(distance: Float): Offset {
+                val slot = center + Offset(0f, radius)
+                fun point(distance: Float, sag: Float): Offset {
                     val angle = (90f - distance * 7f) * PI / 180
-                    return Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
+                    return Offset(
+                        x = center.x + radius * cos(angle).toFloat(),
+                        y = center.y - 4f * sag + (radius + 5f * sag) * sin(angle).toFloat(),
+                    )
                 }
                 fun DrawScope.drawBead(brush: Brush, border: Color, at: Offset, factor: Float, alpha: Float) {
                     translate(at.x, at.y) {
@@ -452,10 +456,11 @@ private fun MalaString(
                     val isRoundComplete = latestState.isRoundComplete
                     val offset = drag
                     val pressed = press.value
+                    val sag = motion.sagDp(offset).dp.toPx()
                     fun positionOf(distance: Int): Float = distance + motion.lagNotches(distance) + offset
                     fun nearness(distance: Int): Float = 1f - abs(positionOf(distance)).coerceAtMost(1f)
                     fun drawBeadAt(distance: Int, alpha: Float) {
-                        val at = point(positionOf(distance))
+                        val at = point(positionOf(distance), sag)
                         val near = nearness(distance)
                         val pressFactor = 1f - near * (1f - pressed)
                         when {
@@ -474,11 +479,10 @@ private fun MalaString(
                         startAngle = 20f,
                         sweepAngle = 140f,
                         useCenter = false,
-                        topLeft = Offset(center.x - radius, center.y - radius),
-                        size = Size(radius * 2f, radius * 2f),
+                        topLeft = Offset(center.x - radius, center.y - radius - 9f * sag),
+                        size = Size(radius * 2f, (radius + 5f * sag) * 2f),
                         style = string,
                     )
-                    val slot = point(0f)
                     for (index in 0 until MalaMotion.RIPPLE_RINGS) {
                         val progress = AppMotion.Easing.Calm.transform(motion.rippleProgress(index))
                         if (progress > 0f && progress < 1f) {

@@ -208,7 +208,7 @@
 - Số lần hôm nay (số lớn `Primary/Deep`) + "/ 108"; dòng "Hôm nay · tổng cộng 12.480 lần".
 - `BeadsRing` đường kính 300 quanh pháp khí: số chấm = mục tiêu nếu ≤ 108, còn lại 108 chấm (mỗi chấm một phần bằng nhau của mục tiêu); chấm đã đủ `Primary/Main` đặc, chưa đủ vòng trắng viền; chấm đỏ đánh dấu điểm bắt đầu ở đỉnh. Đủ mục tiêu thì vòng đầy.
 - Pháp khí 200 × 200 ở giữa vòng (mõ gỗ, chuông, khánh; hình vẽ ở `design/assets.md`), cả khối là một nút.
-- Dòng nhắc "Chạm vào mõ để gõ · mỗi hạt là một lần" (mục tiêu > 108 thì bỏ "· mỗi hạt là một lần").
+- Dòng nhắc "Chạm vào mõ để gõ · mỗi hạt là một lần" (mục tiêu > 108 thì bỏ "· mỗi hạt là một lần"). Đang ở chuông: "Chạm vào chuông để thỉnh…"; khánh: "Chạm vào khánh để gõ…" (bản vẽ chỉ vẽ mõ, thêm 26/12/2026).
 - `AppSegmentedTabs` "Mõ gỗ / Chuông / Khánh" đổi pháp khí ngay trên màn.
 - Hai nút kính cao 54: "Tự gõ" (icon `play`) → 7.3; "Đặt lại" (icon `arrow-counter-clockwise`, chữ `Text/Muted`).
 

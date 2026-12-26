@@ -38,6 +38,21 @@ class MalaMotionTest {
     }
 
     @Test
+    fun `the string sags up to 2 dp in the middle of a slide and is tight again at rest`() {
+        val motion = MalaMotion(MotionLevel.FULL, position = 42)
+        assertEquals(0f, motion.sagDp(0f))
+        assertEquals(2f, motion.sagDp(-0.5f), 0.001f)
+        motion.count(43)
+        assertEquals(0f, motion.sagDp(0f), 0.001f)
+
+        var peak = 0f
+        motion.run(maxSeconds = 2f) { peak = maxOf(peak, motion.sagDp(0f)) }
+        assertTrue(peak in 1.6f..2f, "sagged $peak dp")
+        assertEquals(0f, motion.sagDp(0f))
+        assertEquals(0f, MalaMotion(MotionLevel.REDUCED, position = 42).sagDp(-0.5f))
+    }
+
+    @Test
     fun `N7 fast counts end on the last bead`() {
         val motion = MalaMotion(MotionLevel.FULL, position = 0)
         for (bead in 1..20) {

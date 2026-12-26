@@ -59,6 +59,24 @@ class InstrumentMotionTest {
     }
 
     @Test
+    fun `the bell body hums within 1 percent and fades out while the wooden fish and khanh do not`() {
+        val motion = InstrumentMotion()
+        motion.strike(InstrumentValue.BELL, MotionLevel.FULL)
+        val scales = mutableListOf<Float>()
+        motion.run(maxSeconds = 30f) { scales += motion.bodyScale }
+
+        assertTrue(scales.all { it in 1f..1.01f })
+        assertTrue(scales.take(20).max() > 1.008f)
+        assertTrue(scales.drop(150).max() < 1.003f)
+        assertEquals(1f, motion.bodyScale)
+
+        listOf(InstrumentValue.MO, InstrumentValue.KHANH).forEach { instrument ->
+            motion.strike(instrument, MotionLevel.FULL)
+            motion.run(maxSeconds = 30f) { assertEquals(1f, motion.bodyScale) }
+        }
+    }
+
+    @Test
     fun `N3 the khanh swings less than the bell`() {
         val motion = InstrumentMotion()
         motion.strike(InstrumentValue.KHANH, MotionLevel.FULL)

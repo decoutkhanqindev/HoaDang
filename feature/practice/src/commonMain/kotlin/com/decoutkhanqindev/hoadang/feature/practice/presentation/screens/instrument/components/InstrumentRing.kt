@@ -209,6 +209,9 @@ private fun InstrumentFace(
                 modifier = Modifier.size(160.dp).graphicsLayer {
                     frame.value
                     transformOrigin = TransformOrigin(0.5f, 0.12f)
+                    val scale = if (isCurrent()) motion.bodyScale else 1f
+                    scaleX = scale
+                    scaleY = scale
                     rotationZ = if (isCurrent()) motion.angleDegrees else 0f
                 },
             )

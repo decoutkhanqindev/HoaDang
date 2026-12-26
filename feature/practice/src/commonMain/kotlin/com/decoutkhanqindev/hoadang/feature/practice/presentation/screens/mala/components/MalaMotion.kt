@@ -7,7 +7,9 @@ import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.AppMotion
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.Pendulum
 import com.decoutkhanqindev.hoadang.core.designsystem.motion.SpringChain
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.sin
 
 class MalaMotion(private val level: MotionLevel, private var position: Int) {
     private val isFull = level == MotionLevel.FULL
@@ -26,6 +28,9 @@ class MalaMotion(private val level: MotionLevel, private var position: Int) {
         get() = tassel.angleDegrees
 
     fun lagNotches(distance: Int): Float = (targetDp - chain.offset(abs(distance).coerceAtMost(SIDE_BEADS))) / NOTCH_DP
+
+    fun sagDp(dragNotches: Float): Float =
+        if (isFull) SAG_DP * sin(PI.toFloat() * abs(lagNotches(0) + dragNotches).coerceAtMost(1f)) else 0f
 
     fun rippleProgress(ring: Int): Float =
         ((rippleSeconds - ring * RIPPLE_STAGGER_SECONDS) / RIPPLE_SECONDS).coerceIn(0f, 1f)
@@ -62,6 +67,7 @@ class MalaMotion(private val level: MotionLevel, private var position: Int) {
         const val NOTCH_DP = 36.65f
         const val SIDE_BEADS = 9
         const val RIPPLE_RINGS = 2
+        private const val SAG_DP = 2f
         private const val RIPPLE_SECONDS = AppMotion.DurationMillis.Ripple / 1000f
         private const val RIPPLE_STAGGER_SECONDS = AppMotion.Physics.RippleStaggerMillis / 1000f
         private const val ROUND_SWING_DEGREES = 10f

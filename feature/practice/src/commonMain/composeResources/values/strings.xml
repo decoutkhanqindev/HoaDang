@@ -27,6 +27,10 @@
     <string name="instrument_all_time">Hôm nay · tổng cộng %1$s lần</string>
     <string name="instrument_hint">Chạm vào mõ để gõ · mỗi hạt là một lần</string>
     <string name="instrument_hint_large_goal">Chạm vào mõ để gõ</string>
+    <string name="instrument_hint_bell">Chạm vào chuông để thỉnh · mỗi hạt là một lần</string>
+    <string name="instrument_hint_bell_large_goal">Chạm vào chuông để thỉnh</string>
+    <string name="instrument_hint_khanh">Chạm vào khánh để gõ · mỗi hạt là một lần</string>
+    <string name="instrument_hint_khanh_large_goal">Chạm vào khánh để gõ</string>
     <string name="instrument_hint_auto">Đang tự gõ · chỉ gõ khi màn hình đang mở</string>
     <string name="instrument_hint_done">Mỗi hạt là một lần · đã tròn vòng</string>
     <string name="instrument_auto">Tự gõ</string>

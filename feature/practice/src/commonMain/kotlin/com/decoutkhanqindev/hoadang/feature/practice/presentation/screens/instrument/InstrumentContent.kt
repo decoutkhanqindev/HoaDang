@@ -78,7 +78,11 @@ import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_goal_r
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_goal_suffix
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_auto
+import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_bell
+import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_bell_large_goal
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_done
+import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_khanh
+import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_khanh_large_goal
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_hint_large_goal
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_pick_sound
 import com.decoutkhanqindev.hoadang.feature.practice.resources.instrument_reset
@@ -327,8 +331,16 @@ private fun GoalCard(
 private fun hintOf(state: InstrumentState): StringResource = when {
     state.auto.isRunning -> Res.string.instrument_hint_auto
     state.isGoalReached -> Res.string.instrument_hint_done
-    state.goal > InstrumentViewModel.MAX_DOTS -> Res.string.instrument_hint_large_goal
-    else -> Res.string.instrument_hint
+    state.goal > InstrumentViewModel.MAX_DOTS -> when (state.instrument) {
+        InstrumentValue.MO -> Res.string.instrument_hint_large_goal
+        InstrumentValue.BELL -> Res.string.instrument_hint_bell_large_goal
+        InstrumentValue.KHANH -> Res.string.instrument_hint_khanh_large_goal
+    }
+    else -> when (state.instrument) {
+        InstrumentValue.MO -> Res.string.instrument_hint
+        InstrumentValue.BELL -> Res.string.instrument_hint_bell
+        InstrumentValue.KHANH -> Res.string.instrument_hint_khanh
+    }
 }
 
 private fun titleOf(instrument: InstrumentValue): StringResource = when (instrument) {

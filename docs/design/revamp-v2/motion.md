@@ -45,7 +45,8 @@ Chỉ những mục thuộc màn của bản 1. Trạng thái kiểm ngày 19/12
 - Vòng sóng của chuông, khánh 900 ms (`motion.ripple`), của mõ 300 ms; mức Giảm mõ lún 2 % và không có vòng sóng (motion-spec 13.5).
 - Đổi pháp khí thì chuyển động của pháp khí cũ dừng ngay, hai pháp khí mờ chéo 250 ms (Giảm 150 ms, Tối thiểu đổi ngay). Vòng sóng chạy thay các vòng tĩnh trong bản vẽ 7.8.
 - Nhả tay khi vuốt hạt: độ lệch theo tay chuyển vào chính lò xo của tràng hạt, nên hạt đi thẳng tới nấc mới, không giật lùi.
-- Còn lại chưa làm: dùi gõ và pha giơ dùi khi tự gõ, dây võng 2 dp khi trượt (motion-spec 13.3), thân chuông rung theo tiếng.
+- Làm thêm 26/12/2026: thân chuông phóng 1 ↔ 1,01 ở 9 Hz, tắt dần theo hằng số 1,4 giây (trung bình đo từ 3 tệp chuông: 0,5; 1,3; 2,4 giây; không dùng đường bao riêng từng tệp); dây hạt võng tối đa 2 dp ở giữa lúc đang trượt, căng lại khi hạt vào nấc. Mức Giảm và Tối thiểu không có cả hai.
+- Bỏ: dùi gõ và pha giơ dùi khi tự gõ (motion-spec 13.3). Bản vẽ v2 của 7.2, 7.3 không vẽ dùi; muốn có thì phải thêm vào bản vẽ trước.
 
 Không làm trong đợt này (không có màn ở bản 1, motion-spec 13.3): ngọn lửa đèn nến / đèn hoa sen, quầng sáng hắt lên vật gần, hoa sen nở bằng Lottie, lật trang kinh, hoa đăng trôi. Ghi lại để làm cùng F24 (thắp đèn tưởng niệm, P2).
 
