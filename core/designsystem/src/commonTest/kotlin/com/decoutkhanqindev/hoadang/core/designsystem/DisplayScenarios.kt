@@ -62,6 +62,8 @@ fun ComposeUiTest.dateStubIsOneButtonScenario() {
     onNodeWithTag("stub")
         .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
         .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Giỗ ông nội, Còn 12 ngày")))
+        .assert(hasClickAction())
+        .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Text))
         .assertHeightIsAtLeast(48.dp)
         .performClick()
     assertEquals(1, clicks)

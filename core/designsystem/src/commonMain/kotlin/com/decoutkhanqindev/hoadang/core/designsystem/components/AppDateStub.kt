@@ -22,9 +22,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -66,7 +66,7 @@ fun AppDateStub(
             .height(IntrinsicSize.Min)
             .appGlass(RoundedCornerShape16dp)
             .onClick(shape = RoundedCornerShape16dp, action = onClick)
-            .semantics(mergeDescendants = true) {
+            .clearAndSetSemantics {
                 role = Role.Button
                 contentDescription = description
             },

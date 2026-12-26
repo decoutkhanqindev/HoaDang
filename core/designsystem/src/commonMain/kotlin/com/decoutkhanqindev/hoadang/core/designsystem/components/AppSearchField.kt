@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -109,7 +110,7 @@ fun AppSearchStub(
             .heightIn(min = 52.dp)
             .appGlass(RoundedCornerShape26dp, blurRadius = 14.dp, hasShadow = false)
             .onClick(shape = RoundedCornerShape26dp, action = onClick)
-            .semantics(mergeDescendants = true) {
+            .clearAndSetSemantics {
                 role = Role.Button
                 contentDescription = label
             }

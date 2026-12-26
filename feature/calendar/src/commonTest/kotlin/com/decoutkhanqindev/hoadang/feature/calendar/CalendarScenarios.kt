@@ -94,7 +94,7 @@ fun ComposeUiTest.swipeTwiceThenTodayScenario() {
     waitForIdle()
 
     onNode(hasText("Tháng Mười Hai")).assertExists()
-    onNode(hasText("THỨ BA")).assertExists()
+    onNode(hasText("THỨ BA"), useUnmergedTree = true).assertExists()
 }
 
 @OptIn(ExperimentalTestApi::class)

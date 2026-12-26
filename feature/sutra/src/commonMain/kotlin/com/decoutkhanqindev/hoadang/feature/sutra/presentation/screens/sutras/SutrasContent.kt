@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -251,7 +252,7 @@ private fun CategoryCard(
             .heightIn(min = 117.dp)
             .appGlass(RoundedCornerShape18dp)
             .onClick(shape = RoundedCornerShape18dp, action = onClick)
-            .semantics(mergeDescendants = true) {
+            .clearAndSetSemantics {
                 role = Role.Button
                 contentDescription = "${category.name}, $countText"
             }
