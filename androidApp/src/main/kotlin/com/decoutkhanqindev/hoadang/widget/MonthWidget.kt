@@ -69,7 +69,7 @@ class MonthWidget : GlanceAppWidget() {
                     ) {
                         Text(
                             text = title,
-                            style = text.style(palette.primary, 16f, maxSize = 16f * titleScale),
+                            style = text.style(palette.primary, 16f, isBold = true, maxSize = 16f * titleScale),
                             maxLines = 1,
                         )
                         Spacer(modifier = GlanceModifier.defaultWeight())
