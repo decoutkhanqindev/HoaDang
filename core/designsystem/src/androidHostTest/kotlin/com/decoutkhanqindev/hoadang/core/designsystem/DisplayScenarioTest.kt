@@ -33,4 +33,9 @@ class DisplayScenarioTest {
     fun `lottie without a composition shows the fallback image`() = runComposeUiTest {
         lottieFallbackScenario()
     }
+
+    @Test
+    fun `mini leaf keeps its strip low in a tall box`() = runComposeUiTest {
+        miniLeafKeepsItsStripLowInATallBoxScenario()
+    }
 }

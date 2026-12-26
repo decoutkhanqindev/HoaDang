@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.designsystem
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -11,21 +13,25 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppDateStub
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppEmptyState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppHourDial
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppLottie
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMiniLeaf
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPortraitFrame
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.Res
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.hd_lantern
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
 fun ComposeUiTest.hourDialDescribesHoursScenario() {
@@ -108,4 +114,25 @@ fun ComposeUiTest.lottieFallbackScenario() {
     }
 
     onNodeWithContentDescription("Hoa sen").assertIsDisplayed()
+}
+
+@OptIn(ExperimentalTestApi::class)
+fun ComposeUiTest.miniLeafKeepsItsStripLowInATallBoxScenario() {
+    setContent {
+        Theme {
+            Box(modifier = Modifier.height(276.dp)) {
+                AppMiniLeaf(
+                    weekday = "THỨ BA",
+                    monthYear = "12 · 2026",
+                    solarDay = "8",
+                    lunarDate = "30 tháng 10",
+                    lunarYear = "năm Bính Ngọ",
+                )
+            }
+        }
+    }
+
+    val strip = onNodeWithText("THỨ BA").getUnclippedBoundsInRoot()
+    assertTrue(strip.bottom < 40.dp, "strip text ends at ${strip.bottom}")
+    onNodeWithText("năm Bính Ngọ").assertIsDisplayed()
 }
