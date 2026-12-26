@@ -231,7 +231,8 @@ private fun ReaderPage(
 }
 
 private fun LazyListState.readingPosition(index: ReaderIndex, headerCount: Int): ReadingPositionUiModel {
-    val first = layoutInfo.visibleItemsInfo.firstOrNull() ?: return ReadingPositionUiModel.START
+    val first = layoutInfo.visibleItemsInfo.firstOrNull { it.index == firstVisibleItemIndex }
+        ?: return ReadingPositionUiModel.START
     return index.positionAt(first.index - headerCount, firstVisibleItemScrollOffset, first.size)
 }
 

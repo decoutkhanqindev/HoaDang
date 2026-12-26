@@ -7,18 +7,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheet
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSheetHeader
 import com.decoutkhanqindev.hoadang.core.designsystem.components.appGlassPick
@@ -26,6 +30,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.modifier.bottomDivider
 import com.decoutkhanqindev.hoadang.core.designsystem.modifier.onClick
 import com.decoutkhanqindev.hoadang.core.designsystem.preview.AppSheetPreviewBox
 import com.decoutkhanqindev.hoadang.core.designsystem.resources.action_close
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelLarge
@@ -73,17 +78,25 @@ private fun TocSheetContent(
         actionLabel = stringResource(DesignRes.string.action_close),
         onAction = onDismiss,
     )
-    Column(
+    val c = LocalAppColors.current
+    val numberWidth = with(LocalDensity.current) { (if (partTitles.size >= 10) 25 else 12).sp.toDp() }
+    LazyColumn(
         modifier = Modifier
             .padding(top = 10.dp)
-            .heightIn(max = 420.dp)
-            .verticalScroll(rememberScrollState()),
+            .heightIn(max = 420.dp),
+        state = rememberLazyListState(initialFirstVisibleItemIndex = (currentPartIndex - 1).coerceAtLeast(0)),
     ) {
-        partTitles.forEachIndexed { index, partTitle ->
+        itemsIndexed(
+            items = partTitles,
+            key = { index, _ -> "part$index" },
+            contentType = { _, _ -> "part" },
+        ) { index, partTitle ->
             TocRow(
                 number = index + 1,
+                numberWidth = numberWidth,
                 title = partTitle,
                 isCurrent = index == currentPartIndex,
+                colors = c,
                 onClick = { onSelectPart(index) },
             )
         }
@@ -93,12 +106,13 @@ private fun TocSheetContent(
 @Composable
 private fun TocRow(
     number: Int,
+    numberWidth: Dp,
     title: String,
     isCurrent: Boolean,
+    colors: AppColors,
     onClick: () -> Unit,
 ) {
-    val c = LocalAppColors.current
-    val tint = if (isCurrent) c.primaryDeep else c.textMuted
+    val tint = if (isCurrent) colors.primaryDeep else colors.textMuted
 
     Row(
         modifier = Modifier
@@ -117,20 +131,20 @@ private fun TocRow(
     ) {
         BasicText(
             text = number.toString(),
-            modifier = Modifier.widthIn(min = 12.dp),
+            modifier = Modifier.widthIn(min = numberWidth),
             color = { tint },
             style = Number20,
         )
         BasicText(
             text = title,
             modifier = Modifier.weight(1f),
-            color = { if (isCurrent) c.primaryDeep else c.textPrimary },
+            color = { if (isCurrent) colors.primaryDeep else colors.textPrimary },
             style = if (isCurrent) BodyLargeBold else BodyLargeMedium,
         )
         if (isCurrent) {
             BasicText(
                 text = stringResource(Res.string.reader_toc_reading),
-                color = { c.primaryDeep },
+                color = { colors.primaryDeep },
                 style = LabelLarge,
             )
         }

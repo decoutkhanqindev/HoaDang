@@ -4,17 +4,18 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -169,8 +170,10 @@ fun AppReaderPage(
     val paragraphStyle = ReadingLarge.copy(fontSize = fontSize.sp, lineHeight = lineHeight.sp)
     val eyebrowStyle = Eyebrow
     val titleStyle = HeadlineLarge
+    val navigationInsets = WindowInsets.navigationBars
+    val listInsets = if (progress == null) navigationInsets else navigationInsets.only(WindowInsetsSides.Horizontal)
 
-    Box(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .padding(horizontal = 10.dp)
@@ -197,10 +200,12 @@ fun AppReaderPage(
             .border(1.dp, paperBorder, shape),
     ) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
             state = listState,
-            contentPadding = WindowInsets.navigationBars
-                .add(WindowInsets(left = 22.dp, top = 22.dp, right = 22.dp, bottom = 56.dp))
+            contentPadding = listInsets
+                .add(WindowInsets(left = 22.dp, top = 22.dp, right = 22.dp, bottom = if (progress == null) 56.dp else 8.dp))
                 .asPaddingValues(),
         ) {
             if (header != null) {
@@ -240,10 +245,9 @@ fun AppReaderPage(
         if (progress != null) {
             Row(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
                     .windowInsetsPadding(WindowInsets.navigationBars)
                     .fillMaxWidth()
-                    .padding(start = 20.dp, end = 20.dp, bottom = 18.dp),
+                    .padding(start = 20.dp, top = 8.dp, end = 20.dp, bottom = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

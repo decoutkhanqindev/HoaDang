@@ -23,11 +23,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.decoutkhanqindev.hoadang.core.common.MotionLevel
 import com.decoutkhanqindev.hoadang.core.common.solarDate
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFavoriteButton
@@ -95,37 +97,45 @@ fun SutraContent(
     val c = LocalAppColors.current
     val isScrolled by remember(scrollState) { derivedStateOf { scrollState.value > 0 } }
     val detail = state.detail
+    val isReady = !state.isLoading && !state.hasError && detail != null
 
     Box(modifier = modifier.fillMaxSize()) {
         AppPaperBackdrop()
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(scrollState)
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 16.dp, top = 56.dp, end = 16.dp, bottom = 24.dp)
                 .windowInsetsPadding(WindowInsets.navigationBars),
         ) {
-            when {
-                state.isLoading -> LoadingSkeleton()
-                state.hasError || detail == null -> ErrorCard(onRetry = { onIntent(SutraIntent.Retry) })
-                else -> {
-                    HeaderCard(detail = detail)
-                    AppSectionLabel(
-                        text = stringResource(Res.string.sutra_source),
-                        modifier = Modifier.padding(top = 13.dp),
-                    )
-                    SourceGroup(detail = detail)
-                    if (detail.parts.size >= 2) PartsCard(parts = detail.parts)
-                    AppPrimaryButton(
-                        text = stringResource(if (state.hasProgress) Res.string.sutra_read_continue else Res.string.sutra_read),
-                        onClick = { onIntent(SutraIntent.NavigateToReader) },
-                        modifier = Modifier
-                            .padding(top = 16.dp)
-                            .fillMaxWidth(),
-                        icon = DesignRes.drawable.ic_book_open_text,
-                    )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(scrollState)
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(start = 16.dp, top = 56.dp, end = 16.dp, bottom = 12.dp),
+            ) {
+                when {
+                    state.isLoading -> LoadingSkeleton()
+                    state.hasError || detail == null -> ErrorCard(onRetry = { onIntent(SutraIntent.Retry) })
+                    else -> {
+                        HeaderCard(detail = detail)
+                        AppSectionLabel(
+                            text = stringResource(Res.string.sutra_source),
+                            modifier = Modifier.padding(top = 13.dp),
+                        )
+                        SourceGroup(detail = detail)
+                        if (detail.parts.size >= 2) PartsCard(parts = detail.parts)
+                    }
                 }
+            }
+            if (isReady) {
+                AppPrimaryButton(
+                    text = stringResource(if (state.hasProgress) Res.string.sutra_read_continue else Res.string.sutra_read),
+                    onClick = { onIntent(SutraIntent.NavigateToReader) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    icon = DesignRes.drawable.ic_book_open_text,
+                )
             }
         }
 
@@ -157,7 +167,7 @@ fun SutraContent(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(16.dp),
+                .padding(start = 16.dp, end = 16.dp, bottom = if (isReady) 78.dp else 16.dp),
         )
     }
 }
@@ -257,6 +267,7 @@ private fun SourceRow(
 @Composable
 private fun PartsCard(parts: List<String>) {
     val c = LocalAppColors.current
+    val numberWidth = with(LocalDensity.current) { (if (parts.size >= 10) 20 else 10).sp.toDp() }
 
     AppGlass(
         modifier = Modifier
@@ -284,7 +295,7 @@ private fun PartsCard(parts: List<String>) {
                 ) {
                     BasicText(
                         text = "${index + 1}",
-                        modifier = Modifier.widthIn(min = 10.dp),
+                        modifier = Modifier.widthIn(min = numberWidth),
                         color = { c.textMuted },
                         style = Number16,
                     )

@@ -5,6 +5,19 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 25/12/2026
+
+### Màn đọc với kinh nhiều phần
+
+- Số "phần x/y", thẻ "Tiếp tục" và chỗ đọc đã lưu không còn lùi một phần khi dừng đúng đầu phần (văn khấn: lùi một đoạn).
+- Chữ kinh dừng phía trên vạch tiến độ, không chạy đè lên nữa.
+- Mục lục mở ngay ở phần đang đọc; tên phần thẳng hàng khi bài có từ 10 phần.
+- Trang bài kinh: nút "Đọc" ghim ở đáy màn, không còn nằm dưới danh sách phần. Bản vẽ 8.3, spec flow-08 quyết định 4.
+
+### Widget Tháng trên Android
+
+- Tiêu đề "THÁNG 12 · 2026" in đậm như bản vẽ và bản iPhone.
+
 ## 22/12/2026
 
 ### Tiếng pháp khí thật

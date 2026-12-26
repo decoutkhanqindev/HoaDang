@@ -571,7 +571,8 @@ private fun AnnotatedString.Builder.mark(spoken: String, text: String) {
 }
 
 private fun LazyListState.prayerPosition(paragraphCount: Int): ReadingPositionUiModel {
-    val first = layoutInfo.visibleItemsInfo.firstOrNull() ?: return ReadingPositionUiModel.START
+    val first = layoutInfo.visibleItemsInfo.firstOrNull { it.index == firstVisibleItemIndex }
+        ?: return ReadingPositionUiModel.START
     val paragraphIndex = first.index - 1
     if (paragraphIndex < 0 || paragraphCount == 0) return ReadingPositionUiModel.START
     val fraction = if (first.size > 0) {
