@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -49,6 +50,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyLargeBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodyMediumBold
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.BodySmall
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LabelSmallBold
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.AppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Number26
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
@@ -114,10 +116,10 @@ fun HolidaysContent(
                     ) {}
                 }
                 state.hasError -> item(key = "error", contentType = "error") {
-                    ErrorCard(onRetry = { onIntent(HolidaysIntent.Retry) })
+                    ErrorCard(textColor = c.textPrimary, onRetry = { onIntent(HolidaysIntent.Retry) })
                 }
                 else -> {
-                    item(key = "source", contentType = "source") { SourceNote(state = state) }
+                    item(key = "source", contentType = "source") { SourceNote(state = state, textColor = c.textMuted) }
                     item(key = "upcoming", contentType = "title") {
                         BasicText(
                             text = stringResource(Res.string.calendar_holidays_upcoming),
@@ -136,7 +138,7 @@ fun HolidaysContent(
                                         .fillMaxWidth(),
                                     shape = RoundedCornerShape20dp,
                                 ) {
-                                    HolidayRows(rows = group.rows, onIntent = onIntent)
+                                    HolidayRows(rows = group.rows, colors = c, onIntent = onIntent)
                                 }
                             }
                         }
@@ -153,7 +155,7 @@ fun HolidaysContent(
                                         modifier = Modifier.padding(horizontal = 15.dp, vertical = 1.dp),
                                         hasDivider = state.isPastExpanded,
                                     )
-                                    if (state.isPastExpanded) HolidayRows(rows = state.pastRows, onIntent = onIntent)
+                                    if (state.isPastExpanded) HolidayRows(rows = state.pastRows, colors = c, onIntent = onIntent)
                                 }
                             }
                         }
@@ -170,8 +172,10 @@ fun HolidaysContent(
 }
 
 @Composable
-private fun SourceNote(state: HolidaysState) {
-    val c = LocalAppColors.current
+private fun SourceNote(
+    state: HolidaysState,
+    textColor: Color,
+) {
     val updated = state.updatedAt?.let { solarDate(it) }.orEmpty()
     val missing = state.yearsWithoutDayOffData.joinToString(", ")
 
@@ -184,18 +188,18 @@ private fun SourceNote(state: HolidaysState) {
             modifier = Modifier
                 .padding(top = 1.dp)
                 .size(18.dp),
-            colorFilter = ColorFilter.tint(c.textMuted),
+            colorFilter = ColorFilter.tint(textColor),
         )
         Column {
             BasicText(
                 text = stringResource(Res.string.calendar_holidays_source, updated),
-                color = { c.textMuted },
+                color = { textColor },
                 style = BodySmall,
             )
             if (missing.isNotEmpty()) {
                 BasicText(
                     text = stringResource(Res.string.calendar_holidays_missing_year, missing),
-                    color = { c.textMuted },
+                    color = { textColor },
                     style = BodySmall,
                 )
             }
@@ -206,11 +210,12 @@ private fun SourceNote(state: HolidaysState) {
 @Composable
 private fun HolidayRows(
     rows: List<HolidayRowUiModel>,
+    colors: AppColors,
     onIntent: (HolidaysIntent) -> Unit,
 ) {
     Column(modifier = Modifier.padding(horizontal = 15.dp, vertical = 1.dp)) {
         rows.forEachIndexed { index, row ->
-            HolidayRow(row = row, hasDivider = index < rows.lastIndex, onIntent = onIntent)
+            HolidayRow(row = row, hasDivider = index < rows.lastIndex, colors = colors, onIntent = onIntent)
         }
     }
 }
@@ -219,10 +224,10 @@ private fun HolidayRows(
 private fun HolidayRow(
     row: HolidayRowUiModel,
     hasDivider: Boolean,
+    colors: AppColors,
     onIntent: (HolidaysIntent) -> Unit,
 ) {
-    val c = LocalAppColors.current
-    val titleColor = if (row.isPast) c.textMuted else c.textPrimary
+    val titleColor = if (row.isPast) colors.textMuted else colors.textPrimary
     val occasionId = row.occasionId
 
     Row(
@@ -249,18 +254,18 @@ private fun HolidayRow(
         ) {
             BasicText(
                 text = row.weekdayShort,
-                color = { if (row.isSunday && !row.isPast) c.accentRed else c.textMuted },
+                color = { if (row.isSunday && !row.isPast) colors.accentRed else colors.textMuted },
                 style = LabelSmallBold,
             )
             BasicText(
                 text = row.day.toString(),
-                color = { if (row.isPast) c.textMuted else c.primaryDeep },
+                color = { if (row.isPast) colors.textMuted else colors.primaryDeep },
                 style = Number26,
             )
         }
         Column(modifier = Modifier.weight(1f)) {
             BasicText(text = row.title, color = { titleColor }, style = BodyLargeBold)
-            BasicText(text = rowSubtitle(row), color = { c.textMuted }, style = BodySmall)
+            BasicText(text = rowSubtitle(row), color = { colors.textMuted }, style = BodySmall)
         }
         if (row.isDayOff) {
             AppBadge(text = stringResource(Res.string.calendar_holidays_day_off), tint = AppGlassTint.RED, height = 26.dp)
@@ -270,22 +275,23 @@ private fun HolidayRow(
                 painter = painterResource(DesignRes.drawable.ic_caret_right),
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
-                colorFilter = ColorFilter.tint(c.textFaint),
+                colorFilter = ColorFilter.tint(colors.textFaint),
             )
         }
     }
 }
 
 @Composable
-private fun ErrorCard(onRetry: () -> Unit) {
-    val c = LocalAppColors.current
-
+private fun ErrorCard(
+    textColor: Color,
+    onRetry: () -> Unit,
+) {
     AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
         Column(
             modifier = Modifier.padding(start = 18.dp, top = 18.dp, end = 8.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            BasicText(text = stringResource(Res.string.calendar_holidays_error), color = { c.textPrimary }, style = BodyMediumBold)
+            BasicText(text = stringResource(Res.string.calendar_holidays_error), color = { textColor }, style = BodyMediumBold)
             AppTextButton(text = stringResource(Res.string.calendar_retry), onClick = onRetry)
         }
     }
