@@ -12,6 +12,10 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Từ gói 014 (`382bbf5`) có 31 commit: nội dung thật, lịch vạn sự bản 2, tiếng pháp khí CC0, widget, bản 1.0.0 (các mục 21/12 – 26/12 bên dưới). Đã push từ máy nhà 28/12/2026; cách nhận ở `plans/resume.md` mục "Điểm dừng gói 015".
 - Gói mang nguồn bản vẽ v2 lần đầu (`design-source/x-spiritual-v2`), nên máy nhà xuất lại được bản vẽ.
 
+### Trình đọc màn hình
+
+- Thẻ ngày đọc đủ thứ, ngày, tháng; thẻ bài khấn yêu thích đọc cả tên mục. Sửa sau khi review đợt 26/12 (`plans/build-log.md` dòng "Trả nợ review đợt 26/12").
+
 ## 26/12/2026
 
 ### Chuẩn bị bản 1.0.0

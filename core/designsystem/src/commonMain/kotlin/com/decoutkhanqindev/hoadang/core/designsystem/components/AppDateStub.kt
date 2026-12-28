@@ -58,7 +58,7 @@ fun AppDateStub(
     val toneColor = if (tone == AppGlassTint.RED) c.accentRed else c.primaryMain
     val weekdayColor = if (tone == AppGlassTint.RED) c.accentRedDeep else c.primaryMain
     val weekdayStyle = LabelMediumBold.copy(letterSpacing = 0.06.em)
-    val description = "$title, $subtitle"
+    val description = "${weekday.lowercase()} $day ${month.lowercase()}, $title, $subtitle"
 
     Row(
         modifier = modifier

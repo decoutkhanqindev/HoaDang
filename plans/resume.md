@@ -11,7 +11,7 @@ Khi nhận ở máy nhà:
 3. `design-source/x-spiritual-v2` là nguồn bản vẽ v2, lần đầu đi theo gói. `context/canvas/` vẫn là bản 14, trước revamp v2.
 4. Máy nhà chạy Windows thì không build, test được iOS.
 
-Chưa chạy: `/simplify` cho đợt 26/12, và `/code-review` cho phần sửa sau lần review của đợt đó (thử lại xem trước widget, `clearAndSetSemantics`, chữ nhắc pháp khí, `AppMiniLeaf`). Phần này mới soát tay trên diff và có test.
+Đã chạy ở máy nhà 28/12/2026: `/code-review` medium và `/simplify` cho cả đợt 26/12, sửa 1 lỗi nhãn đọc màn hình (`build-log.md` dòng "Trả nợ review đợt 26/12"), đã commit.
 
 ### Kiểm lần cuối (máy văn phòng, 28/12/2026, trước khi đóng gói 015)
 

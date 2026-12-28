@@ -223,7 +223,7 @@ private fun FavoriteCard(
             .onClick(shape = RoundedCornerShape18dp, action = onClick)
             .clearAndSetSemantics {
                 role = Role.Button
-                contentDescription = favorite.title
+                contentDescription = "${favorite.title}, ${favorite.categoryName}"
             }
             .padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
