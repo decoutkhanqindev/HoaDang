@@ -58,6 +58,7 @@ class BundledContentPackTest {
         }
 
         for (occasion in pack.occasions) {
+            assertTrue(occasion.prayerIds.isNotEmpty(), "Occasion ${occasion.id} has no prayer")
             for (prayerId in occasion.prayerIds) {
                 assertTrue(
                     prayerIds.contains(prayerId),
@@ -109,6 +110,34 @@ class BundledContentPackTest {
 
         val quoteIdSet = pack.quotes.map { it.id }.toSet()
         assertEquals(pack.quotes.size, quoteIdSet.size, "Quote IDs should be unique")
+    }
+
+    @Test
+    fun `bundled yearly occasions follow the lunar year`() {
+        val result = ContentPackParser.parse(readBundledFiles())
+        assertIs<ContentPackCheck.Valid>(result)
+
+        val yearly = result.pack.occasions
+            .filter { it.category == "yearly" }
+            .map { Triple(it.id, it.rule.month to it.rule.day, it.isReminderDefault) }
+
+        assertEquals(
+            listOf(
+                Triple("tet", 1 to 1, true),
+                Triple("nguyen_tieu", 1 to 15, true),
+                Triple("han_thuc", 3 to 3, false),
+                Triple("gio_to_hung_vuong", 3 to 10, true),
+                Triple("thanh_minh", null to null, false),
+                Triple("phat_dan", 4 to 15, true),
+                Triple("doan_ngo", 5 to 5, false),
+                Triple("vu_lan", 7 to 15, true),
+                Triple("trung_thu", 8 to 15, true),
+                Triple("ha_nguyen", 10 to 15, false),
+                Triple("ong_tao", 12 to 23, true),
+                Triple("giao_thua", 12 to 30, true),
+            ),
+            yearly
+        )
     }
 
     @Test

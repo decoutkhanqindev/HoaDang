@@ -293,6 +293,123 @@
     "isReminderDefault": true
   },
   {
+    "id": "han_thuc",
+    "name": "Tết Hàn Thực",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 3,
+      "day": 3
+    },
+    "summary": "Mùng 3 tháng Ba âm lịch, còn gọi là Tết bánh trôi, bánh chay. Con cháu nặn bánh dâng cúng gia tiên.",
+    "offerings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Bánh trôi, bánh chay",
+        "note": null
+      },
+      {
+        "text": "Xôi, chè",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_han_thuc"
+    ],
+    "tips": [
+      "Hàn Thực nghĩa là ăn đồ lạnh; người Việt làm bánh trôi, bánh chay thay đồ lạnh, nấu nướng không phải kiêng.",
+      "Khấn Thổ Công trước, rồi mới khấn gia tiên.",
+      "Bánh trôi dẻo và nóng: để nguội bớt, cắt nhỏ cho trẻ nhỏ và người già."
+    ],
+    "isDayOff": false,
+    "isReminderDefault": false
+  },
+  {
+    "id": "gio_to_hung_vuong",
+    "name": "Giỗ Tổ Hùng Vương",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 3,
+      "day": 10
+    },
+    "summary": "Mùng 10 tháng Ba âm lịch, ngày cả nước tưởng nhớ các Vua Hùng có công dựng nước. Lễ lớn nhất ở Đền Hùng, Phú Thọ; nhiều nơi khác cũng dâng hương.",
+    "offerings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Bánh chưng, bánh giầy",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ mặn: gà luộc, xôi",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trầu cau, rượu, nước sạch",
+        "note": null
+      }
+    ],
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Bánh chưng nhân đậu xanh, bánh giầy",
+        "note": "Không nhân thịt"
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ chay: xôi, chè, món rau củ",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trầu cau, nước sạch",
+        "note": null
+      }
+    ],
+    "prayerIds": [
+      "van_khan_gio_to_hung_vuong"
+    ],
+    "tips": [
+      "Lễ dâng Vua Hùng thường có bánh chưng, bánh giầy, nhắc tích hoàng tử Lang Liêu.",
+      "Lễ hội Đền Hùng kéo dài khoảng một tuần; đi trước ngày chính hội sẽ đỡ đông.",
+      "Ngày chính hội rất đông: đi sớm, giữ đồ đạc, để ý trẻ nhỏ và người già."
+    ],
+    "isDayOff": true,
+    "isReminderDefault": true
+  },
+  {
     "id": "thanh_minh",
     "name": "Tết Thanh Minh",
     "category": "yearly",
@@ -342,6 +459,54 @@
     ],
     "isDayOff": false,
     "isReminderDefault": false
+  },
+  {
+    "id": "phat_dan",
+    "name": "Lễ Phật Đản",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 4,
+      "day": 15
+    },
+    "summary": "Rằm tháng Tư âm lịch, mừng ngày Đức Phật Thích Ca ra đời. Chùa làm lễ tắm Phật; Phật tử lễ Phật, ăn chay, làm việc thiện.",
+    "offerings": [
+      {
+        "text": "Hương, đèn",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Nước sạch",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Lễ chay: xôi, chè, oản",
+        "note": "Không dâng đồ mặn, vàng mã"
+      },
+      {
+        "text": "Bồn tắm Phật",
+        "note": "Tuỳ gia đình"
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_phat_dan"
+    ],
+    "tips": [
+      "Tuần lễ Phật Đản từ mùng 8 đến rằm tháng Tư, chính lễ vào ngày rằm.",
+      "Giáo hội Phật giáo Việt Nam khuyến khích các gia đình đặt bồn tắm Phật ở nơi trang nghiêm trong nhà.",
+      "Ban Phật chỉ dâng lễ chay, không đốt vàng mã."
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
   },
   {
     "id": "doan_ngo",
@@ -476,6 +641,139 @@
     ],
     "isDayOff": false,
     "isReminderDefault": true
+  },
+  {
+    "id": "trung_thu",
+    "name": "Tết Trung Thu",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 8,
+      "day": 15
+    },
+    "summary": "Rằm tháng Tám âm lịch, còn gọi là Tết trẻ con, Tết Đoàn Viên. Nhà nhà cúng gia tiên, tối bày cỗ trông trăng, trẻ em rước đèn.",
+    "offerings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Bánh nướng, bánh dẻo",
+        "note": null
+      },
+      {
+        "text": "Hoa quả mùa thu: bưởi, mía",
+        "note": null
+      },
+      {
+        "text": "Mâm cỗ cúng gia tiên",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, nước sạch",
+        "note": null
+      },
+      {
+        "text": "Cỗ trông trăng cho trẻ: bánh kẹo, hoa quả",
+        "note": "Bày riêng vào buổi tối"
+      }
+    ],
+    "vegetarianOfferings": null,
+    "prayerIds": [
+      "van_khan_trung_thu"
+    ],
+    "tips": [
+      "Cúng gia tiên ban ngày hoặc lúc trăng vừa lên, sau đó mới bày cỗ trông trăng.",
+      "Trẻ rước đèn nên có người lớn đi cùng; đèn thắp nến dễ cháy, dùng đèn pin an toàn hơn.",
+      "Bánh nướng, bánh dẻo nhiều đường: cắt miếng nhỏ, ăn vừa phải."
+    ],
+    "isDayOff": false,
+    "isReminderDefault": true
+  },
+  {
+    "id": "ha_nguyen",
+    "name": "Tết Hạ Nguyên",
+    "category": "yearly",
+    "rule": {
+      "type": "lunar_yearly",
+      "month": 10,
+      "day": 15
+    },
+    "summary": "Rằm tháng Mười âm lịch, còn gọi là Tết Cơm mới. Gặt xong vụ mùa, gia đình nấu cơm gạo mới dâng cúng, tạ ơn trời đất và tổ tiên.",
+    "offerings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi, trái cây",
+        "note": null
+      },
+      {
+        "text": "Cơm gạo mới, xôi",
+        "note": null
+      },
+      {
+        "text": "Bánh giầy, chè kho",
+        "note": "Tuỳ vùng"
+      },
+      {
+        "text": "Mâm cỗ mặn: gà luộc, canh",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, rượu, nước sạch",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
+    "vegetarianOfferings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi, trái cây",
+        "note": null
+      },
+      {
+        "text": "Cơm gạo mới, xôi",
+        "note": null
+      },
+      {
+        "text": "Bánh giầy, chè kho",
+        "note": "Tuỳ vùng"
+      },
+      {
+        "text": "Mâm cỗ chay: đậu, nấm, món rau củ",
+        "note": "Tuỳ gia đình"
+      },
+      {
+        "text": "Trà, nước sạch",
+        "note": null
+      },
+      {
+        "text": "Vàng mã",
+        "note": "Tuỳ gia đình, không bắt buộc"
+      }
+    ],
+    "prayerIds": [
+      "van_khan_ha_nguyen"
+    ],
+    "tips": [
+      "Có nơi ăn Tết Cơm mới vào mùng 10 tháng Mười (Tết Trùng Thập); cứ theo nếp nhà, nếp làng.",
+      "Dâng cơm gạo mới lên gia tiên trước, rồi cả nhà cùng ăn bữa cơm sum họp.",
+      "Không có gạo mới thì cơm, xôi thường ngày cũng được; cốt ở lòng biết ơn."
+    ],
+    "isDayOff": false,
+    "isReminderDefault": false
   },
   {
     "id": "ong_tao",

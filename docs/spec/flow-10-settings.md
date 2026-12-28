@@ -414,7 +414,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
     - **Switch/On** `275,830 · 52×32` · nhãn "Tết ông Công ông Táo", bật, bo 16
 <!-- /auto -->
 
-**Ghi chú bố cục và hành vi.** Màn đẩy, cuộn (khung 920). Thẻ đầu: `AppSwitchRow` "Nhắc tất cả dịp lễ" · "8/11 dịp đang bật" (`isOccasionsEnabled`); câu "Nhắc trước 7 ngày và trước 1 ngày, lúc 9:00." ghép từ `occasionDaysBefore`, `occasionTime` (bản vẽ ghi 18:00, PRD ghi 9:00: theo PRD, quyết định 2). Danh sách dịp (không gồm mùng 1, rằm hằng tháng) theo thứ tự trong năm âm: tên + ngày âm ("Mùng 1 tháng Giêng âm"; dịp theo tiết khí: "Tiết Thanh minh"), công tắc riêng (`occasionEnabled[id]`, mặc định theo `isReminderDefault` của gói nội dung). Tắt công tắc tổng thì danh sách mờ 0,6, giữ lựa chọn riêng.
+**Ghi chú bố cục và hành vi.** Màn đẩy, cuộn (khung 920). Thẻ đầu: `AppSwitchRow` "Nhắc tất cả dịp lễ" · "8/11 dịp đang bật" (`isOccasionsEnabled`); câu "Nhắc trước 7 ngày và trước 1 ngày, lúc 9:00." ghép từ `occasionDaysBefore`, `occasionTime` (bản vẽ ghi 18:00, PRD ghi 9:00: theo PRD, quyết định 2). Danh sách dịp (không gồm mùng 1, rằm hằng tháng) theo thứ tự trong năm âm: tên + ngày âm ("Mùng 1 tháng Giêng âm"; dịp theo tiết khí: "Tiết Thanh minh"), công tắc riêng (`occasionEnabled[id]`, mặc định theo `isReminderDefault` của gói nội dung). Tắt công tắc tổng thì danh sách mờ 0,6, giữ lựa chọn riêng. Tên, ngày, số dịp lấy từ gói nội dung: gói `0.3.0` có 12 dịp (thêm Giao thừa) và Tết Hạ Nguyên là "15 tháng 10 âm", khác số "10 tháng 10 âm" trong bản vẽ (nguồn ở `plans/dip-le-noi-dung.md`).
 
 <!-- auto:strings 10.4 -->
 | Key | Chữ (tiếng Việt) |

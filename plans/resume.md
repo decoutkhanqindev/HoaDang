@@ -56,6 +56,10 @@ Xong mục "Việc kế tiếp" 1 bên dưới (phần simulator): app v2 chạy
 
 Khang bỏ lớp duyệt nội dung, bảo Claude tự chọn, miễn phí. Gói `0.2.0` có 11 bài kinh, chú (âm Hán Việt, Unlicense; Kim Cang, Di Giáo thêm 22/12/2026), câu niệm thật, 365 câu ca dao, tục ngữ, 50 bài văn khấn (Claude soạn theo khuôn cổ truyền, Khang duyệt dàn ý và 8 bài mẫu; `plans/van-khan-dan-y.md`), tóm tắt, lưu ý và sắm lễ (mặn, chay) của 9 dịp lễ (`plans/dip-le-noi-dung.md`). Tìm kiếm đưa bài khớp tên lên trước. Ngày nghỉ lễ 2026–2027 thật (`plans/ngay-nghi-le-2026-2027.md`; năm 2028 chưa có vì chưa công bố lịch Tết, Quốc khánh). Bản vẽ v2 và spec 5.7 đã đổi "dâng sao giải hạn" thành "ban Phật tại gia". Tất cả đã commit 22/12/2026, chưa push; `RoomRepositoriesTest` bản cuối đạt 13/13 trên máy ảo `hoadang`. Lịch vạn sự bản 2 và quy tắc giỗ có nguồn (`plans/quy-tac-gio-van-su.md`, 22/12/2026); bộ sao Ngọc Hạp chưa làm. Còn: kinh Dược Sư, Địa Tạng, Báo Hiếu (chưa có bản tiếng Việt được phép dùng lại; lượt 3). Chi tiết: `docs/research/nguon-kinh-chu-2026-12.md`.
 
+## Thêm 5 dịp lễ (28/12/2026, máy nhà)
+
+Gói nội dung lên `0.3.0`: 14 dịp lễ (thêm Hàn Thực, Giỗ Tổ, Phật Đản, Trung Thu, Hạ Nguyên), 51 bài văn khấn (thêm VK51 Giỗ Tổ, Khang duyệt). Đã commit. Chi tiết: `build-log.md` dòng "Thêm 5 dịp lễ".
+
 ## Kiểm trên máy ảo (25/12/2026, máy văn phòng)
 
 Các mục "chưa xem trên máy" của đợt 22/12 đã kiểm trên AVD `hoadang` headless (`build-log.md` dòng "Kiểm trên máy ảo các mục còn nợ"). 4 chỗ thấy khi kiểm đã sửa cùng ngày (dòng "Sửa 4 chỗ thấy khi kiểm máy ảo"), gồm nút "Đọc" ở 8.3 ghim đáy màn (Khang chọn phương án A). Tiếng pháp khí mới vẫn chờ Khang nghe thử.

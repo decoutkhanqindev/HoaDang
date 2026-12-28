@@ -3,7 +3,7 @@
 Ngày lập: 22/12/2026. Khang duyệt dàn ý và 4 quyết định ở mục 6 cùng ngày. Bản thảo lời khấn: `plans/van-khan-ban-thao.md`.
 
 Danh mục bám theo PRD Phụ lục B và số bài từng nhóm của màn 5.4 (`docs/spec/flow-05-rites.md`): 8 + 10 + 9 + 3 + 5 + 5 + 4
-+ 6 = 50. Lời khấn do Claude soạn mới theo khuôn văn khấn cổ truyền; không chép bài trên mạng hay sách còn bản quyền.
++ 6 = 50; 28/12/2026 thêm VK51 Giỗ Tổ Hùng Vương (Khang duyệt cùng ngày), nhóm Tiết lễ thành 10, tổng 51 bài. Lời khấn do Claude soạn mới theo khuôn văn khấn cổ truyền; không chép bài trên mạng hay sách còn bản quyền.
 
 ## 1. Sách và văn bản dựa vào
 
@@ -110,7 +110,7 @@ nguyên đán), 9 (Táo quân), 10 (Trừ tịch).
 | VK17 | `van_khan_hoa_vang` | Văn khấn lễ tạ năm mới, hoá vàng | Mùng 3 hoặc 4 Tết | 3 | Gia tiên, Thổ Công | Mâm cỗ, hương, hoa; vàng mã theo Q3 | Tạ ơn, tiễn gia tiên sau Tết | I.12 mục 1 (mồng bốn hoá vàng, có nhà để tới mồng bảy) |
 | VK18 | `van_khan_khai_ha` | Văn khấn lễ khai hạ | Mùng 7 Tết | 2 | Thổ Công, gia tiên | Hương, hoa, trái cây | Báo hết Tết, bắt đầu làm ăn | I.12 mục 1 (mồng bảy hạ nêu, gọi là khai hạ) |
 
-### 5.3 Tiết lễ trong năm (`tiet_le`, 9)
+### 5.3 Tiết lễ trong năm (`tiet_le`, 10)
 
 GLGY "Lễ tết" khuyên chỉ giữ tết nguyên đán, Thanh minh, cơm mới; PRD cần đủ các tiết. Cách giải: bài nào cũng là "nhân
 ngày tiết, dâng lễ nhớ ơn tổ tiên", không thêm tích hay lời trừ tà. Phần bàn cuối VNPT I.12 cũng nói ý chính các tết là
@@ -120,6 +120,7 @@ nhân tuần tiết cúng gia tiên.
 |---|---|---|---|---|---|---|---|---|
 | VK19 | `van_khan_nguyen_tieu` | Văn khấn rằm tháng Giêng | Rằm tháng Giêng | 3 | Gia tiên (thêm Phật nếu nhà có ban Phật) | Hương, hoa, trái cây; cỗ chay hoặc mặn | Nhân tiết Thượng Nguyên nhớ ơn, cầu năm bình an | VNPT II.6 (thượng nguyên làm cỗ chay cúng Phật) |
 | VK20 | `van_khan_han_thuc` | Văn khấn Tết Hàn Thực | Mùng 3 tháng Ba | 2 | Gia tiên | Bánh trôi, bánh chay, hương, hoa | Nhân tiết cúng gia tiên | VNPT I.12 mục 2 |
+| VK51 | `van_khan_gio_to_hung_vuong` | Văn khấn Giỗ Tổ Hùng Vương | Mùng 10 tháng Ba | 4 | Các Vua Hùng, Thổ Công, gia tiên | Bánh chưng, bánh giầy, hương, hoa, trái cây, trầu cau | Nhớ công dựng nước, mong đất nước thái bình, gia đình yên ấm | Ngày giỗ, công lập nước Văn Lang: Wikipedia [Giỗ Tổ Hùng Vương](https://vi.wikipedia.org/wiki/Gi%E1%BB%97_T%E1%BB%95_H%C3%B9ng_V%C6%B0%C6%A1ng), [Tín ngưỡng thờ cúng Hùng Vương](https://vi.wikipedia.org/wiki/T%C3%ADn_ng%C6%B0%E1%BB%A1ng_th%E1%BB%9D_c%C3%BAng_H%C3%B9ng_V%C6%B0%C6%A1ng) (nguồn phụ); lễ vật bằng gạo là bánh vuông, bánh nếp và lời cầu mưa thuận gió hoà, mùa màng, sức khoẻ: [UNESCO](https://ich.unesco.org/en/RL/worship-of-hung-kings-in-phu-tho-00735); khuôn văn khấn: *Gia lễ giản yếu* (1932) |
 | VK21 | `van_khan_thanh_minh` | Văn khấn tảo mộ Thanh minh | Tiết Thanh minh | 3 | Người đã khuất, thần linh nơi nghĩa trang | Hương, hoa, trầu cau, nước | Thăm, sửa mộ, nhớ ơn; thêm `deceased_name`, `deceased_relation` | VNPT I.12 mục 3; VNPT I.4 (cả họ đi đắp mả tiết Thanh minh); GLGY "Lễ tết" |
 | VK22 | `van_khan_phat_dan` | Văn khấn lễ Phật Đản tại gia | Rằm tháng Tư | 3 | Tam Bảo | Lễ chay: hương, hoa, đèn, trái cây | Mừng ngày Phật đản sinh, phát nguyện làm lành | Wikipedia Lễ Phật Đản (nguồn phụ: Giáo hội tổ chức 8–15/4 âm lịch, lễ chính 15/4) |
 | VK23 | `van_khan_doan_ngo` | Văn khấn Tết Đoan Ngọ | Mùng 5 tháng Năm | 2 | Gia tiên | Rượu nếp, hoa quả, hương, hoa | Nhân tiết cúng gia tiên; không nói "giết sâu bọ", "trừ tà" | VNPT I.12 mục 4 (giữa trưa làm cỗ cúng gia tiên) |

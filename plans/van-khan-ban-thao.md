@@ -1,7 +1,7 @@
-# Bản thảo 50 bài văn khấn
+# Bản thảo 51 bài văn khấn
 
 Soạn 22/12/2026 theo dàn ý đã duyệt (`plans/van-khan-dan-y.md`). Lời do Claude soạn mới theo khuôn văn khấn cổ truyền
-(Gia lễ giản yếu, Việt Nam phong tục); chưa ghi vào `prayers.json`. Đã qua kiểm tự động L1–L7 và một lượt đọc soát độc lập (Kiro, grok-4.7), sửa 25/26 điểm cùng ngày.
+(Gia lễ giản yếu, Việt Nam phong tục); chưa ghi vào `prayers.json`. Đã qua kiểm tự động L1–L7 và một lượt đọc soát độc lập (Kiro, grok-4.7), sửa 25/26 điểm cùng ngày. VK51 (Giỗ Tổ) soạn và Khang duyệt 28/12/2026, đã vào `prayers.json`, chỉ qua kiểm tự động, không có lượt đọc soát độc lập.
 
 Cách đọc file này (script chuyển sang JSON đọc đúng khuôn này):
 
@@ -1487,6 +1487,39 @@ Mẫu là bậc mẹ hiền của trời, của rừng núi, của sông nước
 Cúi xin Thánh Mẫu chứng giám, phù hộ cho gia đình con được sức khoẻ, bình an; công việc thuận lợi, gặp khó có người giúp; con cháu hiếu thảo, trong nhà thuận hoà. Con nguyện sống hiền lành, chăm chỉ, biết thương người như Mẫu thương con.
 
 Lễ mọn lòng thành, cúi xin chứng giám.
+Cẩn cáo!
+
+Nam mô A Di Đà Phật! (3 lần)
+
+## VK51 · van_khan_gio_to_hung_vuong · tiet_le
+
+Tên: Văn khấn Giỗ Tổ Hùng Vương
+Khi dùng: Mùng 10 tháng Ba
+Sắm lễ:
+- Hương, đèn nến
+- Hoa tươi
+- Bánh chưng, bánh giầy
+- Trái cây
+- Trầu cau, rượu, nước sạch
+Lời khấn:
+
+Nam mô A Di Đà Phật! (3 lần)
+
+Con kính lạy chín phương Trời, mười phương chư Phật.
+Con kính lạy Quốc Tổ Hùng Vương, các Vua Hùng đã có công dựng nước.
+Con kính lạy Thổ Công cùng chư vị thần linh cai quản nơi này.
+Con kính lạy các cụ cao tằng tổ khảo, cao tằng tổ tỷ, chư vị hương linh nội ngoại hai bên.
+
+Hôm nay là ngày {{lunar_date}}, ngày Giỗ Tổ Hùng Vương.
+Tín chủ con là {{devotee_name}}, ngụ tại {{devotee_address}}.
+
+Nhân ngày giỗ Tổ, tín chủ con cùng cả gia đình thành tâm sửa biện hương hoa, trái cây, trầu cau, bánh chưng, bánh giầy, kính dâng trước án.
+
+Các Vua Hùng dựng nước Văn Lang, đời nọ nối đời kia, để lại cho con cháu non sông hôm nay. Cây có gốc, nước có nguồn; con cháu dù ở gần hay ở xa, đến tháng Ba đều nhớ ngày giỗ Tổ. Chiếc bánh vuông, chiếc bánh tròn làm từ hạt gạo quê nhà, xin dâng lên tỏ lòng biết ơn.
+
+Cúi xin Quốc Tổ cùng chư vị tiên linh chứng giám, phù hộ cho đất nước thái bình, mưa thuận gió hoà; cho gia đình con mạnh khoẻ, trên dưới yên ấm, con cháu chăm học, chăm làm. Chúng con nguyện sống tử tế, đùm bọc lẫn nhau, giữ gìn những gì tổ tiên để lại.
+
+Chúng con lễ bạc lòng thành, cúi xin chứng giám.
 Cẩn cáo!
 
 Nam mô A Di Đà Phật! (3 lần)

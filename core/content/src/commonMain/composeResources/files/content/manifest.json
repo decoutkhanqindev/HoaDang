@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "packVersion": 2,
-  "contentVersion": "0.2.0",
-  "publishedAt": "2026-12-22",
+  "packVersion": 3,
+  "contentVersion": "0.3.0",
+  "publishedAt": "2026-12-28",
   "minAppVersion": "1.0.0",
   "files": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "name": "prayers.json",
-      "sha256": "8cc8648e84b70dd382a89a5fe1f0ec10b7d04343565f2b2b81a20b2c0c66c0e0"
+      "sha256": "c340ee527ac57be81e7dfaeb95c7b9b08d846a8ac2e9f8de874a926b0d80eaaf"
     },
     {
       "name": "sutra_categories.json",
@@ -23,7 +23,7 @@
     },
     {
       "name": "occasions.json",
-      "sha256": "618a2ecdb5d2e318e616bc090d92a056f1398eaf395dec9d43f129615bc94709"
+      "sha256": "047cf7ffce4d729b982cbe33506e4385624ed3ff485cdfb7bd5f462768a7817b"
     },
     {
       "name": "holidays.json",

@@ -7,6 +7,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 
 ## 28/12/2026
 
+### Thêm 5 dịp lễ
+
+- Tết Hàn Thực, Giỗ Tổ Hùng Vương, Lễ Phật Đản, Tết Trung Thu, Tết Hạ Nguyên có trang dịp lễ, sắm lễ, lưu ý và nhắc; gói nội dung `0.3.0`, 14 dịp. Nguồn: `plans/dip-le-noi-dung.md`.
+- Tết Hạ Nguyên đặt ngày rằm tháng Mười theo nguồn; bản vẽ ghi 10 tháng 10.
+- Thêm bài "Văn khấn Giỗ Tổ Hùng Vương" (VK51, Khang duyệt); thư viện có 51 bài, dịp lễ nào cũng có bài khấn.
+
 ### Đóng gói 015 (máy văn phòng → máy nhà)
 
 - Từ gói 014 (`382bbf5`) có 31 commit: nội dung thật, lịch vạn sự bản 2, tiếng pháp khí CC0, widget, bản 1.0.0 (các mục 21/12 – 26/12 bên dưới). Đã push từ máy nhà 28/12/2026; cách nhận ở `plans/resume.md` mục "Điểm dừng gói 015".

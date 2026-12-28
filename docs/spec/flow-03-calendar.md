@@ -1168,7 +1168,7 @@ Cùng `DateConverterScreen`, `ConvertLunarToSolarUseCase` trả lỗi (shared-da
     - icon `caret-down` 20 dp
 <!-- /auto -->
 
-**Ghi chú bố cục.** Màn đẩy, cuộn dọc (`LazyColumn` vì danh sách theo dữ liệu 12 tháng; `key` là `"<id>_<yyyy-mm-dd>"` của ngày lễ, nhãn tháng là `"m-<yyyy-mm>"`; hai `contentType`: nhãn tháng, dòng ngày lễ; README quyết định 15; khung 1720 ở bản vẽ); thanh trên ghim. Dòng nguồn có icon `info`: "Ngày nghỉ theo Bộ luật Lao động; lịch nghỉ Tết cụ thể theo thông báo hằng năm. Cập nhật ngày 01/12/2026." (ngày lấy từ `holidays.json`); tiêu đề "Sắp tới"; nhóm theo tháng ("THÁNG 1 · 2027", `AppSectionLabel`), mỗi nhóm một khối `AppGlass`; mỗi dòng: tờ lịch nhỏ (thứ viết tắt "T6" từ `weekdayShort`, số ngày), tên dịp, dòng phụ, nhãn "Nghỉ lễ" (`AppBadge` nhuộm đỏ) khi là ngày nghỉ, mũi tên khi bấm được.
+**Ghi chú bố cục.** Màn đẩy, cuộn dọc (`LazyColumn` vì danh sách theo dữ liệu 12 tháng; `key` là `"<id>_<yyyy-mm-dd>"` của ngày lễ, nhãn tháng là `"m-<yyyy-mm>"`; hai `contentType`: nhãn tháng, dòng ngày lễ; README quyết định 15; khung 1720 ở bản vẽ); thanh trên ghim. Dòng nguồn có icon `info`: "Ngày nghỉ theo Bộ luật Lao động; lịch nghỉ Tết cụ thể theo thông báo hằng năm. Cập nhật ngày 01/12/2026." (ngày lấy từ `holidays.json`); tiêu đề "Sắp tới"; nhóm theo tháng ("THÁNG 1 · 2027", `AppSectionLabel`), mỗi nhóm một khối `AppGlass`; mỗi dòng: tờ lịch nhỏ (thứ viết tắt "T6" từ `weekdayShort`, số ngày), tên dịp, dòng phụ, nhãn "Nghỉ lễ" (`AppBadge` nhuộm đỏ) khi là ngày nghỉ, mũi tên khi bấm được. Ngày của dịp lấy từ gói nội dung: Tết Hạ Nguyên là 15 tháng 10 âm, khác số "10 tháng 10 âm" trong bản vẽ (nguồn ở `plans/dip-le-noi-dung.md`).
 
 | Loại dòng | Dòng phụ | Bấm |
 |---|---|---|

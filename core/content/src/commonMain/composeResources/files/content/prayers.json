@@ -668,6 +668,40 @@
     "reviewedAt": "2026-12-22"
   },
   {
+    "id": "van_khan_gio_to_hung_vuong",
+    "code": "VK51",
+    "title": "Văn khấn Giỗ Tổ Hùng Vương",
+    "categoryId": "tiet_le",
+    "minutes": 4,
+    "whenToUse": "Mùng 10 tháng Ba",
+    "offerings": [
+      {
+        "text": "Hương, đèn nến",
+        "note": null
+      },
+      {
+        "text": "Hoa tươi",
+        "note": null
+      },
+      {
+        "text": "Bánh chưng, bánh giầy",
+        "note": null
+      },
+      {
+        "text": "Trái cây",
+        "note": null
+      },
+      {
+        "text": "Trầu cau, rượu, nước sạch",
+        "note": null
+      }
+    ],
+    "body": "Nam mô A Di Đà Phật! (3 lần)\nCon kính lạy chín phương Trời, mười phương chư Phật.\nCon kính lạy Quốc Tổ Hùng Vương, các Vua Hùng đã có công dựng nước.\nCon kính lạy Thổ Công cùng chư vị thần linh cai quản nơi này.\nCon kính lạy các cụ cao tằng tổ khảo, cao tằng tổ tỷ, chư vị hương linh nội ngoại hai bên.\nHôm nay là ngày {{lunar_date}}, ngày Giỗ Tổ Hùng Vương.\nTín chủ con là {{devotee_name}}, ngụ tại {{devotee_address}}.\nNhân ngày giỗ Tổ, tín chủ con cùng cả gia đình thành tâm sửa biện hương hoa, trái cây, trầu cau, bánh chưng, bánh giầy, kính dâng trước án.\nCác Vua Hùng dựng nước Văn Lang, đời nọ nối đời kia, để lại cho con cháu non sông hôm nay. Cây có gốc, nước có nguồn; con cháu dù ở gần hay ở xa, đến tháng Ba đều nhớ ngày giỗ Tổ. Chiếc bánh vuông, chiếc bánh tròn làm từ hạt gạo quê nhà, xin dâng lên tỏ lòng biết ơn.\nCúi xin Quốc Tổ cùng chư vị tiên linh chứng giám, phù hộ cho đất nước thái bình, mưa thuận gió hoà; cho gia đình con mạnh khoẻ, trên dưới yên ấm, con cháu chăm học, chăm làm. Chúng con nguyện sống tử tế, đùm bọc lẫn nhau, giữ gìn những gì tổ tiên để lại.\nChúng con lễ bạc lòng thành, cúi xin chứng giám.\nCẩn cáo!\nNam mô A Di Đà Phật! (3 lần)",
+    "source": "Hoa Đăng soạn theo khuôn văn khấn cổ truyền (Gia lễ giản yếu, 1932; Việt Nam phong tục, 1915)",
+    "reviewedBy": "Chưa duyệt",
+    "reviewedAt": "2026-12-28"
+  },
+  {
     "id": "van_khan_thanh_minh",
     "code": "VK21",
     "title": "Văn khấn tảo mộ Thanh minh",
