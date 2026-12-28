@@ -99,10 +99,9 @@ nạp phần liên quan tới file đang sửa.
 - CLAUDE.md và `.claude/rules/` là chuẩn: skill / agent trong `.claude/` khác thì theo CLAUDE.md và rule. Rule mới của
   user ghi vào CLAUDE.md hoặc đúng file rule, kèm một check trong `tools/check-rules.sh` nếu grep được; không ghi vào
   skill.
-- Code do agent viết (Kiro, subagent, cả Claude tự viết): trước khi báo xong phải review theo bảng dưới. Dòng nào khớp
-  diff là **bắt buộc**. Perf và ANR phải gọi đúng skill (Skill tool; hoặc Kiro READ-ONLY khi Kiro dùng được, không được
-  thì Claude tự gọi): soát tay theo rule, hay tự phán "không nặng", "đã ở `Dispatchers.IO`", không thay được skill
-  (Khang yêu cầu 29/11/2026, sau khi M1–M2c bỏ sót cả hai skill):
+- Code do agent viết (subagent, cả Claude tự viết): trước khi báo xong phải review theo bảng dưới. Dòng nào khớp
+  diff là **bắt buộc**. Perf và ANR phải gọi đúng skill (Skill tool): soát tay theo rule, hay tự phán "không nặng",
+  "đã ở `Dispatchers.IO`", không thay được skill (Khang yêu cầu 29/11/2026, sau khi M1–M2c bỏ sót cả hai skill):
 
   | Thay đổi đụng | Chạy |
   |---|---|
@@ -113,7 +112,6 @@ nạp phần liên quan tới file đang sửa.
 
   Sửa vi phạm rồi mới coi là xong. `plans/build-log.md` ghi perf và ANR của mỗi mốc ở một trong ba dạng: "đã chạy
   skill", "chưa chạy (nợ, lý do)", "không áp (lý do theo bảng)"; `tools/check-rules.sh` bắt câu không theo dạng này.
-- **Code giao được thì giao Kiro** (skill `kiro-hands`; build-plan mục 10 câu 4, Khang nhắc lại 28/11/2026): Claude lập
-  kế hoạch, viết brief, chẩn đoán, review; sửa vài dòng thì Claude tự sửa. Subagent của Claude (Agent tool) chỉ dùng khi
+- **Claude tự làm hết**: lập kế hoạch, code, chạy build / test, chẩn đoán, review. Subagent của Claude (Agent tool) chỉ dùng khi
   user bảo (agent phải đọc lại toàn bộ ngữ cảnh, tốn token); agent đang chạy cùng việc thì SendMessage tiếp.
 - Giữ CLAUDE.md dưới 200 dòng; chỉ ghi thứ code, README và tài liệu không nói.

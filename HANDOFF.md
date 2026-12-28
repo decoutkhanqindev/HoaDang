@@ -12,7 +12,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | `design-source/x-spiritual-v2/` | `~/reskin/figma-reskin/x-spiritual-v2` | Nguồn bản vẽ v2 (từ 19/12/2026; bản 14 ở `x-spiritual` không đi theo gói): sinh ảnh màn, `flow.json`, phần "(tự trích)" của spec, canvas. Có cả `_preview/` (ảnh render từng module) và `_backup/` (bản vẽ cũ) |
 | `design-source/pipeline/` | `~/reskin/.claude/skills/app-reskin/scripts/` | 3 script của pipeline bản vẽ: `build_handoff.py`, `flow_map.py`, `contrast_audit.py`. Chỉ đặt khi máy nhận chưa có tệp cùng tên |
 | `design-source/env.sh` | `~/reskin/env.sh` | Biến môi trường của pipeline (`CHROME`, `SSL_CERT_FILE`), đường dẫn ghi theo `$HOME`. Chỉ đặt khi máy nhận chưa có |
-| `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, brief Kiro và cấu hình agent `hands`, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas/` là canvas dựng sẵn từ bản vẽ mới nhất (bản ghi ở `CANVAS_LINK.txt`) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
+| `context/` | `~/Documents/hoadang-context` | Ngữ cảnh làm việc: tóm tắt quá trình, ghi chú các phiên, memory, `CLAUDE.md` chung của Khang, skill, nghiên cứu gốc, lịch sử đồng bộ rule. `canvas/` là canvas dựng sẵn từ bản vẽ mới nhất (bản ghi ở `CANVAS_LINK.txt`) để publish ở tài khoản mới (mục 6). Chi tiết: `context/README.md` |
 | `MANIFEST.sha256` | (không đặt) | Mã SHA-256 của mọi tệp trong gói |
 
 - Đặt đúng đường dẫn trên thì lệnh trong tài liệu chạy được nguyên văn. Tên người dùng máy khác nhau không sao, vì tài liệu ghi dạng `~/…`.
@@ -32,7 +32,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 
 ## 3. Bên gửi làm gì trước khi zip
 
-1. Dừng mọi việc nền: Kiro, `./gradlew --stop`, `emu.sh down`.
+1. Dừng mọi việc nền: `./gradlew --stop`, `emu.sh down`.
 2. Cập nhật `plans/resume.md`:
    - mốc và bước đang làm;
    - việc đã xong và đã review;
@@ -40,7 +40,7 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
    - câu hỏi đang chờ Khang;
    - quyết định mới;
    - lệnh kiểm và kết quả lần cuối, ghi thật cả chỗ lỗi.
-3. Cập nhật `plans/build-log.md`: mốc, quyết định nhỏ, tệp đã tải, phiên Kiro.
+3. Cập nhật `plans/build-log.md`: mốc, quyết định nhỏ, tệp đã tải.
 4. Thêm mục vào `CHANGELOG.md`: đã đổi gì từ gói trước, xem chi tiết ở đâu.
 5. Đã đổi bản vẽ thì chạy lại chuỗi pipeline và cập nhật `CANVAS_LINK.txt` (mục 6).
 6. Chạy kiểm: `./gradlew :androidApp:assembleDebug`, `./gradlew :androidApp:compileReleaseKotlin`, `./gradlew :shared:compileKotlinIosSimulatorArm64`, test Android của các module đã đụng, `bash tools/check-rules.sh`. Ghi kết quả vào `resume.md`.
@@ -58,7 +58,6 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | Android SDK | platform `android-37.0`, build-tools 37.0.0, system image `android-37.2` `google_apis_playstore_ps16k` | Build, máy ảo |
 | `android` CLI | 1.1 trở lên | Render preview (`android preview render androidApp --fqn=…`) |
 | Python 3, Node | | Script trong `tools/`, pipeline bản vẽ |
-| `kiro-cli` | Tuỳ chọn | Tay chân viết code (skill `kiro-hands`, cấu hình agent ở mục 5). `CLAUDE.md`: code giao được thì giao Kiro, Claude review. Không có `kiro-cli` thì Claude tự code, ghi lý do vào `build-log.md` |
 | Xcode | Tuỳ chọn | Mốc M-iOS (build, test iOS). Compile Kotlin cho iOS chạy được cả khi không có Xcode |
 
 - Lần build đầu tự tải Gradle 9.7.0 và thư viện (khoảng 2 GB cache). Compile iOS tự tải Kotlin/Native (khoảng 1,6 GB ở `~/.konan`).
@@ -74,7 +73,6 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 |---|---|---|
 | Canvas bản vẽ trên claude.ai (`CANVAS_LINK.txt`) | Artifact thuộc tài khoản đã publish nó, mặc định riêng tư | Theo mục 6 |
 | Memory của Claude Code, `~/.claude/CLAUDE.md`, skill ở `~/.claude/skills` | Theo máy và tài khoản | Bản chép đã lọc ở `context/` (`memory/`, `user-global-CLAUDE.md`, `skills/`); tự cài lại nếu muốn |
-| Cấu hình Kiro (`~/.kiro/agents/hands*.json`, `hands-prompt.md`) | Theo máy | Bản chép đã lọc ở `context/kiro/agent/`: chép vào `~/.kiro/agents/`, sửa đường dẫn trong `resources` của `hands.json` theo máy |
 | Phiên Claude, transcript | Theo máy; transcript không đi theo gói (Khang chọn 28/11/2026) | Ngữ cảnh đã tóm ở `context/session-summary.md`, `context/notes/`, `CHANGELOG.md` |
 | Skill `app-reskin` đầy đủ, phần công việc ở công ty trong skill, memory, `CLAUDE.md` chung | Gói chỉ mang phần của Hoa Đăng (Khang chọn 28/11/2026) | Không cần: pipeline bản vẽ chạy được với 3 script trong `design-source/pipeline/` |
 | `~/reskin/.env` (khoá API của pipeline) | Khoá bí mật | Pipeline của Hoa Đăng không cần khoá này |
@@ -120,3 +118,4 @@ Dùng khi mang Hoa Đăng sang máy hoặc tài khoản Claude khác (vd máy �
 | 012 | 19/12/2026 | Máy văn phòng → máy nhà | Việc A (dọn code) xong trên `main` `6e2c0d5`; revamp UI v2 trên nhánh `revamp-v2` tới R2 + WIP icon launcher; mốc kế R3+ | Phiên máy văn phòng 19/12 điều phối qua bridge Lark, chế độ TỰ CHỦ (Khang tạm không duyệt). `main` = `6e2c0d5` (63 commit sau `7ff6095`, gồm 10 commit việc A dọn code), chưa push. Nhánh `revamp-v2` tách từ `6e2c0d5`, chưa push: `6fb02f9` R0 dev handoff (`docs/design/revamp-v2/`), `af99d79` R1 theme sen-giấy + Lora + chỉ sáng, `0bb71dc` R2 icon màu + huy hiệu + tab, `1922644` WIP áp icon launcher/font/app-res/design-assets (CHƯA build/test). Dừng sau R2 theo lệnh Khang. Đóng gói bằng `pack.sh` trên Mac (nếu chặn vì email tác giả thì xử như gói 007–011). Không transcript. Chi tiết: `plans/resume.md` mục gói 012, `plans/ui-revamp.md`, `~/Desktop/lark-claude-bridge/SHARED.md` |
 | 013 | 20/12/2026 | Máy nhà → máy văn phòng | Revamp UI v2 xong (R0–R6), gộp vào `main`; kế tiếp phần iOS cần máy Mac | Mọi code đã push lên `origin/main` (`f76e059`, 15 commit sau `1922644`); ba tệp ghi chuyển máy 013 commit sau khi đóng gói, trong gói còn là thay đổi chưa commit. Lịch sử git đã đổi tác giả sang email cá nhân nên hash khác bản đang có ở máy văn phòng: dùng repo trong gói, không merge với bản cũ. Đóng gói bằng script Python như gói 002, 004, 006 (máy nhà thiếu `rsync`, `zip`); không có danh sách chữ công ty nên bỏ bước chặn đó. Trong gói: các tệp có sửa riêng của máy nhà trả về bản đã commit, giữ quyền 755, bỏ `gradle/gradle-daemon-jvm.properties`. Không transcript. Bản vẽ không đổi từ gói 012; nguồn bản vẽ v2 chỉ có ở máy văn phòng. Ghi chú phiên máy nhà: `context/notes/may-nha-2026-12-19-20.md`; memory máy nhà: `context/memory/`. Thay bằng gói 014 (cùng ngày) |
 | 014 | 20/12/2026 | Máy nhà → máy văn phòng | Như gói 013, thêm sửa lỗi build release | `HEAD` = `origin/main` = `382bbf5`. Chưa commit, đi theo gói: phần sửa build release (`build-log.md` dòng "Build bản release") và ghi chuyển máy 014. Các điểm khác (lịch sử git mới, cách đóng gói, ghi chú phiên, memory) như gói 013 |
+| 015 | 28/12/2026 | Máy văn phòng → máy nhà | Bản 1.0.0 xong phần code; còn việc của Khang | 31 commit sau `382bbf5` đã push từ máy nhà 28/12/2026, sau khi đổi tên tác giả nên mã commit khác bản ở máy văn phòng (`plans/resume.md` mục "Điểm dừng gói 015"); tài khoản GitHub ở máy văn phòng không có quyền ghi vào repo (403). Ghi chuyển máy 015 và phần bỏ Kiro trong `CLAUDE.md`, `HANDOFF.md` đi theo gói lúc chưa commit, commit ở máy nhà cùng ngày. Lần đầu gói mang nguồn bản vẽ v2 (`design-source/x-spiritual-v2`). `context/canvas/` vẫn là bản 14, trước revamp v2. Đóng gói bằng `pack.sh` từ bản chép tạm của repo: trả `gradle.properties` về bản đã commit, bỏ `gradle/gradle-daemon-jvm.properties`, dọn reflog và object thừa trong `.git`. Quét chữ công ty đủ danh sách. Không transcript. Ghi chú phiên: `context/notes/may-van-phong-2026-12-21-28.md` |

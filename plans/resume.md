@@ -1,12 +1,34 @@
 # Điểm dừng (resume)
 
+## Điểm dừng gói 015 (28/12/2026, máy văn phòng → máy nhà)
+
+Mục này mới nhất. Bản 1.0.0 đã xong phần code trên Android và iOS. Không còn việc nào làm dở. Còn lại là việc của Khang, ở mục "Bản 1 còn gì" ngay dưới.
+
+Khi nhận ở máy nhà:
+
+1. Đã push 28/12/2026 từ máy nhà (Khang bảo): `origin/main` = `d8cee9b`. Trước khi push, 31 commit sau `382bbf5` đổi tên tác giả từ `khang-dev` sang `Minh Khang` nên mã commit khác bản ở máy văn phòng (`8968b98` thành `d8cee9b`), nội dung giống hệt. Ở máy văn phòng: không push, không merge `main` cũ; lấy lại theo `origin/main`, và đặt `git config user.name "Minh Khang"` cho riêng repo.
+2. Ghi chuyển máy 015 và phần bỏ Kiro trong `CLAUDE.md`, `HANDOFF.md` đi theo gói lúc chưa commit; đã commit, push ở máy nhà 28/12/2026 (Khang bảo). Máy nhà build, test lại cùng ngày: `assembleDebug`, `assembleRelease`, biên dịch iOS đạt, test host 1018, 0 fail.
+3. `design-source/x-spiritual-v2` là nguồn bản vẽ v2, lần đầu đi theo gói. `context/canvas/` vẫn là bản 14, trước revamp v2.
+4. Máy nhà chạy Windows thì không build, test được iOS.
+
+Chưa chạy: `/simplify` cho đợt 26/12, và `/code-review` cho phần sửa sau lần review của đợt đó (thử lại xem trước widget, `clearAndSetSemantics`, chữ nhắc pháp khí, `AppMiniLeaf`). Phần này mới soát tay trên diff và có test.
+
+### Kiểm lần cuối (máy văn phòng, 28/12/2026, trước khi đóng gói 015)
+
+| Lệnh | Kết quả |
+|---|---|
+| `./gradlew :androidApp:assembleDebug :androidApp:compileReleaseKotlin :shared:compileKotlinIosSimulatorArm64 testAndroidHostTest :feature:practice:iosSimulatorArm64Test` | Đạt. Test host 1018, 0 fail. Lần đầu hỏng vì đĩa máy đầy, không do code |
+| `iosSimulatorArm64Test` cả 20 module | 953 test, 0 fail. Chạy 26/12/2026; hôm nay chỉ chạy lại `feature:practice` vì chỉ module này đổi sau đó |
+| `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
+| Bản release (R8) trên AVD `hoadang`, 5 XCUITest trên simulator | Đạt 26/12/2026, chưa chạy lại hôm nay. Chưa thử máy thật |
+
 ## Bản 1 còn gì (26/12/2026, máy văn phòng)
 
 Code bản 1 xong phần không cần Khang (`build-log.md` dòng "Hoàn thiện bản 1"). Còn lại:
 
 - Khang làm: ký bản phát hành (Android, iOS), `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `APP_STORE_ID`, link biểu mẫu báo sai chữ, khai báo trên hai store, nghe thử 9 tiếng pháp khí, máy thật, beta.
 - Để sau bản 1: nơi đặt gói nội dung cập nhật; kinh Dược Sư, Địa Tạng, Báo Hiếu; sao Ngọc Hạp.
-- Đã commit 26/12/2026 (Khang bảo). Chưa push được từ máy văn phòng (403: tài khoản GitHub ở máy này không có quyền ghi vào repo). Xem `git status -sb` để biết đã push chưa.
+- Đã commit 26/12/2026 (Khang bảo), đã push từ máy nhà 28/12/2026. Máy văn phòng không push được (403: tài khoản GitHub ở máy đó không có quyền ghi vào repo).
 
 ## Nhận gói 014 ở máy văn phòng (21/12/2026)
 

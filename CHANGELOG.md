@@ -5,6 +5,13 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 28/12/2026
+
+### Đóng gói 015 (máy văn phòng → máy nhà)
+
+- Từ gói 014 (`382bbf5`) có 31 commit: nội dung thật, lịch vạn sự bản 2, tiếng pháp khí CC0, widget, bản 1.0.0 (các mục 21/12 – 26/12 bên dưới). Đã push từ máy nhà 28/12/2026; cách nhận ở `plans/resume.md` mục "Điểm dừng gói 015".
+- Gói mang nguồn bản vẽ v2 lần đầu (`design-source/x-spiritual-v2`), nên máy nhà xuất lại được bản vẽ.
+
 ## 26/12/2026
 
 ### Chuẩn bị bản 1.0.0
