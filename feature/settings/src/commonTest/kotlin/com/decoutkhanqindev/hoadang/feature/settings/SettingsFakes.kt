@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.calendar.Almanac
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacDay
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
@@ -440,5 +441,13 @@ class FakeWidgetSettingsRepository(settings: WidgetSettings = WidgetSettings(emp
     override suspend fun saveWidgetSettings(settings: WidgetSettings) {
         if (saveShouldFail) error("Save widget settings failed")
         state.value = settings
+    }
+}
+
+class FakeAnalytics : Analytics {
+    val events = mutableListOf<Pair<String, Map<String, Any?>>>()
+
+    override fun track(event: String, params: Map<String, Any?>) {
+        events += event to params
     }
 }

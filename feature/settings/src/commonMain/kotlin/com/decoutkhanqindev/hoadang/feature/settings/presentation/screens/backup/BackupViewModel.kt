@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.backup
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.model.BackupReadResult
@@ -37,6 +38,7 @@ class BackupViewModel(
     private val recordBackupExportUseCase: RecordBackupExportUseCase,
     private val fileTransferManager: FileTransferManager,
     appInfoManager: AppInfoManager,
+    private val analytics: Analytics,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<BackupState, BackupIntent, BackupEffect>(BackupState(isIos = appInfoManager.isIos)) {
@@ -68,18 +70,23 @@ class BackupViewModel(
         viewModelScope.launch {
             val file = exportBackupUseCase(state.value.isIncludePhotos).getOrElse { e ->
                 log(tag).e(e) { "Export backup failed" }
+                trackResult(EVENT_BACKUP_EXPORT, RESULT_FAILED)
                 updateState { copy(isExporting = false) }
                 sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_xuat_duoc))
                 return@launch
             }
             when (fileTransferManager.saveBackup(file.bytes, file.fileName)) {
                 FileSaveResult.SAVED -> {
+                    trackResult(EVENT_BACKUP_EXPORT, RESULT_SUCCESS)
                     recordBackupExportUseCase(clock.now().toLocalDateTime(timeZone()).date)
                         .onFailure { e -> log(tag).w(e) { "Record backup export failed" } }
                     sendEffect(BackupEffect.ShowMessage(Res.string.backup_da_luu_file))
                 }
-                FileSaveResult.FAILED -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_xuat_duoc))
-                FileSaveResult.CANCELLED -> Unit
+                FileSaveResult.FAILED -> {
+                    trackResult(EVENT_BACKUP_EXPORT, RESULT_FAILED)
+                    sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_xuat_duoc))
+                }
+                FileSaveResult.CANCELLED -> trackResult(EVENT_BACKUP_EXPORT, RESULT_CANCELLED)
             }
             updateState { copy(isExporting = false) }
         }
@@ -98,12 +105,19 @@ class BackupViewModel(
                                 pendingBytes = bytes
                                 updateState { copy(restoreSummary = result.summary.toUiModel()) }
                             }
-                            is BackupReadResult.NewerThanApp -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_file_tu_ban_moi_hon))
-                            BackupReadResult.NotBackup -> sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
+                            is BackupReadResult.NewerThanApp -> {
+                                trackResult(EVENT_BACKUP_IMPORT, RESULT_NEWER_VERSION)
+                                sendEffect(BackupEffect.ShowMessage(Res.string.backup_file_tu_ban_moi_hon))
+                            }
+                            BackupReadResult.NotBackup -> {
+                                trackResult(EVENT_BACKUP_IMPORT, RESULT_NOT_BACKUP)
+                                sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
+                            }
                         }
                     }
                     .onFailure { e ->
                         log(tag).w(e) { "Read backup summary failed" }
+                        trackResult(EVENT_BACKUP_IMPORT, RESULT_FAILED)
                         sendEffect(BackupEffect.ShowMessage(Res.string.backup_khong_phai_ban_sao_luu))
                     }
             } finally {
@@ -120,11 +134,13 @@ class BackupViewModel(
         viewModelScope.launch {
             importBackupUseCase(bytes)
                 .onSuccess {
+                    trackResult(EVENT_BACKUP_IMPORT, RESULT_SUCCESS)
                     updateState { copy(isRestoring = false) }
                     sendEffect(BackupEffect.NavigateBack(Res.string.backup_da_khoi_phuc))
                 }
                 .onFailure { e ->
                     log(tag).e(e) { "Import backup failed" }
+                    trackResult(EVENT_BACKUP_IMPORT, RESULT_FAILED)
                     updateState { copy(isRestoring = false) }
                     sendEffect(BackupEffect.ShowMessage(Res.string.backup_chua_khoi_phuc_duoc))
                 }
@@ -132,7 +148,22 @@ class BackupViewModel(
     }
 
     private fun dismissRestore() {
+        if (pendingBytes != null) trackResult(EVENT_BACKUP_IMPORT, RESULT_CANCELLED)
         pendingBytes = null
         updateState { copy(restoreSummary = null) }
+    }
+
+    private fun trackResult(event: String, result: String) {
+        analytics.track(event, mapOf("result" to result))
+    }
+
+    companion object {
+        const val EVENT_BACKUP_EXPORT = "backup_export"
+        const val EVENT_BACKUP_IMPORT = "backup_import"
+        const val RESULT_SUCCESS = "success"
+        const val RESULT_FAILED = "failed"
+        const val RESULT_CANCELLED = "cancelled"
+        const val RESULT_NEWER_VERSION = "newer_version"
+        const val RESULT_NOT_BACKUP = "not_backup"
     }
 }

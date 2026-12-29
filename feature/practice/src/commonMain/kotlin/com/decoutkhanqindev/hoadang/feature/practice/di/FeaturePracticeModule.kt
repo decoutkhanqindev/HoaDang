@@ -28,6 +28,7 @@ val featurePracticeModule = module {
             soundManager = get(),
             screenAwakeManager = get(),
             appInfoManager = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )
@@ -41,6 +42,7 @@ val featurePracticeModule = module {
             saveMalaProgressUseCase = get(),
             recordPracticeSessionUseCase = get(),
             screenAwakeManager = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

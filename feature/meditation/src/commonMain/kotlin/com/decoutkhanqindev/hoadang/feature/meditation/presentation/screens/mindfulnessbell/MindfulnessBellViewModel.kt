@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.collectLatestCatching
 import com.decoutkhanqindev.hoadang.core.common.log
@@ -13,6 +14,7 @@ import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
+import com.decoutkhanqindev.hoadang.core.ui.trackBellScheduleSet
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.BellSoundValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.model.meditation.MindfulnessSheetValue
 import com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.mindfulnessbell.state.MindfulnessBellEffect
@@ -36,6 +38,7 @@ class MindfulnessBellViewModel(
     private val permissionManager: PermissionManager,
     private val bellManager: BellManager,
     private val soundManager: SoundManager,
+    private val analytics: Analytics,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<MindfulnessBellState, MindfulnessBellIntent, MindfulnessBellEffect>(MindfulnessBellState()) {
@@ -156,7 +159,9 @@ class MindfulnessBellViewModel(
         showSettings(updated)
         pendingSaves++
         viewModelScope.launch {
-            saveMindfulnessSettingsUseCase(updated).onFailure { e -> log(tag).e(e) { "Save mindfulness settings failed" } }
+            saveMindfulnessSettingsUseCase(updated)
+                .onSuccess { analytics.trackBellScheduleSet(current, updated) }
+                .onFailure { e -> log(tag).e(e) { "Save mindfulness settings failed" } }
             pendingSaves--
         }
     }

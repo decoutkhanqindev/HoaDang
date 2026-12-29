@@ -40,11 +40,12 @@ class ReaderViewModelTest {
         readingStates: FakeReadingStateRepository = FakeReadingStateRepository(),
         settings: FakeReaderSettingsRepository = FakeReaderSettingsRepository(),
         contentId: String = SUTRA_ID,
+        analytics: FakeAnalytics = FakeAnalytics(),
         block: suspend TestScope.(ReaderViewModel, List<ReaderEffect>) -> Unit,
     ) = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {
-            val viewModel = readerViewModel(readingStates = readingStates, settings = settings, contentId = contentId)
+            val viewModel = readerViewModel(readingStates = readingStates, settings = settings, contentId = contentId, analytics = analytics)
             val effects = mutableListOf<ReaderEffect>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
             try {
@@ -245,5 +246,55 @@ class ReaderViewModelTest {
             ),
             effects,
         )
+    }
+
+    @Test
+    fun `opening a sutra is sent once with its id and a missing one is not`() {
+        val analytics = FakeAnalytics()
+        readerTest(analytics = analytics) { _, _ -> }
+        readerTest(contentId = "khong_co", analytics = analytics) { _, _ -> }
+
+        assertEquals(listOf(ReaderViewModel.EVENT_SUTRA_OPEN to mapOf<String, Any?>("sutra_id" to SUTRA_ID)), analytics.events)
+    }
+
+    @Test
+    fun `closing the settings sheet sends only what ended up different`() {
+        val analytics = FakeAnalytics()
+        readerTest(analytics = analytics) { viewModel, _ ->
+            analytics.events.clear()
+            viewModel.onIntent(ReaderIntent.Reader.ShowSettingsSheet)
+            viewModel.onIntent(ReaderIntent.Reader.ChangeFontStep(3))
+            viewModel.onIntent(ReaderIntent.Reader.ChangeFontStep(4))
+            viewModel.onIntent(ReaderIntent.Reader.ToggleKeepScreenOn(isEnabled = false))
+            viewModel.onIntent(ReaderIntent.Reader.ToggleKeepScreenOn(isEnabled = true))
+            assertTrue(analytics.events.isEmpty())
+            viewModel.onIntent(ReaderIntent.Reader.DismissSettingsSheet)
+            viewModel.onIntent(ReaderIntent.Reader.DismissSettingsSheet)
+
+            assertEquals(
+                listOf("reading_settings_change" to mapOf<String, Any?>("setting" to "font_step", "value" to 4)),
+                analytics.events,
+            )
+        }
+    }
+
+    @Test
+    fun `a report is sent without the note and only when the mail app or form opened`() {
+        val analytics = FakeAnalytics()
+        readerTest(analytics = analytics) { viewModel, _ ->
+            analytics.events.clear()
+            viewModel.onIntent(ReaderIntent.More.ShowReportSheet)
+            viewModel.onIntent(ReaderIntent.More.ChangeReportNote("ghi chú riêng"))
+            viewModel.onIntent(ReaderIntent.More.ReportFormResult(isOpened = false))
+            assertTrue(analytics.events.isEmpty())
+            viewModel.onIntent(ReaderIntent.More.ReportEmailResult(isOpened = true))
+
+            assertEquals(
+                listOf(
+                    ReaderViewModel.EVENT_CONTENT_REPORT to mapOf<String, Any?>("content_id" to SUTRA_ID, "content_version" to CONTENT_VERSION),
+                ),
+                analytics.events,
+            )
+        }
     }
 }

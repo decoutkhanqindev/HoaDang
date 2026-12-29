@@ -45,6 +45,7 @@ val featurePrayerModule = module {
             saveReadingPositionUseCase = get(),
             observeReaderSettingsUseCase = get(),
             saveReaderSettingsUseCase = get(),
+            analytics = get(),
         )
     }
     viewModel { (args: PrayerArgs) ->

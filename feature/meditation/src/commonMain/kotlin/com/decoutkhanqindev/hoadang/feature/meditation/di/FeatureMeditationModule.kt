@@ -27,6 +27,7 @@ val featureMeditationModule = module {
             finishMeditationUseCase = get(),
             bellManager = get(),
             soundManager = get(),
+            analytics = get(),
             clock = get(),
         )
     }
@@ -46,6 +47,7 @@ val featureMeditationModule = module {
             permissionManager = get(),
             bellManager = get(),
             soundManager = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

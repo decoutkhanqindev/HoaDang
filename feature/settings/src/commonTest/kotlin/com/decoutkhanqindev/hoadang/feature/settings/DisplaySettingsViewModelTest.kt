@@ -32,6 +32,7 @@ class DisplaySettingsViewModelTest {
         val viewModel: DisplaySettingsViewModel,
         val display: FakeDisplaySettingsRepository,
         val reader: FakeReaderSettingsRepository,
+        val analytics: FakeAnalytics,
         val effects: List<DisplaySettingsEffect>,
     )
 
@@ -42,6 +43,7 @@ class DisplaySettingsViewModelTest {
     ) {
         val display = FakeDisplaySettingsRepository(settings)
         val readerRepository = FakeReaderSettingsRepository(reader)
+        val analytics = FakeAnalytics()
         viewModelTest(
             create = {
                 DisplaySettingsViewModel(
@@ -50,12 +52,13 @@ class DisplaySettingsViewModelTest {
                     observeReaderSettingsUseCase = ObserveReaderSettingsUseCase(readerRepository),
                     saveReaderSettingsUseCase = SaveReaderSettingsUseCase(readerRepository),
                     getCalendarDayUseCase = GetCalendarDayUseCase(FakeCalendarRepository(), FakeContentRepository()),
+                    analytics = analytics,
                     clock = FixedClock(LocalDateTime.parse("2026-12-08T10:00").toInstant(TimeZone.UTC)),
                     timeZone = { TimeZone.UTC },
                 )
             },
             effects = { it.effect },
-        ) { viewModel, effects -> block(Subject(viewModel, display, readerRepository, effects)) }
+        ) { viewModel, effects -> block(Subject(viewModel, display, readerRepository, analytics, effects)) }
     }
 
     private val Subject.state get() = viewModel.state.value
@@ -193,5 +196,18 @@ class DisplaySettingsViewModelTest {
         assertEquals(ReaderBackground.LIGHT, subject.reader.state.value.background)
         assertEquals(ReaderBackgroundValue.LIGHT, subject.state.readerBackground)
         assertIs<DisplaySettingsEffect.ShowMessage>(subject.effects.last())
+    }
+
+    @Test
+    fun `a new reading background is sent once and the same one is not`() = displayTest { subject ->
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectReaderBackground(ReaderBackgroundValue.IVORY))
+        runCurrent()
+        subject.viewModel.onIntent(DisplaySettingsIntent.SelectReaderBackground(ReaderBackgroundValue.IVORY))
+        runCurrent()
+
+        assertEquals(
+            listOf("reading_settings_change" to mapOf<String, Any?>("setting" to "background", "value" to "ivory")),
+            subject.analytics.events,
+        )
     }
 }

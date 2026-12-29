@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.mala
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.launchNonCancellable
 import com.decoutkhanqindev.hoadang.core.common.log
@@ -45,6 +46,7 @@ class MalaViewModel(
     private val saveMalaProgressUseCase: SaveMalaProgressUseCase,
     private val recordPracticeSessionUseCase: RecordPracticeSessionUseCase,
     private val screenAwakeManager: ScreenAwakeManager,
+    private val analytics: Analytics,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
     private val timeSource: TimeSource = TimeSource.Monotonic,
@@ -300,6 +302,12 @@ class MalaViewModel(
         if (beads == 0 && duration == Duration.ZERO) return null
         unrecordedBeads = 0
         unrecorded = Duration.ZERO
+        if (beads > 0) {
+            analytics.track(
+                EVENT_MO_SESSION_END,
+                mapOf("tool" to TOOL_MALA, "taps" to beads, "duration_s" to duration.inWholeSeconds.toInt(), "auto" to false),
+            )
+        }
         val now = clock.now()
         return viewModelScope.launchNonCancellable {
             recordPracticeSessionUseCase(
@@ -370,5 +378,7 @@ class MalaViewModel(
         const val ROUND_BELL_SOUND = "bell_small"
         val SOUND_IDS = listOf(BEAD_SOUND, ROUND_BELL_SOUND)
         const val AWAKE_OWNER = "mala"
+        const val EVENT_MO_SESSION_END = "mo_session_end"
+        const val TOOL_MALA = "mala"
     }
 }

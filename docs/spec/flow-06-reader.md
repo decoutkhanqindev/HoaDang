@@ -91,7 +91,7 @@
 | Thêm, báo sai chữ | IconButton | 48×48 | → 6.6 Báo sai chữ |
 <!-- /auto -->
 
-**Đo lường.** PRD không có event cho màn đọc kinh; bài khấn gửi `prayer_view` ở 5.8.
+**Đo lường.** `sutra_open` khi bài kinh tải xong, `reading_settings_change` khi đóng sheet cài đặt đọc, `content_report` khi báo sai chữ mở được app email / biểu mẫu ([F08](../features/F08-man-doc.md) mục "Đo lường"); bài khấn gửi `prayer_view` ở 5.8.
 
 <!-- auto:strings 6.1 -->
 | Key | Chữ (tiếng Việt) |

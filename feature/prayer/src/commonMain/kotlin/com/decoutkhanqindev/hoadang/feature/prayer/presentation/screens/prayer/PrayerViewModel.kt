@@ -34,6 +34,7 @@ import com.decoutkhanqindev.hoadang.core.ui.datepicker.lastDayText
 import com.decoutkhanqindev.hoadang.core.ui.datepicker.toPickerCells
 import com.decoutkhanqindev.hoadang.core.ui.datepicker.toPickerLunarMonths
 import com.decoutkhanqindev.hoadang.core.ui.datepicker.withSelected
+import com.decoutkhanqindev.hoadang.core.ui.trackReadingSettingsChange
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerArgs
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.relationLabel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.toHeaderUiModel
@@ -104,6 +105,7 @@ class PrayerViewModel(
     private var pendingPosition: ReadingPositionUiModel? = null
     private var hasOpened = false
     private var hasChangedSettings = false
+    private var untrackedSettings: ReaderSettings? = null
     private var isTogglingFavorite = false
 
     init {
@@ -144,7 +146,7 @@ class PrayerViewModel(
     private fun onReaderIntent(intent: PrayerIntent.Reader) {
         when (intent) {
             PrayerIntent.Reader.ShowSettingsSheet -> updateReader { copy(showSettingsSheet = true) }
-            PrayerIntent.Reader.DismissSettingsSheet -> updateReader { copy(showSettingsSheet = false) }
+            PrayerIntent.Reader.DismissSettingsSheet -> dismissSettingsSheet()
             is PrayerIntent.Reader.ChangeFontStep -> changeSettings { copy(fontStep = intent.step.coerceIn(0, ReaderSettings.MAX_FONT_STEP)) }
             is PrayerIntent.Reader.SelectBackground -> changeSettings { copy(background = intent.background) }
             is PrayerIntent.Reader.SelectLineSpacing -> changeSettings { copy(lineSpacing = intent.lineSpacing) }
@@ -416,11 +418,23 @@ class PrayerViewModel(
         val after = before.transform()
         if (after == before) return
         hasChangedSettings = true
+        if (untrackedSettings == null) untrackedSettings = before.toSettings()
         updateReader { after }
         val settings = after.toSettings()
         viewModelScope.launch {
             saveReaderSettingsUseCase(settings).onFailure { e -> log(tag).w(e) { "Reader settings were not saved" } }
         }
+    }
+
+    private fun dismissSettingsSheet() {
+        updateReader { copy(showSettingsSheet = false) }
+        trackSettingsChange()
+    }
+
+    private fun trackSettingsChange() {
+        val before = untrackedSettings ?: return
+        untrackedSettings = null
+        analytics.trackReadingSettingsChange(before, state.value.reader.toSettings())
     }
 
     private fun changePosition(position: ReadingPositionUiModel) {
@@ -490,7 +504,12 @@ class PrayerViewModel(
 
     private fun reportResult(isOpened: Boolean, failure: StringResource) {
         updateState { copy(more = more.copy(showReportSheet = false, reportNote = if (isOpened) "" else more.reportNote)) }
-        if (!isOpened) sendEffect(PrayerEffect.ShowMessage(failure))
+        if (isOpened) trackReport() else sendEffect(PrayerEffect.ShowMessage(failure))
+    }
+
+    private fun trackReport() {
+        val contentVersion = state.value.header?.contentVersion ?: return
+        analytics.track(EVENT_CONTENT_REPORT, mapOf("content_id" to prayerId, "content_version" to contentVersion))
     }
 
     private fun navigateBack() {
@@ -510,12 +529,14 @@ class PrayerViewModel(
 
     override fun onCleared() {
         flushPosition()
+        trackSettingsChange()
         super.onCleared()
     }
 
     companion object {
         const val AWAKE_OWNER = "prayer"
         const val EVENT_PRAYER_VIEW = "prayer_view"
+        const val EVENT_CONTENT_REPORT = "content_report"
         val POSITION_SAVE_DELAY = 1.seconds
         val MIN_DATE = LocalDate(1900, 1, 31)
         val MAX_DATE = LocalDate(2100, 12, 31)

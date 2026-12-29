@@ -201,7 +201,9 @@ data class MalaPhraseState(
 
 ## Đo lường
 
-PRD mục 13 chưa có event cho tu tập. Đề xuất (chưa gửi cho tới khi Khang chốt, README mục "Đo lường"): `practice_session` (`type`, `count`, `minutes`) khi ghi một buổi.
+| Event | Khi | Thuộc tính |
+|---|---|---|
+| `mo_session_end` | Lúc ghi một buổi có ít nhất một lần gõ / một hạt: rời màn, app vào nền, đổi pháp khí, tạm dừng hoặc kết thúc chuỗi hạt | `tool` (`mo` / `bell` / `khanh` / `mala`), `taps`, `duration_s`, `auto` (buổi có lần gõ tự động; chuỗi hạt luôn `false`) |
 
 ## Tiêu chí chấp nhận
 
@@ -251,5 +253,4 @@ Rủi ro: độ trễ âm thanh trên máy Android tầm thấp (spike tech-desi
 ## Câu hỏi mở
 
 - Tệp âm thanh (mõ 3, chuông 3, khánh 1, hạt gỗ, chuông nhỏ) cần nguồn có quyền dùng; chưa có thì dùng tệp mẫu đánh dấu rõ.
-- Event `practice_session` là đề xuất, chờ Khang chốt (PRD mục 13 chưa có).
 - Bản 2 (F28, đọc to đếm vào chuỗi hạt): bước cộng hạt của `Bead.Count` tách thành `AddMalaBeadUseCase` dùng chung, `MalaViewModel` đọc lại tiến độ khi màn trở lại ([F28](F28-doc-to-lap-bien.md) mục "Dữ liệu"). Bản 1 giữ bước này gọn trong một hàm để tách dễ.

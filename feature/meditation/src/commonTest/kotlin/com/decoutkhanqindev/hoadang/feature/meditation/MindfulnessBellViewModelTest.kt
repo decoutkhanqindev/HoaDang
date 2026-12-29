@@ -33,6 +33,7 @@ class MindfulnessBellViewModelTest {
         val repository: FakeMindfulnessSettingsRepository,
         val bells: FakeBellManager,
         val sound: FakeSoundManager,
+        val analytics: FakeAnalytics,
         val effects: List<MindfulnessBellEffect>,
     )
 
@@ -45,6 +46,7 @@ class MindfulnessBellViewModelTest {
         val repository = FakeMindfulnessSettingsRepository(settings)
         val bells = FakeBellManager(canScheduleExact)
         val sound = FakeSoundManager()
+        val analytics = FakeAnalytics()
         viewModelTest(
             create = {
                 MindfulnessBellViewModel(
@@ -54,12 +56,13 @@ class MindfulnessBellViewModelTest {
                     permissionManager = FakePermissionManager(permission),
                     bellManager = bells,
                     soundManager = sound,
+                    analytics = analytics,
                     clock = SchedulerClock(instantAt("2026-12-08T10:12"), testScheduler),
                     timeZone = { TimeZone.UTC },
                 )
             },
             effects = { it.effect },
-        ) { viewModel, effects -> block(Subject(viewModel, repository, bells, sound, effects)) }
+        ) { viewModel, effects -> block(Subject(viewModel, repository, bells, sound, analytics, effects)) }
     }
 
     private val Subject.state get() = viewModel.state.value
@@ -212,5 +215,24 @@ class MindfulnessBellViewModelTest {
         runCurrent()
 
         assertTrue(subject.state.canScheduleExact)
+    }
+
+    @Test
+    fun `turning the bell on and changing the interval send the schedule`() = mindfulnessTest(
+        settings = defaultMindfulnessSettings(isEnabled = false),
+    ) { subject ->
+        subject.viewModel.onIntent(MindfulnessBellIntent.SelectInterval(15))
+        subject.viewModel.onIntent(MindfulnessBellIntent.ToggleBell(true))
+        subject.viewModel.onIntent(MindfulnessBellIntent.SelectInterval(45))
+        subject.viewModel.onIntent(MindfulnessBellIntent.ToggleBell(false))
+        runCurrent()
+
+        assertEquals(
+            listOf(
+                "bell_schedule_set" to mapOf<String, Any?>("interval_min" to 15, "window_hours" to 14),
+                "bell_schedule_set" to mapOf<String, Any?>("interval_min" to 45, "window_hours" to 14),
+            ),
+            subject.analytics.events,
+        )
     }
 }

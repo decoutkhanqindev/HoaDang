@@ -93,6 +93,7 @@ Không có chỗ khác nhau ngoài chia sẻ chữ (Sharesheet / `UIActivityView
 | Event | Khi | Thuộc tính |
 |---|---|---|
 | `search` | 8.4, kết quả đứng yên 1 giây, ô ≥ 2 ký tự | `screen = sutras`, `query_length`, `result_count` |
+| `sutra_open` | Màn đọc tải xong bài kinh, chú, mở từ 8.3 hay từ thẻ đọc dở; trang giới thiệu 8.3 không gửi | `sutra_id` |
 
 ## Tiêu chí chấp nhận
 

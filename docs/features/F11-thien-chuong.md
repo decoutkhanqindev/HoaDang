@@ -146,7 +146,10 @@ data class MindfulnessBellState(
 
 ## Đo lường
 
-PRD mục 13 chưa có event cho thiền; đề xuất `practice_session` (`type = meditation`, `minutes`) như F09 (chờ Khang chốt).
+| Event | Khi | Thuộc tính |
+|---|---|---|
+| `meditation_end` | Buổi thiền kết thúc: hết giờ, bấm Kết thúc, hoặc mở lại app sau khi đã hết giờ | `planned_min`, `actual_min` (làm tròn xuống), `completed` |
+| `bell_schedule_set` | Lưu được lịch chuông đang bật, khi vừa bật hoặc đổi khoảng cách, khung giờ (ở màn chuông và màn cài đặt thông báo). Tắt chuông, đổi ngày, đổi tiếng thì không gửi | `interval_min`, `window_hours` (làm tròn, tính cả khung qua nửa đêm) |
 
 ## Tiêu chí chấp nhận
 

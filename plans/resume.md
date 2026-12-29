@@ -22,6 +22,8 @@ Khi nhận ở máy nhà:
 | `bash tools/check-rules.sh` | 0 vi phạm (56 rule) |
 | Bản release (R8) trên AVD `hoadang`, 5 XCUITest trên simulator | Đạt 26/12/2026, chưa chạy lại hôm nay. Chưa thử máy thật |
 
+Thêm ở máy nhà 29/12/2026, đã commit: 8 sự kiện đo lường còn thiếu so với PRD mục 13 (`build-log.md` dòng "8 sự kiện đo lường").
+
 ## Bản 1 còn gì (26/12/2026, máy văn phòng)
 
 Code bản 1 xong phần không cần Khang (`build-log.md` dòng "Hoàn thiện bản 1"). Còn lại:

@@ -255,4 +255,29 @@ class PrayerViewModelTest {
             assertEquals(LocalDate(2026, 12, 8), viewModel.state.value.fill.picker.selected)
         }
     }
+
+    @Test
+    fun `reading settings and a report are sent without the note or the devotee`() {
+        val analytics = FakeAnalytics()
+        val devotee = FakeDevoteeSettingsRepository(DevoteeInfo("Nguyễn Văn A", "Hà Nội"))
+        viewModelTest({ prayerViewModel(analytics = analytics, devotee = devotee) }) { viewModel, _ ->
+            analytics.events.clear()
+            viewModel.onIntent(PrayerIntent.Reader.ShowSettingsSheet)
+            viewModel.onIntent(PrayerIntent.Reader.SelectBackground(AppReaderBackground.DARK))
+            viewModel.onIntent(PrayerIntent.Reader.DismissSettingsSheet)
+            viewModel.onIntent(PrayerIntent.More.ShowReportSheet)
+            viewModel.onIntent(PrayerIntent.More.ChangeReportNote("ghi chú riêng"))
+            viewModel.onIntent(PrayerIntent.More.ReportFormResult(isOpened = false))
+            viewModel.onIntent(PrayerIntent.More.ReportEmailResult(isOpened = true))
+
+            assertEquals(
+                listOf(
+                    "reading_settings_change" to mapOf<String, Any?>("setting" to "background", "value" to "dark"),
+                    PrayerViewModel.EVENT_CONTENT_REPORT to
+                        mapOf<String, Any?>("content_id" to FILL_PRAYER_ID, "content_version" to CONTENT_VERSION),
+                ),
+                analytics.events,
+            )
+        }
+    }
 }

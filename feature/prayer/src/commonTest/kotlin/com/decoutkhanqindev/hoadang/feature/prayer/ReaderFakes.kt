@@ -139,6 +139,7 @@ internal fun readerViewModel(
     settings: FakeReaderSettingsRepository = FakeReaderSettingsRepository(),
     sutras: List<Sutra> = listOf(sampleSutra),
     contentId: String = SUTRA_ID,
+    analytics: FakeAnalytics = FakeAnalytics(),
 ) = ReaderViewModel(
     contentType = "sutra",
     contentId = contentId,
@@ -147,4 +148,5 @@ internal fun readerViewModel(
     saveReadingPositionUseCase = SaveReadingPositionUseCase(readingStates),
     observeReaderSettingsUseCase = ObserveReaderSettingsUseCase(settings),
     saveReaderSettingsUseCase = SaveReaderSettingsUseCase(settings),
+    analytics = analytics,
 )

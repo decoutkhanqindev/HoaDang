@@ -31,6 +31,7 @@ class NotificationSettingsViewModelTest {
         val reminderScheduler: FakeReminderScheduler,
         val bellScheduler: FakeBellScheduler,
         val permission: FakePermissionManager,
+        val analytics: FakeAnalytics,
         val effects: List<NotificationSettingsEffect>,
     )
 
@@ -45,6 +46,7 @@ class NotificationSettingsViewModelTest {
         val reminderScheduler = FakeReminderScheduler()
         val bellScheduler = FakeBellScheduler()
         val permissionManager = FakePermissionManager(permission)
+        val analytics = FakeAnalytics()
         viewModelTest(
             create = {
                 NotificationSettingsViewModel(
@@ -54,11 +56,12 @@ class NotificationSettingsViewModelTest {
                     saveMindfulnessSettingsUseCase = SaveMindfulnessSettingsUseCase(mindfulness, bellScheduler),
                     getReminderOccasionsUseCase = GetReminderOccasionsUseCase(FakeOccasionRepository(occasions())),
                     permissionManager = permissionManager,
+                    analytics = analytics,
                 )
             },
             effects = { it.effect },
         ) { viewModel, effects ->
-            block(Subject(viewModel, reminders, mindfulness, reminderScheduler, bellScheduler, permissionManager, effects))
+            block(Subject(viewModel, reminders, mindfulness, reminderScheduler, bellScheduler, permissionManager, analytics, effects))
         }
     }
 
@@ -255,5 +258,23 @@ class NotificationSettingsViewModelTest {
         assertTrue(subject.mindfulness.state.value.isEnabled)
         assertTrue(subject.state.isBellEnabled)
         assertIs<NotificationSettingsEffect.ShowMessage>(subject.effects.last())
+    }
+
+    @Test
+    fun `turning the bell on sends its schedule and a failed save does not`() = notificationTest { subject ->
+        subject.mindfulness.saveShouldFail = true
+        subject.viewModel.onIntent(NotificationSettingsIntent.ToggleMindfulness(true))
+        runCurrent()
+        assertTrue(subject.analytics.events.isEmpty())
+
+        subject.mindfulness.saveShouldFail = false
+        subject.viewModel.onIntent(NotificationSettingsIntent.ToggleMindfulness(true))
+        runCurrent()
+
+        val settings = subject.mindfulness.state.value
+        assertEquals(
+            listOf("bell_schedule_set" to mapOf<String, Any?>("interval_min" to settings.intervalMinutes, "window_hours" to 14)),
+            subject.analytics.events,
+        )
     }
 }

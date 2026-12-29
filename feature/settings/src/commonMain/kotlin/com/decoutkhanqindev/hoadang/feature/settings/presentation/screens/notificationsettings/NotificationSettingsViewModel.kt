@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.model.MindfulnessSettings
@@ -14,6 +15,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reminder.SaveReminderSet
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionManager
 import com.decoutkhanqindev.hoadang.core.platform.permission.PermissionStatus
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
+import com.decoutkhanqindev.hoadang.core.ui.trackBellScheduleSet
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.notification.NotificationSheetValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.state.NotificationSettingsEffect
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.notificationsettings.state.NotificationSettingsIntent
@@ -33,6 +35,7 @@ class NotificationSettingsViewModel(
     private val saveMindfulnessSettingsUseCase: SaveMindfulnessSettingsUseCase,
     private val getReminderOccasionsUseCase: GetReminderOccasionsUseCase,
     private val permissionManager: PermissionManager,
+    private val analytics: Analytics,
 ) : BaseViewModel<NotificationSettingsState, NotificationSettingsIntent, NotificationSettingsEffect>(NotificationSettingsState()) {
 
     private var reminder: ReminderSettings? = null
@@ -210,18 +213,20 @@ class NotificationSettingsViewModel(
             copy(isBellEnabled = updated.isEnabled, windowStart = updated.windowStart, windowEnd = updated.windowEnd)
         }
         viewModelScope.launch {
-            saveMindfulnessSettingsUseCase(updated).onFailure { e ->
-                log(tag).e(e) { "Save mindfulness settings failed" }
-                mindfulness = previous
-                updateState {
-                    copy(
-                        isBellEnabled = previous.isEnabled,
-                        windowStart = previous.windowStart,
-                        windowEnd = previous.windowEnd,
-                    )
+            saveMindfulnessSettingsUseCase(updated)
+                .onSuccess { analytics.trackBellScheduleSet(previous, updated) }
+                .onFailure { e ->
+                    log(tag).e(e) { "Save mindfulness settings failed" }
+                    mindfulness = previous
+                    updateState {
+                        copy(
+                            isBellEnabled = previous.isEnabled,
+                            windowStart = previous.windowStart,
+                            windowEnd = previous.windowEnd,
+                        )
+                    }
+                    sendEffect(NotificationSettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
                 }
-                sendEffect(NotificationSettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
-            }
         }
     }
 

@@ -48,6 +48,7 @@ class MalaViewModelTest {
         val settings: FakePracticeSettingsRepository,
         val practice: FakePracticeRepository,
         val awake: FakeScreenAwakeManager,
+        val analytics: FakeAnalytics,
         val time: TestTimeSource,
         val effects: List<MalaEffect>,
     )
@@ -60,6 +61,7 @@ class MalaViewModelTest {
         try {
             val practice = FakePracticeRepository()
             val awake = FakeScreenAwakeManager()
+            val analytics = FakeAnalytics()
             val time = TestTimeSource()
             val viewModel = MalaViewModel(
                 observePracticeSettingsUseCase = ObservePracticeSettingsUseCase(settings),
@@ -69,6 +71,7 @@ class MalaViewModelTest {
                 saveMalaProgressUseCase = SaveMalaProgressUseCase(settings),
                 recordPracticeSessionUseCase = RecordPracticeSessionUseCase(practice),
                 screenAwakeManager = awake,
+                analytics = analytics,
                 clock = FixedClock(LocalDateTime.parse("2026-12-08T08:00").toInstant(TimeZone.UTC)),
                 timeZone = { TimeZone.UTC },
                 timeSource = time,
@@ -77,7 +80,7 @@ class MalaViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
             try {
                 runCurrent()
-                block(Subject(viewModel, settings, practice, awake, time, effects))
+                block(Subject(viewModel, settings, practice, awake, analytics, time, effects))
             } finally {
                 viewModel.viewModelScope.cancel()
                 runCurrent()
@@ -226,5 +229,26 @@ class MalaViewModelTest {
         assertFalse(subject.state.phrase.showSheet)
         assertEquals("Câu của tôi", subject.state.phrase.phraseText)
         assertEquals("custom", subject.settings.state.value.mala.phraseId)
+    }
+
+    @Test
+    fun `pausing sends the counted beads and time once and an empty string sends nothing`() = malaTest { subject ->
+        subject.time += 1.minutes
+        subject.viewModel.onIntent(MalaIntent.Session.Pause)
+        assertTrue(subject.analytics.events.isEmpty())
+
+        subject.viewModel.onIntent(MalaIntent.Session.Resume)
+        count(subject, 5, gapMillis = 2_000)
+        subject.viewModel.onIntent(MalaIntent.Session.Pause)
+        subject.viewModel.onIntent(MalaIntent.NavigateBack)
+        runCurrent()
+
+        assertEquals(
+            listOf(
+                MalaViewModel.EVENT_MO_SESSION_END to
+                    mapOf<String, Any?>("tool" to "mala", "taps" to 5, "duration_s" to 10, "auto" to false),
+            ),
+            subject.analytics.events,
+        )
     }
 }

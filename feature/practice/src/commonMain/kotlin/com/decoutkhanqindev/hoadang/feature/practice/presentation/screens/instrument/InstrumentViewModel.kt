@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.common.untilMidnight
@@ -37,6 +38,7 @@ class InstrumentViewModel(
     private val soundManager: SoundManager,
     private val screenAwakeManager: ScreenAwakeManager,
     appInfoManager: AppInfoManager,
+    private val analytics: Analytics,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<InstrumentState, InstrumentIntent, InstrumentEffect>(InstrumentState(isIos = appInfoManager.isIos)) {
@@ -44,6 +46,7 @@ class InstrumentViewModel(
     private var hasNotifiedGoal = false
     private var sessionStart: Instant = clock.now()
     private var sessionCount = 0
+    private var hasAutoStrike = false
     private var autoJob: Job? = null
     private var isLeaving = false
     private var countSaveJob: Job? = null
@@ -167,6 +170,7 @@ class InstrumentViewModel(
 
     private fun strike() {
         sessionCount++
+        if (state.value.auto.isRunning) hasAutoStrike = true
         updateState { copy(todayCount = todayCount + 1, allTimeCount = allTimeCount + 1) }
         val current = state.value
         if (!hasNotifiedGoal && current.todayCount >= current.goal) {
@@ -253,13 +257,19 @@ class InstrumentViewModel(
         val count = sessionCount
         if (count == 0) return null
         val start = sessionStart
-        val type = state.value.instrument.practiceType
+        val instrument = state.value.instrument
         val now = clock.now()
+        val durationSeconds = (now - start).inWholeSeconds.toInt()
+        analytics.track(
+            EVENT_MO_SESSION_END,
+            mapOf("tool" to instrument.id, "taps" to count, "duration_s" to durationSeconds, "auto" to hasAutoStrike),
+        )
         sessionCount = 0
         sessionStart = now
+        hasAutoStrike = false
         return viewModelScope.launch {
             recordPracticeSessionUseCase(
-                PracticeSession(id = 0, type = type, startedAt = start, durationSeconds = (now - start).inWholeSeconds.toInt(), count = count),
+                PracticeSession(id = 0, type = instrument.practiceType, startedAt = start, durationSeconds = durationSeconds, count = count),
             ).onFailure { e -> log(tag).w(e) { "Record strike session failed" } }
         }
     }
@@ -321,6 +331,7 @@ class InstrumentViewModel(
         const val SAVE_DELAY_MILLIS = 300L
         const val MILLIS_PER_MINUTE = 60_000L
         const val AWAKE_OWNER = "instrument"
+        const val EVENT_MO_SESSION_END = "mo_session_end"
         const val MAX_DOTS = 108
         const val ANNOUNCE_EVERY = 10
     }

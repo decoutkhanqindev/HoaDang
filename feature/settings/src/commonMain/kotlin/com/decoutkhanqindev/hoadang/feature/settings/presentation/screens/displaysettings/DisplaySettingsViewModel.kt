@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.displaysettings
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectLatestCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
@@ -16,6 +17,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.reading.SaveReaderSettin
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.ObserveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.settings.SaveDisplaySettingsUseCase
 import com.decoutkhanqindev.hoadang.core.ui.BaseViewModel
+import com.decoutkhanqindev.hoadang.core.ui.trackReadingSettingsChange
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.InterestValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.MiniLeafUiModel
@@ -38,6 +40,7 @@ class DisplaySettingsViewModel(
     private val observeReaderSettingsUseCase: ObserveReaderSettingsUseCase,
     private val saveReaderSettingsUseCase: SaveReaderSettingsUseCase,
     private val getCalendarDayUseCase: GetCalendarDayUseCase,
+    private val analytics: Analytics,
     private val clock: Clock,
     private val timeZone: () -> TimeZone,
 ) : BaseViewModel<DisplaySettingsState, DisplaySettingsIntent, DisplaySettingsEffect>(DisplaySettingsState()) {
@@ -111,12 +114,15 @@ class DisplaySettingsViewModel(
             val previous = readerSettings ?: suspendRunCatching { observeReaderSettingsUseCase().first() }
                 .onFailure { e -> log(tag).e(e) { "Read reader settings before saving failed" } }
                 .getOrNull() ?: return@launch
+            val updated = previous.copy(background = background.toDomain())
             updateState { copy(readerBackground = background) }
-            saveReaderSettingsUseCase(previous.copy(background = background.toDomain())).onFailure { e ->
-                log(tag).e(e) { "Save reader background failed" }
-                showReaderSettings(previous)
-                sendEffect(DisplaySettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
-            }
+            saveReaderSettingsUseCase(updated)
+                .onSuccess { analytics.trackReadingSettingsChange(previous, updated) }
+                .onFailure { e ->
+                    log(tag).e(e) { "Save reader background failed" }
+                    showReaderSettings(previous)
+                    sendEffect(DisplaySettingsEffect.ShowMessage(Res.string.settings_chua_luu_duoc))
+                }
         }
     }
 }

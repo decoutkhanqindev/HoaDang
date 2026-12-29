@@ -1,5 +1,6 @@
 package com.decoutkhanqindev.hoadang.feature.practice
 
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.repository.ContentRepository
 import com.decoutkhanqindev.hoadang.core.domain.model.ChantPhrase
 import com.decoutkhanqindev.hoadang.core.domain.calendar.AlmanacRules
@@ -138,3 +139,11 @@ class FakeAppInfoManager(
     override val privacyPolicyUrl: String? = null,
     override val feedbackEmail: String? = null,
 ) : AppInfoManager
+
+class FakeAnalytics : Analytics {
+    val events = mutableListOf<Pair<String, Map<String, Any?>>>()
+
+    override fun track(event: String, params: Map<String, Any?>) {
+        events += event to params
+    }
+}

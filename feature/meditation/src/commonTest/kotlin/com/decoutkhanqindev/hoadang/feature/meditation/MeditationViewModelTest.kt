@@ -29,6 +29,7 @@ class MeditationViewModelTest {
         val practice: FakePracticeRepository,
         val bells: FakeBellManager,
         val sound: FakeSoundManager,
+        val analytics: FakeAnalytics,
         val effects: List<MeditationEffect>,
     )
 
@@ -41,6 +42,7 @@ class MeditationViewModelTest {
         val practice = FakePracticeRepository()
         val bells = FakeBellManager()
         val sound = FakeSoundManager()
+        val analytics = FakeAnalytics()
         viewModelTest(
             create = {
                 MeditationViewModel(
@@ -50,11 +52,12 @@ class MeditationViewModelTest {
                     finishMeditationUseCase = FinishMeditationUseCase(repository, practice),
                     bellManager = bells,
                     soundManager = sound,
+                    analytics = analytics,
                     clock = SchedulerClock(instantAt("2026-12-08T06:30"), testScheduler),
                 )
             },
             effects = { it.effect },
-        ) { viewModel, effects -> block(Subject(viewModel, repository, practice, bells, sound, effects)) }
+        ) { viewModel, effects -> block(Subject(viewModel, repository, practice, bells, sound, analytics, effects)) }
     }
 
     private fun TestScope.pass(millis: Long) {
@@ -198,5 +201,38 @@ class MeditationViewModelTest {
         active = MeditationSession(instantAt("2026-12-08T06:20"), 20 * 60, pausedAt = null, pausedTotalSeconds = 0),
     ) { subject ->
         assertEquals(listOf(SessionBells(instantAt("2026-12-08T06:40"), 20, 5)), subject.bells.scheduled)
+    }
+
+    private fun meditationEnd(plannedMinutes: Int, actualMinutes: Int, isCompleted: Boolean) =
+        MeditationViewModel.EVENT_MEDITATION_END to
+            mapOf<String, Any?>("planned_min" to plannedMinutes, "actual_min" to actualMinutes, "completed" to isCompleted)
+
+    @Test
+    fun `ending early sends the planned and sat minutes as not completed`() = meditationTest { subject ->
+        subject.viewModel.onIntent(MeditationIntent.ChangeScreenVisibility(true))
+        pass(7.minutes.inWholeMilliseconds + 30_000)
+        assertTrue(subject.analytics.events.isEmpty())
+        subject.viewModel.onIntent(MeditationIntent.ConfirmEndMeditation)
+        subject.viewModel.onIntent(MeditationIntent.ConfirmEndMeditation)
+        runCurrent()
+
+        assertEquals(listOf(meditationEnd(20, 7, isCompleted = false)), subject.analytics.events)
+    }
+
+    @Test
+    fun `sitting the whole time sends a completed session once`() = meditationTest(
+        settings = defaultMeditationSettings(durationMinutes = 5),
+    ) { subject ->
+        subject.viewModel.onIntent(MeditationIntent.ChangeScreenVisibility(true))
+        pass(6.minutes.inWholeMilliseconds)
+
+        assertEquals(listOf(meditationEnd(5, 5, isCompleted = true)), subject.analytics.events)
+    }
+
+    @Test
+    fun `an overdue session reopened later counts as completed`() = meditationTest(
+        active = MeditationSession(instantAt("2026-12-08T06:00"), 20 * 60, pausedAt = null, pausedTotalSeconds = 0),
+    ) { subject ->
+        assertEquals(listOf(meditationEnd(20, 20, isCompleted = true)), subject.analytics.events)
     }
 }

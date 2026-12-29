@@ -129,7 +129,12 @@ data class ReaderMoreState(
 
 ## Đo lường
 
-PRD mục 13 không có event cho màn đọc kinh. Bài khấn gửi `prayer_view` (F07).
+| Event | Khi | Thuộc tính |
+|---|---|---|
+| `reading_settings_change` | Đóng sheet cài đặt đọc (hoặc rời màn), mỗi mục khác lúc mở một event; đổi rồi trả lại như cũ thì không gửi. Màn 10.2 gửi khi lưu được nền đọc mới | `setting` (`font_step` / `background` / `line_spacing` / `keep_screen_on`), `value` |
+| `content_report` | Báo sai chữ mở được app email hoặc biểu mẫu; không biết người dùng có gửi thật hay không | `content_id`, `content_version`; không gửi ghi chú |
+
+Bài khấn gửi `prayer_view` (F07), bài kinh gửi `sutra_open` (F10).
 
 ## Tiêu chí chấp nhận
 

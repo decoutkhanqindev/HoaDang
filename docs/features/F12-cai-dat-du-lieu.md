@@ -71,7 +71,12 @@ Mọi tính năng chạy offline, không tài khoản; cỡ chữ theo máy cộ
 
 ## Đo lường
 
-PRD mục 13 không có event cho cài đặt. Tắt "Gửi dữ liệu sử dụng ẩn danh" thì không gửi event nào (kể cả `app_open`).
+| Event | Khi | Thuộc tính |
+|---|---|---|
+| `backup_export` | Xuất file xong, lỗi hoặc huỷ | `result` (`success` / `failed` / `cancelled`) |
+| `backup_import` | Khôi phục xong hoặc lỗi, huỷ ở hộp hỏi, file không dùng được. Đóng hộp chọn file thì không gửi, vì app không phân biệt được với file không đọc được | `result` (`success` / `failed` / `cancelled` / `not_backup` / `newer_version`) |
+
+Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh niệm ở màn cài đặt thông báo gửi `bell_schedule_set` (F11). Tắt "Gửi dữ liệu sử dụng ẩn danh" thì không gửi event nào (kể cả `app_open`).
 
 ## Tiêu chí chấp nhận
 

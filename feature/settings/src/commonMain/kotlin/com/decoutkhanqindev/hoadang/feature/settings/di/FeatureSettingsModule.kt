@@ -34,6 +34,7 @@ val featureSettingsModule = module {
             observeReaderSettingsUseCase = get(),
             saveReaderSettingsUseCase = get(),
             getCalendarDayUseCase = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )
@@ -46,6 +47,7 @@ val featureSettingsModule = module {
             saveMindfulnessSettingsUseCase = get(),
             getReminderOccasionsUseCase = get(),
             permissionManager = get(),
+            analytics = get(),
         )
     }
     viewModel {
@@ -64,6 +66,7 @@ val featureSettingsModule = module {
             recordBackupExportUseCase = get(),
             fileTransferManager = get(),
             appInfoManager = get(),
+            analytics = get(),
             clock = get(),
             timeZone = { TimeZone.currentSystemDefault() },
         )

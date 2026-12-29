@@ -40,6 +40,7 @@ class BackupViewModelTest {
         val backup: FakeBackupRepository,
         val fileTransfer: FakeFileTransferManager,
         val appShell: FakeAppShellSettingsRepository,
+        val analytics: FakeAnalytics,
         val effects: List<BackupEffect>,
     )
 
@@ -63,6 +64,7 @@ class BackupViewModelTest {
         val bellScheduler = FakeBellScheduler()
         val widgetUpdater = FakeWidgetUpdater()
         val appInfoManager = FakeAppInfoManager(isIos = isIos)
+        val analytics = FakeAnalytics()
         viewModelTest(
             create = {
                 BackupViewModel(
@@ -73,13 +75,14 @@ class BackupViewModelTest {
                     recordBackupExportUseCase = RecordBackupExportUseCase(appShell),
                     fileTransferManager = fileTransfer,
                     appInfoManager = appInfoManager,
+                    analytics = analytics,
                     clock = Clock.System,
                     timeZone = { TimeZone.UTC },
                 )
             },
             effects = { it.effect },
         ) { viewModel, effects ->
-            block(Subject(viewModel, deceasedRepo, eventRepo, backupRepo, fileTransfer, appShell, effects))
+            block(Subject(viewModel, deceasedRepo, eventRepo, backupRepo, fileTransfer, appShell, analytics, effects))
         }
     }
 
@@ -264,4 +267,76 @@ class BackupViewModelTest {
         isYearly = false,
         reminder = EventReminder(),
     )
+
+    private fun exported(result: String) = listOf(BackupViewModel.EVENT_BACKUP_EXPORT to mapOf<String, Any?>("result" to result))
+
+    private fun imported(result: String) = listOf(BackupViewModel.EVENT_BACKUP_IMPORT to mapOf<String, Any?>("result" to result))
+
+    @Test
+    fun `each export outcome is sent with its result`() {
+        val outcomes = mapOf(FileSaveResult.SAVED to "success", FileSaveResult.FAILED to "failed", FileSaveResult.CANCELLED to "cancelled")
+        outcomes.forEach { (saveResult, result) ->
+            backupTest(saveResult = saveResult) { subject ->
+                subject.viewModel.onIntent(BackupIntent.ExportBackup)
+                runCurrent()
+                assertEquals(exported(result), subject.analytics.events)
+            }
+        }
+        backupTest(exportResult = Result.failure(Exception("export error"))) { subject ->
+            subject.viewModel.onIntent(BackupIntent.ExportBackup)
+            runCurrent()
+            assertEquals(exported("failed"), subject.analytics.events)
+        }
+    }
+
+    @Test
+    fun `a restore is sent once as success or failed`() {
+        val valid = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1))
+        val outcomes = mapOf(
+            Result.success(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)) to "success",
+            Result.failure<BackupSummary>(Exception("import error")) to "failed",
+        )
+        outcomes.forEach { (importResult, result) ->
+            backupTest(readResult = valid, importResult = importResult, pickedBytes = byteArrayOf(1)) { subject ->
+                subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+                runCurrent()
+                assertTrue(subject.analytics.events.isEmpty())
+                subject.viewModel.onIntent(BackupIntent.ConfirmRestore)
+                subject.viewModel.onIntent(BackupIntent.DismissRestore)
+                runCurrent()
+                assertEquals(imported(result), subject.analytics.events)
+            }
+        }
+    }
+
+    @Test
+    fun `a file that cannot be restored says why`() {
+        val outcomes = mapOf(BackupReadResult.NotBackup to "not_backup", BackupReadResult.NewerThanApp(schemaVersion = 5) to "newer_version")
+        outcomes.forEach { (readResult, result) ->
+            backupTest(readResult = readResult, pickedBytes = byteArrayOf(1)) { subject ->
+                subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+                runCurrent()
+                assertEquals(imported(result), subject.analytics.events)
+            }
+        }
+    }
+
+    @Test
+    fun `closing the restore question is cancelled once and closing the picker sends nothing`() {
+        backupTest(
+            readResult = BackupReadResult.Valid(BackupSummary(LocalDate(2026, 1, 10), 2, 3, 1)),
+            pickedBytes = byteArrayOf(1),
+        ) { subject ->
+            subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+            runCurrent()
+            subject.viewModel.onIntent(BackupIntent.DismissRestore)
+            subject.viewModel.onIntent(BackupIntent.DismissRestore)
+            assertEquals(imported("cancelled"), subject.analytics.events)
+        }
+        backupTest(pickedBytes = null) { subject ->
+            subject.viewModel.onIntent(BackupIntent.PickBackupFile)
+            runCurrent()
+            assertTrue(subject.analytics.events.isEmpty())
+        }
+    }
 }

@@ -5,6 +5,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 29/12/2026
+
+### Đo lường
+
+- Thêm 8 sự kiện còn thiếu so với PRD mục 13: cài đặt đọc, báo sai chữ, buổi gõ mõ / lần hạt, mở kinh, buổi thiền, lịch chuông, xuất và khôi phục sao lưu. Lúc nào gửi: mục "Đo lường" của `docs/features/F08` – `F12`. Vẫn chỉ ghi log trong máy, không gửi ra mạng.
+
 ## 28/12/2026
 
 ### Thêm 5 dịp lễ

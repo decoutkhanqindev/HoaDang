@@ -7,6 +7,7 @@ import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.ObservePractice
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.RecordPracticeSessionUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveInstrumentSettingsUseCase
 import com.decoutkhanqindev.hoadang.core.domain.usecase.practice.SaveStrikeCountUseCase
+import com.decoutkhanqindev.hoadang.feature.practice.presentation.model.instrument.InstrumentValue
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.InstrumentViewModel
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentEffect
 import com.decoutkhanqindev.hoadang.feature.practice.presentation.screens.instrument.state.InstrumentIntent
@@ -51,6 +52,7 @@ class InstrumentViewModelTest {
         val settings: FakePracticeSettingsRepository,
         val practice: FakePracticeRepository,
         val awake: FakeScreenAwakeManager,
+        val analytics: FakeAnalytics,
         val effects: List<InstrumentEffect>,
     )
 
@@ -64,6 +66,7 @@ class InstrumentViewModelTest {
         try {
             val practice = FakePracticeRepository()
             val awake = FakeScreenAwakeManager()
+            val analytics = FakeAnalytics()
             val viewModel = InstrumentViewModel(
                 observePracticeSettingsUseCase = ObservePracticeSettingsUseCase(settings),
                 saveInstrumentSettingsUseCase = SaveInstrumentSettingsUseCase(settings),
@@ -72,6 +75,7 @@ class InstrumentViewModelTest {
                 soundManager = FakeSoundManager(),
                 screenAwakeManager = awake,
                 appInfoManager = FakeAppInfoManager(isIos = isIos),
+                analytics = analytics,
                 clock = SchedulerClock(LocalDateTime.parse(start).toInstant(TimeZone.UTC), testScheduler),
                 timeZone = { TimeZone.UTC },
             )
@@ -79,7 +83,7 @@ class InstrumentViewModelTest {
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.effect.toList(effects) }
             try {
                 runCurrent()
-                block(Subject(viewModel, settings, practice, awake, effects))
+                block(Subject(viewModel, settings, practice, awake, analytics, effects))
             } finally {
                 viewModel.viewModelScope.cancel()
                 runCurrent()
@@ -201,5 +205,47 @@ class InstrumentViewModelTest {
         assertEquals(PracticeType.MO, subject.practice.sessions.single().type)
         assertEquals(12, subject.practice.sessions.single().count)
         assertEquals(InstrumentEffect.NavigateBack, subject.effects.last())
+    }
+
+    private fun sessionEnd(tool: String, taps: Int, durationSeconds: Int, isAuto: Boolean) =
+        InstrumentViewModel.EVENT_MO_SESSION_END to
+            mapOf<String, Any?>("tool" to tool, "taps" to taps, "duration_s" to durationSeconds, "auto" to isAuto)
+
+    @Test
+    fun `each instrument sends its own session when switching and leaving`() = instrumentTest { subject ->
+        strike(subject, 20)
+        subject.viewModel.onIntent(InstrumentIntent.Strike.SelectInstrument(InstrumentValue.BELL))
+        strike(subject, 3, gapMillis = 1_000)
+        subject.viewModel.onIntent(InstrumentIntent.NavigateBack)
+        runCurrent()
+
+        assertEquals(
+            listOf(sessionEnd("mo", 20, 2, isAuto = false), sessionEnd("bell", 3, 3, isAuto = false)),
+            subject.analytics.events,
+        )
+    }
+
+    @Test
+    fun `a session with automatic strikes says so and the next manual one does not`() = instrumentTest { subject ->
+        subject.viewModel.onIntent(InstrumentIntent.Auto.StartAuto)
+        strike(subject, 2, gapMillis = 1_000)
+        subject.viewModel.onIntent(InstrumentIntent.Auto.PauseForBackground)
+        strike(subject, 1, gapMillis = 1_000)
+        subject.viewModel.onIntent(InstrumentIntent.Auto.PauseForBackground)
+        runCurrent()
+
+        assertEquals(
+            listOf(sessionEnd("mo", 2, 2, isAuto = true), sessionEnd("mo", 1, 1, isAuto = false)),
+            subject.analytics.events,
+        )
+    }
+
+    @Test
+    fun `leaving without a strike sends no session`() = instrumentTest { subject ->
+        subject.viewModel.onIntent(InstrumentIntent.Auto.PauseForBackground)
+        subject.viewModel.onIntent(InstrumentIntent.NavigateBack)
+        runCurrent()
+
+        assertTrue(subject.analytics.events.isEmpty())
     }
 }

@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.meditation.presentation.screens.meditation
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.common.suspendRunCatching
 import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSession
@@ -29,6 +30,7 @@ class MeditationViewModel(
     private val finishMeditationUseCase: FinishMeditationUseCase,
     private val bellManager: BellManager,
     private val soundManager: SoundManager,
+    private val analytics: Analytics,
     private val clock: Clock,
 ) : BaseViewModel<MeditationState, MeditationIntent, MeditationEffect>(MeditationState()) {
     private var session: MeditationSession? = null
@@ -187,6 +189,14 @@ class MeditationViewModel(
         isFinishing = true
         tickerJob?.cancel()
         if (hasEndBell) updateState { copy(isTimeUp = true) }
+        analytics.track(
+            EVENT_MEDITATION_END,
+            mapOf(
+                "planned_min" to current.plannedSeconds / SECONDS_PER_MINUTE,
+                "actual_min" to durationSeconds / SECONDS_PER_MINUTE,
+                "completed" to (durationSeconds >= current.plannedSeconds),
+            ),
+        )
         viewModelScope.launch {
             bellManager.cancelSessionBells()
             finishMeditationUseCase(current.startedAt, durationSeconds)
@@ -214,5 +224,6 @@ class MeditationViewModel(
         const val MILLIS_PER_SECOND = 1_000L
         const val BELL_VOLUME = 1f
         const val EMBER_OUT_MILLIS = 1_200L
+        const val EVENT_MEDITATION_END = "meditation_end"
     }
 }

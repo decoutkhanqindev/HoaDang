@@ -2,6 +2,7 @@ package com.decoutkhanqindev.hoadang.feature.meditation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.domain.model.BellPlan
 import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSession
 import com.decoutkhanqindev.hoadang.core.domain.model.MeditationSettings
@@ -205,5 +206,13 @@ fun <V : ViewModel, E> viewModelTest(
         }
     } finally {
         Dispatchers.resetMain()
+    }
+}
+
+class FakeAnalytics : Analytics {
+    val events = mutableListOf<Pair<String, Map<String, Any?>>>()
+
+    override fun track(event: String, params: Map<String, Any?>) {
+        events += event to params
     }
 }
