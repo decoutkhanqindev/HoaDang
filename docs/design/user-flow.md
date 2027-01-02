@@ -191,7 +191,7 @@ Chuỗi hạt, cách đếm và trạng thái (chi tiết chuyển động, rung
 |---|---|---|---|
 | 8.1 | `SutrasScreen` | Ô tìm; Đang đọc dở; Yêu thích; danh mục: Kinh nhật tụng, Chú | Ô tìm → 8.4; danh mục → 8.2; bài → 8.3 |
 | 8.2 | `SutraListScreen` | Danh sách bài: tên, thời gian đọc, nguồn bản dịch | Bài → 8.3 |
-| 8.3 | `SutraScreen` | Giới thiệu ngắn; nguồn bản dịch, người dịch, người duyệt; yêu thích | "Đọc" → 6.1 |
+| 8.3 | `SutraScreen` | Giới thiệu ngắn; nguồn bản dịch, người dịch; yêu thích | "Đọc" → 6.1 |
 | 8.4 | `SutraSearchScreen` | Tìm không dấu ("chu dai bi") | Kết quả → 8.3 |
 
 ## 9. Thiền và chuông chánh niệm (F11)
@@ -218,14 +218,14 @@ Chuỗi hạt, cách đếm và trạng thái (chi tiết chuyển động, rung
 
 | Mã | Màn | Nội dung | Hành động |
 |---|---|---|---|
-| 10.1 | `SettingsScreen` | Nhóm: Hiển thị, Thông báo, Thông tin tín chủ, Widget, Dữ liệu, Nội dung, Hỗ trợ; công tắc "Gửi dữ liệu sử dụng ẩn danh" | → 10.2, 10.3, 10.5, 11.1, 10.6, 10.8, 10.9 |
-| 10.2 | `DisplaySettingsScreen` | Cỡ chữ (theo máy, chỉnh thêm trong app, xem trước tờ lịch); giao diện Sáng / Tối / Theo máy; nền màn đọc | |
+| 10.1 | `SettingsScreen` | Nhóm: Hiển thị, Thông báo, Thông tin tín chủ, Widget, Dữ liệu, Nội dung, Hỗ trợ | → 10.2, 10.3, 10.5, 11.1, 10.6, 10.8, 10.9 |
+| 10.2 | `DisplaySettingsScreen` | Cỡ chữ (theo máy, chỉnh thêm trong app, xem trước tờ lịch); nền màn đọc; màn Hôm nay ưu tiên; rung khi chạm | |
 | 10.3 | `NotificationSettingsScreen` | Mùng 1 và rằm (giờ nhắc hôm trước, thêm 6:00 sáng của ngày đó); Dịp lễ; Giỗ; Chuông chánh niệm: chỉ có công tắc bật / tắt và khung giờ, chỉnh đủ ở 9.9 trong tab Tu tập. Quyền đang tắt thì có thẻ "Thông báo đang tắt trong cài đặt máy" | Dịp lễ → 10.4; khung giờ chuông → bánh xe chọn giờ; "Mở cài đặt" → [hệ thống] |
 | 10.4 | `FestivalRemindersScreen` | Bật / tắt nhắc từng dịp (Phụ lục A) | |
 | 10.5 | `DevoteeInfoScreen` | Họ tên, địa chỉ tín chủ; dòng "Chỉ lưu trên máy"; xem trước một câu khấn đã điền | "Lưu" → màn trước |
 | 10.6 | `BackupScreen` | "Xuất file sao lưu" (một file `.zip`, công tắc "Kèm ảnh người đã khuất"); "Khôi phục từ file" (thay toàn bộ dữ liệu đang có); giải thích sao lưu của máy (Android Auto Backup, iCloud), không hiện trạng thái | Xuất → [hệ thống: chọn nơi lưu / chia sẻ]; Khôi phục → [hệ thống: chọn file] → 10.7 |
 | 10.7 | `RestoreSheet` | "Khôi phục từ file ngày 01/12/2026? File có 5 ngày giỗ, 2 sự kiện. Dữ liệu đang có trên máy sẽ bị thay toàn bộ, không gộp." | "Khôi phục" (nút nguy hiểm); "Huỷ" |
-| 10.8 | `ContentInfoScreen` | Phiên bản nội dung, ngày cập nhật, "Kiểm tra cập nhật"; nguồn và người duyệt theo từng loại nội dung | |
+| 10.8 | `ContentInfoScreen` | Phiên bản nội dung, ngày cập nhật; nguồn theo từng loại nội dung ("Kiểm tra cập nhật" hiện khi có nơi tải gói mới) | |
 | 10.9 | `AboutScreen` | Giới thiệu, chính sách quyền riêng tư, góp ý, đánh giá app, phiên bản | |
 
 ## 11. Widget và thông báo (F03, F05)

@@ -17,7 +17,7 @@
 <!-- /auto -->
 
 <!-- auto:nav 10.1 -->
-- Loại: màn (destination trong `AppDestination`); khung 360×900 dp, cuộn dọc.
+- Loại: màn (destination trong `AppDestination`); khung 360×800 dp.
 - Vào từ: 2.1 Hôm nay, 2.2 Hôm nay · cuộn, 2.3 Hôm nay · ngày khác, 2.8 Hôm nay · chưa bật nhắc, 10.2 Hiển thị, 10.3 Cài đặt thông báo, 10.5 Thông tin tín chủ, 10.6 Sao lưu và khôi phục, 10.7 Khôi phục từ file, 10.8 Nội dung, 10.9 Giới thiệu, 11.1 Cài đặt widget.
 - Đi tới:
   - tap "Quay lại" → 2.1 Hôm nay
@@ -82,18 +82,10 @@
       - icon `info` 17 dp
     - "Giới thiệu, góp ý" · `BodyLargeSemiBold` · `Text/Primary`
     - icon `caret-right` 20 dp
-- "QUYỀN RIÊNG TƯ" · `LabelMediumBold` · `Gold/Text`
-- **Group** `16,727 · 328×107` · bo 20
-  - **Row** `33,730 · 294×101`
-    - **Medal** `33,765 · 32×32` · bo 50%
-      - icon `shield-check` 17 dp
-    - "Gửi dữ liệu sử dụng ẩn danh" · `BodyLargeSemiBold` · `Text/Primary`
-    - "Không có tên, số điện thoại hay vị trí" · `BodySmall` · `Text/Muted`
-    - **Switch/On** `275,765 · 52×32` · nhãn "Gửi dữ liệu sử dụng ẩn danh", bật, bo 16
 - "Hoa Đăng · phiên bản 1.0.0" · `LabelLarge` · `Text/Muted`
 <!-- /auto -->
 
-**Ghi chú bố cục.** Màn đẩy (từ icon cài đặt của 2.1), cuộn (khung 900). Các nhóm `AppSectionLabel` + khối kính nhiều hàng `AppValueRow` (icon, tiêu đề, dòng phụ là trạng thái hiện tại, mũi tên):
+**Ghi chú bố cục.** Màn đẩy (từ icon cài đặt của 2.1), cuộn khi chữ lớn. Các nhóm `AppSectionLabel` + khối kính nhiều hàng `AppValueRow` (icon, tiêu đề, dòng phụ là trạng thái hiện tại, mũi tên):
 
 | Nhóm | Hàng | Dòng phụ (dữ liệu) | Đích |
 |---|---|---|---|
@@ -104,7 +96,7 @@
 | DỮ LIỆU | Sao lưu và khôi phục | "Xuất file lần cuối 01/12/2026"; chưa xuất: "Chưa xuất file" | 10.6 |
 | | Nội dung | "Bản 1.0.3 · 01/12/2026" | 10.8 |
 | HỖ TRỢ | Giới thiệu, góp ý | | 10.9 |
-| QUYỀN RIÊNG TƯ | `AppSwitchRow` "Gửi dữ liệu sử dụng ẩn danh" | "Không có tên, số điện thoại hay vị trí" | Ghi `AppShellPrefs.isAnalyticsEnabled` |
+| QUYỀN RIÊNG TƯ (chỉ hiện khi `Analytics.isRemote`; bản 1 ẩn, quyết định 20) | `AppSwitchRow` "Gửi dữ liệu sử dụng ẩn danh" | "Không có tên, số điện thoại hay vị trí" | Ghi `AppShellPrefs.isAnalyticsEnabled` |
 
 Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 
@@ -119,7 +111,6 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 | Sao lưu và khôi phục | Row | 294×61 | → 10.6 Sao lưu và khôi phục |
 | Nội dung | Row | 294×60 | → 10.8 Nội dung |
 | Giới thiệu, góp ý | Row | 294×56 | → 10.9 Giới thiệu |
-| Gửi dữ liệu sử dụng ẩn danh | Switch/On | 52×32 (mở rộng vùng chạm lên 48) | trong màn |
 <!-- /auto -->
 
 <!-- auto:strings 10.1 -->
@@ -143,15 +134,11 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 | `settings_ban_n_n_n_n` | Bản {n} · {n}/{n}/{n} (có dữ liệu) |
 | `settings_ho_tro` | HỖ TRỢ |
 | `settings_gioi_thieu_gop_y` | Giới thiệu, góp ý |
-| `settings_quyen_rieng_tu` | QUYỀN RIÊNG TƯ |
-| `settings_gui_du_lieu_su_dung_an_danh` | Gửi dữ liệu sử dụng ẩn danh |
-| `settings_khong_co_ten_so_dien_thoai_hay_vi` | Không có tên, số điện thoại hay vị trí |
 | `settings_hoa_dang_phien_ban_n` | Hoa Đăng · phiên bản {n} (có dữ liệu) |
 <!-- /auto -->
 
 <!-- auto:a11y 10.1 -->
-- Nhãn trình đọc màn hình: Quay lại (nút); Hiển thị (nút); Thông báo (nút); Widget (nút); Thông tin tín chủ (nút); Sao lưu và khôi phục (nút); Nội dung (nút); Giới thiệu, góp ý (nút); Gửi dữ liệu sử dụng ẩn danh (công tắc).
-- "Gửi dữ liệu sử dụng ẩn danh" 52×32 dp: mở rộng vùng chạm tối thiểu 48 dp (Android) / 44 pt (iOS), giữ nguyên hình.
+- Nhãn trình đọc màn hình: Quay lại (nút); Hiển thị (nút); Thông báo (nút); Widget (nút); Thông tin tín chủ (nút); Sao lưu và khôi phục (nút); Nội dung (nút); Giới thiệu, góp ý (nút).
 - Tương phản: đạt WCAG AA ở bản sáng và tối (đo ngày 28/11/2026, `design/user-flow.md` mục "Độ tương phản").
 <!-- /auto -->
 
@@ -162,7 +149,7 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 <!-- /auto -->
 
 <!-- auto:nav 10.2 -->
-- Loại: màn (destination trong `AppDestination`); khung 360×800 dp.
+- Loại: màn (destination trong `AppDestination`); khung 360×860 dp, cuộn dọc.
 - Vào từ: 10.1 Cài đặt.
 - Đi tới:
   - tap "Quay lại" → 10.1 Cài đặt
@@ -205,9 +192,15 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 - **Chip/On** `207,604 · 76×40` · đang chọn, bo 14
   - "Cả hai" · `BodyMediumBold` · `Primary/Deep`
 - "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay." · `BodySmall` · `Text/Muted`
+- "RUNG" · `LabelMediumBold` · `Gold/Text`
+- **Group** `16,734 · 328×85` · bo 20
+  - **Row** `33,737 · 294×79`
+    - "Rung khi chạm" · `BodyLargeSemiBold` · `Text/Primary`
+    - "Tắt thì cả app không rung, kể cả gõ mõ và chuỗi hạt." · `BodySmall` · `Text/Muted`
+    - **Switch/On** `275,761 · 52×32` · nhãn "Rung khi chạm", bật, bo 16
 <!-- /auto -->
 
-**Ghi chú bố cục và hành vi.** Màn đẩy. "CỠ CHỮ": tờ lịch xem trước + ba ô "Vừa / Lớn / Rất lớn" (như 1.3) + "Theo cỡ chữ của máy, cộng thêm mức bạn chọn."; "GIAO DIỆN": bỏ ở bản v2 (Khang chốt bỏ giao diện tối 19/12/2026; `DisplayPrefs.themeMode` còn lưu nhưng không đọc, README revamp-v2 Q4); "NỀN MÀN ĐỌC": "Sáng / Ngà / Tối" (`readerBackground`, như 6.2); "MÀN HÔM NAY ƯU TIÊN": "Lịch và lễ / Tu tập / Cả hai" (`AppShellPrefs.interest`) + "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay.". Mọi lựa chọn ghi ngay, áp ngay (cỡ chữ đổi cả màn đang xem).
+**Ghi chú bố cục và hành vi.** Màn đẩy. "CỠ CHỮ": tờ lịch xem trước + ba ô "Vừa / Lớn / Rất lớn" (như 1.3) + "Theo cỡ chữ của máy, cộng thêm mức bạn chọn."; "GIAO DIỆN": bỏ ở bản v2 (Khang chốt bỏ giao diện tối 19/12/2026; `DisplayPrefs.themeMode` còn lưu nhưng không đọc, README revamp-v2 Q4); "NỀN MÀN ĐỌC": "Sáng / Ngà / Tối" (`readerBackground`, như 6.2); "MÀN HÔM NAY ƯU TIÊN": "Lịch và lễ / Tu tập / Cả hai" (`AppShellPrefs.interest`) + "Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay."; "RUNG": khối kính một hàng `AppSwitchRow` "Rung khi chạm" (`DisplayPrefs.isHapticEnabled`, mặc định bật), tắt thì `LocalHaptic` của `Theme` và `LocalHapticFeedback` của Compose (chọn chữ trong ô nhập) đều không làm gì nên mọi màn không rung, kể cả gõ mõ (7.2) và chuỗi hạt (7.7); công tắc "Rung mỗi hạt" của 7.10 giữ nguyên lựa chọn riêng. Mọi lựa chọn ghi ngay, áp ngay (cỡ chữ đổi cả màn đang xem).
 
 <!-- auto:strings 10.2 -->
 | Key | Chữ (tiếng Việt) |
@@ -231,6 +224,9 @@ Dòng cuối "Hoa Đăng · phiên bản 1.0.0" (`Text/Muted`, giữa).
 | `display_settings_tu_tap` | Tu tập |
 | `display_settings_ca_hai` | Cả hai |
 | `display_settings_doi_thu_tu_the_sap_toi_va_loi_tat` | Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay. |
+| `display_settings_rung` | RUNG |
+| `display_settings_rung_khi_cham` | Rung khi chạm |
+| `display_settings_tat_thi_ca_app_khong_rung_ke_ca_go` | Tắt thì cả app không rung, kể cả gõ mõ và chuỗi hạt. |
 <!-- /auto -->
 
 ## Màn 10.3 Thông báo (`NotificationSettingsScreen`)
@@ -647,7 +643,7 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 <!-- /auto -->
 
 <!-- auto:nav 10.8 -->
-- Loại: màn (destination trong `AppDestination`); khung 360×980 dp, cuộn dọc.
+- Loại: màn (destination trong `AppDestination`); khung 360×800 dp.
 - Vào từ: 10.1 Cài đặt.
 - Đi tới:
   - tap "Quay lại" → 10.1 Cài đặt
@@ -659,44 +655,41 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
   - **IconButton** `4,32 · 48×48` · nhãn "Quay lại", bo 24, → 10.1 Cài đặt
     - icon `caret-left` 24 dp
   - "Nội dung" · `HeadlineSmall` · `Text/Primary`
-- **Glass** `16,92 · 328×168` · bo 20
+- **Glass** `16,92 · 328×108` · bo 20
   - "BẢN NỘI DUNG" · `LabelMediumBold` · `Gold/Text`
   - "1.0.3" · `DisplayMedium` · `Text/Primary`
   - "Cập nhật ngày 01/12/2026" · `BodySmall` · `Text/Muted`
   - **Seal** `271,118 · 56×56` · bo 12
     - icon `check` 24 dp
-  - **Button/Secondary** `33,195 · 294×48` · bo 16
-    - icon `arrow-counter-clockwise` 22 dp
-    - "Kiểm tra cập nhật" · `BodyLargeBold` · `Primary/Deep`
 - "NGUỒN THEO LOẠI NỘI DUNG" · `LabelMediumBold` · `Gold/Text`
-- **Group** `16,302 · 328×386` · bo 20
-  - **Row** `33,305 · 294×80`
+- **Group** `16,242 · 328×367` · bo 20
+  - **Row** `33,245 · 294×80`
     - icon `hd-scroll` 32 dp
     - "Văn khấn" · `BodyLargeSemiBold` · `Text/Primary`
-    - "Nguồn: [đơn vị biên soạn] · duyệt: [tên]" · `BodySmall` · `Text/Muted`
-  - **Row** `33,385 · 294×61`
+    - "Hoa Đăng soạn theo khuôn văn khấn cổ truyền" · `BodySmall` · `Text/Muted`
+  - **Row** `33,325 · 294×61`
     - icon `hd-sutra` 32 dp
     - "Kinh và chú" · `BodyLargeSemiBold` · `Text/Primary`
     - "Bản dịch ghi ở trang từng bài" · `BodySmall` · `Text/Muted`
-  - **Row** `33,446 · 294×80`
+  - **Row** `33,386 · 294×80`
     - icon `hd-festival` 32 dp
     - "Dịp lễ, ngày nghỉ lễ" · `BodyLargeSemiBold` · `Text/Primary`
     - "Bộ luật Lao động; lịch nghỉ Tết theo thông báo hằng năm" · `BodySmall` · `Text/Muted`
-  - **Row** `33,526 · 294×80`
-    - **Medal** `33,550 · 32×32` · bo 50%
+  - **Row** `33,466 · 294×61`
+    - **Medal** `33,480 · 32×32` · bo 50%
       - icon `sparkle` 17 dp
     - "Câu mỗi ngày" · `BodyLargeSemiBold` · `Text/Primary`
-    - "Ca dao, tục ngữ, lời Phật dạy, có ghi nguồn" · `BodySmall` · `Text/Muted`
-  - **Row** `33,606 · 294×79`
+    - "Ca dao, tục ngữ Việt Nam" · `BodySmall` · `Text/Muted`
+  - **Row** `33,527 · 294×79`
     - icon `hd-calendar` 32 dp
     - "Âm lịch" · `BodyLargeSemiBold` · `Text/Primary`
     - "Thuật toán Hồ Ngọc Đức, múi giờ UTC+7" · `BodySmall` · `Text/Muted`
 - "Thấy chữ sai trong bài nào, chạm ba chấm ở màn đọc rồi chọn Báo…" · `BodySmall` · `Text/Muted`
 <!-- /auto -->
 
-**Ghi chú bố cục và hành vi.** Màn đẩy, cuộn (khung 980). Thẻ "BẢN NỘI DUNG" (số bản `1.0.3`, "Cập nhật ngày 01/12/2026", `AppSecondaryButton` "Kiểm tra cập nhật"); "NGUỒN THEO LOẠI NỘI DUNG": các hàng Văn khấn, Kinh và chú, Dịp lễ và ngày nghỉ lễ, Câu mỗi ngày, Âm lịch, mỗi hàng ghi nguồn / người duyệt (chữ từ gói nội dung; âm lịch: "Thuật toán Hồ Ngọc Đức, múi giờ UTC+7"); câu cuối chỉ cách báo sai chữ (6.6).
+**Ghi chú bố cục và hành vi.** Màn đẩy, cuộn khi chữ lớn. Thẻ "BẢN NỘI DUNG" (số bản `1.0.3`, "Cập nhật ngày 01/12/2026"; có nơi tải gói mới, tức `ContentInfo.hasUpdateSource`, thì thêm `AppSecondaryButton` "Kiểm tra cập nhật" ở đáy thẻ, bản 1 ẩn: quyết định 21); "NGUỒN THEO LOẠI NỘI DUNG": các hàng Văn khấn, Kinh và chú, Dịp lễ và ngày nghỉ lễ, Câu mỗi ngày, Âm lịch, mỗi hàng ghi nguồn (âm lịch: "Thuật toán Hồ Ngọc Đức, múi giờ UTC+7"); câu cuối chỉ cách báo sai chữ (6.6).
 
-| "Kiểm tra cập nhật" | Hiển thị |
+| "Kiểm tra cập nhật" (khi có nút) | Hiển thị |
 |---|---|
 | Đang kiểm | Vòng xoay trong nút, nút tắt |
 | Có bản mới, tải xong | Số bản, ngày đổi; toast "Đã cập nhật nội dung lên bản 1.0.4" |
@@ -710,16 +703,15 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 | `content_info_noi_dung` | Nội dung |
 | `content_info_ban_noi_dung` | BẢN NỘI DUNG |
 | `content_info_cap_nhat_ngay_n_n_n` | Cập nhật ngày {n}/{n}/{n} (có dữ liệu) |
-| `content_info_kiem_tra_cap_nhat` | Kiểm tra cập nhật |
 | `content_info_nguon_theo_loai_noi_dung` | NGUỒN THEO LOẠI NỘI DUNG |
 | `content_info_van_khan` | Văn khấn |
-| `content_info_nguon_don_vi_bien_soan_duyet_ten` | Nguồn: [đơn vị biên soạn] · duyệt: [tên] |
+| `content_info_hoa_dang_soan_theo_khuon_van_khan` | Hoa Đăng soạn theo khuôn văn khấn cổ truyền |
 | `content_info_kinh_va_chu` | Kinh và chú |
 | `content_info_ban_dich_ghi_o_trang_tung_bai` | Bản dịch ghi ở trang từng bài |
 | `content_info_dip_le_ngay_nghi_le` | Dịp lễ, ngày nghỉ lễ |
 | `content_info_bo_luat_lao_dong_lich_nghi_tet_the` | Bộ luật Lao động; lịch nghỉ Tết theo thông báo hằng năm |
 | `content_info_cau_moi_ngay` | Câu mỗi ngày |
-| `content_info_ca_dao_tuc_ngu_loi_phat_day_co_ghi` | Ca dao, tục ngữ, lời Phật dạy, có ghi nguồn |
+| `content_info_ca_dao_tuc_ngu_viet_nam` | Ca dao, tục ngữ Việt Nam |
 | `content_info_am_lich` | Âm lịch |
 | `content_info_thuat_toan_ho_ngoc_duc_mui_gio_utc` | Thuật toán Hồ Ngọc Đức, múi giờ UTC+{n} (có dữ liệu) |
 | `content_info_thay_chu_sai_trong_bai_nao_cham_ba` | Thấy chữ sai trong bài nào, chạm ba chấm ở màn đọc rồi chọn Báo sai chữ. |
@@ -816,7 +808,10 @@ Theo README quyết định 1, bản vẽ đã đổi từ hộp thoại giữa 
 | 13 | 10.4 dịp theo tiết khí, dịp theo ngày dương | "Tiết Thanh minh"; "1/5 dương lịch" | Bản vẽ chỉ có dịp âm lịch và tiết khí (7-10b) |
 | 14 | 10.5 câu xem trước lấy câu nào, ô trống hiện gì | Câu chứa hai ô tín chủ của bài `van_khan_mung1` trong gói nội dung (từ ký tự kết câu trước ô tên tới hết câu sau ô địa chỉ), không sửa chữ; ô trống hiện "…"; ô điền vẽ như màn đọc (`AppMarkedText`, tách từ `AppReaderPage`) | Chữ văn khấn chỉ lấy từ gói đã duyệt (quyết định 3); xem trước giống hệt lúc đọc (7-10c) |
 | 15 | 10.6 xuất file xong | Lưu được thì ghi ngày xuất (`lastExportedAt`, 10.1 hiện "Xuất file lần cuối") và toast "Đã lưu file sao lưu"; huỷ chọn nơi lưu thì không báo gì | Trước đó chưa nơi nào ghi `lastExportedAt` (7-10c) |
-| 16 | 10.8 dòng "Văn khấn" ghi "Nguồn: [đơn vị biên soạn] · duyệt: [tên]" | "Nguồn và người duyệt ghi ở trang từng bài" | Nguồn, người duyệt là của từng bài trong gói nội dung; chữ trong ngoặc vuông của bản vẽ là chỗ giữ (7-10c) |
+| 16 | 10.8 dòng "Văn khấn" ghi "Nguồn: [đơn vị biên soạn] · duyệt: [tên]" | "Hoa Đăng soạn theo khuôn văn khấn cổ truyền" (02/01/2027; trước đó "Nguồn và người duyệt ghi ở trang từng bài") | Trang bài khấn không hiện nguồn hay người duyệt, nên câu cũ không đúng; bài khấn soạn theo khuôn cổ truyền (PRD mục 9.2, `plans/van-khan-dan-y.md`) |
 | 17 | 10.9 chưa có đường dẫn chính sách, email góp ý, mã App Store | Ba giá trị để trống, gom một chỗ (`AppInfoManager`: `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`; `IosAppInfoManager.APP_STORE_ID`); bấm khi còn trống thì toast "Mục này sẽ có ở bản phát hành". Android "Đánh giá app" mở trang Google Play theo tên gói. Email báo sai chữ 6.6 dùng chung `FEEDBACK_EMAIL` | Khang chọn để trống, điền trước bản phát hành (08/12/2026) |
 | 18 | 10.9 danh sách giấy phép | Kotlin và kotlinx, Compose Multiplatform, AndroidX, Koin, Ktor, Okio, Kermit, Haze: Apache License 2.0; Compottie, Phosphor Icons: MIT; Archivo: SIL OFL 1.1 (kiểm giấy phép từng repo trên GitHub 08/12/2026) | Soạn tay trong tài nguyên (quyết định 6) |
 | 19 | Câu ở thẻ "Sao lưu của máy" | Mỗi máy một câu: Android "Theo Sao lưu của Google.", iPhone "Theo sao lưu iCloud."; trước đó một câu nhắc cả hai. Chỉ hiện tuỳ chọn, chữ của hệ điều hành đang chạy (Khang chốt 09/12/2026: chọn hệ điều hành kia không có ích gì) | Bản vẽ 10.6, 10.7 là câu Android |
+| 20 | 10.1 công tắc "Gửi dữ liệu sử dụng ẩn danh" khi app chưa gửi gì (02/01/2027) | Ẩn cả nhóm "QUYỀN RIÊNG TƯ"; hiện lại khi bản `Analytics` đang dùng có `isRemote = true`. Cờ đã lưu và `ToggleAnalyticsUseCase` giữ nguyên | Bản 1 chỉ ghi log trong máy; công tắc làm người dùng tưởng app đang gửi dữ liệu |
+| 21 | 10.8 nút "Kiểm tra cập nhật" khi chưa có nơi đặt gói (02/01/2027) | Ẩn nút; `ContentPackLoader` có nguồn tải (`downloaded`) thì hiện lại | Nút luôn báo "Nội dung đang là bản mới nhất" dù chưa kiểm gì |
+| 22 | Tắt rung chung (PRD mục 7.4) chưa có trong bản vẽ (02/01/2027) | Thêm nhóm "RUNG" ở cuối 10.2; gõ mõ, chuỗi hạt rung qua `LocalHaptic` như các màn khác; **vẽ lại 10.2** | Công tắc đã có chỗ lưu (`isHapticEnabled`) nhưng chưa có chỗ bật, tắt; rung là phản hồi khi dùng app nên đặt ở "Hiển thị" |

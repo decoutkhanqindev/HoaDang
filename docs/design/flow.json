@@ -1,6 +1,6 @@
 {
  "app": "Hoa Đăng: lịch âm, Lễ Việt, tu tập (Sen giấy dó, men ngọc, vàng kim)",
- "generated": "build_handoff.py từ figma-reskin/x-spiritual-v2, 2026-12-25",
+ "generated": "build_handoff.py từ figma-reskin/x-spiritual-v2, 2027-01-02",
  "how_to_read": "actions = các link có thật trong thiết kế (nút/vùng bấm → màn đích). Điều hướng phải làm đúng các cạnh này. Những bước không có màn riêng (ads, hộp thoại hệ thống, camera chụp) ghi ở ads / system_steps.",
  "start": {
   "first_launch": "1.1 -> 1.2",
@@ -4803,9 +4803,9 @@
    "flow_title": "Cài đặt, dữ liệu",
    "size_dp": [
     360,
-    900
+    800
    ],
-   "scrolls": true,
+   "scrolls": false,
    "design_png": "1 - Screens Reskin/10.01_Settings.png",
    "design_html": "5 - Screen HTML/10.01_Settings.html",
    "original_png": null,
@@ -4886,9 +4886,9 @@
    "flow_title": "Cài đặt, dữ liệu",
    "size_dp": [
     360,
-    800
+    860
    ],
-   "scrolls": false,
+   "scrolls": true,
    "design_png": "1 - Screens Reskin/10.02_DisplaySettings.png",
    "design_html": "5 - Screen HTML/10.02_DisplaySettings.html",
    "original_png": null,
@@ -5099,9 +5099,9 @@
    "flow_title": "Cài đặt, dữ liệu",
    "size_dp": [
     360,
-    980
+    800
    ],
-   "scrolls": true,
+   "scrolls": false,
    "design_png": "1 - Screens Reskin/10.08_ContentInfo.png",
    "design_html": "5 - Screen HTML/10.08_ContentInfo.html",
    "original_png": null,

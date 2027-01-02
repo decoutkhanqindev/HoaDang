@@ -250,7 +250,7 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
   - "Nghi thức tụng đầy đủ · 7 phần · khoảng 25 phút" · `BodyMediumSemiBold` · `Text/Muted`
   - "Kinh kể về cõi Cực Lạc và hạnh nguyện của Đức Phật A Di Đà; thư…" · `BodyMedium` · `Text/Body` · nội dung từ gói (chữ mẫu)
 - "NGUỒN BẢN DỊCH" · `LabelMediumBold` · `Gold/Text`
-- **Group** `16,330 · 328×174` · bo 20
+- **Group** `16,330 · 328×118` · bo 20
   - **Row** `33,333 · 294×56`
     - **Medal** `33,345 · 32×32` · bo 50%
       - icon `user` 17 dp
@@ -258,15 +258,10 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
     - "[tên người dịch]" · `BodyMediumMedium` · `Text/Muted`
   - **Row** `33,389 · 294×56`
     - **Medal** `33,401 · 32×32` · bo 50%
-      - icon `shield-check` 17 dp
-    - "Người duyệt" · `BodyLargeSemiBold` · `Text/Primary`
-    - "[tên người duyệt]" · `BodyMediumMedium` · `Text/Muted`
-  - **Row** `33,445 · 294×56`
-    - **Medal** `33,457 · 32×32` · bo 50%
       - icon `info` 17 dp
     - "Bản nội dung" · `BodyLargeSemiBold` · `Text/Primary`
     - "1.0.3 · 01/12/2026" · `BodyMediumMedium` · `Text/Muted`
-- **Glass** `16,518 · 328×261` · bo 20
+- **Glass** `16,462 · 328×261` · bo 20
   - "Các phần" · `TitleLarge` · `Text/Primary`
   - "1" · `Number16` · `Text/Muted`
   - "Niệm hương" · `BodyMediumMedium` · `Text/Primary` · nội dung từ gói (chữ mẫu)
@@ -287,7 +282,7 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
   - "Đọc" · `BodyLargeBold` · `Ink/On primary`
 <!-- /auto -->
 
-**Ghi chú bố cục.** Màn đẩy, cuộn (khung 900); thanh trên: ‹, tim, chia sẻ (`share-network`). Khối đầu (kính): danh mục viết hoa, tên bài (tiêu đề 27), "Nghi thức tụng đầy đủ · 7 phần · khoảng 25 phút", giới thiệu ngắn. Nhóm "NGUỒN BẢN DỊCH": "Người dịch", "Người duyệt", "Bản nội dung" ("1.0.3 · 01/12/2026"), mỗi hàng icon + nhãn + giá trị bên phải. Khối "Các phần": số thứ tự + tên phần (bài một phần thì ẩn khối). `AppPrimaryButton` "Đọc" (icon `book-open-text`) ghim ở đáy màn, không cuộn theo (quyết định 4); bài đang đọc dở thì chữ nút là "Đọc tiếp" (quyết định 1).
+**Ghi chú bố cục.** Màn đẩy, cuộn (khung 900); thanh trên: ‹, tim, chia sẻ (`share-network`). Khối đầu (kính): danh mục viết hoa, tên bài (tiêu đề 27), "Nghi thức tụng đầy đủ · 7 phần · khoảng 25 phút", giới thiệu ngắn. Nhóm "NGUỒN BẢN DỊCH": "Người dịch", "Người duyệt", "Bản nội dung" ("1.0.3 · 01/12/2026"), mỗi hàng icon + nhãn + giá trị bên phải; hàng nào gói nội dung để trống thì ẩn (bản 1 không có người duyệt nên không có hàng đó, quyết định 5). Khối "Các phần": số thứ tự + tên phần (bài một phần thì ẩn khối). `AppPrimaryButton` "Đọc" (icon `book-open-text`) ghim ở đáy màn, không cuộn theo (quyết định 4); bài đang đọc dở thì chữ nút là "Đọc tiếp" (quyết định 1).
 
 | Tương tác | Việc làm |
 |---|---|
@@ -314,8 +309,6 @@ Màn đẩy; tiêu đề là tên danh mục; dòng "9 bài · bản dịch ghi 
 | `sutra_nguon_ban_dich` | NGUỒN BẢN DỊCH |
 | `sutra_nguoi_dich` | Người dịch |
 | `sutra_ten_nguoi_dich` | [tên người dịch] |
-| `sutra_nguoi_duyet` | Người duyệt |
-| `sutra_ten_nguoi_duyet` | [tên người duyệt] |
 | `sutra_ban_noi_dung` | Bản nội dung |
 | `sutra_cac_phan` | Các phần |
 | `sutra_doc` | Đọc |
@@ -392,3 +385,4 @@ Như 5.5 (luồng 5): ‹ + `AppSearchField` (bàn phím mở sẵn), dòng "2 b
 | 2 | Nút chia sẻ ở 8.3 chưa nói chia sẻ gì | Tên bài, giới thiệu, người dịch | Chia sẻ cả bài kinh dài không hợp tin nhắn |
 | 3 | 8.4 khi ô trống và khi không có kết quả chưa vẽ | Cùng mẫu 5.5 / 5.6 (chip danh mục, `AppEmptyState`) | Hai màn tìm giống nhau |
 | 4 | Vị trí nút "Đọc" ở 8.3 khi kinh nhiều phần (25/12/2026) | Nút ghim ở đáy màn, phần còn lại cuộn phía trên (như 9.1); thông báo nổi trên nút. Khang chọn phương án A trong `plans/kinh-nut-doc-phuong-an.png` | Kinh Kim Cang 39 phần: nút nằm cuối danh sách, phải cuộn khoảng 3 lượt mới tới |
+| 5 | Hàng "Người duyệt" ở 8.3 khi bài chưa có người duyệt (02/01/2027) | `reviewedBy` để trống, ẩn hàng; có tên người duyệt thì hiện lại; **vẽ lại 8.3** | "Chưa duyệt" ở mọi bài làm người đọc nghi nội dung sai, trong khi chữ kinh đã đối chiếu với nguồn (PRD mục 9.2) |

@@ -24,7 +24,7 @@ Tài liệu "sẵn sàng để code", chưa hiện thực. Bám rule [`data.md`]
 | `ReadingState` | `contentType`, `contentId`, `partIndex`, `offset`, `isFavorite`, `lastOpenedAt` | 6.7, 8.1 |
 | `PracticeSession` | `id`, `type: PracticeType`, `startedAt: Instant`, `durationSeconds`, `count` | `PracticeType`: `MO`, `BELL`, `KHANH`, `MALA`, `MEDITATION`; bản 2: `BREATHING`, `READ_ALOUD` |
 | `Holiday` | `name`, `from: LocalDate`, `to: LocalDate`, `isDayOff`, `source` | 3.7 |
-| `ContentInfo` | `packVersion: Int`, `updatedAt: LocalDate`, `holidaysUpdatedAt: LocalDate`, `holidayYears: List<Int>` (các năm đã có dữ liệu nghỉ lễ) | 3.7 (dòng "Cập nhật ngày …", năm chưa có dữ liệu), 10.8 |
+| `ContentInfo` | `packVersion: Int`, `updatedAt: LocalDate`, `holidaysUpdatedAt: LocalDate`, `holidayYears: List<Int>` (các năm đã có dữ liệu nghỉ lễ), `hasUpdateSource: Boolean` (có nơi tải gói mới) | 3.7 (dòng "Cập nhật ngày …", năm chưa có dữ liệu), 10.8 |
 | `HolidayItem` | `date: LocalDate`, `lunar: LunarDate`, `title`, `occasionId: String?`, `isDayOff: Boolean`, `dayOffCount: Int?`, `daysLeft: Int`, `isPast: Boolean` | Một dòng của 3.7: gộp `OccasionInstance` (trừ `LunarMonthly`) và `Holiday` cùng ngày thành một dòng |
 | `MonthGrid` | `year`, `month`, `weeks: Int` (4–6), `cells: List<MonthCell>` (`weeks × 7`, bắt đầu từ Thứ Hai của tuần chứa ngày 1), `lunarMonths: List<LunarMonth>` (các tháng âm mà tháng dương chạm tới) | 2.4, 3.1, 3.2, widget tháng |
 | `MonthCell` | `day: CalendarDay`, `isInMonth`, `isToday`, `hasAnniversary`, `hasOccasion` (dịp không phải `LunarMonthly`), `isDayOff` | Ô ngoài tháng: các cờ dấu luôn `false` (bản vẽ 3.1: 1/1/2027 không có gạch nghỉ lễ). Ô đang chọn là state của màn, không nằm trong model |

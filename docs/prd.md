@@ -177,13 +177,13 @@ Thứ tự khối 2 và 3 đổi theo lựa chọn ở bước 3 của mục 6.3
 
 | Nhóm | Mục |
 |---|---|
-| Hiển thị | Cỡ chữ (theo hệ thống, chỉnh thêm trong app); nền màn đọc (bản v2 bỏ chọn giao diện sáng / tối / theo máy, Khang chốt 19/12/2026) |
+| Hiển thị | Cỡ chữ (theo hệ thống, chỉnh thêm trong app); tắt rung cho cả app; nền màn đọc (bản v2 bỏ chọn giao diện sáng / tối / theo máy, Khang chốt 19/12/2026) |
 | Thông báo | Bật / tắt từng loại (mùng 1 và rằm, dịp lễ, giỗ, chuông chánh niệm); giờ nhắc |
 | Thông tin tín chủ | Họ tên, địa chỉ (chỉ lưu trên máy) để điền vào văn khấn |
 | Dữ liệu | Sao lưu (xuất file), khôi phục (nhập file) |
-| Nội dung | Phiên bản nội dung; cập nhật nội dung; nguồn và người duyệt nội dung |
+| Nội dung | Phiên bản nội dung; nguồn nội dung; nút kiểm tra cập nhật chỉ hiện khi đã có nơi tải gói mới (mục 9.3) |
 | Hỗ trợ | Báo lỗi nội dung; góp ý; đánh giá app; chính sách quyền riêng tư; giới thiệu |
-| Quyền riêng tư | Tắt gửi dữ liệu sử dụng ẩn danh |
+| Quyền riêng tư | Tắt gửi dữ liệu sử dụng ẩn danh; chỉ hiện khi app có gửi dữ liệu ra ngoài máy (bản 1 chỉ ghi log trong máy nên không hiện) |
 
 ### 6.6 Quy ước chung
 
@@ -580,7 +580,7 @@ Các tính năng nhỏ làm UX tốt hơn, lấy từ app đối thủ trong dee
 | Chia sẻ ảnh tờ lịch, câu mỗi ngày | Gửi cho người nhà qua Zalo, Facebook; đã có ở màn 2.6, 2.7 | P0 |
 | Văn khấn yêu thích, xem gần đây, tìm không dấu | Mở lại bài hay dùng trong một chạm; đã có ở màn 5.4, 5.5 | P0 |
 | Giữ màn hình sáng khi đọc, khấn, lần hạt | Không bị tắt màn giữa bài; đã có ở màn 6.2, 7.10 | P0 |
-| Tắt rung chung trong Cài đặt | Cho người không thích rung; hiện chỉ chuỗi hạt có công tắc rung | P0 |
+| Tắt rung chung trong Cài đặt | Cho người không thích rung; công tắc "Rung khi chạm" ở màn 10.2 tắt rung của cả app, chuỗi hạt vẫn có công tắc riêng | P0 |
 | Âm lượng riêng và tắt tiếng pháp khí | Gõ mõ ở nơi đông người, hoặc khi đang nghe nhạc ở app khác | P0 |
 | Hẹn giờ tắt cho đọc to, nhạc nền, nghe | Nghe trước khi ngủ không chạy suốt đêm; app nghe được khen điểm này (NC 5.3) | P1 |
 | Nhắc ngày chay trong tháng | Người ăn chay theo tháng (2, 4, 6, 10 ngày) biết trước ngày chay | P1 |
@@ -638,7 +638,7 @@ Bản 1 không có lớp người duyệt nội dung (Khang bỏ ngày 21/12/202
 
 1. Chọn nguồn được phép dùng lại (mục 9.5), ghi nguồn ở `docs/research/`; văn khấn soạn theo khuôn cổ truyền có dẫn nguồn.
 2. Đối chiếu từng chữ với nguồn và soát chính tả. Không tự viết, tự sửa lời kinh, chú; không có nguồn được phép dùng thì không đưa vào app.
-3. Nhập vào gói nội dung có phiên bản. Bài chưa có người duyệt thì trang bài kinh ghi "Chưa duyệt".
+3. Nhập vào gói nội dung có phiên bản. Bài chưa có người duyệt thì trang bài kinh không hiện dòng "Người duyệt".
 4. Kiểm trên app (hiển thị, chỗ điền tự động, tìm kiếm), rồi phát hành.
 
 ### 9.3 Cập nhật nội dung từ xa

@@ -97,7 +97,7 @@ Không có chỗ khác nhau ngoài chia sẻ chữ (Sharesheet / `UIActivityView
 
 ## Tiêu chí chấp nhận
 
-1. 100% bài có nguồn bản dịch được phép dùng và đã đối chiếu với nguồn; bản 1 không có người duyệt, `reviewedBy` để trống thì hiện "Chưa duyệt" (PRD F10, mục 9.2).
+1. 100% bài có nguồn bản dịch được phép dùng và đã đối chiếu với nguồn; bản 1 không có người duyệt, `reviewedBy` để trống thì trang bài không hiện dòng "Người duyệt" (PRD F10, mục 9.2).
 2. Mở bài bất kỳ không cần mạng (PRD F10).
 3. Tìm "chu dai bi" ra "Chú Đại Bi" đầu danh sách; tìm có dấu, không dấu, hoa thường cho cùng kết quả.
 4. Mở lại bài đọc dở về đúng đoạn (F08).

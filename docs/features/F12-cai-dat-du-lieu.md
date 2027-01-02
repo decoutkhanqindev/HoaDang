@@ -15,17 +15,17 @@ Mọi tính năng chạy offline, không tài khoản; cỡ chữ theo máy cộ
 ## User flow
 
 1. 2.1 icon cài đặt → 10.1 → các mục → 10.2 / 10.3 (→ 10.4) / 11.1 / 10.5 / 10.6 (→ 10.7) / 10.8 / 10.9.
-2. Thay đổi ở 10.2, 10.3, 10.4, công tắc ẩn danh: ghi ngay, không có nút lưu.
+2. Thay đổi ở 10.2, 10.3, 10.4, công tắc ẩn danh: ghi ngay, không có nút lưu. Tắt "Rung khi chạm" ở 10.2 thì cả app không rung, kể cả gõ mõ và chuỗi hạt.
 3. 10.5: nhập rồi "Lưu"; rời màn chưa lưu thì hỏi.
 4. 10.6: "Xuất file" → chọn nơi lưu → toast; "Chọn file" → chọn tệp → 10.7 → "Khôi phục" → toast.
-5. 10.8: "Kiểm tra cập nhật" → kết quả bằng toast.
+5. 10.8: xem bản nội dung và nguồn. "Kiểm tra cập nhật" → kết quả bằng toast; nút chỉ hiện khi đã có nơi tải gói mới (`ContentInfo.hasUpdateSource`), bản 1 chưa có.
 
 ## Màn hình và trạng thái
 
 | Màn | State (rút gọn) | Ghi chú |
 |---|---|---|
-| `SettingsScreen` | `display: DisplaySummaryUiModel`, `notifications: NotificationSummaryUiModel`, `widgetSummary`, `devoteeName`, `lastExportedAt: LocalDate?`, `contentVersion`, `contentDate`, `isAnalyticsEnabled`, `appVersion` | Mọi dòng phụ đọc thẳng từ Prefs (rule `architecture.md`: cài đặt không có UseCase) |
-| `DisplaySettingsScreen` | `fontLevel`, `themeMode`, `readerBackground`, `interest`, `preview: DayLeafUiModel?` | Ghi ngay vào `DisplayPrefs` / `AppShellPrefs` |
+| `SettingsScreen` | `display: DisplaySummaryUiModel`, `notifications: NotificationSummaryUiModel`, `widgetSummary`, `devoteeName`, `lastExportedAt: LocalDate?`, `contentVersion`, `contentDate`, `hasAnalyticsSwitch`, `isAnalyticsEnabled`, `appVersion` | Mọi dòng phụ đọc thẳng từ Prefs (rule `architecture.md`: cài đặt không có UseCase) |
+| `DisplaySettingsScreen` | `fontLevel`, `readerBackground`, `interest`, `isHapticEnabled`, `preview: MiniLeafUiModel?` | Ghi ngay vào `DisplayPrefs` / `AppShellPrefs` |
 | `NotificationSettingsScreen` | `hasPermission`, `canAskAgain`, `isMoonDaysEnabled`, `moonDayTime`, `isMoonDayMorningEnabled`, `occasionsEnabledCount`, `occasionsTotal`, `occasionDaysBefore`, `isAnniversariesEnabled`, `isMindfulnessEnabled`, `mindfulnessIntervalMinutes`, `windowStart`, `windowEnd`, `sheet: TimeSheetValue?` | `TimeSheetValue`: `MOON_DAY_TIME`, `WINDOW` |
 | `FestivalRemindersScreen` | `isAllEnabled`, `items: List<OccasionToggleUiModel>` (`occasionId`, `name`, `lunarDateText` / `solarTermName`, `isEnabled`), `daysBefore`, `time` | Không gồm dịp `LunarMonthly` |
 | `DevoteeInfoScreen` | `fullName`, `address`, `previewBlocks: List<PrayerBlockUiModel>`, `hasChanges`, `showDiscardConfirm` | Xem trước dùng dòng tín chủ của bài văn khấn mùng 1 trong gói (F07 `GetPrayerUseCase`) |
@@ -76,7 +76,7 @@ Mọi tính năng chạy offline, không tài khoản; cỡ chữ theo máy cộ
 | `backup_export` | Xuất file xong, lỗi hoặc huỷ | `result` (`success` / `failed` / `cancelled`) |
 | `backup_import` | Khôi phục xong hoặc lỗi, huỷ ở hộp hỏi, file không dùng được. Đóng hộp chọn file thì không gửi, vì app không phân biệt được với file không đọc được | `result` (`success` / `failed` / `cancelled` / `not_backup` / `newer_version`) |
 
-Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh niệm ở màn cài đặt thông báo gửi `bell_schedule_set` (F11). Tắt "Gửi dữ liệu sử dụng ẩn danh" thì không gửi event nào (kể cả `app_open`).
+Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh niệm ở màn cài đặt thông báo gửi `bell_schedule_set` (F11). Tắt "Gửi dữ liệu sử dụng ẩn danh" thì không gửi event nào (kể cả `app_open`). Công tắc này chỉ hiện khi `Analytics.isRemote` là true; `LogAnalytics` của bản 1 chỉ ghi log trong máy nên công tắc ẩn.
 
 ## Tiêu chí chấp nhận
 
@@ -86,6 +86,7 @@ Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh ni�
 4. Khôi phục lỗi giữa chừng thì dữ liệu cũ còn nguyên.
 5. Mọi thay đổi ở 10.3, 10.4 đặt lại lịch nhắc ngay; không quá 2 lời nhắc mùng 1 / rằm / dịp lễ trong một ngày (PRD F05).
 6. Tắt gửi dữ liệu ẩn danh thì không có event nào được gửi.
+7. Tắt "Rung khi chạm" thì không còn rung ở bất kỳ màn nào (PRD mục 7.4).
 
 ## Kế hoạch dựng
 
@@ -103,6 +104,7 @@ Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh ni�
 | F12-1 | `Unit` | `ReadBackupSummaryUseCase`: tệp đúng; tệp lạ; `schemaVersion` mới hơn | Đúng ngày, số đếm; lỗi tệp không hợp lệ; lỗi cần cập nhật app |
 | F12-2 | `Unit` (Room trong bộ nhớ) | `ImportBackupUseCase` lỗi ở giữa (tệp ảnh hỏng) | Không đổi dữ liệu cũ |
 | F12-3 | `UI JVM` | Chọn "Rất lớn"; chọn "Tối" | `Theme` nhân cỡ chữ 1,3; giao diện tối (khi đã chốt tech-design mục 18 việc 1). iOS: `iOS · sim` |
+| F12-12 | `Unit` (ViewModel 10.2), `Máy ảo · drive` | Tắt "Rung khi chạm" rồi gõ mõ, lần hạt | Lưu `isHapticEnabled = false`, giữ các lựa chọn khác; không có lần rung nào |
 | F12-4 | `Unit` (ViewModel 10.3) | Tắt mùng 1 / rằm; đổi giờ 19:00; bật 6:00 sáng | `PlanRemindersUseCase` gọi mỗi lần; lịch không còn / đổi giờ / thêm mốc sáng |
 | F12-5 | `Unit` | `ReminderPlanner` ngày có cả rằm và một dịp lễ, bật 6:00 sáng | Không quá 2 lời nhắc loại này trong ngày (PRD F05); ưu tiên theo PRD mục 8.2 |
 | F12-6 | `UI JVM` | 10.5 gõ tên, địa chỉ | Câu xem trước đổi ngay; "Lưu" về màn trước, 5.8 điền tên |

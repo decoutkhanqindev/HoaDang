@@ -74,7 +74,7 @@ Chữ hoa (vd `THỨ BA` trên tờ lịch) là kiểu hiển thị của compon
 
 ### 1.6 Đo lường
 
-- `interface Analytics { fun track(event: String, params: Map<String, Any?> = emptyMap()) }`.
+- `interface Analytics { val isRemote: Boolean get() = false; fun track(event: String, params: Map<String, Any?> = emptyMap()) }`. `isRemote` là true khi event rời máy; khi đó 10.1 mới hiện công tắc "Gửi dữ liệu sử dụng ẩn danh".
 - Bản 1 chưa có SDK (tech-design mục 18 việc 7): bản cài đặt ghi log debug bằng Kermit, không gửi đi. Tên event theo PRD mục 13.
 - Dòng log: tag `Analytics`, nội dung `<event> k=v k=v` (khoá xếp theo chữ cái), vd `date_convert direction=solar`; test trên máy ảo bắt bằng `drive.py log --grep Analytics` ([test-plan](test-plan.md) mục 4).
 - Không truyền tên người, ghi chú, thông tin tín chủ, chữ gõ vào ô tìm (PRD mục 13).

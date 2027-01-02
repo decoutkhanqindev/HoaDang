@@ -5,6 +5,15 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Ghi một mục mỗi khi xong một mốc của [`plans/build-plan.md`](plans/build-plan.md) và trước mỗi lần đóng gói chuyển máy ([`HANDOFF.md`](HANDOFF.md) mục 3).
 - Mỗi dòng nói đã đổi gì và xem chi tiết ở đâu. Chi tiết từng bước ở [`plans/build-log.md`](plans/build-log.md), điểm dừng ở [`plans/resume.md`](plans/resume.md), các lần chuyển máy ở `HANDOFF.md` mục 8.
 
+## 02/01/2027
+
+### Hoàn thiện cài đặt và nội dung
+
+- Màn Hiển thị có công tắc "Rung khi chạm", mặc định bật. Tắt thì cả app không rung: nút, gõ mõ, chuỗi hạt, chọn chữ trong ô nhập.
+- Ẩn những chỗ chưa có gì phía sau, tự hiện lại khi có: công tắc gửi dữ liệu ẩn danh, nút "Kiểm tra cập nhật" nội dung, nút gửi biểu mẫu ở "Báo sai chữ".
+- Gói nội dung `0.3.1`: bỏ dòng "Chưa duyệt" ở trang kinh, văn khấn; chữ trong bài không đổi. Màn Nội dung ghi lại nguồn văn khấn và câu mỗi ngày cho đúng.
+- Bản vẽ, ảnh màn 8.3, 10.1, 10.2, 10.8, sơ đồ luồng và spec đã theo.
+
 ## 29/12/2026
 
 ### Đo lường

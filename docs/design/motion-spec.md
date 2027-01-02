@@ -58,7 +58,7 @@ Mỗi token rung gọi một API của nền tảng qua một `HapticManager` �
 
 - Bánh xe chọn: tối đa một lần rung mỗi 40 ms, để cuộn nhanh không thành rè.
 - Không rung trong lúc thiền, đọc, khấn, trừ khi người dùng chạm nút.
-- Chuỗi hạt có công tắc "Rung mỗi hạt" (7.10). Tắt rung của máy thì app không rung.
+- Chuỗi hạt có công tắc "Rung mỗi hạt" (7.10). Công tắc "Rung khi chạm" ở 10.2 tắt rung của cả app, kể cả gõ mõ và chuỗi hạt. Tắt rung của máy thì app không rung.
 
 ## 4. Mức chuyển động, máy yếu, kính mờ
 

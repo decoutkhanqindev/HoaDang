@@ -380,8 +380,8 @@ Cùng `ReaderScreen`, `readerBackground = dark`. Bản v2 (19/12/2026): nền m�
 - Thẻ trích: dấu “ đỏ, đoạn đang ở đầu khung nhìn (cắt còn tối đa 160 ký tự, có "…" ở đầu nếu cắt), dòng "Bát Nhã Tâm Kinh · đoạn 1" (tên phần · số đoạn).
 - `AppTextArea` "Chỗ sai và chữ đúng" (gợi ý "Ví dụ: chữ “khổ ách” bị in thành “khổ ác”", tối đa 500 ký tự, không bắt buộc).
 - Câu "Gửi kèm mã bài KADD-05 và bản nội dung 1.0.3. Không cần tài khoản."
-- `AppPrimaryButton` "Gửi email" (`envelope-simple`): mở ứng dụng email với người nhận, tiêu đề "[Hoa Đăng] Báo sai chữ KADD-05", thân thư gồm mã bài, bản nội dung, đoạn trích, ghi chú. `AppSecondaryButton` "Biểu mẫu" (`export`): mở biểu mẫu trên trình duyệt, điền sẵn mã bài và bản nội dung (không gửi đoạn trích qua đường dẫn).
-- Không có ứng dụng email: toast "Máy chưa có ứng dụng email. Dùng biểu mẫu nhé." Gửi xong (đã mở được ứng dụng khác) thì đóng sheet.
+- `AppPrimaryButton` "Gửi email" (`envelope-simple`): mở ứng dụng email với người nhận, tiêu đề "[Hoa Đăng] Báo sai chữ KADD-05", thân thư gồm mã bài, bản nội dung, đoạn trích, ghi chú. `AppSecondaryButton` "Biểu mẫu" (`export`): mở biểu mẫu trên trình duyệt, điền sẵn mã bài và bản nội dung (không gửi đoạn trích qua đường dẫn); chưa có đường dẫn biểu mẫu thì ẩn nút này, "Gửi email" rộng hết hàng.
+- Không có ứng dụng email: toast "Máy chưa có ứng dụng email để gửi". Gửi xong (đã mở được ứng dụng khác) thì đóng sheet.
 - Địa chỉ email và đường dẫn biểu mẫu là cấu hình của app (chờ Khang cung cấp, quyết định 3).
 
 <!-- auto:layout 6.6 -->
@@ -495,7 +495,7 @@ Cùng `ReaderScreen`, có vị trí đọc cũ. Thẻ kính xanh ở đầu tran
 |---|---|---|---|
 | 1 | Nút ba chấm của bản vẽ mở thẳng 6.6, trong khi 5.8 cần thêm "chia sẻ dạng chữ" | Ba chấm mở sheet "Thêm" (`AppReaderMoreSheet`) cho cả 5.8 và 6.1: "Chia sẻ …", "Báo sai chữ" | Một hành vi cho cả hai màn đọc; giữ thanh trên gọn như bản vẽ (flow-05 quyết định 2) |
 | 2 | Vài màu của nền ngà, nền tối nằm thẳng trong bản vẽ | Dùng màu đã có (`Brown2E2414`, `Brown6E5E46`, `Night/Text`); thêm biến thể độ trong `Brown7A6A52Alpha20`, `NightTextAlpha78`, `NightTextAlpha16` vào `Colors.kt` (giá trị đúng nguồn bản vẽ) | Rule `compose-ui.md`: màu là `val` ở theme, độ trong là `<Màu>Alpha<NN>` |
-| 3 | Email nhận báo sai chữ và đường dẫn biểu mẫu chưa có | Để trong cấu hình app; **chờ Khang cung cấp** | Không tự đặt địa chỉ của người khác |
+| 3 | Email nhận báo sai chữ và đường dẫn biểu mẫu chưa có | Để trong cấu hình app; **chờ Khang cung cấp**. Chưa có đường dẫn biểu mẫu thì ẩn nút "Biểu mẫu" (02/01/2027) | Không tự đặt địa chỉ của người khác |
 | 4 | Cỡ chữ đọc 5 nấc chưa có số | 16 / 18 / 20 / 23 / 26 sp, mặc định 20 sp (bản vẽ); bước lớn dần ở hai nấc trên | Người lớn tuổi thường cần nấc lớn; giữ đúng cỡ của bản vẽ ở mặc định |
 | 5 | Giãn dòng 3 mức chưa có số | 1,5 / 1,8 / 2,1 lần cỡ chữ, mặc định 1,8 (bản vẽ 20 / 36) | Theo bản vẽ ở mặc định |
 | 6 | Chữ cuộn tới đáy trang, bài nhiều phần (25/12/2026) | Vạch tiến độ và "phần x/y" có vùng riêng ở đáy trang, chữ cuộn dừng phía trên như bản vẽ; "phần x/y" và chỗ đọc đã lưu tính theo `firstVisibleItemIndex` (không tính đoạn còn nằm trong lề trên); mục lục là danh sách lazy, mở ở phần đang đọc, thấy thêm một phần phía trước; cột số rộng hơn khi có từ 10 phần | Kinh Kim Cang 39 phần: chữ đè vạch tiến độ, chạm phần 8 ghi "phần 7", tên phần lệch hàng |

@@ -24,6 +24,8 @@ Khi nhận ở máy nhà:
 
 Thêm ở máy nhà 29/12/2026, đã commit: 8 sự kiện đo lường còn thiếu so với PRD mục 13 (`build-log.md` dòng "8 sự kiện đo lường").
 
+Thêm ở máy nhà 02/01/2027, đã commit: công tắc "Rung khi chạm", ẩn công tắc ẩn danh, nút cập nhật nội dung và nút biểu mẫu khi chưa có gì phía sau, gói nội dung `0.3.1` (`build-log.md` dòng "Công tắc rung, ẩn chỗ chưa dùng được"). Không còn việc code nào của bản 1; còn lại là phần của Khang ở mục dưới. Nguồn bản vẽ sửa cùng đợt nằm ở `design-source` ngoài repo, nên lần chuyển máy tới phải đóng gói lại.
+
 ## Bản 1 còn gì (26/12/2026, máy văn phòng)
 
 Code bản 1 xong phần không cần Khang (`build-log.md` dòng "Hoàn thiện bản 1"). Còn lại:
