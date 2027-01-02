@@ -104,7 +104,7 @@ Nền đọc ở 10.2 gửi `reading_settings_change` (F08), chuông chánh ni�
 | F12-1 | `Unit` | `ReadBackupSummaryUseCase`: tệp đúng; tệp lạ; `schemaVersion` mới hơn | Đúng ngày, số đếm; lỗi tệp không hợp lệ; lỗi cần cập nhật app |
 | F12-2 | `Unit` (Room trong bộ nhớ) | `ImportBackupUseCase` lỗi ở giữa (tệp ảnh hỏng) | Không đổi dữ liệu cũ |
 | F12-3 | `UI JVM` | Chọn "Rất lớn"; chọn "Tối" | `Theme` nhân cỡ chữ 1,3; giao diện tối (khi đã chốt tech-design mục 18 việc 1). iOS: `iOS · sim` |
-| F12-12 | `Unit` (ViewModel 10.2), `Máy ảo · drive` | Tắt "Rung khi chạm" rồi gõ mõ, lần hạt | Lưu `isHapticEnabled = false`, giữ các lựa chọn khác; không có lần rung nào |
+| F12-13 | `Unit` (ViewModel 10.2), `Máy ảo · drive` | Tắt "Rung khi chạm" rồi gõ mõ, lần hạt | Lưu `isHapticEnabled = false`, giữ các lựa chọn khác; không có lần rung nào |
 | F12-4 | `Unit` (ViewModel 10.3) | Tắt mùng 1 / rằm; đổi giờ 19:00; bật 6:00 sáng | `PlanRemindersUseCase` gọi mỗi lần; lịch không còn / đổi giờ / thêm mốc sáng |
 | F12-5 | `Unit` | `ReminderPlanner` ngày có cả rằm và một dịp lễ, bật 6:00 sáng | Không quá 2 lời nhắc loại này trong ngày (PRD F05); ưu tiên theo PRD mục 8.2 |
 | F12-6 | `UI JVM` | 10.5 gõ tên, địa chỉ | Câu xem trước đổi ngay; "Lưu" về màn trước, 5.8 điền tên |

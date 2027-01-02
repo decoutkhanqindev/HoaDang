@@ -14,6 +14,12 @@ Lịch sử thay đổi của Hoa Đăng, mới nhất ở trên. Chưa có bả
 - Gói nội dung `0.3.1`: bỏ dòng "Chưa duyệt" ở trang kinh, văn khấn; chữ trong bài không đổi. Màn Nội dung ghi lại nguồn văn khấn và câu mỗi ngày cho đúng.
 - Bản vẽ, ảnh màn 8.3, 10.1, 10.2, 10.8, sơ đồ luồng và spec đã theo.
 
+### Trang web chính sách và điều khoản
+
+- Thư mục `website/`: Chính sách quyền riêng tư, Điều khoản sử dụng và trang chính, tiếng Việt, khung theo trang của Dex Reader, màu và phông của app. Không cookie, không tải gì từ bên thứ ba.
+- `.github/workflows/website.yml` chỉ đăng thư mục đó lên GitHub Pages. Chưa bật; cách bật và địa chỉ ở `plans/resume.md` mục "Trang web".
+- Màn Giới thiệu: "Chính sách quyền riêng tư" mở trang web, "Góp ý cho app" và "Báo sai chữ" gửi tới email hỗ trợ; trước đó hai giá trị này để trống.
+
 ## 29/12/2026
 
 ### Đo lường

@@ -26,11 +26,22 @@ Thêm ở máy nhà 29/12/2026, đã commit: 8 sự kiện đo lường còn thi
 
 Thêm ở máy nhà 02/01/2027, đã commit: công tắc "Rung khi chạm", ẩn công tắc ẩn danh, nút cập nhật nội dung và nút biểu mẫu khi chưa có gì phía sau, gói nội dung `0.3.1` (`build-log.md` dòng "Công tắc rung, ẩn chỗ chưa dùng được"). Không còn việc code nào của bản 1; còn lại là phần của Khang ở mục dưới. Nguồn bản vẽ sửa cùng đợt nằm ở `design-source` ngoài repo, nên lần chuyển máy tới phải đóng gói lại.
 
+## Trang web (02/01/2027, máy nhà)
+
+Thư mục `website/` có chính sách quyền riêng tư, điều khoản sử dụng và trang chính. Chưa lên mạng. Khang làm theo đúng thứ tự:
+
+1. GitHub, repo `HoaDang`, Settings › Pages › Build and deployment › Source: chọn "GitHub Actions". Làm trước khi push, nếu không lượt chạy đầu sẽ hỏng.
+2. Push `main`. Workflow "Deploy website" tự chạy khi `website/` đổi; chạy tay được ở tab Actions.
+3. Mở thử `https://decoutkhanqindev.github.io/HoaDang/privacy-policy.html` và `https://decoutkhanqindev.github.io/HoaDang/terms-of-service.html`.
+4. Điền địa chỉ chính sách vào App Store Connect và Play Console. Trong app đã điền `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL` (02/01/2027); nút chính sách báo 404 cho tới khi trang lên mạng.
+
+Email và Telegram trên trang lấy từ trang của Dex Reader. Đây là bản nháp chưa qua luật sư. Phải sửa chính sách trước khi phát hành bản có quảng cáo, đo lường gửi ra ngoài, hoặc tải nội dung từ mạng.
+
 ## Bản 1 còn gì (26/12/2026, máy văn phòng)
 
 Code bản 1 xong phần không cần Khang (`build-log.md` dòng "Hoàn thiện bản 1"). Còn lại:
 
-- Khang làm: ký bản phát hành (Android, iOS), `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `APP_STORE_ID`, link biểu mẫu báo sai chữ, khai báo trên hai store, nghe thử 9 tiếng pháp khí, máy thật, beta.
+- Khang làm: ký bản phát hành (Android, iOS), bật trang web (mục "Trang web"), `APP_STORE_ID`, link biểu mẫu báo sai chữ, khai báo trên hai store, nghe thử 9 tiếng pháp khí, máy thật, beta.
 - Để sau bản 1: nơi đặt gói nội dung cập nhật; kinh Dược Sư, Địa Tạng, Báo Hiếu; sao Ngọc Hạp.
 - Đã commit 26/12/2026 (Khang bảo), đã push từ máy nhà 28/12/2026. Máy văn phòng không push được (403: tài khoản GitHub ở máy đó không có quyền ghi vào repo).
 
@@ -90,7 +101,7 @@ Việc kế tiếp:
 3. Chưa xem trên máy ảo: 11.4 và chuông chánh niệm khi bật (cần Khang bấm cho phép thông báo), khôi phục từ một tệp sao lưu thật.
 4. Nợ biết trước: ~~cửa sổ chọn widget chỉ hiện khung chờ~~ (22/12/2026 đã có `previewImage` cho 4 widget, đã xem trên máy ảo; xem trước sinh động Android 15+ chưa làm). 22/12/2026 cũng làm (đã commit, chưa push; đã xem trên máy ảo Android và simulator iPhone): tên trên máy "Lịch Âm Hoa Đăng" (PRD 14.4), dấu sen in chìm trên widget và nền sơn mài ở khung xem trước 11.1 (flow-11 quyết định 21, 22); đổi cỡ chữ hệ thống thì widget chỉ vẽ lại ở lần cập nhật kế tiếp.
 5. Gói gửi về nhà lần sau mang thêm `~/reskin/figma-reskin/x-spiritual-v2` (nguồn bản vẽ v2): `pack.sh` chỉ đóng `x-spiritual` (bản 14), nên máy nhà chưa xuất lại được bản vẽ.
-6. Ngoài code: gói nội dung đã duyệt, tiếng thật, quy tắc giỗ và lịch vạn sự, `PRIVACY_POLICY_URL`, `FEEDBACK_EMAIL`, `APP_STORE_ID`, nơi đặt gói cập nhật.
+6. Ngoài code: gói nội dung đã duyệt, tiếng thật, quy tắc giỗ và lịch vạn sự, `APP_STORE_ID`, nơi đặt gói cập nhật.
 
 ## Gói handoff 012 (19/12/2026)
 
