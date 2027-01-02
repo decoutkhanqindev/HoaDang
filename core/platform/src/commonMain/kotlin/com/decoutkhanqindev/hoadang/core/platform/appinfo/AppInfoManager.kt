@@ -10,7 +10,7 @@ interface AppInfoManager {
     val storeUrl: String?
 
     companion object {
-        const val PRIVACY_POLICY_URL = ""
-        const val FEEDBACK_EMAIL = ""
+        const val PRIVACY_POLICY_URL = "https://decoutkhanqindev.github.io/HoaDang/privacy-policy.html"
+        const val FEEDBACK_EMAIL = "m1nk17n9032101@gmail.com"
     }
 }
