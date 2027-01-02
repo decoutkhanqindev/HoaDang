@@ -61,9 +61,9 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_cau_
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_dip_le_ngay_nghi_le
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_kiem_tra_cap_nhat
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_kinh_va_chu
-import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_nguon_ghi_o_trang_tung_bai
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_nguon_theo_loai_noi_dung
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_noi_dung
+import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_soan_theo_khuon_co_truyen
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_thay_chu_sai
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_thuat_toan_ho_ngoc_duc
 import com.decoutkhanqindev.hoadang.feature.settings.resources.content_info_van_khan
@@ -136,7 +136,7 @@ fun ContentInfoContent(
                 Column(modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp)) {
                     AppRow(
                         title = stringResource(Res.string.content_info_van_khan),
-                        subtitle = stringResource(Res.string.content_info_nguon_ghi_o_trang_tung_bai),
+                        subtitle = stringResource(Res.string.content_info_soan_theo_khuon_co_truyen),
                         colorIcon = DesignRes.drawable.hd_scroll,
                     )
                     AppRow(

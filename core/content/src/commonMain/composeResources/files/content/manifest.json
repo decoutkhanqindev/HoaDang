@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "packVersion": 3,
-  "contentVersion": "0.3.0",
-  "publishedAt": "2026-12-28",
+  "packVersion": 4,
+  "contentVersion": "0.3.1",
+  "publishedAt": "2027-01-02",
   "minAppVersion": "1.0.0",
   "files": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "name": "prayers.json",
-      "sha256": "c340ee527ac57be81e7dfaeb95c7b9b08d846a8ac2e9f8de874a926b0d80eaaf"
+      "sha256": "63671d0affe004e23938bb9b643ea79e9786f5c0d4f1600baacde36903298360"
     },
     {
       "name": "sutra_categories.json",
@@ -19,7 +19,7 @@
     },
     {
       "name": "sutras.json",
-      "sha256": "1f1d399cbe53c48d5bc9f787ecd34b868c2cd23daf5c6ebc55c5cd8e30bcc985"
+      "sha256": "9a8432cdf7efdd65116ef18441b6fcda7b65213dfaaebd656ee4d1cdfa9e6d74"
     },
     {
       "name": "occasions.json",

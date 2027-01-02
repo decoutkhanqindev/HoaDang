@@ -124,13 +124,13 @@
     <string name="content_info_kiem_tra_cap_nhat">Kiểm tra cập nhật</string>
     <string name="content_info_nguon_theo_loai_noi_dung">NGUỒN THEO LOẠI NỘI DUNG</string>
     <string name="content_info_van_khan">Văn khấn</string>
-    <string name="content_info_nguon_ghi_o_trang_tung_bai">Nguồn và người duyệt ghi ở trang từng bài</string>
+    <string name="content_info_soan_theo_khuon_co_truyen">Hoa Đăng soạn theo khuôn văn khấn cổ truyền</string>
     <string name="content_info_kinh_va_chu">Kinh và chú</string>
     <string name="content_info_ban_dich_ghi_o_trang_tung_bai">Bản dịch ghi ở trang từng bài</string>
     <string name="content_info_dip_le_ngay_nghi_le">Dịp lễ, ngày nghỉ lễ</string>
     <string name="content_info_bo_luat_lao_dong">Bộ luật Lao động; lịch nghỉ Tết theo thông báo hằng năm</string>
     <string name="content_info_cau_moi_ngay">Câu mỗi ngày</string>
-    <string name="content_info_ca_dao_tuc_ngu">Ca dao, tục ngữ, lời Phật dạy, có ghi nguồn</string>
+    <string name="content_info_ca_dao_tuc_ngu">Ca dao, tục ngữ Việt Nam</string>
     <string name="content_info_am_lich">Âm lịch</string>
     <string name="content_info_thuat_toan_ho_ngoc_duc">Thuật toán Hồ Ngọc Đức, múi giờ UTC+7</string>
     <string name="content_info_thay_chu_sai">Thấy chữ sai trong bài nào, chạm ba chấm ở màn đọc rồi chọn Báo sai chữ.</string>
