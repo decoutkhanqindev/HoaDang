@@ -20,7 +20,7 @@ import kotlinx.datetime.LocalDate
 
 internal class ContentRepositoryImpl(private val contentPackLoader: ContentPackLoader) : ContentRepository, Tag {
     override suspend fun info(): ContentInfo =
-        logOnFailure(Dispatchers.Default) { contentPackLoader.pack().toContentInfo() }
+        logOnFailure(Dispatchers.Default) { contentPackLoader.pack().toContentInfo(contentPackLoader.hasUpdateSource) }
 
     override fun observeInfo(): Flow<ContentInfo> = flow { emit(info()) }
 

@@ -16,6 +16,7 @@ data class SettingsState(
     val lastExportedAt: LocalDate? = null,
     val contentVersion: String? = null,
     val contentDate: LocalDate? = null,
+    val hasAnalyticsSwitch: Boolean = false,
     val isAnalyticsEnabled: Boolean = true,
     val appVersion: String = "",
 )

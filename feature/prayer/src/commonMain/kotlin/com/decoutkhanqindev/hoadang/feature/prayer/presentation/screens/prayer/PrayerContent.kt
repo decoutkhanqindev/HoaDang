@@ -100,6 +100,7 @@ import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.Pra
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerHeaderUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.prayer.PrayerParagraphUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReadingPositionUiModel
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.TypoReportUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.prayer.state.PrayerState
 import com.decoutkhanqindev.hoadang.feature.prayer.resources.Res
@@ -546,7 +547,7 @@ private fun PrayerSheets(
         onNoteChange = { onIntent(PrayerIntent.More.ChangeReportNote(it)) },
         codeLine = header?.let { stringResource(Res.string.report_code_line, it.code, it.contentVersion) }.orEmpty(),
         onSendEmail = { onIntent(PrayerIntent.More.OpenReportEmail) },
-        onSendForm = { onIntent(PrayerIntent.More.OpenReportForm) },
+        onSendForm = { onIntent(PrayerIntent.More.OpenReportForm) }.takeIf { TypoReportUiModel.HAS_FORM },
         onDismiss = { onIntent(PrayerIntent.More.DismissReportSheet) },
     )
 }

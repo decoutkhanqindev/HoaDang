@@ -226,8 +226,8 @@ class ReaderViewModelTest {
         viewModel.onIntent(ReaderIntent.More.ShowReportSheet)
         viewModel.onIntent(ReaderIntent.More.ChangeReportNote("ghi chú riêng"))
         viewModel.onIntent(ReaderIntent.More.OpenReportForm)
-        val url = (effects.single() as ReaderEffect.More.OpenReportForm).url
-        assertEquals("${TypoReportUiModel.FORM_URL}?code=$SUTRA_CODE&version=$CONTENT_VERSION", url)
+        val expected = "${TypoReportUiModel.FORM_URL}?code=$SUTRA_CODE&version=$CONTENT_VERSION".takeIf { TypoReportUiModel.HAS_FORM }
+        assertEquals(listOfNotNull(expected), effects.map { (it as ReaderEffect.More.OpenReportForm).url })
     }
 
     @Test

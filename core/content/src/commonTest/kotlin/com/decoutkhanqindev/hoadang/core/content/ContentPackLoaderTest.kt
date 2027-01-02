@@ -17,6 +17,7 @@ class ContentPackLoaderTest {
         val pack = loader.pack()
 
         assertEquals(2, pack.manifest.packVersion)
+        assertFalse(loader.hasUpdateSource)
     }
 
     @Test
@@ -31,6 +32,7 @@ class ContentPackLoaderTest {
         val pack = loader.pack()
 
         assertEquals(2, pack.manifest.packVersion)
+        assertTrue(loader.hasUpdateSource)
     }
 
     @Test

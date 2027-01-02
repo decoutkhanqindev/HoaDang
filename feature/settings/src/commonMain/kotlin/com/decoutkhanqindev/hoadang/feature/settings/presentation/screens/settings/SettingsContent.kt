@@ -169,15 +169,17 @@ fun SettingsContent(
                     hasDivider = false,
                 )
             }
-            SettingsGroup(label = stringResource(Res.string.settings_quyen_rieng_tu)) {
-                AppSwitchRow(
-                    title = stringResource(Res.string.settings_gui_du_lieu_su_dung_an_danh),
-                    subtitle = stringResource(Res.string.settings_khong_co_ten_so_dien_thoai_hay_vi),
-                    icon = DesignRes.drawable.ic_shield_check,
-                    isChecked = state.isAnalyticsEnabled,
-                    onCheckedChange = { onIntent(SettingsIntent.ToggleAnalytics(it)) },
-                    hasDivider = false,
-                )
+            if (state.hasAnalyticsSwitch) {
+                SettingsGroup(label = stringResource(Res.string.settings_quyen_rieng_tu)) {
+                    AppSwitchRow(
+                        title = stringResource(Res.string.settings_gui_du_lieu_su_dung_an_danh),
+                        subtitle = stringResource(Res.string.settings_khong_co_ten_so_dien_thoai_hay_vi),
+                        icon = DesignRes.drawable.ic_shield_check,
+                        isChecked = state.isAnalyticsEnabled,
+                        onCheckedChange = { onIntent(SettingsIntent.ToggleAnalytics(it)) },
+                        hasDivider = false,
+                    )
+                }
             }
             BasicText(
                 text = stringResource(Res.string.settings_hoa_dang_phien_ban_n, state.appVersion),
@@ -280,6 +282,7 @@ private fun previewSettingsState() = SettingsState(
     lastExportedAt = LocalDate(2026, 12, 1),
     contentVersion = "1.0.3",
     contentDate = LocalDate(2026, 12, 1),
+    hasAnalyticsSwitch = true,
     isAnalyticsEnabled = true,
     appVersion = "1.0.0",
 )

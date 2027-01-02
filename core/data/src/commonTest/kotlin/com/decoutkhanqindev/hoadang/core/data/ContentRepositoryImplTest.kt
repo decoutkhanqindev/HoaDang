@@ -29,6 +29,7 @@ class ContentRepositoryImplTest {
         assertEquals(LocalDate(2026, 11, 29), info.updatedAt)
         assertEquals(LocalDate(2026, 11, 20), info.holidaysUpdatedAt)
         assertEquals(listOf(2026, 2027), info.holidayYears)
+        assertFalse(info.hasUpdateSource)
         assertEquals(info, repository.observeInfo().first())
     }
 

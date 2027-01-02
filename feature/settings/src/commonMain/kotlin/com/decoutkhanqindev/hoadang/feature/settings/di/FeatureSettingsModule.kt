@@ -25,6 +25,7 @@ val featureSettingsModule = module {
             permissionManager = get(),
             widgetManager = getOrNull(),
             appInfoManager = get(),
+            analytics = get(),
         )
     }
     viewModel {

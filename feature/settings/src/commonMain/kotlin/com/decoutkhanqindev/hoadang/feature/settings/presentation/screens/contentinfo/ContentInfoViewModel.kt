@@ -31,7 +31,15 @@ class ContentInfoViewModel(
 
     private suspend fun loadInfo(): ContentInfo? =
         getContentInfoUseCase()
-            .onSuccess { info -> updateState { copy(contentVersion = info.contentVersion, updatedDate = solarDate(info.updatedAt)) } }
+            .onSuccess { info ->
+                updateState {
+                    copy(
+                        contentVersion = info.contentVersion,
+                        updatedDate = solarDate(info.updatedAt),
+                        hasUpdateSource = info.hasUpdateSource,
+                    )
+                }
+            }
             .onFailure { e -> log(tag).w(e) { "Load content info failed" } }
             .getOrNull()
 

@@ -1,6 +1,7 @@
 package com.decoutkhanqindev.hoadang.feature.settings.presentation.screens.settings
 
 import androidx.lifecycle.viewModelScope
+import com.decoutkhanqindev.hoadang.core.common.Analytics
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
 import com.decoutkhanqindev.hoadang.core.domain.usecase.content.GetContentInfoUseCase
@@ -36,7 +37,10 @@ class SettingsViewModel(
     permissionManager: PermissionManager,
     private val widgetManager: WidgetManager?,
     appInfoManager: AppInfoManager,
-) : BaseViewModel<SettingsState, SettingsIntent, SettingsEffect>(SettingsState(appVersion = appInfoManager.versionName)) {
+    analytics: Analytics,
+) : BaseViewModel<SettingsState, SettingsIntent, SettingsEffect>(
+    SettingsState(hasAnalyticsSwitch = analytics.isRemote, appVersion = appInfoManager.versionName),
+) {
 
     init {
         observe(observeDisplaySettingsUseCase()) { settings ->

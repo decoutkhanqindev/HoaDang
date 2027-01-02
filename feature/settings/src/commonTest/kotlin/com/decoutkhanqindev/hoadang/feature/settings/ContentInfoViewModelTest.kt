@@ -69,6 +69,13 @@ class ContentInfoViewModelTest {
     }
 
     @Test
+    fun `the update check shows only when the pack has an update source`() {
+        val info = ContentInfo(4, "1.2.0", LocalDate(2026, 12, 1), LocalDate(2026, 12, 1), listOf(2026))
+        contentTest(info = info) { subject -> assertFalse(subject.state.hasUpdateSource) }
+        contentTest(info = info.copy(hasUpdateSource = true)) { subject -> assertTrue(subject.state.hasUpdateSource) }
+    }
+
+    @Test
     fun `CheckContentUpdate with no new version emits ShowMessage`() = contentTest(
         updateAvailable = false,
     ) { subject ->

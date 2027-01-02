@@ -9,6 +9,8 @@ class ContentPackLoader(
     private val bundled: ContentFiles = BundledContentFiles(),
     private val downloaded: ContentFiles? = null
 ) : Tag {
+    val hasUpdateSource: Boolean = downloaded != null
+
     private val mutex = Mutex()
     private var cached: ContentPack? = null
 

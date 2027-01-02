@@ -8,4 +8,5 @@ data class ContentInfo(
     val updatedAt: LocalDate,
     val holidaysUpdatedAt: LocalDate,
     val holidayYears: List<Int>,
+    val hasUpdateSource: Boolean = false,
 )

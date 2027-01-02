@@ -236,7 +236,7 @@ class ReaderViewModel(
     }
 
     private fun openReportForm() {
-        report()?.let { sendEffect(ReaderEffect.More.OpenReportForm(it.formUrl)) }
+        report()?.formUrl?.let { sendEffect(ReaderEffect.More.OpenReportForm(it)) }
     }
 
     private fun report(): TypoReportUiModel? {

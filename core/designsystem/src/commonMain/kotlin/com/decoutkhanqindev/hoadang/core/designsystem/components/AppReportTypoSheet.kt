@@ -42,7 +42,7 @@ fun AppReportTypoSheet(
     onNoteChange: (String) -> Unit,
     codeLine: String,
     onSendEmail: () -> Unit,
-    onSendForm: () -> Unit,
+    onSendForm: (() -> Unit)?,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -72,7 +72,7 @@ private fun AppReportTypoSheetContent(
     onNoteChange: (String) -> Unit,
     codeLine: String,
     onSendEmail: () -> Unit,
-    onSendForm: () -> Unit,
+    onSendForm: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
     val c = LocalAppColors.current
@@ -128,12 +128,14 @@ private fun AppReportTypoSheetContent(
             modifier = Modifier.weight(1f),
             icon = Res.drawable.ic_envelope_simple,
         )
-        AppSecondaryButton(
-            text = stringResource(Res.string.report_typo_send_form),
-            onClick = onSendForm,
-            modifier = Modifier.weight(1f),
-            icon = Res.drawable.ic_export,
-        )
+        if (onSendForm != null) {
+            AppSecondaryButton(
+                text = stringResource(Res.string.report_typo_send_form),
+                onClick = onSendForm,
+                modifier = Modifier.weight(1f),
+                icon = Res.drawable.ic_export,
+            )
+        }
     }
 }
 

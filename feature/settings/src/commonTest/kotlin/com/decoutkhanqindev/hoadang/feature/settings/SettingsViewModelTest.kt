@@ -42,6 +42,7 @@ class SettingsViewModelTest {
         devotee: DevoteeInfo = DevoteeInfo(fullName = "Nguyễn Văn An", address = "Hà Nội"),
         content: ContentInfo? = ContentInfo(3, "1.0.3", LocalDate(2026, 12, 1), LocalDate(2026, 12, 1), emptyList()),
         widgetTypes: Set<String> = emptySet(),
+        isAnalyticsRemote: Boolean = false,
         block: suspend TestScope.(Subject) -> Unit,
     ) {
         val appShell = FakeAppShellSettingsRepository(defaultAppShellSettings().copy(lastExportedAt = LocalDate(2026, 12, 1)))
@@ -61,6 +62,7 @@ class SettingsViewModelTest {
                     permissionManager = FakePermissionManager(permission),
                     widgetManager = widgets,
                     appInfoManager = FakeAppInfoManager(versionName = "1.0.0"),
+                    analytics = FakeAnalytics(isRemote = isAnalyticsRemote),
                 )
             },
             effects = { it.effect },
@@ -113,6 +115,12 @@ class SettingsViewModelTest {
         subject.viewModel.onIntent(SettingsIntent.SettingsShown)
         runCurrent()
         assertEquals(emptyList(), subject.state.widgetTypes)
+    }
+
+    @Test
+    fun `the anonymous data switch shows only when events leave the device`() {
+        settingsTest { subject -> assertFalse(subject.state.hasAnalyticsSwitch) }
+        settingsTest(isAnalyticsRemote = true) { subject -> assertTrue(subject.state.hasAnalyticsSwitch) }
     }
 
     @Test

@@ -50,6 +50,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReaderIndex
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.ReadingPositionUiModel
+import com.decoutkhanqindev.hoadang.feature.prayer.presentation.model.reader.TypoReportUiModel
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.components.TocSheet
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderIntent
 import com.decoutkhanqindev.hoadang.feature.prayer.presentation.screens.reader.state.ReaderState
@@ -279,7 +280,7 @@ private fun ReaderSheets(
         onNoteChange = { onIntent(ReaderIntent.More.ChangeReportNote(it)) },
         codeLine = header?.let { stringResource(Res.string.report_code_line, it.code, it.contentVersion) }.orEmpty(),
         onSendEmail = { onIntent(ReaderIntent.More.OpenReportEmail) },
-        onSendForm = { onIntent(ReaderIntent.More.OpenReportForm) },
+        onSendForm = { onIntent(ReaderIntent.More.OpenReportForm) }.takeIf { TypoReportUiModel.HAS_FORM },
         onDismiss = { onIntent(ReaderIntent.More.DismissReportSheet) },
     )
 }

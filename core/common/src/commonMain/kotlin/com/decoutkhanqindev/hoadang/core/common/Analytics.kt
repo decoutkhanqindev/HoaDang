@@ -1,6 +1,8 @@
 package com.decoutkhanqindev.hoadang.core.common
 
 interface Analytics {
+    val isRemote: Boolean get() = false
+
     fun track(event: String, params: Map<String, Any?> = emptyMap())
 }
 

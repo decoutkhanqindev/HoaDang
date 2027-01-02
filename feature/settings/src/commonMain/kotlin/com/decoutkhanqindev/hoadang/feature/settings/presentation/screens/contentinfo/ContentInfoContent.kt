@@ -103,17 +103,19 @@ fun ContentInfoContent(
                             style = BodySmall,
                         )
                     }
-                    AppSecondaryButton(
-                        text = stringResource(Res.string.content_info_kiem_tra_cap_nhat),
-                        onClick = { onIntent(ContentInfoIntent.CheckContentUpdate) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp),
-                        icon = DesignRes.drawable.ic_arrow_counter_clockwise,
-                        isEnabled = !state.isChecking,
-                        isLoading = state.isChecking,
-                        height = 48.dp,
-                    )
+                    if (state.hasUpdateSource) {
+                        AppSecondaryButton(
+                            text = stringResource(Res.string.content_info_kiem_tra_cap_nhat),
+                            onClick = { onIntent(ContentInfoIntent.CheckContentUpdate) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp),
+                            icon = DesignRes.drawable.ic_arrow_counter_clockwise,
+                            isEnabled = !state.isChecking,
+                            isLoading = state.isChecking,
+                            height = 48.dp,
+                        )
+                    }
                 }
                 AppSeal(
                     size = 56.dp,

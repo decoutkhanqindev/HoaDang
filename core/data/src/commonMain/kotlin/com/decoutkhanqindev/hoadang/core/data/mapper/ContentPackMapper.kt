@@ -22,12 +22,13 @@ import com.decoutkhanqindev.hoadang.core.domain.model.LeapMonthRule
 import com.decoutkhanqindev.hoadang.core.domain.model.MissingDay30Rule
 import kotlinx.datetime.LocalDate
 
-internal fun ContentPack.toContentInfo(): ContentInfo = ContentInfo(
+internal fun ContentPack.toContentInfo(hasUpdateSource: Boolean): ContentInfo = ContentInfo(
     packVersion = manifest.packVersion,
     contentVersion = manifest.contentVersion,
     updatedAt = manifest.publishedAt,
     holidaysUpdatedAt = holidays.updatedAt,
     holidayYears = holidays.years.map { it.year },
+    hasUpdateSource = hasUpdateSource,
 )
 
 internal fun CategoryContentDto.toDomain(count: Int): ContentCategory =

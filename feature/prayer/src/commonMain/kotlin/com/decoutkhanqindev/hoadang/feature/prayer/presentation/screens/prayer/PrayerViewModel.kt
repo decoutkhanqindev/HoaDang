@@ -170,7 +170,7 @@ class PrayerViewModel(
                 copy(more = more.copy(reportNote = intent.text.take(TypoReportUiModel.MAX_NOTE_LENGTH)))
             }
             PrayerIntent.More.OpenReportEmail -> report()?.let { sendEffect(PrayerEffect.More.OpenReportEmail(it)) }
-            PrayerIntent.More.OpenReportForm -> report()?.let { sendEffect(PrayerEffect.More.OpenReportForm(it.formUrl)) }
+            PrayerIntent.More.OpenReportForm -> report()?.formUrl?.let { sendEffect(PrayerEffect.More.OpenReportForm(it)) }
             is PrayerIntent.More.ReportEmailResult -> reportResult(intent.isOpened, Res.string.report_no_email_app)
             is PrayerIntent.More.ReportFormResult -> reportResult(intent.isOpened, Res.string.report_form_unavailable)
         }

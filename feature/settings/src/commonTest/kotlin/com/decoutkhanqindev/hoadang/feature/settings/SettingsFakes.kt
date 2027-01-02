@@ -444,7 +444,7 @@ class FakeWidgetSettingsRepository(settings: WidgetSettings = WidgetSettings(emp
     }
 }
 
-class FakeAnalytics : Analytics {
+class FakeAnalytics(override val isRemote: Boolean = false) : Analytics {
     val events = mutableListOf<Pair<String, Map<String, Any?>>>()
 
     override fun track(event: String, params: Map<String, Any?>) {
