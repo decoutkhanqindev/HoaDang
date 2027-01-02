@@ -67,6 +67,7 @@ class DisplaySettingsViewModel(
     override fun onIntent(intent: DisplaySettingsIntent) = when (intent) {
         is DisplaySettingsIntent.SelectFontLevel -> saveSettings { copy(fontLevel = intent.level.key) }
         is DisplaySettingsIntent.SelectInterest -> saveSettings { copy(interest = intent.interest.key) }
+        is DisplaySettingsIntent.ToggleHaptic -> saveSettings { copy(isHapticEnabled = intent.isEnabled) }
         is DisplaySettingsIntent.SelectReaderBackground -> selectReaderBackground(intent.background)
         DisplaySettingsIntent.NavigateBack -> sendEffect(DisplaySettingsEffect.NavigateBack)
     }
@@ -77,6 +78,7 @@ class DisplaySettingsViewModel(
             copy(
                 fontLevel = FontLevelValue.of(settings.fontLevel),
                 interest = InterestValue.of(settings.interest),
+                isHapticEnabled = settings.isHapticEnabled,
             )
         }
     }

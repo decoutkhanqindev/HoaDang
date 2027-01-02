@@ -16,11 +16,12 @@ internal class DisplaySettingsRepositoryImpl(
             DisplaySettings(
                 fontLevel = display.fontLevel,
                 interest = appShell.interest,
+                isHapticEnabled = display.isHapticEnabled,
             )
         }.distinctUntilChanged()
 
     override suspend fun saveDisplaySettings(settings: DisplaySettings) {
-        dataStoreManager.updateDisplay { it.copy(fontLevel = settings.fontLevel) }.join()
+        dataStoreManager.updateDisplay { it.copy(fontLevel = settings.fontLevel, isHapticEnabled = settings.isHapticEnabled) }.join()
         dataStoreManager.updateAppShell { it.copy(interest = settings.interest) }.join()
     }
 }

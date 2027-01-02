@@ -8,5 +8,6 @@ sealed interface DisplaySettingsIntent {
     data class SelectFontLevel(val level: FontLevelValue) : DisplaySettingsIntent
     data class SelectReaderBackground(val background: ReaderBackgroundValue) : DisplaySettingsIntent
     data class SelectInterest(val interest: InterestValue) : DisplaySettingsIntent
+    data class ToggleHaptic(val isEnabled: Boolean) : DisplaySettingsIntent
     data object NavigateBack : DisplaySettingsIntent
 }

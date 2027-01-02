@@ -9,6 +9,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -43,6 +46,7 @@ fun App(
     val motionLevel by motionManager.level.collectAsStateWithLifecycle()
 
     val display = displayPrefs ?: return
+    val hapticFeedback = LocalHapticFeedback.current
 
     Theme(
         fontScaleFactor = when (display.fontLevel) {
@@ -62,6 +66,7 @@ fun App(
         CompositionLocalProvider(
             LocalAppSheetHost provides sheetHost,
             LocalPaperBackdrop provides paperBackdropState,
+            LocalHapticFeedback provides if (display.isHapticEnabled) hapticFeedback else SilentHapticFeedback,
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 SharedTransitionLayout(
@@ -83,4 +88,8 @@ fun App(
             }
         }
     }
+}
+
+private object SilentHapticFeedback : HapticFeedback {
+    override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) = Unit
 }

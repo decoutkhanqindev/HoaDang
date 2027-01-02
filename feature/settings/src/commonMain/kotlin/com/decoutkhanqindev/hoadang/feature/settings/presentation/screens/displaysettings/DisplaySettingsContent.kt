@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
@@ -27,9 +28,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppChip
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppFontLevelOption
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppGlass
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppMiniLeaf
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppPaperBackdrop
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSectionLabel
+import com.decoutkhanqindev.hoadang.core.designsystem.components.AppSwitchRow
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastHost
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppToastState
 import com.decoutkhanqindev.hoadang.core.designsystem.components.AppTopBar
@@ -41,6 +44,7 @@ import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayLarge
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.DisplayMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.HeadlineMedium
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalAppColors
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.RoundedCornerShape20dp
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.Theme
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.FontLevelValue
 import com.decoutkhanqindev.hoadang.feature.settings.presentation.model.display.InterestValue
@@ -61,7 +65,10 @@ import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_nen_man_doc
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_nga
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_rat_lon
+import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_rung
+import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_rung_khi_cham
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_sang
+import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_tat_thi_ca_app_khong_rung
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_theo_co_chu_cua_may_cong_them_muc
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_toi
 import com.decoutkhanqindev.hoadang.feature.settings.resources.display_settings_tu_tap
@@ -116,6 +123,10 @@ fun DisplaySettingsContent(
             InterestSection(
                 interest = state.interest,
                 onSelect = { onIntent(DisplaySettingsIntent.SelectInterest(it)) },
+            )
+            HapticSection(
+                isHapticEnabled = state.isHapticEnabled,
+                onToggle = { onIntent(DisplaySettingsIntent.ToggleHaptic(it)) },
             )
         }
         AppTopBar(
@@ -205,6 +216,26 @@ private fun InterestSection(
             color = { c.textMuted },
             style = BodySmall,
         )
+    }
+}
+
+@Composable
+private fun HapticSection(
+    isHapticEnabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+) {
+    Column {
+        AppSectionLabel(text = stringResource(Res.string.display_settings_rung), startPadding = 0.dp)
+        AppGlass(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape20dp) {
+            AppSwitchRow(
+                title = stringResource(Res.string.display_settings_rung_khi_cham),
+                subtitle = stringResource(Res.string.display_settings_tat_thi_ca_app_khong_rung),
+                isChecked = isHapticEnabled,
+                onCheckedChange = onToggle,
+                modifier = Modifier.padding(horizontal = 17.dp, vertical = 3.dp),
+                hasDivider = false,
+            )
+        }
     }
 }
 

@@ -231,11 +231,13 @@ class SettingsRepositoriesTest {
             repository.observeDisplaySettings().first(),
         )
 
-        repository.saveDisplaySettings(DisplaySettings(fontLevel = "large", interest = "practice"))
+        repository.saveDisplaySettings(DisplaySettings(fontLevel = "large", interest = "practice", isHapticEnabled = false))
 
         val updated = repository.observeDisplaySettings().first()
         assertEquals("large", updated.fontLevel)
         assertEquals("practice", updated.interest)
+        assertFalse(updated.isHapticEnabled)
+        assertEquals(false, manager.display.value?.isHapticEnabled)
     }
 
     @Test

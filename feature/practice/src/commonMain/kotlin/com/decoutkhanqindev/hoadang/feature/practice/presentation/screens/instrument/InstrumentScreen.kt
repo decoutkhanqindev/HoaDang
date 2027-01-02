@@ -11,8 +11,8 @@ import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalMotionLevel
-import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
@@ -32,7 +32,7 @@ fun InstrumentScreen(
     val latestState by rememberUpdatedState(state)
     val tag = LocalTag.current
     val soundManager = koinInject<SoundManager>()
-    val hapticManager = koinInject<HapticManager>()
+    val haptic by rememberUpdatedState(LocalHaptic.current)
     val strikePlayer = remember(soundManager) { StrikePlayer(soundManager) }
     val motion = remember { InstrumentMotion() }
     val motionLevel by rememberUpdatedState(LocalMotionLevel.current)
@@ -46,7 +46,7 @@ fun InstrumentScreen(
         viewModel.effect.collectCatching(
             block = { effect ->
                 when (effect) {
-                    InstrumentEffect.PlayGoalHaptic -> hapticManager.perform(HapticToken.CONFIRM)
+                    InstrumentEffect.PlayGoalHaptic -> haptic(HapticToken.CONFIRM)
                     InstrumentEffect.AutoBeat -> {
                         strikePlayer.play(latestState)
                         motion.strike(latestState.instrument, motionLevel)
@@ -67,7 +67,7 @@ fun InstrumentScreen(
         onStrike = {
             strikePlayer.play(state)
             motion.strike(state.instrument, motionLevel)
-            hapticManager.perform(HapticToken.TICK)
+            haptic(HapticToken.TICK)
             viewModel.onIntent(InstrumentIntent.Strike.Strike)
         },
     )

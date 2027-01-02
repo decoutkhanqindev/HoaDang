@@ -51,6 +51,9 @@
     <string name="display_settings_tu_tap">Tu tập</string>
     <string name="display_settings_ca_hai">Cả hai</string>
     <string name="display_settings_doi_thu_tu_the_sap_toi_va_loi_tat">Đổi thứ tự thẻ Sắp tới và lối tắt tu tập trên màn Hôm nay.</string>
+    <string name="display_settings_rung">RUNG</string>
+    <string name="display_settings_rung_khi_cham">Rung khi chạm</string>
+    <string name="display_settings_tat_thi_ca_app_khong_rung">Tắt thì cả app không rung, kể cả gõ mõ và chuỗi hạt.</string>
 
     <string name="notification_settings_thong_bao">Thông báo</string>
     <string name="notification_settings_dang_tat_trong_cai_dat_may">Thông báo đang tắt trong cài đặt máy</string>

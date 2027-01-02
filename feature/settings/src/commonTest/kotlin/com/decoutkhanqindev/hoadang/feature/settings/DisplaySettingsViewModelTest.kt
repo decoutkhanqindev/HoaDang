@@ -23,7 +23,9 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
 
@@ -95,6 +97,17 @@ class DisplaySettingsViewModelTest {
         runCurrent()
 
         assertEquals(DisplaySettings(fontLevel = "normal", interest = "calendar"), subject.display.state.value)
+    }
+
+    @Test
+    fun `turning vibration off saves it and keeps the other choices`() = displayTest { subject ->
+        assertTrue(subject.state.isHapticEnabled)
+
+        subject.viewModel.onIntent(DisplaySettingsIntent.ToggleHaptic(false))
+        runCurrent()
+
+        assertEquals(DisplaySettings(fontLevel = "large", interest = "practice", isHapticEnabled = false), subject.display.state.value)
+        assertFalse(subject.state.isHapticEnabled)
     }
 
     @Test

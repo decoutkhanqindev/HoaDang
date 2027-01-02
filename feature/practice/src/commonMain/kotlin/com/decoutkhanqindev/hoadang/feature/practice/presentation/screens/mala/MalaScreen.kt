@@ -11,7 +11,7 @@ import androidx.navigation3.runtime.NavKey
 import com.decoutkhanqindev.hoadang.core.common.HapticToken
 import com.decoutkhanqindev.hoadang.core.common.collectCatching
 import com.decoutkhanqindev.hoadang.core.common.log
-import com.decoutkhanqindev.hoadang.core.platform.haptic.HapticManager
+import com.decoutkhanqindev.hoadang.core.designsystem.theme.LocalHaptic
 import com.decoutkhanqindev.hoadang.core.platform.sound.SoundManager
 import com.decoutkhanqindev.hoadang.core.ui.LaunchedWithLifecycleEffect
 import com.decoutkhanqindev.hoadang.core.ui.LocalTag
@@ -30,7 +30,7 @@ fun MalaScreen(
     val latestState by rememberUpdatedState(state)
     val tag = LocalTag.current
     val soundManager = koinInject<SoundManager>()
-    val hapticManager = koinInject<HapticManager>()
+    val haptic by rememberUpdatedState(LocalHaptic.current)
 
     SideEffect(soundManager) {
         soundManager.preload(MalaViewModel.SOUND_IDS)
@@ -47,7 +47,7 @@ fun MalaScreen(
                     is MalaEffect.PlayBeadFeedback -> {
                         val settings = latestState.settings
                         if (settings.isBeadHapticEnabled) {
-                            hapticManager.perform(
+                            haptic(
                                 when {
                                     effect.isRoundEnd -> HapticToken.CONFIRM
                                     effect.isSwipe -> HapticToken.THRESHOLD

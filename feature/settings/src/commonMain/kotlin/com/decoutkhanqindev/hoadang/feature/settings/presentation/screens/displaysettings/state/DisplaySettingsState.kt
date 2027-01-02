@@ -9,5 +9,6 @@ data class DisplaySettingsState(
     val fontLevel: FontLevelValue = FontLevelValue.NORMAL,
     val readerBackground: ReaderBackgroundValue = ReaderBackgroundValue.LIGHT,
     val interest: InterestValue = InterestValue.BOTH,
+    val isHapticEnabled: Boolean = true,
     val preview: MiniLeafUiModel? = null,
 )
